@@ -3403,7 +3403,15 @@ tList.innerHTML=db.tenants.map((t,i)=>{
 eList.innerHTML=db.rentalExpenses.map((x,i)=>
   line(x.desc,x.date,x.amount,'rentalExpenses',i)
 ).join('')||'<span class="muted">No rental expenses yet.</span>';
-recent.innerHTML=[...db.personal.slice(0,3).map(x=>line(x.desc,x.date+' · Personal',x.amount)),...db.savings.slice(0,2).map(x=>line(x.account,x.date+' · Savings '+x.type,x.amount))].join('')||'No entries yet.';
+const recentRows=[
+ ...db.personal.map(x=>({date:x.date,title:x.desc||'Personal record',detail:'Personal · '+(x.cat||x.type||'Entry'),amount:(x.type==='Expense'?-1:1)*(+x.amount||0)})),
+ ...db.savings.map(x=>({date:x.date,title:x.account||'Savings',detail:'Savings · '+(x.type||'Transaction'),amount:(x.type==='Deposit'||x.type==='Transfer in'?1:-1)*(+x.amount||0)})),
+ ...db.hubSalary.map(x=>({date:x.date,title:'Salary received',detail:'Money Hub · '+(x.cutoff||'Salary'),amount:+x.amount||0})),
+ ...db.hubSpend.map(x=>({date:x.date,title:x.desc||'Spending',detail:'Money Hub · '+(x.category||'Spending'),amount:-(+x.amount||0)})),
+ ...db.hubLoans.map(x=>({date:x.date,title:'Money lent · '+(x.borrower||'Borrower'),detail:'Money Hub · Loan issued',amount:-(+x.amount||0)})),
+ ...db.hubLoanRepayments.map(x=>{const loan=db.hubLoans.find(y=>y.id===x.loanId);return {date:x.date,title:'Loan repayment received',detail:'Money Hub · '+(loan?.borrower||'Borrower'),amount:+x.amount||0};})
+].filter(x=>x.date).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,8);
+recent.innerHTML=recentRows.map(x=>'<div class="item"><div><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.date)+' · '+esc(x.detail)+'</div></div><b>'+((x.amount>0?'+':x.amount<0?'−':'')+money(Math.abs(x.amount)))+'</b></div>').join('')||'No entries yet.';
  renderTrackedNetWorth();
  hubRender();
 }
