@@ -3414,7 +3414,7 @@ function saveCategoryBudget(){
   renderCategoryBudgets(val('repMonth')||today.slice(0,7));
 }
 function removeCategoryBudget(index){
-  const keys=Object.keys(categoryBudgets);
+  const keys=Object.keys(categoryBudgets).sort((a,b)=>a.localeCompare(b));
   const category=keys[index];
   if(!category)return;
   if(!confirm('Remove the monthly budget for '+category+'? Your transaction records will not be affected.'))return;
