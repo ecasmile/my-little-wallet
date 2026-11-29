@@ -4185,4 +4185,40 @@ document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
 @media(max-width:390px){#home .home-launcher-grid>button{min-height:118px!important;padding:25px 7px 11px!important}#home .home-launcher-grid>button .menu-icon{width:48px;height:44px}}
 @media(prefers-reduced-motion:no-preference){#home .home-launcher-grid>button{transition:transform .18s ease,filter .18s ease}#home .home-launcher-grid>button:active{transform:translateY(3px);filter:saturate(1.08)}}
 </style>
+
+<style id="visible-cloud-outline-v63">
+/* Actual cloud silhouette: three visible top puffs and a rounded cloud base. */
+#home .home-launcher-grid>button{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ min-height:132px!important;padding:27px 9px 14px!important;
+ border:0!important;border-radius:48% 48% 35% 35% / 43% 43% 31% 31%!important;
+ background:linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 48%,var(--cloud-deep,#e9dff9) 100%)!important;
+ box-shadow:inset 0 3px 5px #fff,inset 0 -7px 9px #a77a9822,0 7px 0 var(--cloud-shadow,#d9b9d1),0 11px 17px #8c5b792b!important;
+ color:#694762!important;clip-path:none!important
+}
+#home .home-launcher-grid>button:before,
+#home .home-launcher-grid>button:after{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ top:-7px!important;width:49%!important;height:58%!important;
+ border:1px solid #fff!important;border-radius:50%!important;
+ background:linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 52%,var(--cloud-deep,#e9dff9) 100%)!important;
+ box-shadow:inset 0 3px 5px #fff,0 3px 5px #a77a9820!important;
+ pointer-events:none!important
+}
+#home .home-launcher-grid>button:before{left:2%!important}
+#home .home-launcher-grid>button:after{right:2%!important}
+#home .home-launcher-grid>button .menu-icon,
+#home .home-launcher-grid>button>b,
+#home .home-launcher-grid>button>small{position:relative!important;z-index:2!important}
+#home .home-launcher-grid>button .menu-icon{
+ display:grid!important;place-items:center!important;width:51px!important;height:47px!important;
+ margin:-1px auto 5px!important;padding:3px!important;border-radius:16px!important;
+ background:linear-gradient(145deg,#fff,#ffffffb8)!important;
+ box-shadow:inset 0 2px 4px #fff,0 4px 8px #9e64822b!important
+}
+#home .home-launcher-grid>button .menu-icon img{width:100%!important;height:100%!important;object-fit:contain!important}
+#home .home-launcher-grid>button>b{font-size:13px!important;line-height:1.2!important;color:#68445f!important}
+#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25!important;color:#866d83!important}
+@media(max-width:390px){#home .home-launcher-grid>button{min-height:122px!important;padding:25px 7px 12px!important}#home .home-launcher-grid>button .menu-icon{width:47px!important;height:43px!important}}
+</style>
 </body></html>
