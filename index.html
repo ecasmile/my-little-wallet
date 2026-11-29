@@ -4804,6 +4804,7 @@ async function walletLockSubmit() {
         return;
       }
 
+      message.textContent = 'Checking your PIN securely…';
       const entered = await walletHashPin(value, salt);
 
       if (entered !== saved) {
@@ -4812,6 +4813,7 @@ async function walletLockSubmit() {
         return;
       }
 
+      message.textContent = 'PIN accepted. Opening Penny’s welcome…';
       walletUnlock();
     }
   } catch (error) {
@@ -4927,33 +4929,30 @@ function walletStartRecovery() {
 const WALLET_SESSION_UNLOCK = 'myLittleWalletSessionUnlockedV1';
 
 function walletUnlock() {
-  // A verified PIN should open Home directly. Avoid an extra welcome overlay
-  // that can leave the app appearing to be stuck between screens.
+  // Keep Penny's familiar post-PIN welcome, then let the user enter Home.
   try { sessionStorage.setItem(WALLET_SESSION_UNLOCK, 'yes'); } catch (error) {}
 
   const opening = document.getElementById('walletOpeningWelcome');
   const lock = document.getElementById('walletLockScreen');
   const afterPin = document.getElementById('walletAfterPinWelcome');
   const toast = document.getElementById('walletWelcomeToast');
-  const home = document.getElementById('home');
 
   if (opening) opening.style.display = 'none';
   if (lock) lock.style.display = 'none';
-  if (afterPin) afterPin.style.display = 'none';
   if (toast) toast.style.display = 'none';
 
-  document.querySelectorAll('.panel').forEach(panel => panel.classList.add('hidden'));
-  if (home) home.classList.remove('hidden');
-
-  document.querySelectorAll('.nav button').forEach(button => button.classList.remove('active'));
-  const homeButton = document.querySelector('.nav button[data-tab="home"]');
-  if (homeButton) homeButton.classList.add('active');
-
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  if (afterPin) {
+    afterPin.style.display = 'flex';
+  } else {
+    walletGoToDashboard();
+  }
 }
 
 function walletShowOpeningWelcome() {
-  document.getElementById('walletOpeningWelcome').style.display = 'flex';
+  const opening = document.getElementById('walletOpeningWelcome');
+  const lock = document.getElementById('walletLockScreen');
+  if (opening) opening.style.display = 'flex';
+  if (lock) lock.style.display = 'none';
 }
 
 function walletContinueToPin() {
