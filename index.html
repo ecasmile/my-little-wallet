@@ -2558,6 +2558,15 @@ main{padding-bottom:22px!important}
     <div id="tList"></div>
   </div>
 
+  <div class="card" id="apTenantCollectionCard">
+    <h3>Tenant rent collection tracker</h3>
+    <p class="muted">Compare each tenant's rent with monthly payments, advance rent, and eligible expense credits already applied. This report does not move or allocate money.</p>
+    <label for="apTenantReportMonth">Rent month</label>
+    <input id="apTenantReportMonth" type="month" onchange="renderApartmentV3()">
+    <div id="apTenantCollectionSummary" class="grid"></div>
+    <div id="apTenantCollectionList" aria-live="polite"></div>
+  </div>
+
   <div class="card" id="tenantDetail" style="display:none">
     <h3 id="tdTitle">Tenant details</h3>
     <div id="tdSummary"></div>
@@ -3665,6 +3674,8 @@ function editSelectedTenant(){
 function renderApartmentV3(){
   let cash=apartmentCashFigures();
   let month=today.slice(0,7);
+  let reportMonth=$('apTenantReportMonth')?.value||month;
+  if($('apTenantReportMonth')&&!$('apTenantReportMonth').value)$('apTenantReportMonth').value=reportMonth;
 
   let expected=db.tenants.reduce((s,t)=>s+(+t.rent||0),0);
   let collected=db.payments
@@ -3693,6 +3704,29 @@ function renderApartmentV3(){
       <b>View →</b>
     </div>
   `).join('')||'<span class="muted">Add your first tenant.</span>';
+
+  const tenantMonthFigures=db.tenants.map(t=>({tenant:t,figures:tenantRentFigures(t,reportMonth)}));
+  const tenantExpected=tenantMonthFigures.reduce((sum,x)=>sum+x.figures.rent,0);
+  const tenantCovered=tenantMonthFigures.reduce((sum,x)=>sum+Math.min(x.figures.rent,x.figures.monthly+x.figures.advance+x.figures.credits),0);
+  const tenantDue=tenantMonthFigures.reduce((sum,x)=>sum+x.figures.due,0);
+  const tenantCoverage=tenantExpected>0?tenantCovered/tenantExpected*100:0;
+  $('apTenantCollectionSummary').innerHTML=`
+    <div class="metric"><small>Rent expected</small><strong>${money(tenantExpected)}</strong></div>
+    <div class="metric"><small>Covered by payments / credits</small><strong>${money(tenantCovered)}</strong></div>
+    <div class="metric"><small>Rent still due</small><strong>${money(tenantDue)}</strong></div>
+    <div class="metric"><small>Coverage</small><strong>${tenantExpected>0?tenantCoverage.toFixed(1)+'%':'—'}</strong></div>
+  `;
+  $('apTenantCollectionList').innerHTML=tenantMonthFigures.map(({tenant,figures})=>`
+    <div class="item">
+      <div style="min-width:0;flex:1">
+        <b>${esc(tenant.name)}</b>
+        <div class="muted">Rent ${money(figures.rent)} · Payments ${money(figures.monthly)} · Advance ${money(figures.advance)} · Expense credits ${money(figures.credits)}</div>
+        <div class="progress"><span style="width:${figures.rent>0?Math.min(100,(figures.monthly+figures.advance+figures.credits)/figures.rent*100):0}%"></span></div>
+        <div class="muted">${figures.due>0?'Still due: '+money(figures.due):figures.overpaid>0?'Covered; excess applied amount: '+money(figures.overpaid):'Fully covered'}</div>
+      </div>
+      <b>${money(figures.due)}</b>
+    </div>
+  `).join('')||'<span class="muted">Add a tenant to see the monthly collection report.</span>';
 
   $('payTenant').innerHTML=db.tenants.map((t,i)=>
     `<option value="${i}">${esc(t.name)}</option>`
