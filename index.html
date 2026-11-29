@@ -2658,7 +2658,7 @@ main{padding-bottom:22px!important}
 <section id="bills" class="panel hidden"><div class="card"><h2>🧾 Bills, subscriptions & debts</h2>
 <label>Name</label><input id="bName" placeholder="Netflix, Shopee, loan..."><div class="row"><div><label>Type</label><select id="bType"><option>Bill</option><option>Subscription</option><option>Installment</option><option>Debt</option></select></div><div><label>Total amount (₱)</label><input id="bTotal" type="number" min="0" step=".01"></div></div>
 <div class="row"><div><label>Due date</label><input id="bDue" type="date"></div><div><label>Already paid (₱)</label><input id="bPaid" type="number" min="0" step=".01" value="0"></div></div><label>Notes</label><input id="bNote"><button class="primary" onclick="addBill()">Add bill or debt</button></div>
-<div class="card"><h3>Record partial or full payment</h3><label>Bill / debt</label><select id="bSelect"></select><div class="row"><div><label>Date paid</label><input id="bpDate" type="date"></div><div><label>Amount (₱)</label><input id="bpAmount" type="number" min="0" step=".01"></div></div><button class="primary" onclick="payBill()">Record payment</button></div><div class="card"><h3>Bills & debts at a glance</h3><div id="bSummary" class="grid"></div><p class="muted">Due-date status is based on the date saved for each bill. Items without a due date are included in outstanding totals but not in overdue or upcoming counts.</p></div><div class="card"><h3>Outstanding balances</h3><div id="bList"></div></div>
+<div class="card"><h3>Record partial or full payment</h3><label>Bill / debt</label><select id="bSelect"></select><div class="row"><div><label>Date paid</label><input id="bpDate" type="date"></div><div><label>Amount (₱)</label><input id="bpAmount" type="number" min="0" step=".01"></div></div><button class="primary" onclick="payBill()">Record payment</button></div><div class="card"><h3>Bills & debts at a glance</h3><div id="bSummary" class="grid"></div><p class="muted">Due-date status is based on the date saved for each bill. Items without a due date are included in outstanding totals but not in overdue or upcoming counts.</p></div><div class="card"><h3>Outstanding balances</h3><div id="bList"></div></div><div class="card"><h3>Recorded payment history</h3><div id="bPaymentSummary" class="grid"></div><div id="bPaymentHistory"></div></div>
 <div class="card"><h3>Debt-Free Countdown</h3><p class="muted">Estimate how long it may take to clear your recorded bills and debts if you pay the same amount every month. This estimate does not include interest, fees, or new borrowing.</p><label for="debtPlanMonthly">Planned total payment per month (₱)</label><input id="debtPlanMonthly" type="number" min="0.01" step="0.01" placeholder="e.g. 3000"><button class="secondary" type="button" onclick="calculateDebtCountdown()">Estimate my debt-free date</button><div id="debtCountdownResult" class="muted">Enter a monthly payment amount to see your estimate.</div></div></section>
 <section id="reports" class="panel hidden">
 <div class="reports-switcher"><button type="button" class="active" onclick="reportsShow('main')">Reports</button><button type="button" onclick="reportsShow('dreamland')">Dreamland Journal</button></div>
@@ -3984,6 +3984,15 @@ function renderV2(){
         x.i
       )
     ).join('')||'<span class="muted">No bills or debts yet.</span>';
+    const recordedPayments=(db.billPayments||[]).map((p,i)=>({p,i})).sort((a,b)=>(b.p.date||'').localeCompare(a.p.date||''));
+    const recordedTotal=recordedPayments.reduce((sum,x)=>sum+(Number(x.p.amount)||0),0);
+    $('bPaymentSummary').innerHTML=`
+      <div class="metric"><small>Payments recorded</small><strong>${recordedPayments.length}</strong></div>
+      <div class="metric"><small>Total paid through payment entries</small><strong>${money(recordedTotal)}</strong></div>
+    `;
+    $('bPaymentHistory').innerHTML=recordedPayments.map(({p})=>
+      '<div class="item"><div><b>'+esc(p.name||'Unnamed bill')+'</b><div class="muted">'+esc(p.date||'Date not recorded')+'</div></div><b>'+money(p.amount)+'</b></div>'
+    ).join('')||'<span class="muted">No bill payments have been recorded here yet.</span>';
   }
 
   if($('repMonth'))renderReports();
