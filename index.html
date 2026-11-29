@@ -2262,6 +2262,7 @@ main{padding-bottom:22px!important}
 }
 </style>
 <style id="savings-snapshot-v105">.savings-snapshot-card .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.savings-snapshot-card .metric{min-height:76px}.savings-snapshot-card .metric strong{overflow-wrap:anywhere}.savings-snapshot-card #savingsSnapshotNote{margin:12px 2px 0;line-height:1.5}@media(min-width:620px){.savings-snapshot-card .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
+<style id="payment-watchlist-totals-v111">#moOverdueAmount{color:#b65e78}#moUpcomingAmount{color:#8263a7}</style>
 <style id="yearly-cashflow-insight-v110">#ryRate{font-variant-numeric:tabular-nums}.metric:has(#ryRate){background:linear-gradient(135deg,#f2faf5,#fff8fc)}</style>
 <style id="goal-savings-pace-v109">.race-savings-pace{margin:7px 0 12px;padding:10px 12px;border-radius:12px;background:#f0f8f4;color:#456b5b;font-size:13px;line-height:1.45}</style>
 <style id="goal-account-breakdown-v108">.race-goal-accounts{margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:#fff8fc;border:1px solid #f1dce8}.race-goal-accounts>small{display:block;font-weight:700;color:#9b6b86;margin-bottom:7px}.race-goal-accounts>div{display:flex;flex-wrap:wrap;gap:6px}.goal-account-chip{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#f5e8f5;color:#76536f;font-size:12px;overflow-wrap:anywhere}</style>
@@ -2382,6 +2383,8 @@ main{padding-bottom:22px!important}
     <p class="money-overview-note">Conservative estimate: tracked personal funds minus all unpaid bills and debts. Keep records updated; this is not a bank balance.</p>
     <div class="money-overview-detail-row"><span>Apartment rent still due this month</span><strong id="moRentDue">₱0.00</strong></div>
     <div class="money-overview-detail-row"><span>Upcoming / overdue payments</span><strong id="moDueCount">0</strong></div>
+    <div class="money-overview-detail-row"><span>Overdue amount</span><strong id="moOverdueAmount">₱0.00</strong></div>
+    <div class="money-overview-detail-row"><span>Due in next 30 days</span><strong id="moUpcomingAmount">₱0.00</strong></div>
     <div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div>
     <div class="money-overview-detail-row"><span>Remaining to reach savings goals</span><strong id="moGoalsLeft">₱0.00</strong></div>
   </div>
@@ -3866,6 +3869,8 @@ function renderMoneyOverview(){
   put('moSafe',money(safe));
   put('moRentDue',money(apartmentDue));
   put('moDueCount',overdue.length+' overdue · '+upcoming.length+' due in 30 days');
+  put('moOverdueAmount',money(overdue.reduce((sum,b)=>sum+b.remaining,0)));
+  put('moUpcomingAmount',money(upcoming.reduce((sum,b)=>sum+b.remaining,0)));
   const watch=$('moDueList');
   if(watch){
     const watchItems=[...overdue.map(b=>({...b,status:'Overdue'})),...upcoming.sort((a,b)=>a.due.localeCompare(b.due)).map(b=>({...b,status:'Due soon'}))].slice(0,5);
