@@ -2782,6 +2782,16 @@ main{padding-bottom:22px!important}
     <div id="rentalExpenseYearGroups"><span class="muted">No deductible rental expenses for this year.</span></div>
   </div>
 
+  <div class="card">
+    <h3>Tenant cash collection ranking</h3>
+    <p class="muted">Compare actual payments received from each tenant, using the payment date. This includes monthly rent, old balances, advance rent, and other payment purposes.</p>
+    <h4>Selected month</h4>
+    <div id="tenantCashMonthRanking"><span class="muted">No tenant payments for this month.</span></div>
+    <div class="divider"></div>
+    <h4>Selected year</h4>
+    <div id="tenantCashYearRanking"><span class="muted">No tenant payments for this year.</span></div>
+  </div>
+
   <div class="chart-card">
     <h3>📈 Yearly Income vs Spending</h3>
     <p class="chart-note">Compare your income and expenses month by month for the selected year.</p>
@@ -4505,6 +4515,32 @@ function renderReports(){
   $('rentalYearOther').textContent=money(yearRentOther);
   $('rentalYearCosts').textContent=money(yearCosts);
   $('rentalYearNet').textContent=money(yearRent-yearCosts);
+
+  const tenantCashRanking=(period)=>{
+    const grouped={};
+    db.payments.filter(x=>(x.date||'').startsWith(period)).forEach(x=>{
+      const name=String(x.tenant||'Unspecified tenant');
+      if(!grouped[name])grouped[name]={total:0,count:0,monthly:0,old:0,advance:0,other:0};
+      const item=grouped[name],amount=Number(x.amount)||0;
+      item.total+=amount;
+      item.count++;
+      if(x.purpose==='Monthly rent')item.monthly+=amount;
+      else if(x.purpose==='Old balance')item.old+=amount;
+      else if(x.purpose==='Advance rent')item.advance+=amount;
+      else item.other+=amount;
+    });
+    return Object.entries(grouped).sort((a,b)=>b[1].total-a[1].total);
+  };
+  const renderTenantCashRanking=(target,period,label)=>{
+    const entries=tenantCashRanking(period);
+    $(target).innerHTML=entries.map(([name,x],index)=>line((index+1)+'. '+name,
+      label+' · '+x.count+' payment'+(x.count===1?'':'s')+
+      ' · Monthly '+money(x.monthly)+' · Old '+money(x.old)+' · Advance '+money(x.advance)+
+      (x.other?' · Other '+money(x.other):''),x.total)).join('')||
+      '<span class="muted">No tenant payments for this '+(period.length===7?'month':'year')+'.</span>';
+  };
+  renderTenantCashRanking('tenantCashMonthRanking',m,'Actual cash received');
+  renderTenantCashRanking('tenantCashYearRanking',y,'Actual cash received');
 
   const rentalExpenseBreakdown=(period)=>{
     const matches=(x)=> (x.date||'').startsWith(period);
