@@ -3549,8 +3549,14 @@ function renderMonthlyMoneyReview(month,rows,income,spending,categories){
   const budgetTotal=Object.values(categoryBudgets).reduce((sum,x)=>sum+(Number(x)||0),0);
   const budgetedSpent=Object.keys(categoryBudgets).reduce((sum,key)=>sum+(Number(categories[key])||0),0);
   const monthLabel=new Date(month+'-01T12:00:00').toLocaleDateString('en-PH',{month:'long',year:'numeric'});
+  const alerts=Object.keys(categoryBudgets).map(key=>{
+    const limit=Math.max(0,Number(categoryBudgets[key])||0),used=Number(categories[key])||0;
+    if(!limit||used<limit*.8)return null;
+    return {category:key,used,limit,over:used>limit};
+  }).filter(Boolean).sort((a,b)=>(b.used/b.limit)-(a.used/a.limit));
+  const alertHtml=alerts.length?'<div class="spending-alerts"><b>Budget check-in</b>'+alerts.map(a=>'<p>'+(a.over?'Over budget':'Close to limit')+': <b>'+esc(a.category)+'</b> · '+money(a.used)+' of '+money(a.limit)+'</p>').join('')+'</div>':'<p class="muted">No category budget alerts this month. Keep tracking at your own pace.</p>';
   const insight=net>=0?'Your recorded personal income was higher than spending this month.':'Your recorded spending was higher than income this month. Review the categories below without judgment.';
-  host.innerHTML='<p><b>'+esc(monthLabel)+'</b></p><div class="grid"><div class="metric"><small>Income</small><strong>'+money(income)+'</strong></div><div class="metric"><small>Spending</small><strong>'+money(spending)+'</strong></div><div class="metric"><small>Net</small><strong>'+money(net)+'</strong></div><div class="metric"><small>Savings deposits</small><strong>'+money(deposits)+'</strong></div></div><p class="muted">'+esc(insight)+'</p><p class="muted">Largest spending category: <b>'+(top?esc(top[0])+' · '+money(top[1]):'No spending recorded')+'</b></p>'+(budgetTotal?'<p class="muted">Budgets set: '+money(budgetTotal)+' · Spending in budgeted categories: '+money(budgetedSpent)+'</p>':'<p class="muted">Set category budgets above to compare your spending with your monthly plans.</p>');
+  host.innerHTML='<p><b>'+esc(monthLabel)+'</b></p><div class="grid"><div class="metric"><small>Income</small><strong>'+money(income)+'</strong></div><div class="metric"><small>Spending</small><strong>'+money(spending)+'</strong></div><div class="metric"><small>Net</small><strong>'+money(net)+'</strong></div><div class="metric"><small>Savings deposits</small><strong>'+money(deposits)+'</strong></div></div><p class="muted">'+esc(insight)+'</p><p class="muted">Largest spending category: <b>'+(top?esc(top[0])+' · '+money(top[1]):'No spending recorded')+'</b></p>'+alertHtml+(budgetTotal?'<p class="muted">Budgets set: '+money(budgetTotal)+' · Spending in budgeted categories: '+money(budgetedSpent)+'</p>':'<p class="muted">Set category budgets above to compare your spending with your monthly plans.</p>');
 }
 
 function renderReports(){
@@ -4690,6 +4696,7 @@ document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
 @media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button .menu-icon{animation:none!important}}
 .category-budget-row{padding:12px 0;border-bottom:1px solid #f0dfeb}.category-budget-row:last-child{border-bottom:0}.category-budget-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.category-budget-top>div{display:flex;flex-direction:column;gap:3px;min-width:0}.category-budget-top small{font-size:11px;color:#927b90}.category-budget-top button{flex:0 0 auto;margin:0}.category-budget-row .progress{height:10px;margin:9px 0 4px}.category-budget-row p{margin:0}.monthly-review-card .metric{min-width:0}
 .sinking-fund-row{padding:13px 0;border-bottom:1px solid #f0dfeb}.sinking-fund-row:last-child{border-bottom:0}.sinking-fund-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.sinking-fund-heading>div{display:flex;flex-direction:column;gap:3px}.sinking-fund-heading small{font-size:11px;color:#927b90}.sinking-fund-actions{display:flex;gap:8px;flex-wrap:wrap}.sinking-fund-actions button{margin:4px 0 0}.sinking-funds-card .metric{min-width:0}
+.spending-alerts{margin:12px 0;padding:12px;border:1px solid #f2d4a4;border-radius:15px;background:linear-gradient(135deg,#fff8e7,#fff3f8);color:#896b55}.spending-alerts p{margin:7px 0 0;font-size:12px}
 </style>
 
 <style id="pink-panda-dreamland-complete-design-v67">
