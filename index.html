@@ -1777,6 +1777,7 @@ main{padding-bottom:22px!important}
 <p>Hi! Let’s make your money dreams come true. Penny is cheering you on, one little step at a time.</p>
   </div>
 <span class="welcome-sparkles" aria-hidden="true">♡ ✧ ♡</span>
+<div class="penny-home-cheer"><span id="pennyHomeMessage">Little steps still move big dreams forward.</span><button type="button" onclick="pennyHomeCheer()">A little encouragement</button></div>
 </div>
 
 <div class="home-launcher card" id="homeLauncher">
@@ -1866,6 +1867,11 @@ main{padding-bottom:22px!important}
 
 <div class="notice">🔒 Your records are stored in this browser on this device. They are not automatically uploaded or synced. Export a backup regularly. Keep this device and browser profile safe, and download backups regularly.</div>
 <div class="card"><h2>Recent activity</h2><div id="recent" class="muted">No entries yet. Add your first record in a section above.</div></div>
+<div class="card tracked-networth-card">
+  <div class="networth-heading"><div><span class="money-overview-kicker">YOUR BIG-PICTURE CHECK-IN</span><h2>Tracked Financial Snapshot</h2><p class="muted">An estimate using balances and obligations entered in this wallet.</p></div><span class="networth-sparkle">✦</span></div>
+  <div id="trackedNetWorth" aria-live="polite"><p class="muted">Your snapshot will appear as you add records.</p></div>
+  <p class="muted networth-footnote">Not a bank-verified net-worth statement. Unrecorded cash, property value and other debts are excluded.</p>
+</div>
 
 <div class="chart-card home-yearly-chart">
   <h3>🐼 My Yearly Money Journey</h3>
@@ -2656,6 +2662,29 @@ function hubAddTransfer(){let from=$('hubTransferFrom').value,to=$('hubTransferT
 function hubAddLoan(){let borrower=$('hubLoanBorrower').value.trim(),reason=$('hubLoanReason').value.trim(),source=$('hubLoanSource').value,account=$('hubLoanAccount').value.trim(),amount=+$('hubLoanAmount').value;if(!borrower||!Number.isFinite(amount)||amount<=0)return alert('Enter the borrower and a valid amount.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(amount>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money.');let plan=$('hubLoanPlan').value,installments=plan==='Installments'?Math.max(0,parseInt($('hubLoanInstallments').value,10)||0):0;db.hubLoans.unshift({id:'loan-'+Date.now()+'-'+Math.floor(Math.random()*100000),borrower,reason,date:$('hubLoanDate').value,source,account:source==='Savings'?account:'',amount,plan,installments});save();['hubLoanBorrower','hubLoanReason','hubLoanAccount','hubLoanAmount','hubLoanInstallments'].forEach(id=>$(id).value='');}
 function hubAddLoanRepayment(){let loan=db.hubLoans.find(x=>x.id===$('hubRepayLoan').value),destination=$('hubRepayDestination').value,account=$('hubRepayAccount').value.trim(),amount=+$('hubRepayAmount').value;if(!loan)return alert('Choose an outstanding loan.');if(!Number.isFinite(amount)||amount<=0)return alert('Enter a valid repayment amount.');if(amount>hubLoanOutstanding(loan)+.00001)return alert('Repayment cannot exceed this loan outstanding balance.');if(destination==='Savings'&&!account)return alert('Enter the exact savings account name.');db.hubLoanRepayments.unshift({loanId:loan.id,date:$('hubRepayDate').value,amount,destination,account:destination==='Savings'?account:'',notes:$('hubRepayNotes').value.trim()});save();['hubRepayAmount','hubRepayAccount','hubRepayNotes'].forEach(id=>$(id).value='');}
 
+
+function pennyHomeCheer(){
+  const messages=['You do not need a perfect month. Just one honest little step.','Every peso you give a purpose is progress.','Rest is part of the plan too. You can continue when you are ready.','A small deposit today can become a lovely milestone tomorrow.','Your budget is a guide, not a measure of your worth.','Penny is proud of you for showing up for your money dreams.','One bill at a time, one goal at a time. You are getting there.'];
+  const el=$('pennyHomeMessage');if(!el)return;
+  const next=(Number(el.dataset.message||-1)+1)%messages.length;
+  el.dataset.message=String(next);el.textContent=messages[next];
+  el.classList.remove('penny-message-pop');void el.offsetWidth;el.classList.add('penny-message-pop');
+}
+function renderTrackedNetWorth(){
+  const host=$('trackedNetWorth');if(!host)return;
+  const savings=Object.values(hubSavingsBalances()).reduce((n,x)=>n+(Number(x)||0),0);
+  const salary=hubFundBalance('Salary'),extra=hubFundBalance('Extra Money');
+  const apartment=apartmentCashFigures().cash;
+  const receivables=db.hubLoans.reduce((n,x)=>n+hubLoanOutstanding(x),0);
+  const bills=(db.bills||[]).reduce((n,x)=>n+Math.max(0,(Number(x.total)||0)-(Number(x.paid)||0)),0);
+  const used=db.repay.filter(x=>x.type==='Amount used').reduce((n,x)=>n+(Number(x.amount)||0),0);
+  const repaid=db.repay.filter(x=>x.type==='Repayment').reduce((n,x)=>n+(Number(x.amount)||0),0);
+  const repayments=Math.max(0,used-repaid);
+  const assets=savings+salary+extra+apartment+receivables,liabilities=bills+repayments,net=assets-liabilities;
+  const assetRows=[['Savings accounts',savings],['Salary balance',salary],['Extra money balance',extra],['Apartment cash',apartment],['Money lent · still owed to you',receivables]];
+  const debtRows=[['Bills & debts remaining',bills],['Savings used · still to repay',repayments]];
+  host.innerHTML='<div class="networth-total"><small>Estimated tracked net position</small><strong>'+money(net)+'</strong><span>'+(net>=0?'Recorded assets are above recorded obligations':'Recorded obligations are above recorded assets')+'</span></div><div class="networth-columns"><div><b>Tracked assets</b>'+assetRows.map(x=>'<p><span>'+esc(x[0])+'</span><strong>'+money(x[1])+'</strong></p>').join('')+'<p class="networth-subtotal"><span>Total tracked assets</span><strong>'+money(assets)+'</strong></p></div><div><b>Tracked obligations</b>'+debtRows.map(x=>'<p><span>'+esc(x[0])+'</span><strong>'+money(x[1])+'</strong></p>').join('')+'<p class="networth-subtotal"><span>Total obligations</span><strong>'+money(liabilities)+'</strong></p></div></div>';
+}
 function render(){
 let financial=hubMoneyRows(),inc=financial.filter(x=>x.type==='Income').reduce((s,x)=>s+(+x.amount||0),0),sp=financial.filter(x=>x.type==='Expense').reduce((s,x)=>s+(+x.amount||0),0);
 let bal=hubSavingsBalances();
@@ -2724,6 +2753,7 @@ eList.innerHTML=db.rentalExpenses.map((x,i)=>
   line(x.desc,x.date,x.amount,'rentalExpenses',i)
 ).join('')||'<span class="muted">No rental expenses yet.</span>';
 recent.innerHTML=[...db.personal.slice(0,3).map(x=>line(x.desc,x.date+' · Personal',x.amount)),...db.savings.slice(0,2).map(x=>line(x.account,x.date+' · Savings '+x.type,x.amount))].join('')||'No entries yet.';
+ renderTrackedNetWorth();
  hubRender();
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
@@ -4697,6 +4727,8 @@ document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
 .category-budget-row{padding:12px 0;border-bottom:1px solid #f0dfeb}.category-budget-row:last-child{border-bottom:0}.category-budget-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.category-budget-top>div{display:flex;flex-direction:column;gap:3px;min-width:0}.category-budget-top small{font-size:11px;color:#927b90}.category-budget-top button{flex:0 0 auto;margin:0}.category-budget-row .progress{height:10px;margin:9px 0 4px}.category-budget-row p{margin:0}.monthly-review-card .metric{min-width:0}
 .sinking-fund-row{padding:13px 0;border-bottom:1px solid #f0dfeb}.sinking-fund-row:last-child{border-bottom:0}.sinking-fund-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.sinking-fund-heading>div{display:flex;flex-direction:column;gap:3px}.sinking-fund-heading small{font-size:11px;color:#927b90}.sinking-fund-actions{display:flex;gap:8px;flex-wrap:wrap}.sinking-fund-actions button{margin:4px 0 0}.sinking-funds-card .metric{min-width:0}
 .spending-alerts{margin:12px 0;padding:12px;border:1px solid #f2d4a4;border-radius:15px;background:linear-gradient(135deg,#fff8e7,#fff3f8);color:#896b55}.spending-alerts p{margin:7px 0 0;font-size:12px}
+
+.penny-home-cheer{position:relative;z-index:2;margin:10px auto 0;max-width:320px;padding:9px 13px;border:1px solid #efd8ee;border-radius:18px;background:rgba(255,255,255,.8);color:#795d82;font-size:12px;text-align:center;box-shadow:0 5px 16px rgba(170,130,180,.1)}.penny-home-cheer button{display:block;margin:7px auto 0;padding:7px 12px;border:0;border-radius:14px;background:#eadcfb;color:#75588c;font-weight:700;font-size:11px}.penny-message-pop{animation:pennyMessagePop .35s ease}@keyframes pennyMessagePop{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}.tracked-networth-card{overflow:hidden}.networth-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.networth-heading h2{margin:3px 0}.networth-sparkle{font-size:25px;color:#c28ebd}.networth-total{margin:12px 0;padding:16px;border-radius:18px;background:linear-gradient(125deg,#fce3ef,#e9e0fb 55%,#e1f4ed);display:flex;flex-direction:column;gap:4px}.networth-total small,.networth-total span{color:#806b83;font-size:11px}.networth-total strong{font-size:26px;color:#684e76}.networth-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.networth-columns>div{min-width:0;padding:11px;border-radius:15px;background:#fff9fd;border:1px solid #f0e2ed}.networth-columns>div+div{background:#fffaf0;border-color:#f0e8d7}.networth-columns>div>b{font-size:12px}.networth-columns p{display:flex;justify-content:space-between;gap:7px;font-size:11px;margin:9px 0;color:#806e7d}.networth-columns p strong{white-space:nowrap;color:#59475a}.networth-columns .networth-subtotal{border-top:1px solid #eadde8;padding-top:8px;font-weight:700}.networth-footnote{font-size:10px;line-height:1.5}@media(max-width:380px){.networth-columns{grid-template-columns:1fr}}
 </style>
 
 <style id="pink-panda-dreamland-complete-design-v67">
