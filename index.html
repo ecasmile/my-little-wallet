@@ -1966,6 +1966,42 @@ main{padding-bottom:22px!important}
 }
 </style>
 
+
+<style id="dashboard-welcome-touch-v86">
+/* Make Penny's post-PIN screen and its dashboard button reliably tappable. */
+#walletAfterPinWelcome{
+  z-index:2147483646!important;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+}
+#walletAfterPinWelcome .penny-welcome-card,
+#walletAfterPinWelcome .penny-welcome-card *{
+  pointer-events:auto!important;
+}
+#walletAfterPinWelcome button{
+  position:relative!important;
+  z-index:10!important;
+  display:block!important;
+  width:100%!important;
+  min-height:52px!important;
+  touch-action:manipulation!important;
+  cursor:pointer!important;
+}
+</style>
+<script id="dashboard-welcome-touch-v86-script">
+function walletGoToDashboard(){
+  const welcome=document.getElementById('walletAfterPinWelcome');
+  const home=document.getElementById('home');
+  if(welcome) welcome.style.display='none';
+  document.querySelectorAll('.panel').forEach(panel=>panel.classList.add('hidden'));
+  if(home) home.classList.remove('hidden');
+  document.querySelectorAll('.nav button').forEach(button=>button.classList.remove('active'));
+  const homeButton=document.querySelector('.nav button[data-tab="home"]');
+  if(homeButton) homeButton.classList.add('active');
+  try { sessionStorage.setItem(WALLET_SESSION_UNLOCK,'yes'); } catch(error){}
+}
+</script>
+
 </head>
 <body>
 
