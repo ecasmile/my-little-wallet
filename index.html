@@ -1287,6 +1287,9 @@ main{width:min(100%,980px);padding:8px 10px 82px}
   }
 }
     
+
+/* Money Hub responsive spreadsheet-style records */
+.hub-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px}.hub-tab{white-space:nowrap;border:1px solid #f1c5dc;background:#fff5fa;color:#87486b;border-radius:18px;padding:10px 16px;font-weight:700}.hub-tab.active{background:linear-gradient(135deg,#f8cfe2,#e8dafa);border-color:#e9b6d2;color:#603653}.hub-subpanel.hidden{display:none}.hub-filter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hub-filter-row label{min-width:145px}.hub-table-wrap{width:100%;overflow-x:auto}.hub-grid{width:100%;border-collapse:separate;border-spacing:0;min-width:620px;font-size:13px}.hub-grid th,.hub-grid td{padding:10px 12px;border-bottom:1px solid #f1dfeb;text-align:left;white-space:nowrap}.hub-grid th{background:#fff3f9;color:#774666;font-weight:800;position:sticky;top:0}.hub-grid tbody tr{cursor:pointer}.hub-grid tbody tr:hover{background:#fff8fc}.hub-grid td:last-child,.hub-grid th:last-child{text-align:right;font-variant-numeric:tabular-nums}.hub-empty{padding:14px;color:#967f91;text-align:center}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}.form-grid label,.hub-filter-row label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;color:#80556f}.form-grid input,.form-grid select,.hub-filter-row input,.hub-filter-row select{width:100%;min-width:0}@media(max-width:520px){.hub-grid{min-width:570px}.hub-tab{padding:9px 13px;font-size:13px}}
 </style></head>
 <body>
 
@@ -1362,6 +1365,7 @@ main{width:min(100%,980px);padding:8px 10px 82px}
   </span>
   Home
   </button>
+<button data-tab="moneyhub"><span class="nav-emoji"><img src="./Penny%20home.webp?v=1" alt=""></span>Money Hub</button>
 <button data-tab="personal"><span class="nav-emoji"><img src="./icons/personal.png" alt=""></span>Personal</button>
 <button data-tab="savings"><span class="nav-emoji"><img src="./icons/savings.png" alt=""></span>Savings</button>
 <button data-tab="goals"><span class="nav-emoji"><img src="./icons/panda-race.png" alt=""></span>Panda Race</button>
@@ -1658,7 +1662,16 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 
 </div></section>
 
-<section id="backup" class="panel hidden">
+
+<section id="moneyhub" class="panel hidden">
+<div class="card"><h2>Money Hub</h2><p class="muted">Track salary, spending, transfers, and money lent. Transfers are not income or expenses. Loans are receivables, not spending.</p><div class="grid">
+<div class="metric"><small>Salary available</small><strong id="hubSalaryBalance">₱0.00</strong></div><div class="metric"><small>Extra Money</small><strong id="hubExtraBalance">₱0.00</strong></div><div class="metric"><small>Money lent outstanding</small><strong id="hubLoanBalance">₱0.00</strong></div><div class="metric"><small>Apartment cash available</small><strong id="hubApartmentBalance">₱0.00</strong></div></div></div>
+<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')">Salary</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')">Money Lent</button></div>
+<div id="hubSalaryPanel" class="hub-subpanel"><div class="card"><h3>Salary Register</h3><p class="muted">Enter the amount actually received, date, and cutoff only. Coverage is calculated automatically.</p><div class="form-grid"><label>Date received<input id="hubSalaryDate" type="date"></label><label>Cutoff<select id="hubSalaryCutoff"><option value="15th">15th salary · covers 16th–month end</option><option value="end">End-month salary · covers 1st–15th next month</option></select></label><label>Amount received (₱)<input id="hubSalaryAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label></div><button class="primary" onclick="hubAddSalary()">Add salary</button></div><div class="card"><div class="hub-filter-row"><h3>Salary history</h3><label>Month received<input id="hubMonthFilter" type="month" onchange="hubRender()"></label><label>Cutoff<select id="hubSalaryFilter" onchange="hubRender()"><option value="">All cutoffs</option><option value="15th">15th</option><option value="end">End-month</option></select></label></div><div id="hubSalaryTable" class="hub-table-wrap"></div></div></div>
+<div id="hubSpendingPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Spending</h3><p class="muted">Choose the fund used. Apartment spending reduces apartment cash only once.</p><div class="form-grid"><label>Date<input id="hubSpendDate" type="date"></label><label>Description<input id="hubSpendDesc" placeholder="What did you spend on?"></label><label>Category<select id="hubSpendCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select></label><label>Money source<select id="hubSpendSource" onchange="hubRender()"><option>Salary</option><option>Apartment</option><option>Savings</option><option>Extra Money</option></select></label><label id="hubSpendAccountWrap" class="hidden">Savings account<input id="hubSpendAccount" placeholder="Exact savings account name"></label><label>Amount (₱)<input id="hubSpendAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubSpendNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddSpend()">Save spending</button></div><div class="card"><h3>Spending history</h3><div id="hubSpendTable" class="hub-table-wrap"></div></div></div>
+<div id="hubTransfersPanel" class="hub-subpanel hidden"><div class="card"><h3>Transfer / Allocate Money</h3><p class="muted">Move money between Salary, Extra Money, and Savings. Transfers do not count as income or expenses.</p><div class="form-grid"><label>Date<input id="hubTransferDate" type="date"></label><label>From<select id="hubTransferFrom"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label>To<select id="hubTransferTo"><option>Extra Money</option><option>Savings</option><option>Salary</option></select></label><label id="hubTransferAccountWrap" class="hidden">Savings account<input id="hubTransferAccount" placeholder="Exact savings account name"></label><label>Amount (₱)<input id="hubTransferAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubTransferNotes" placeholder="e.g. Savings allocation"></label></div><button class="primary" onclick="hubAddTransfer()">Save transfer</button></div><div class="card"><h3>Transfer history</h3><div id="hubTransferTable" class="hub-table-wrap"></div></div></div>
+<div id="hubLoansPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Money Lent</h3><div class="form-grid"><label>Borrower<input id="hubLoanBorrower" placeholder="Borrower's name"></label><label>Date lent<input id="hubLoanDate" type="date"></label><label>Reason<input id="hubLoanReason" placeholder="Reason / description"></label><label>Amount lent (₱)<input id="hubLoanAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Money source<select id="hubLoanSource"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubLoanAccountWrap" class="hidden">Savings account<input id="hubLoanAccount" placeholder="Exact savings account name"></label><label>Repayment arrangement<select id="hubLoanPlan"><option>One-time</option><option>Installments</option></select></label><label>Expected installments<input id="hubLoanInstallments" type="number" min="1" step="1" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoan()">Save money lent</button></div><div class="card"><h3>Record a Repayment</h3><div class="form-grid"><label>Loan / borrower<select id="hubRepayLoan"></select></label><label>Date received<input id="hubRepayDate" type="date"></label><label>Amount received (₱)<input id="hubRepayAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Put repayment into<select id="hubRepayDestination"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubRepayAccountWrap" class="hidden">Savings account<input id="hubRepayAccount" placeholder="Exact savings account name"></label><label>Notes<input id="hubRepayNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoanRepayment()">Save repayment</button></div><div class="card"><h3>Borrower ledger</h3><label>Filter borrower<input id="hubBorrowerFilter" placeholder="Type a borrower's name" oninput="hubRender()"></label><div id="hubLoansTable" class="hub-table-wrap"></div></div><div class="card"><h3>Repayment history</h3><div id="hubLoanRepaymentsTable" class="hub-table-wrap"></div></div></div>
+</section><section id="backup" class="panel hidden">
   <div class="card">
     <h2>💾 Backup & Restore</h2>
     <p class="muted">Keep a safe copy of your My Little Wallet records.</p>
@@ -1777,7 +1790,7 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 });
 const KEY='myLittleWalletDataV1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"personal":[],"savings":[],"goals":[],"repay":[],"tenants":[],"payments":[],"rentalExpenses":[]}');
-const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications'];
+const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments'];
 collectionKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
 db.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
 const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -1877,9 +1890,33 @@ function importData(){
   };
   r.readAsText(f);
 }
+
+function hubMoneyRows(){return [...db.personal.map(x=>({...x})),...db.hubSalary.map(x=>({type:'Income',date:x.date,cat:'Salary',amount:+x.amount||0})),...db.hubSpend.map(x=>({type:'Expense',date:x.date,cat:x.category||'Other',amount:+x.amount||0}))];}
+function hubCutoffPeriod(date,cutoff){let d=new Date((date||today)+'T12:00:00');if(isNaN(d))return {start:'',end:''};let y=d.getFullYear(),m=d.getMonth();if(cutoff==='15th'){let last=new Date(y,m+1,0).getDate();return {start:y+'-'+String(m+1).padStart(2,'0')+'-16',end:y+'-'+String(m+1).padStart(2,'0')+'-'+String(last).padStart(2,'0')};}let n=new Date(y,m+1,1);return {start:n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-01',end:n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-15'};}
+function hubSavingsBalances(){let b={};db.savings.forEach(x=>{let k=x.account||'Unspecified';b[k]=(b[k]||0)+((x.type==='Deposit'||x.type==='Transfer in')?+x.amount:-(+x.amount||0));});db.hubTransfers.forEach(x=>{if(x.from==='Savings'&&x.fromAccount)b[x.fromAccount]=(b[x.fromAccount]||0)-(+x.amount||0);if(x.to==='Savings'&&x.toAccount)b[x.toAccount]=(b[x.toAccount]||0)+(+x.amount||0);});db.hubSpend.filter(x=>x.source==='Savings').forEach(x=>b[x.account]=(b[x.account]||0)-(+x.amount||0));db.hubLoans.filter(x=>x.source==='Savings').forEach(x=>b[x.account]=(b[x.account]||0)-(+x.amount||0));db.hubLoanRepayments.filter(x=>x.destination==='Savings').forEach(x=>b[x.account]=(b[x.account]||0)+(+x.amount||0));return b;}
+function hubFundBalance(fund,account){if(fund==='Savings')return hubSavingsBalances()[account]||0;if(fund==='Apartment')return apartmentCashFigures().cash;let n=0;if(fund==='Salary')db.hubSalary.forEach(x=>n+=+x.amount||0);db.hubTransfers.forEach(x=>{if(x.to===fund)n+=+x.amount||0;if(x.from===fund)n-=+x.amount||0;});db.hubSpend.filter(x=>x.source===fund).forEach(x=>n-=+x.amount||0);db.hubLoans.filter(x=>x.source===fund).forEach(x=>n-=+x.amount||0);db.hubLoanRepayments.filter(x=>x.destination===fund).forEach(x=>n+=+x.amount||0);return n;}
+function hubLoanOutstanding(loan){return Math.max(0,(+loan.amount||0)-db.hubLoanRepayments.filter(x=>x.loanId===loan.id).reduce((n,x)=>n+(+x.amount||0),0));}
+function hubTable(headers,rows){return rows.length?'<table class="hub-grid"><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>':'<div class="hub-empty">No records yet.</div>';}
+function hubTr(key,i,cells){return '<tr onclick="recordMenu(\''+key+'\','+i+')">'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>';}
+function hubTab(name){['salary','spending','transfers','loans'].forEach(k=>{let p=$('hub'+k[0].toUpperCase()+k.slice(1)+'Panel');if(p)p.classList.toggle('hidden',k!==name);});document.querySelectorAll('.hub-tab').forEach(b=>b.classList.toggle('active',b.dataset.hubTab===name));}
+function hubRender(){if(!$('hubSalaryTable'))return;let month=$('hubMonthFilter')?.value||'',cut=$('hubSalaryFilter')?.value||'',ok=x=>!month||(x.date||'').startsWith(month);$('hubSalaryBalance').textContent=money(hubFundBalance('Salary'));$('hubExtraBalance').textContent=money(hubFundBalance('Extra Money'));$('hubApartmentBalance').textContent=money(hubFundBalance('Apartment'));$('hubLoanBalance').textContent=money(db.hubLoans.reduce((n,x)=>n+hubLoanOutstanding(x),0));
+$('hubSalaryTable').innerHTML=hubTable(['Date received','Cutoff','Coverage','Amount'],db.hubSalary.map((x,i)=>({x,i})).filter(o=>ok(o.x)&&(!cut||o.x.cutoff===cut)).map(({x,i})=>{let p=hubCutoffPeriod(x.date,x.cutoff);return hubTr('hubSalary',i,[esc(x.date),esc(x.cutoff==='15th'?'15th':'End-month'),esc(p.start+' to '+p.end),money(x.amount)]);}));
+$('hubSpendTable').innerHTML=hubTable(['Date','Description','Category','Source','Amount'],db.hubSpend.map((x,i)=>({x,i})).filter(o=>ok(o.x)).map(({x,i})=>hubTr('hubSpend',i,[esc(x.date),esc(x.desc),esc(x.category),esc(x.source+(x.account?' · '+x.account:'')),money(x.amount)])));
+$('hubTransferTable').innerHTML=hubTable(['Date','From','To','Notes','Amount'],db.hubTransfers.map((x,i)=>({x,i})).filter(o=>ok(o.x)).map(({x,i})=>hubTr('hubTransfers',i,[esc(x.date),esc(x.from+(x.fromAccount?' · '+x.fromAccount:'')),esc(x.to+(x.toAccount?' · '+x.toAccount:'')),esc(x.notes||''),money(x.amount)])));
+let q=($('hubBorrowerFilter')?.value||'').toLowerCase();$('hubLoansTable').innerHTML=hubTable(['Borrower','Reason','Date lent','Source','Plan','Principal','Outstanding'],db.hubLoans.map((x,i)=>({x,i})).filter(o=>!q||(o.x.borrower||'').toLowerCase().includes(q)).map(({x,i})=>hubTr('hubLoans',i,[esc(x.borrower),esc(x.reason||''),esc(x.date),esc(x.source+(x.account?' · '+x.account:'')),esc(x.plan+(x.installments?' · '+x.installments+' installments':'')),money(x.amount),money(hubLoanOutstanding(x))])));
+$('hubLoanRepaymentsTable').innerHTML=hubTable(['Date','Borrower / loan','Destination','Notes','Amount'],db.hubLoanRepayments.map((x,i)=>({x,i,loan:db.hubLoans.find(l=>l.id===x.loanId)})).filter(o=>o.loan&&ok(o.x)).map(({x,i,loan})=>hubTr('hubLoanRepayments',i,[esc(x.date),esc(loan.borrower+' · '+loan.reason),esc(x.destination+(x.account?' · '+x.account:'')),esc(x.notes||''),money(x.amount)])));
+let sel=$('hubRepayLoan'),old=sel?.value;if(sel){sel.innerHTML=db.hubLoans.filter(x=>hubLoanOutstanding(x)>0).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.borrower+' — '+money(hubLoanOutstanding(x))+' remaining')+'</option>').join('')||'<option value="">No outstanding loans</option>';if([...sel.options].some(o=>o.value===old))sel.value=old;}
+$('hubSpendAccountWrap')?.classList.toggle('hidden',$('hubSpendSource').value!=='Savings');$('hubLoanAccountWrap')?.classList.toggle('hidden',$('hubLoanSource').value!=='Savings');$('hubRepayAccountWrap')?.classList.toggle('hidden',$('hubRepayDestination').value!=='Savings');$('hubTransferAccountWrap')?.classList.toggle('hidden',$('hubTransferFrom').value!=='Savings'&&$('hubTransferTo').value!=='Savings');
+}
+function hubAddSalary(){let amount=+$('hubSalaryAmount').value,date=$('hubSalaryDate').value;if(!date||!Number.isFinite(amount)||amount<=0)return alert('Enter the date received and a valid salary amount.');db.hubSalary.unshift({date,cutoff:$('hubSalaryCutoff').value,amount});save();$('hubSalaryAmount').value='';}
+function hubAddSpend(){let source=$('hubSpendSource').value,account=$('hubSpendAccount').value.trim(),amount=+$('hubSpendAmount').value,desc=$('hubSpendDesc').value.trim();if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter a description and a valid amount.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(amount>hubFundBalance(source,account)+.00001)return alert('This fund does not have enough available money.');db.hubSpend.unshift({date:$('hubSpendDate').value,desc,category:$('hubSpendCategory').value,source,account:source==='Savings'?account:'',amount,notes:$('hubSpendNotes').value.trim()});save();['hubSpendDesc','hubSpendAccount','hubSpendAmount','hubSpendNotes'].forEach(id=>$(id).value='');}
+function hubAddTransfer(){let from=$('hubTransferFrom').value,to=$('hubTransferTo').value,account=$('hubTransferAccount').value.trim(),amount=+$('hubTransferAmount').value;if(from===to)return alert('Choose two different funds.');if(!Number.isFinite(amount)||amount<=0)return alert('Enter a valid transfer amount.');if((from==='Savings'||to==='Savings')&&!account)return alert('Enter the exact savings account name.');if(amount>hubFundBalance(from,from==='Savings'?account:'')+.00001)return alert('The source fund does not have enough available money.');db.hubTransfers.unshift({date:$('hubTransferDate').value,from,to,fromAccount:from==='Savings'?account:'',toAccount:to==='Savings'?account:'',amount,notes:$('hubTransferNotes').value.trim()});save();['hubTransferAccount','hubTransferAmount','hubTransferNotes'].forEach(id=>$(id).value='');}
+function hubAddLoan(){let borrower=$('hubLoanBorrower').value.trim(),reason=$('hubLoanReason').value.trim(),source=$('hubLoanSource').value,account=$('hubLoanAccount').value.trim(),amount=+$('hubLoanAmount').value;if(!borrower||!Number.isFinite(amount)||amount<=0)return alert('Enter the borrower and a valid amount.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(amount>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money.');let plan=$('hubLoanPlan').value,installments=plan==='Installments'?Math.max(0,parseInt($('hubLoanInstallments').value,10)||0):0;db.hubLoans.unshift({id:'loan-'+Date.now()+'-'+Math.floor(Math.random()*100000),borrower,reason,date:$('hubLoanDate').value,source,account:source==='Savings'?account:'',amount,plan,installments});save();['hubLoanBorrower','hubLoanReason','hubLoanAccount','hubLoanAmount','hubLoanInstallments'].forEach(id=>$(id).value='');}
+function hubAddLoanRepayment(){let loan=db.hubLoans.find(x=>x.id===$('hubRepayLoan').value),destination=$('hubRepayDestination').value,account=$('hubRepayAccount').value.trim(),amount=+$('hubRepayAmount').value;if(!loan)return alert('Choose an outstanding loan.');if(!Number.isFinite(amount)||amount<=0)return alert('Enter a valid repayment amount.');if(amount>hubLoanOutstanding(loan)+.00001)return alert('Repayment cannot exceed this loan outstanding balance.');if(destination==='Savings'&&!account)return alert('Enter the exact savings account name.');db.hubLoanRepayments.unshift({loanId:loan.id,date:$('hubRepayDate').value,amount,destination,account:destination==='Savings'?account:'',notes:$('hubRepayNotes').value.trim()});save();['hubRepayAmount','hubRepayAccount','hubRepayNotes'].forEach(id=>$(id).value='');}
+
 function render(){
-let inc=db.personal.filter(x=>x.type==='Income').reduce((s,x)=>s+x.amount,0),sp=db.personal.filter(x=>x.type==='Expense').reduce((s,x)=>s+x.amount,0);
-let bal={};db.savings.forEach(x=>{bal[x.account]=(bal[x.account]||0)+((x.type==='Deposit'||x.type==='Transfer in')?x.amount:-x.amount)});
+let financial=hubMoneyRows(),inc=financial.filter(x=>x.type==='Income').reduce((s,x)=>s+(+x.amount||0),0),sp=financial.filter(x=>x.type==='Expense').reduce((s,x)=>s+(+x.amount||0),0);
+let bal=hubSavingsBalances();
 let sav=Object.values(bal).reduce((s,x)=>s+x,0),rent=db.payments.reduce((s,x)=>s+x.amount,0);
 mIncome.textContent=money(inc);mSpend.textContent=money(sp);mSavings.textContent=money(sav);mRent.textContent=money(rent);
 pList.innerHTML=db.personal.map((x,i)=>line(x.desc,x.date+' · '+x.type+' · '+x.cat,(x.type==='Expense'?-1:1)*x.amount,'personal',i)).join('')||'<span class="muted">No personal entries yet.</span>';
@@ -1916,6 +1953,7 @@ eList.innerHTML=db.rentalExpenses.map((x,i)=>
   line(x.desc,x.date,x.amount,'rentalExpenses',i)
 ).join('')||'<span class="muted">No rental expenses yet.</span>';
 recent.innerHTML=[...db.personal.slice(0,3).map(x=>line(x.desc,x.date+' · Personal',x.amount)),...db.savings.slice(0,2).map(x=>line(x.account,x.date+' · Savings '+x.type,x.amount))].join('')||'No entries yet.';
+ hubRender();
 }
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
@@ -2001,7 +2039,8 @@ function apartmentCashFigures(){
     .filter(x=>x.deductFromApartmentCash===true)
     .reduce((s,x)=>s+(+x.amount||0),0);
 
-  return {collected,shared,tenant,owner,totalExpenses:shared+tenant+owner,cash:collected-shared-tenant-owner};
+  let hubApartmentSpending=(db.hubSpend||[]).filter(x=>x.source==='Apartment').reduce((s,x)=>s+(+x.amount||0),0);
+  return {collected,shared,tenant,owner,totalExpenses:shared+tenant+owner+hubApartmentSpending,cash:collected-shared-tenant-owner-hubApartmentSpending};
 }
 
 function addTenantExpense(){
@@ -2428,6 +2467,7 @@ function editRecord(key,index){
 
   let fields={
     personal:['desc','date','type','cat','amount','method','notes'],
+    hubSalary:['date','cutoff','amount'],hubSpend:['date','desc','category','source','account','amount','notes'],hubTransfers:['date','from','to','fromAccount','toAccount','amount','notes'],hubLoans:['borrower','reason','date','source','account','amount','plan','installments'],hubLoanRepayments:['date','amount','destination','account','notes'],
     savings:['account','date','type','amount','goal','note'],
     repay:['ref','date','type','amount'],
     rentalExpenses:['desc','date','amount','paidBy','deductFromApartmentCash'],
@@ -2563,7 +2603,7 @@ function renderReports(){
   let m=val('repMonth')||new Date().toISOString().slice(0,7);
   let y=String(val('repYear')||new Date().getFullYear());
 
-  let rows=db.personal.filter(x=>(x.date||'').startsWith(m));
+  let rows=hubMoneyRows().filter(x=>(x.date||'').startsWith(m));
 
   let inc=rows.filter(x=>x.type==='Income')
     .reduce((s,x)=>s+x.amount,0);
@@ -2588,7 +2628,8 @@ function renderReports(){
     .filter(x=>(x.date||'').startsWith(m)&&x.deductFromApartmentCash===true)
     .reduce((s,x)=>s+(+x.amount||0),0);
 
-  $('rmApartment').textContent=money(rents-sharedCosts-tenantCosts-ownerCosts);
+  let hubApartmentSpending=db.hubSpend.filter(x=>x.source==='Apartment'&&(x.date||'').startsWith(m)).reduce((s,x)=>s+(+x.amount||0),0);
+  $('rmApartment').textContent=money(rents-sharedCosts-tenantCosts-ownerCosts-hubApartmentSpending);
 
   let cats={};
 
@@ -2601,7 +2642,7 @@ function renderReports(){
     .map(([k,a])=>line(k,'Spending this month',a))
     .join('')||'<span class="muted">No spending this month.</span>';
 
-  let yr=db.personal.filter(x=>(x.date||'').startsWith(y));
+  let yr=hubMoneyRows().filter(x=>(x.date||'').startsWith(y));
 
   let yi=yr.filter(x=>x.type==='Income')
     .reduce((s,x)=>s+x.amount,0);
@@ -2831,7 +2872,7 @@ function drawReportCharts(month,year){
     'Jul','Aug','Sep','Oct','Nov','Dec'
   ];
 
-  let yearRows=db.personal.filter(x=>(x.date||'').startsWith(year));
+  let yearRows=hubMoneyRows().filter(x=>(x.date||'').startsWith(year));
 
   let incomes=months.map((_,i)=>
     yearRows.filter(x=>
@@ -2854,7 +2895,7 @@ drawBarChart('chartYear',months,incomes,expenses);
 // Home yearly chart
 let homeYear = String($('homeChartYear')?.value || year);
 
-let homeYearRows = db.personal.filter(x =>
+let homeYearRows = hubMoneyRows().filter(x =>
   (x.date || '').startsWith(homeYear)
 );
 
