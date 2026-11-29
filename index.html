@@ -3205,7 +3205,7 @@ function addRentalExpense(){
 }
 async function exportData(){
  try{
-  const payload={...db},photos=[];let missing=0;
+  const payload={...db,walletExtras:{pandaRace:raceData,sinkingFunds,categoryBudgets}},photos=[];let missing=0;
   const receiptIds=[...new Set((db.hubSpend||[]).map(x=>x.receiptId).filter(Boolean))];
   if(receiptIds.length){
    const database=await hubReceiptOpenDb();
@@ -3230,7 +3230,10 @@ async function exportData(){
 async function importData(){
  const f=document.getElementById('importFile').files[0];
  if(!f)return alert('Choose a backup file first.');
+ const previousDb=db,extraKeys=[RACE_KEY,SINKING_FUND_KEY,CATEGORY_BUDGET_KEY],oldExtras={};
+ let extrasWritten=false;
  try{
+  extraKeys.forEach(k=>oldExtras[k]=localStorage.getItem(k));
   const raw=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsText(f);});
   const d=JSON.parse(raw);
   if(!d||!Array.isArray(d.personal)||!Array.isArray(d.savings)||!Array.isArray(d.tenants))throw new Error('Invalid backup');
@@ -3239,7 +3242,14 @@ async function importData(){
   d.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
   const photos=Array.isArray(d.receiptPhotos)?d.receiptPhotos:[];
   for(const photo of photos){if(!photo||typeof photo.id!=='string'||typeof photo.dataUrl!=='string'||!photo.dataUrl.startsWith('data:image/'))throw new Error('Invalid receipt photo in backup');}
-  if(!confirm('Replace the records currently on this device with this backup? Make sure your current backup is safely stored. Receipt photos in this backup will also be restored.'))return;
+  const extras=d.walletExtras;
+  if(extras!==undefined){
+   if(!extras||typeof extras!=='object'||Array.isArray(extras))throw new Error('Invalid extra wallet data');
+   if(extras.pandaRace!==undefined&&(!extras.pandaRace||typeof extras.pandaRace!=='object'||Array.isArray(extras.pandaRace)||!extras.pandaRace.goals||typeof extras.pandaRace.goals!=='object'||Array.isArray(extras.pandaRace.goals)))throw new Error('Invalid Panda Race progress');
+   if(extras.sinkingFunds!==undefined&&!Array.isArray(extras.sinkingFunds))throw new Error('Invalid savings envelopes');
+   if(extras.categoryBudgets!==undefined&&(!extras.categoryBudgets||typeof extras.categoryBudgets!=='object'||Array.isArray(extras.categoryBudgets)))throw new Error('Invalid category budgets');
+  }
+  if(!confirm('Replace the records currently on this device with this backup? Make sure your current backup is safely stored. Receipt photos and supported Panda Race, savings envelope and category budget data in this backup will also be restored.'))return;
   if(photos.length){
    const database=await hubReceiptOpenDb();
    try{
@@ -3254,9 +3264,22 @@ async function importData(){
     });
    }finally{database.close();}
   }
-  delete d.receiptPhotos;db=d;save();
-  alert('Backup restored successfully, including '+photos.length+' receipt photo(s).');
- }catch(e){alert('Backup could not be restored. Your wallet records were not replaced. '+(e.message||''));}
+  if(extras){
+   if(extras.pandaRace!==undefined)localStorage.setItem(RACE_KEY,JSON.stringify(extras.pandaRace));
+   if(extras.sinkingFunds!==undefined)localStorage.setItem(SINKING_FUND_KEY,JSON.stringify(extras.sinkingFunds));
+   if(extras.categoryBudgets!==undefined)localStorage.setItem(CATEGORY_BUDGET_KEY,JSON.stringify(extras.categoryBudgets));
+   extrasWritten=true;
+   if(extras.pandaRace!==undefined)raceData=extras.pandaRace;
+   if(extras.sinkingFunds!==undefined)sinkingFunds=extras.sinkingFunds;
+   if(extras.categoryBudgets!==undefined)categoryBudgets=extras.categoryBudgets;
+  }
+  delete d.receiptPhotos;delete d.walletExtras;db=d;save();
+  alert('Backup restored successfully, including '+photos.length+' receipt photo(s)'+(extras?' and supported extra wallet data.':'.'));
+ }catch(e){
+  db=previousDb;
+  if(extrasWritten){extraKeys.forEach(k=>{try{if(oldExtras[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,oldExtras[k]);}catch(rollbackError){}});}
+  alert('Backup could not be restored. Your wallet records were not replaced. '+(e.message||''));
+ }
 }
 
 function hubMoneyRows(){return [...db.personal.map(x=>({...x})),...db.hubSalary.map(x=>({type:'Income',date:x.date,cat:'Salary',amount:+x.amount||0})),...db.hubSpend.map(x=>({type:'Expense',date:x.date,cat:x.category||'Other',amount:+x.amount||0}))];}
