@@ -4146,4 +4146,42 @@ document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
 @media(max-width:390px){#home .home-launcher-grid{gap:15px 10px!important}#home .home-launcher-grid>button{min-height:116px!important;padding:23px 7px 11px!important}#home .home-launcher-grid>button .menu-icon{width:48px;height:44px}}
 @media(prefers-reduced-motion:no-preference){#home .home-launcher-grid>button{transition:transform .18s ease,filter .18s ease}#home .home-launcher-grid>button:active{transform:translateY(3px);filter:saturate(1.08)}}
 </style>
+
+<style id="true-cloud-silhouette-v61">
+/* Replace the card silhouette with a recognizable ☁ cloud outline. */
+#home .home-launcher-grid{align-items:center!important;gap:19px 12px!important}
+#home .home-launcher-grid>button{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  min-height:132px!important;height:132px!important;
+  border:0!important;border-radius:0!important;
+  padding:35px 9px 13px!important;
+  background:linear-gradient(155deg,#fff 0%,var(--cloud-light,#fff2f8) 54%,var(--cloud-deep,#e9dff9) 100%)!important;
+  -webkit-mask-image:
+    radial-gradient(ellipse 27% 33% at 27% 38%,#000 98%,transparent 100%),
+    radial-gradient(ellipse 30% 39% at 51% 27%,#000 98%,transparent 100%),
+    radial-gradient(ellipse 27% 34% at 76% 40%,#000 98%,transparent 100%),
+    linear-gradient(#000 0 0);
+  -webkit-mask-size:100% 100%,100% 100%,100% 100%,100% 61%;
+  -webkit-mask-position:center,center,center,bottom;
+  -webkit-mask-repeat:no-repeat;
+  -webkit-mask-composite:source-over;
+  mask-image:
+    radial-gradient(ellipse 27% 33% at 27% 38%,#000 98%,transparent 100%),
+    radial-gradient(ellipse 30% 39% at 51% 27%,#000 98%,transparent 100%),
+    radial-gradient(ellipse 27% 34% at 76% 40%,#000 98%,transparent 100%),
+    linear-gradient(#000 0 0);
+  mask-size:100% 100%,100% 100%,100% 100%,100% 61%;
+  mask-position:center,center,center,bottom;
+  mask-repeat:no-repeat;
+  mask-composite:add;
+  box-shadow:none!important;
+  filter:drop-shadow(0 7px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 10px 9px #8c5b792b);
+}
+#home .home-launcher-grid>button:before,
+#home .home-launcher-grid>button:after{display:none!important;content:none!important}
+#home .home-launcher-grid>button .menu-icon{margin:0 auto 4px!important;position:relative;z-index:2}
+#home .home-launcher-grid>button>b,
+#home .home-launcher-grid>button>small{position:relative;z-index:2}
+@media(max-width:390px){#home .home-launcher-grid>button{height:124px!important;min-height:124px!important;padding-top:33px!important}}
+</style>
 </body></html>
