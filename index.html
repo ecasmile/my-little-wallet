@@ -2088,6 +2088,22 @@ main{padding-bottom:22px!important}
   <div id="moneyCalendarDay" class="money-calendar-day" aria-live="polite">Choose a date to view its records.</div>
 </div>
 
+<div class="card category-budget-card">
+    <h3>Category Budgets</h3>
+    <p class="muted">Set a monthly spending limit for each category. Spending is calculated from your existing personal and Money Hub expense records.</p>
+    <div class="forms">
+      <div><label for="budgetCategory">Category</label><select id="budgetCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select></div>
+      <div><label for="budgetLimit">Monthly limit (₱)</label><input id="budgetLimit" type="number" min="1" step="0.01" placeholder="e.g. 3000"></div>
+    </div>
+    <button class="primary" type="button" onclick="saveCategoryBudget()">Save category budget</button>
+    <div id="categoryBudgetList" aria-live="polite"><p class="muted">No category budgets yet.</p></div>
+  </div>
+  <div class="card monthly-review-card">
+    <h3>Monthly Money Review</h3>
+    <p class="muted">A simple check-in based on your recorded personal income and spending.</p>
+    <div id="monthlyReviewContent" aria-live="polite"><p class="muted">Choose a report month to prepare your review.</p></div>
+  </div>
+
 <div class="card">
     <h3>Selected month</h3>
     <div class="grid">
@@ -3381,6 +3397,59 @@ function calendarShortMoney(value){
   if(value>=1000)return '₱'+(value/1000).toFixed(1)+'k';
   return '₱'+Math.round(value);
 }
+/* CATEGORY BUDGETS — stored separately so existing wallet records are not migrated. */
+const CATEGORY_BUDGET_KEY='myLittleWalletCategoryBudgetsV1';
+let categoryBudgets={};
+try{categoryBudgets=JSON.parse(localStorage.getItem(CATEGORY_BUDGET_KEY)||'{}')||{};}catch(e){categoryBudgets={};}
+if(!categoryBudgets||typeof categoryBudgets!=='object'||Array.isArray(categoryBudgets))categoryBudgets={};
+function saveCategoryBudget(){
+  const category=$('budgetCategory')?.value||'';
+  const limit=Number($('budgetLimit')?.value);
+  if(!category)return alert('Choose a spending category.');
+  if(!Number.isFinite(limit)||limit<=0)return alert('Enter a monthly budget greater than zero.');
+  categoryBudgets[category]=limit;
+  try{localStorage.setItem(CATEGORY_BUDGET_KEY,JSON.stringify(categoryBudgets));}
+  catch(e){return alert('The budget could not be saved on this device. Please check available browser storage.');}
+  $('budgetLimit').value='';
+  renderCategoryBudgets(val('repMonth')||today.slice(0,7));
+}
+function removeCategoryBudget(index){
+  const keys=Object.keys(categoryBudgets);
+  const category=keys[index];
+  if(!category)return;
+  if(!confirm('Remove the monthly budget for '+category+'? Your transaction records will not be affected.'))return;
+  delete categoryBudgets[category];
+  try{localStorage.setItem(CATEGORY_BUDGET_KEY,JSON.stringify(categoryBudgets));}
+  catch(e){return alert('The budget change could not be saved.');}
+  renderCategoryBudgets(val('repMonth')||today.slice(0,7));
+}
+function renderCategoryBudgets(month){
+  const host=$('categoryBudgetList');if(!host)return;
+  const rows=hubMoneyRows().filter(x=>(x.date||'').startsWith(month)&&x.type==='Expense');
+  const spent={};
+  rows.forEach(x=>{const key=x.cat||'Other';spent[key]=(spent[key]||0)+(Number(x.amount)||0);});
+  const keys=Object.keys(categoryBudgets).sort((a,b)=>a.localeCompare(b));
+  if(!keys.length){host.innerHTML='<p class="muted">No category budgets yet. Add your first monthly limit above.</p>';return;}
+  host.innerHTML=keys.map((category,index)=>{
+    const limit=Math.max(0,Number(categoryBudgets[category])||0),used=spent[category]||0;
+    const pct=limit?Math.min(100,used/limit*100):0,left=limit-used;
+    const status=used>limit?'Over budget by '+money(-left):used>=limit*.8?'Getting close · '+money(Math.max(0,left))+' left':money(Math.max(0,left))+' remaining';
+    const color=used>limit?'#c45d83':used>=limit*.8?'#b1843e':'#55977b';
+    return '<div class="category-budget-row"><div class="category-budget-top"><div><b>'+esc(category)+'</b><small>'+money(used)+' spent of '+money(limit)+'</small></div><button type="button" class="secondary" onclick="removeCategoryBudget('+index+')">Remove</button></div><div class="progress"><span style="width:'+pct+'%;background:'+color+'"></span></div><p class="muted" style="color:'+color+'">'+status+'</p></div>';
+  }).join('');
+}
+function renderMonthlyMoneyReview(month,rows,income,spending,categories){
+  const host=$('monthlyReviewContent');if(!host)return;
+  const deposits=db.savings.filter(x=>(x.date||'').startsWith(month)&&(x.type==='Deposit'||x.type==='Transfer in')).reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+  const top=Object.entries(categories).sort((a,b)=>b[1]-a[1])[0];
+  const net=income-spending;
+  const budgetTotal=Object.values(categoryBudgets).reduce((sum,x)=>sum+(Number(x)||0),0);
+  const budgetedSpent=Object.keys(categoryBudgets).reduce((sum,key)=>sum+(Number(categories[key])||0),0);
+  const monthLabel=new Date(month+'-01T12:00:00').toLocaleDateString('en-PH',{month:'long',year:'numeric'});
+  const insight=net>=0?'Your recorded personal income was higher than spending this month.':'Your recorded spending was higher than income this month. Review the categories below without judgment.';
+  host.innerHTML='<p><b>'+esc(monthLabel)+'</b></p><div class="grid"><div class="metric"><small>Income</small><strong>'+money(income)+'</strong></div><div class="metric"><small>Spending</small><strong>'+money(spending)+'</strong></div><div class="metric"><small>Net</small><strong>'+money(net)+'</strong></div><div class="metric"><small>Savings deposits</small><strong>'+money(deposits)+'</strong></div></div><p class="muted">'+esc(insight)+'</p><p class="muted">Largest spending category: <b>'+(top?esc(top[0])+' · '+money(top[1]):'No spending recorded')+'</b></p>'+(budgetTotal?'<p class="muted">Budgets set: '+money(budgetTotal)+' · Spending in budgeted categories: '+money(budgetedSpent)+'</p>':'<p class="muted">Set category budgets above to compare your spending with your monthly plans.</p>');
+}
+
 function renderReports(){
   let m=val('repMonth')||new Date().toISOString().slice(0,7);
   let y=String(val('repYear')||new Date().getFullYear());
@@ -3453,6 +3522,9 @@ function renderReports(){
   $('rentalYearIncome').textContent=money(yearRent);
   $('rentalYearCosts').textContent=money(yearCosts);
   $('rentalYearNet').textContent=money(yearRent-yearCosts);
+
+  renderCategoryBudgets(m);
+  renderMonthlyMoneyReview(m,rows,inc,sp,cats);
 
   const calendarMonth=$("moneyCalendarMonth");if(calendarMonth&&calendarMonth.value!==m)calendarMonth.value=m;
   renderMoneyCalendar(m);
@@ -4503,6 +4575,7 @@ document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
 @keyframes walletIconFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
 @media(max-width:390px){#home .home-launcher-grid>button{min-height:132px!important;padding:34px 9px 14px!important}#home .home-launcher-grid>button .menu-icon{width:54px!important;height:50px!important}#moneyhub>.hub-tabs .hub-tab{min-width:87px!important;min-height:64px!important}}
 @media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button .menu-icon{animation:none!important}}
+.category-budget-row{padding:12px 0;border-bottom:1px solid #f0dfeb}.category-budget-row:last-child{border-bottom:0}.category-budget-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.category-budget-top>div{display:flex;flex-direction:column;gap:3px;min-width:0}.category-budget-top small{font-size:11px;color:#927b90}.category-budget-top button{flex:0 0 auto;margin:0}.category-budget-row .progress{height:10px;margin:9px 0 4px}.category-budget-row p{margin:0}.monthly-review-card .metric{min-width:0}
 </style>
 
 <style id="pink-panda-dreamland-complete-design-v67">
