@@ -2717,6 +2717,8 @@ main{padding-bottom:22px!important}
       <div class="metric"><small>Income</small><strong id="ryIncome">₱0</strong></div>
       <div class="metric"><small>Spending</small><strong id="rySpend">₱0</strong></div>
       <div class="metric"><small>Average monthly income</small><strong id="ryAvg">₱0</strong></div>
+      <div class="metric"><small>Average monthly spending</small><strong id="ryAvgSpend">₱0</strong></div>
+      <div class="metric"><small>Yearly net</small><strong id="ryNet">₱0</strong></div>
       <div class="metric"><small>Top spending category</small><strong id="ryTop">—</strong></div>
     </div>
   </div>
@@ -4355,9 +4357,14 @@ function renderReports(){
     yc[x.cat]=(yc[x.cat]||0)+x.amount;
   });
 
+  const reportNow=new Date();
+  const reportYear=reportNow.getFullYear();
+  const monthsInAverage=Number(y)===reportYear?reportNow.getMonth()+1:12;
   $('ryIncome').textContent=money(yi);
   $('rySpend').textContent=money(ye);
-  $('ryAvg').textContent=money(yi/12);
+  $('ryAvg').textContent=money(yi/monthsInAverage);
+  $('ryAvgSpend').textContent=money(ye/monthsInAverage);
+  $('ryNet').textContent=money(yi-ye);
   $('ryTop').textContent=Object.entries(yc)
     .sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
 
