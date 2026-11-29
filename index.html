@@ -2574,7 +2574,9 @@ main{padding-bottom:22px!important}
     <button onclick="editSelectedTenant()">✏️ Edit tenant</button>
 
     <div class="divider"></div>
-    <h3>Payment history</h3>
+    <h3>Payment history for selected month</h3>
+    <p class="muted">This history and its totals use the payment date, not the rent coverage month.</p>
+    <div id="tdPaymentSummary" class="grid"></div>
     <button type="button" class="secondary" onclick="printTenantStatement()">Print / Save PDF statement</button>
     <div id="tdPayments"></div>
 
@@ -3841,7 +3843,29 @@ function refreshTenantMonth(){
   let t=db.tenants[selectedTenantIndex];
   if(!t||!$('tdCheckMonth'))return;
 
-  let f=tenantRentFigures(t,val('tdCheckMonth'));
+  const selectedMonth=val('tdCheckMonth');
+  let f=tenantRentFigures(t,selectedMonth);
+  const monthPayments=db.payments.map((p,i)=>({p,i})).filter(x=>x.p.tenant===t.name&&(x.p.date||'').startsWith(selectedMonth));
+  const purposeTotals={monthly:0,old:0,advance:0,other:0};
+  monthPayments.forEach(({p})=>{
+    const amount=Number(p.amount)||0;
+    if(p.purpose==='Monthly rent')purposeTotals.monthly+=amount;
+    else if(p.purpose==='Old balance')purposeTotals.old+=amount;
+    else if(p.purpose==='Advance rent')purposeTotals.advance+=amount;
+    else purposeTotals.other+=amount;
+  });
+  const cashTotal=monthPayments.reduce((sum,x)=>sum+(Number(x.p.amount)||0),0);
+  $('tdPaymentSummary').innerHTML=`
+    <div class="metric"><small>Actual cash received</small><strong>${money(cashTotal)}</strong></div>
+    <div class="metric"><small>Payments recorded</small><strong>${monthPayments.length}</strong></div>
+    <div class="metric"><small>Monthly rent</small><strong>${money(purposeTotals.monthly)}</strong></div>
+    <div class="metric"><small>Old balance</small><strong>${money(purposeTotals.old)}</strong></div>
+    <div class="metric"><small>Advance rent</small><strong>${money(purposeTotals.advance)}</strong></div>
+    <div class="metric"><small>Other</small><strong>${money(purposeTotals.other)}</strong></div>
+  `;
+  $('tdPayments').innerHTML=monthPayments.map(({p,i})=>
+    line(p.purpose+' '+(p.month||''),(p.date||'')+' · '+(p.note||''),p.amount,'payments',i)
+  ).join('')||'<span class="muted">No cash payments recorded for this payment month.</span>';
   $('tdMonthStatus').innerHTML=`
     <div class="grid">
       <div class="metric"><small>Rent</small><strong>${money(f.rent)}</strong></div>
