@@ -1672,7 +1672,35 @@ main{padding-bottom:22px!important}
 .reports-switcher button.active,.backup-switcher button.active{background:linear-gradient(120deg,#f6dce9,#e9e1fa);color:#684d65;box-shadow:0 2px 8px #9f6d8d18}
 .hub-subpanel{margin:12px 0}
 .hidden{display:none!important}
-</style></head>
+</style><style id="money-calendar-styles">
+.money-calendar-card{background:linear-gradient(145deg,#fff,#fff8fc 55%,#f1f8ff)!important}
+.money-calendar-kicker{font-size:10px;letter-spacing:.12em;font-weight:850;color:#b47a9c}
+.money-calendar-heading h3{margin:3px 0 2px;color:#704c69}
+.money-calendar-heading p{margin:0 0 10px}
+.money-calendar-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.money-calendar-controls strong{color:#704c69;font-size:15px}
+.money-calendar-controls button{min-width:42px;margin:0!important;padding:7px 12px!important;font-size:20px}
+.money-calendar-weekdays,.money-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.money-calendar-weekdays{margin-bottom:6px;color:#9a7d91;font-size:10px;font-weight:800}
+.money-calendar-cell{position:relative;min-width:0;min-height:54px!important;padding:5px 1px!important;border:1px solid #eee3ed!important;border-radius:12px!important;background:#fff!important;color:#755b70!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px}
+.money-calendar-cell.empty{visibility:hidden}
+.money-calendar-cell.selected{outline:2px solid #bd91d9;background:#f5edff!important}
+.money-calendar-cell.today{border-color:#e7a6c5!important}
+.money-calendar-cell .day-number{font-size:12px;font-weight:850}
+.money-calendar-cell .day-income,.money-calendar-cell .day-expense{font-size:8px;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.money-calendar-cell .day-income{color:#39866c}.money-calendar-cell .day-expense{color:#bb6486}
+.money-calendar-legend{display:flex;gap:15px;justify-content:center;margin:12px 0;color:#8e788e;font-size:11px}
+.money-calendar-legend span{display:flex;align-items:center;gap:5px}
+.money-calendar-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.calendar-income-dot{background:#7bc6a7}.calendar-expense-dot{background:#e99abc}
+.money-calendar-day{margin-top:10px;padding:12px;border-radius:16px;background:linear-gradient(120deg,#fff4f8,#f0edff);border:1px solid #eee0ef}
+.money-calendar-day h4{margin:0 0 7px;color:#704c69}
+.money-calendar-day .calendar-day-total{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin:4px 0}
+.money-calendar-day .calendar-day-record{padding:8px 0;border-top:1px solid #eaddea;font-size:12px;display:flex;justify-content:space-between;gap:10px}
+.money-calendar-day .calendar-day-record span:first-child{min-width:0;overflow-wrap:anywhere}
+@media(max-width:390px){.money-calendar-weekdays,.money-calendar-grid{gap:3px}.money-calendar-cell{min-height:48px!important;border-radius:9px!important}.money-calendar-cell .day-income,.money-calendar-cell .day-expense{font-size:7px}}
+</style>
+</head>
 <body>
 
 <div id="walletOpeningWelcome">
@@ -2046,7 +2074,20 @@ main{padding-bottom:22px!important}
     <button class="primary" onclick="renderReports()">Update reports</button>
   </div>
 
-  <div class="card">
+  <div class="card money-calendar-card">
+  <div class="money-calendar-heading"><div><span class="money-calendar-kicker">YOUR MONEY, DAY BY DAY</span><h3>Money Calendar</h3><p class="muted">Tap a date to see the income and spending recorded that day.</p></div></div>
+  <div class="money-calendar-controls">
+    <button type="button" class="secondary" onclick="moveMoneyCalendar(-1)" aria-label="Previous month">‹</button>
+    <strong id="moneyCalendarLabel">Month</strong>
+    <button type="button" class="secondary" onclick="moveMoneyCalendar(1)" aria-label="Next month">›</button>
+  </div>
+  <div class="money-calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+  <div id="moneyCalendarGrid" class="money-calendar-grid"></div>
+  <div class="money-calendar-legend"><span><i class="calendar-income-dot"></i> Income</span><span><i class="calendar-expense-dot"></i> Spending</span></div>
+  <div id="moneyCalendarDay" class="money-calendar-day" aria-live="polite">Choose a date to view its records.</div>
+</div>
+
+<div class="card">
     <h3>Selected month</h3>
     <div class="grid">
       <div class="metric"><small>Income</small><strong id="rmIncome">₱0</strong></div>
@@ -3293,6 +3334,52 @@ function editRecord(key,index){
   document.getElementById('recordActionMenu')?.remove();
   save();
   }
+let moneyCalendarSelectedDate='';
+function moneyCalendarMonthValue(){
+  return $('moneyCalendarMonth')?.value||$('repMonth')?.value||today.slice(0,7);
+}
+function moveMoneyCalendar(offset){
+  const input=$('moneyCalendarMonth');if(!input)return;
+  const [year,month]=moneyCalendarMonthValue().split('-').map(Number);
+  const next=new Date(year,month-1+offset,1);
+  input.value=next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0');
+  moneyCalendarSelectedDate=input.value+'-01';
+  renderMoneyCalendar(input.value);
+}
+function selectMoneyCalendarDay(date){
+  moneyCalendarSelectedDate=date;
+  renderMoneyCalendar(moneyCalendarMonthValue());
+}
+function renderMoneyCalendar(month){
+  const grid=$('moneyCalendarGrid'),label=$('moneyCalendarLabel'),dayBox=$('moneyCalendarDay');
+  if(!grid||!label||!dayBox)return;
+  month=month||moneyCalendarMonthValue();
+  const [year,monthNumber]=month.split('-').map(Number);
+  if(!year||!monthNumber)return;
+  const first=new Date(year,monthNumber-1,1),last=new Date(year,monthNumber,0).getDate();
+  label.textContent=first.toLocaleDateString('en-PH',{month:'long',year:'numeric'});
+  if(!moneyCalendarSelectedDate||!moneyCalendarSelectedDate.startsWith(month))moneyCalendarSelectedDate=month+'-'+String(Math.min(new Date().getDate(),last)).padStart(2,'0');
+  const rows=hubMoneyRows().filter(x=>(x.date||'').startsWith(month)&&/^\d{4}-\d{2}-\d{2}$/.test(x.date));
+  const totals={};
+  rows.forEach(x=>{const d=x.date;if(!totals[d])totals[d]={income:0,expense:0,rows:[]};const amount=Number(x.amount)||0;if(x.type==='Income')totals[d].income+=amount;else if(x.type==='Expense')totals[d].expense+=amount;totals[d].rows.push(x);});
+  const cells=[];
+  for(let i=0;i<first.getDay();i++)cells.push('<div class="money-calendar-cell empty" aria-hidden="true"></div>');
+  for(let n=1;n<=last;n++){
+    const date=month+'-'+String(n).padStart(2,'0'),t=totals[date]||{income:0,expense:0};
+    const selected=date===moneyCalendarSelectedDate,todayMark=date===today;
+    cells.push('<button type="button" class="money-calendar-cell'+(selected?' selected':'')+(todayMark?' today':'')+'" onclick="selectMoneyCalendarDay(\''+date+'\')" aria-label="'+date+', income '+money(t.income)+', spending '+money(t.expense)+'"><span class="day-number">'+n+'</span>'+(t.income?'<span class="day-income">+'+calendarShortMoney(t.income)+'</span>':'')+(t.expense?'<span class="day-expense">−'+calendarShortMoney(t.expense)+'</span>':'')+'</button>');
+  }
+  grid.innerHTML=cells.join('');
+  const picked=totals[moneyCalendarSelectedDate]||{income:0,expense:0,rows:[]};
+  const dateLabel=new Date(moneyCalendarSelectedDate+'T12:00:00').toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  const records=picked.rows.map(x=>'<div class="calendar-day-record"><span><b>'+esc(x.desc||x.cat||x.type)+'</b><br><span class="muted">'+esc(x.type)+' · '+esc(x.cat||'')+'</span></span><b>'+money(x.amount)+'</b></div>').join('');
+  dayBox.innerHTML='<h4>'+dateLabel+'</h4><div class="calendar-day-total"><span>Income</span><b style="color:#39866c">'+money(picked.income)+'</b></div><div class="calendar-day-total"><span>Spending</span><b style="color:#bb6486">'+money(picked.expense)+'</b></div><div class="calendar-day-total"><span>Daily net</span><b>'+money(picked.income-picked.expense)+'</b></div>'+(records||'<p class="muted">No personal income or spending recorded on this date.</p>');
+}
+function calendarShortMoney(value){
+  if(value>=100000)return '₱'+(value/1000).toFixed(0)+'k';
+  if(value>=1000)return '₱'+(value/1000).toFixed(1)+'k';
+  return '₱'+Math.round(value);
+}
 function renderReports(){
   let m=val('repMonth')||new Date().toISOString().slice(0,7);
   let y=String(val('repYear')||new Date().getFullYear());
@@ -3366,7 +3453,7 @@ function renderReports(){
   $('rentalYearCosts').textContent=money(yearCosts);
   $('rentalYearNet').textContent=money(yearRent-yearCosts);
 
-  drawReportCharts(m,y);
+  const calendarMonth=$("moneyCalendarMonth");if(calendarMonth&&calendarMonth.value!==m)calendarMonth.value=m;\n  renderMoneyCalendar(m);\n  drawReportCharts(m,y);
   /* 🎀 PINK PANDA REPORT CHART ENGINE */
  
 function chartCanvas(id,height=230){
