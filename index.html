@@ -1728,12 +1728,48 @@ main{padding-bottom:22px!important}
  #home .penny-hero *,#home .penny-home-cheer *{animation:none!important;transition:none!important}
 }
 </style>
+
+<style id="welcome-gif-and-cloud-icon-pop-v79">
+/* Keep the welcome layout steady while allowing Penny's GIFs to animate naturally. */
+#walletOpeningWelcome .penny-welcome-card img,
+#walletAfterPinWelcome .penny-welcome-card img{
+ width:min(76vw,330px)!important;
+ height:min(76vw,330px)!important;
+ max-width:100%!important;
+ aspect-ratio:1/1!important;
+ object-fit:contain!important;
+ object-position:center!important;
+}
+#walletOpeningWelcome .penny-welcome-card *,
+#walletAfterPinWelcome .penny-welcome-card *{animation:none!important;transition:none!important}
+#walletOpeningWelcome .penny-welcome-card img,
+#walletAfterPinWelcome .penny-welcome-card img{animation:initial!important;transition:none!important}
+/* Icons sit proudly in the middle of each puffy cloud, without a separate square tile. */
+#home .home-launcher-grid>button{justify-content:flex-start!important;padding-top:25px!important;gap:4px!important}
+#home .home-launcher-grid>button .menu-icon{
+ display:grid!important;place-items:center!important;
+ width:68px!important;height:61px!important;
+ margin:0 auto 3px!important;padding:0!important;
+ position:relative!important;z-index:3!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#home .home-launcher-grid>button .menu-icon img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;
+ filter:drop-shadow(0 5px 5px #76516f38)!important;
+}
+#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{text-align:center!important}
+@media(max-width:390px){
+ #home .home-launcher-grid>button .menu-icon{width:61px!important;height:55px!important}
+}
+</style>
 </head>
 <body>
 
 <div id="walletOpeningWelcome">
   <div class="penny-welcome-card">
-    <img src="./penny.png?v=78" alt="Penny welcoming you">
+    <img src="./Penny%20welcome.gif?v=2" alt="Penny welcoming you">
     <h1>Welcome Eca 🐼!🌻</h1>
     <p>I'm Penny! Let's take care of your little money dreams together.✨✨</p>
     <button type="button" onclick="walletContinueToPin()">Continue to PIN</button>
@@ -1742,7 +1778,7 @@ main{padding-bottom:22px!important}
 
 <div id="walletAfterPinWelcome">
   <div class="penny-welcome-card">
-    <img src="./penny.png?v=78" alt="Penny welcoming you">
+    <img src="./Penny%20Waving.gif?v=2" alt="Penny waving hello">
     <h1>Welcome back!</h1>
     <p>Penny is happy to see you 🐼! Your little money world is ready. 💕</p>
     <button type="button" onclick="walletGoToDashboard()">Let's go to my dashboard!</button>
