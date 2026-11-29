@@ -2762,7 +2762,11 @@ main{padding-bottom:22px!important}
     <h3>Apartment Rental Year Summary</h3>
     <p class="muted">Rental cash collected minus recorded rental expenses for the selected report year. Personal salary and savings are kept separate.</p>
     <div class="grid">
-      <div class="metric"><small>Rent collected</small><strong id="rentalYearIncome">₱0.00</strong></div>
+      <div class="metric"><small>Total rent cash collected</small><strong id="rentalYearIncome">₱0.00</strong></div>
+      <div class="metric"><small>Monthly rent payments</small><strong id="rentalYearMonthly">₱0.00</strong></div>
+      <div class="metric"><small>Old balance payments</small><strong id="rentalYearOld">₱0.00</strong></div>
+      <div class="metric"><small>Advance rent payments</small><strong id="rentalYearAdvance">₱0.00</strong></div>
+      <div class="metric"><small>Other / unspecified payments</small><strong id="rentalYearOther">₱0.00</strong></div>
       <div class="metric"><small>Rental expenses</small><strong id="rentalYearCosts">₱0.00</strong></div>
       <div class="metric"><small>Rental net</small><strong id="rentalYearNet">₱0.00</strong></div>
     </div>
@@ -4473,13 +4477,22 @@ function renderReports(){
   $('ryTop').textContent=Object.entries(yc)
     .sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
 
-  const yearRent=db.payments.filter(x=>(x.date||'').startsWith(y)).reduce((s,x)=>s+(+x.amount||0),0);
+  const yearPayments=db.payments.filter(x=>(x.date||'').startsWith(y));
+  const yearRent=yearPayments.reduce((s,x)=>s+(+x.amount||0),0);
+  const yearRentMonthly=yearPayments.filter(x=>x.purpose==='Monthly rent').reduce((s,x)=>s+(+x.amount||0),0);
+  const yearRentOld=yearPayments.filter(x=>x.purpose==='Old balance').reduce((s,x)=>s+(+x.amount||0),0);
+  const yearRentAdvance=yearPayments.filter(x=>x.purpose==='Advance rent').reduce((s,x)=>s+(+x.amount||0),0);
+  const yearRentOther=yearPayments.filter(x=>!['Monthly rent','Old balance','Advance rent'].includes(x.purpose)).reduce((s,x)=>s+(+x.amount||0),0);
   const yearShared=db.rentalExpenses.filter(x=>(x.date||'').startsWith(y)&&x.deductFromApartmentCash!==false).reduce((s,x)=>s+(+x.amount||0),0);
   const yearTenant=db.tenantExpenses.filter(x=>(x.date||'').startsWith(y)&&x.deductFromApartmentCash===true).reduce((s,x)=>s+(+x.amount||0),0);
   const yearOwner=db.ownerExpenses.filter(x=>(x.date||'').startsWith(y)&&x.deductFromApartmentCash===true).reduce((s,x)=>s+(+x.amount||0),0);
   const yearHub=db.hubSpend.filter(x=>x.source==='Apartment'&&(x.date||'').startsWith(y)).reduce((s,x)=>s+(+x.amount||0),0);
   const yearCosts=yearShared+yearTenant+yearOwner+yearHub;
   $('rentalYearIncome').textContent=money(yearRent);
+  $('rentalYearMonthly').textContent=money(yearRentMonthly);
+  $('rentalYearOld').textContent=money(yearRentOld);
+  $('rentalYearAdvance').textContent=money(yearRentAdvance);
+  $('rentalYearOther').textContent=money(yearRentOther);
   $('rentalYearCosts').textContent=money(yearCosts);
   $('rentalYearNet').textContent=money(yearRent-yearCosts);
 
