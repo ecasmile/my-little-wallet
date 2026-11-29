@@ -1890,7 +1890,14 @@ main{padding-bottom:22px!important}
 <div class="row"><div><label>Amount (₱)</label><input id="sAmount" type="number" min="0" step=".01"></div><div><label>Goal (optional)</label><input id="sGoal" placeholder="e.g. Emergency fund"></div></div>
 <label>Reason / where spent / notes</label><input id="sNote" placeholder="Required for withdrawals: what was it used for?">
 <button class="primary" onclick="addSaving()">Save savings transaction</button></div>
-<div class="card"><h3>Balances by account</h3><div id="sAccounts"></div></div><div class="card"><h3>Savings history</h3><div id="sList"></div></div></section>
+<div class="card"><h3>Balances by account</h3><div id="sAccounts"></div></div><div class="card sinking-funds-card">
+  <h3>Sinking Funds · Savings Envelopes</h3>
+  <p class="muted">Set aside part of your existing tracked savings for specific purposes. These are virtual envelopes only — allocating or releasing money does not create a bank transaction or change your actual account balance.</p>
+  <div class="row"><div><label for="sfName">Fund name</label><input id="sfName" placeholder="e.g. Emergency fund"></div><div><label for="sfTarget">Target (₱, optional)</label><input id="sfTarget" type="number" min="0" step=".01" placeholder="e.g. 20000"></div></div>
+  <button class="primary" type="button" onclick="createSinkingFund()">Create savings envelope</button>
+  <div id="sinkingFundSummary" aria-live="polite"></div>
+  <div id="sinkingFundList" aria-live="polite"><p class="muted">No envelopes yet. Create one to start setting money aside.</p></div>
+</div><div class="card"><h3>Savings history</h3><div id="sList"></div></div></section>
 <section id="goals" class="panel hidden">
 <div class="panda-race-intro">
   <div class="race-intro-copy"><span class="race-kicker">PENNY'S DREAMLAND ADVENTURE</span><h2>Panda Race</h2><p>Every goal gets its own little race. Save at your own pace — Penny is cheering you on.</p></div>
@@ -2440,6 +2447,76 @@ function line(title,sub,amount,key,index){
   </div>`;
 }
 function addPersonal(){let a=+val('pAmount');if(!a||!val('pDesc'))return alert('Please enter a description and amount.');db.personal.unshift({type:val('pType'),date:val('pDate'),desc:val('pDesc'),cat:val('pCat'),cut:val('pCut'),amount:a,method:val('pMethod'),notes:val('pNotes')});save();['pDesc','pAmount','pMethod','pNotes'].forEach(x=>document.getElementById(x).value='')}
+/* Sinking funds are virtual earmarks; they never alter wallet transactions or account balances. */
+const SINKING_FUND_KEY='myLittleWalletSinkingFundsV1';
+let sinkingFunds=[];
+try{sinkingFunds=JSON.parse(localStorage.getItem(SINKING_FUND_KEY)||'[]');}catch(e){sinkingFunds=[];}
+if(!Array.isArray(sinkingFunds))sinkingFunds=[];
+function saveSinkingFunds(){
+  try{localStorage.setItem(SINKING_FUND_KEY,JSON.stringify(sinkingFunds));return true;}
+  catch(e){alert('Could not save your envelopes on this device. Check available browser storage.');return false;}
+}
+function trackedSavingsTotal(){
+  const balances=hubSavingsBalances();
+  return Object.values(balances).reduce((sum,n)=>sum+(Number(n)||0),0);
+}
+function sinkingFundsAllocated(){
+  return sinkingFunds.reduce((sum,f)=>sum+Math.max(0,Number(f.allocated)||0),0);
+}
+function createSinkingFund(){
+  const name=$('sfName')?.value.trim()||'',target=Number($('sfTarget')?.value)||0;
+  if(!name)return alert('Enter a name for this savings envelope.');
+  if(target<0||!Number.isFinite(target))return alert('Enter a valid target amount.');
+  if(sinkingFunds.some(f=>String(f.name).toLowerCase()===name.toLowerCase()))return alert('An envelope with this name already exists.');
+  sinkingFunds.push({id:'sf-'+Date.now()+'-'+Math.floor(Math.random()*10000),name,target,allocated:0,created:today});
+  if(!saveSinkingFunds()){sinkingFunds.pop();return;}
+  $('sfName').value='';$('sfTarget').value='';
+  renderSinkingFunds();
+}
+function allocateSinkingFund(id){
+  const fund=sinkingFunds.find(f=>f.id===id);if(!fund)return;
+  const available=trackedSavingsTotal()-sinkingFundsAllocated();
+  if(available<=0)return alert('There is no unallocated tracked savings available to set aside. Record savings deposits first.');
+  const raw=prompt('Available to allocate: '+money(available)+'\nHow much would you like to set aside for '+fund.name+'?');
+  if(raw===null)return;
+  const amount=Number(raw);
+  if(!Number.isFinite(amount)||amount<=0)return alert('Enter an amount greater than zero.');
+  if(amount>available+0.001)return alert('That is more than your unallocated tracked savings.');
+  fund.allocated=(Number(fund.allocated)||0)+amount;
+  if(!saveSinkingFunds()){fund.allocated-=amount;return;}
+  renderSinkingFunds();
+}
+function releaseSinkingFund(id){
+  const fund=sinkingFunds.find(f=>f.id===id);if(!fund)return;
+  const allocated=Math.max(0,Number(fund.allocated)||0);
+  if(allocated<=0)return alert('This envelope has no allocated amount to release.');
+  const raw=prompt('Currently set aside: '+money(allocated)+'\nHow much would you like to release from '+fund.name+'?');
+  if(raw===null)return;
+  const amount=Number(raw);
+  if(!Number.isFinite(amount)||amount<=0)return alert('Enter an amount greater than zero.');
+  if(amount>allocated+0.001)return alert('That is more than this envelope contains.');
+  fund.allocated=allocated-amount;
+  if(!saveSinkingFunds()){fund.allocated=allocated;return;}
+  renderSinkingFunds();
+}
+function deleteSinkingFund(id){
+  const index=sinkingFunds.findIndex(f=>f.id===id);if(index<0)return;
+  const fund=sinkingFunds[index];
+  if(!confirm('Delete the '+fund.name+' envelope? This only removes its virtual allocation; your savings account records remain unchanged.'))return;
+  sinkingFunds.splice(index,1);
+  if(!saveSinkingFunds()){sinkingFunds.splice(index,0,fund);return;}
+  renderSinkingFunds();
+}
+function renderSinkingFunds(){
+  const host=$('sinkingFundList'),summary=$('sinkingFundSummary');if(!host||!summary)return;
+  const total=trackedSavingsTotal(),allocated=sinkingFundsAllocated(),available=total-allocated;
+  summary.innerHTML='<div class="grid"><div class="metric"><small>Tracked savings</small><strong>'+money(total)+'</strong></div><div class="metric"><small>Set aside</small><strong>'+money(allocated)+'</strong></div><div class="metric"><small>Not assigned</small><strong>'+money(available)+'</strong></div></div>';
+  if(!sinkingFunds.length){host.innerHTML='<p class="muted">No envelopes yet. Create one to start setting money aside.</p>';return;}
+  host.innerHTML=sinkingFunds.map(f=>{
+    const amount=Math.max(0,Number(f.allocated)||0),target=Math.max(0,Number(f.target)||0),pct=target?Math.min(100,amount/target*100):0;
+    return '<div class="sinking-fund-row"><div class="sinking-fund-heading"><div><b>'+esc(f.name)+'</b><small>'+money(amount)+(target?' of '+money(target):' set aside')+'</small></div><button type="button" class="secondary" onclick="deleteSinkingFund(\''+f.id+'\')">Delete</button></div>'+(target?'<div class="progress"><span style="width:'+pct+'%"></span></div>':'')+'<div class="sinking-fund-actions"><button type="button" class="primary" onclick="allocateSinkingFund(\''+f.id+'\')">Set aside money</button><button type="button" class="secondary" onclick="releaseSinkingFund(\''+f.id+'\')">Release money</button></div></div>';
+  }).join('');
+}
 function addSaving(){let a=+val('sAmount'),n=val('sAccount').trim();if(!a||!n)return alert('Enter an account name and amount.');if(val('sType')==='Withdrawal'&&!val('sNote').trim())return alert('Please enter where or what the withdrawal was spent on.');db.savings.unshift({account:n,type:val('sType'),date:val('sDate'),amount:a,goal:val('sGoal'),note:val('sNote')});save();['sAmount','sGoal','sNote'].forEach(x=>document.getElementById(x).value='')}
 function addGoal(){let n=val('gName').trim(),t=+val('gTarget');if(!n||!Number.isFinite(t)||t<=0)return alert('Enter a goal name and a target greater than zero.');db.goals.push({id:'goal-'+Date.now()+'-'+Math.floor(Math.random()*10000),name:n,target:t,deadline:val('gDate'),theme:val('gTheme')||'dreamland'});save();['gName','gTarget','gDate'].forEach(id=>$(id).value='');}
 function goalAmount(name){return db.savings.filter(x=>x.goal===name).reduce((s,x)=>s+((x.type==='Deposit'||x.type==='Transfer in')?+x.amount:-(+x.amount||0)),0)}
@@ -2587,6 +2664,7 @@ mIncome.textContent=money(inc);mSpend.textContent=money(sp);mSavings.textContent
 pList.innerHTML=db.personal.map((x,i)=>line(x.desc,x.date+' · '+x.type+' · '+x.cat,(x.type==='Expense'?-1:1)*x.amount,'personal',i)).join('')||'<span class="muted">No personal entries yet.</span>';
 sAccounts.innerHTML=Object.keys(bal).map(k=>line(k,'Current tracked balance',bal[k])).join('')||'<span class="muted">No accounts yet.</span>';
 sList.innerHTML=db.savings.map((x,i)=>line(x.account,x.date+' · '+x.type+' · '+(x.note||x.goal),x.amount,'savings',i)).join('')||'<span class="muted">No savings entries yet.</span>';
+renderSinkingFunds();
 gList.innerHTML=db.goals.map((g,i)=>{
   let a=Math.max(0,goalAmount(g.name)),p=Math.max(0,Math.min(100,a/(+g.target||1)*100)),theme=g.theme||'dreamland';
   let stage=p>=100?'winner':p>=80?'almost':p>=60?'cheering':p>=40?'running':p>=20?'walking':'starting';
@@ -4611,6 +4689,7 @@ document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
 @media(max-width:390px){#home .home-launcher-grid>button{min-height:132px!important;padding:34px 9px 14px!important}#home .home-launcher-grid>button .menu-icon{width:54px!important;height:50px!important}#moneyhub>.hub-tabs .hub-tab{min-width:87px!important;min-height:64px!important}}
 @media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button .menu-icon{animation:none!important}}
 .category-budget-row{padding:12px 0;border-bottom:1px solid #f0dfeb}.category-budget-row:last-child{border-bottom:0}.category-budget-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.category-budget-top>div{display:flex;flex-direction:column;gap:3px;min-width:0}.category-budget-top small{font-size:11px;color:#927b90}.category-budget-top button{flex:0 0 auto;margin:0}.category-budget-row .progress{height:10px;margin:9px 0 4px}.category-budget-row p{margin:0}.monthly-review-card .metric{min-width:0}
+.sinking-fund-row{padding:13px 0;border-bottom:1px solid #f0dfeb}.sinking-fund-row:last-child{border-bottom:0}.sinking-fund-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.sinking-fund-heading>div{display:flex;flex-direction:column;gap:3px}.sinking-fund-heading small{font-size:11px;color:#927b90}.sinking-fund-actions{display:flex;gap:8px;flex-wrap:wrap}.sinking-fund-actions button{margin:4px 0 0}.sinking-funds-card .metric{min-width:0}
 </style>
 
 <style id="pink-panda-dreamland-complete-design-v67">
