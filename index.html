@@ -1994,7 +1994,7 @@ main{padding-bottom:22px!important}
 
 <div id="walletOpeningWelcome">
   <div class="penny-welcome-card">
-    <img src="./Penny%20welcome.gif?v=2" alt="Penny welcoming you">
+    <img src="./Penny%20welcome.gif?v=87" alt="Penny welcoming you">
     <h1>Welcome Eca 🐼!🌻</h1>
     <p>I'm Penny! Let's take care of your little money dreams together.✨✨</p>
     <button type="button" onclick="walletContinueToPin()">Continue to PIN</button>
@@ -2003,7 +2003,7 @@ main{padding-bottom:22px!important}
 
 <div id="walletAfterPinWelcome">
   <div class="penny-welcome-card">
-    <img src="./Penny%20Waving.gif?v=2" alt="Penny waving hello">
+    <img src="./Penny%20Waving.gif?v=87" alt="Penny waving hello">
     <h1>Welcome back!</h1>
     <p>Penny is happy to see you 🐼! Your little money world is ready. 💕</p>
     <button type="button" onclick="walletGoToDashboard()">Let's go to my dashboard!</button>
@@ -4726,23 +4726,26 @@ function walletGoToDashboard() {
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
-  const walletAlreadyUnlockedThisTab =
-    sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
-    !!localStorage.getItem(WALLET_PIN_HASH);
+  // Run startup only after the welcome, PIN, and dashboard elements exist in the page.
+  document.addEventListener('DOMContentLoaded', function () {
+    const walletAlreadyUnlockedThisTab =
+      sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
+      !!localStorage.getItem(WALLET_PIN_HASH);
 
-  if (walletAlreadyUnlockedThisTab) {
-    document.getElementById('walletOpeningWelcome').style.display = 'none';
-    document.getElementById('walletLockScreen').style.display = 'none';
-    document.getElementById('walletAfterPinWelcome').style.display = 'none';
-    document.querySelectorAll('.panel').forEach(panel => panel.classList.add('hidden'));
-    document.getElementById('home').classList.remove('hidden');
-    document.querySelectorAll('.nav button').forEach(button => button.classList.remove('active'));
-    const homeButton = document.querySelector('.nav button[data-tab="home"]');
-    if (homeButton) homeButton.classList.add('active');
-  } else {
-    walletLock();
-    walletShowOpeningWelcome();
-  }
+    if (walletAlreadyUnlockedThisTab) {
+      document.getElementById('walletOpeningWelcome').style.display = 'none';
+      document.getElementById('walletLockScreen').style.display = 'none';
+      document.getElementById('walletAfterPinWelcome').style.display = 'none';
+      document.querySelectorAll('.panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById('home').classList.remove('hidden');
+      document.querySelectorAll('.nav button').forEach(button => button.classList.remove('active'));
+      const homeButton = document.querySelector('.nav button[data-tab="home"]');
+      if (homeButton) homeButton.classList.add('active');
+    } else {
+      walletLock();
+      walletShowOpeningWelcome();
+    }
+  });
   
 </script>
 <script id="dashboard-first-navigation-logic">
