@@ -1700,12 +1700,40 @@ main{padding-bottom:22px!important}
 .money-calendar-day .calendar-day-record span:first-child{min-width:0;overflow-wrap:anywhere}
 @media(max-width:390px){.money-calendar-weekdays,.money-calendar-grid{gap:3px}.money-calendar-cell{min-height:48px!important;border-radius:9px!important}.money-calendar-cell .day-income,.money-calendar-cell .day-expense{font-size:7px}}
 </style>
+
+<style id="home-banner-snapshot-welcome-stability-v78">
+/* Keep the home welcome banner in a clean two-column layout. */
+#home .penny-hero{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;min-height:112px!important;padding:13px!important}
+#home .penny-hero>img{flex:0 0 clamp(76px,23vw,108px)!important;width:clamp(76px,23vw,108px)!important;height:clamp(76px,23vw,108px)!important;max-width:none!important;object-fit:contain!important}
+#home .penny-welcome-text{flex:1 1 auto!important;min-width:0!important}
+#home .penny-welcome-text h2{font-size:clamp(15px,4vw,19px)!important;line-height:1.3!important}
+#home .penny-welcome-text p{font-size:12px!important;line-height:1.45!important}
+#home .penny-hero .welcome-sparkles{position:absolute!important;right:10px!important;top:5px!important;pointer-events:none!important}
+#home .penny-home-cheer{display:block!important;width:100%!important;max-width:none!important;margin:0 0 15px!important;padding:10px 13px!important;box-sizing:border-box!important}
+#home .penny-home-cheer button{margin:7px auto 0!important}
+#home .tracked-networth-card{margin-top:10px!important}
+#home .tracked-networth-card .networth-heading{align-items:center!important}
+@media(max-width:390px){
+ #home .penny-hero{gap:9px!important;padding:11px!important}
+ #home .penny-hero>img{flex-basis:74px!important;width:74px!important;height:74px!important}
+ #home .penny-welcome-text h2{font-size:14px!important}
+ #home .penny-welcome-text p{font-size:11px!important}
+}
+/* The opening and post-PIN welcome screens stay still; no floating/sparkle motion. */
+#walletOpeningWelcome,#walletAfterPinWelcome{animation:none!important;transform:none!important}
+#walletOpeningWelcome .penny-welcome-card,#walletAfterPinWelcome .penny-welcome-card{animation:none!important;transform:none!important}
+#walletOpeningWelcome .penny-welcome-card img,#walletAfterPinWelcome .penny-welcome-card img{animation:none!important;transform:none!important}
+#walletOpeningWelcome .penny-welcome-card * ,#walletAfterPinWelcome .penny-welcome-card *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ #home .penny-hero *,#home .penny-home-cheer *{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
 
 <div id="walletOpeningWelcome">
   <div class="penny-welcome-card">
-    <img src="./Penny%20welcome.gif?v=2" alt="Penny welcoming you">
+    <img src="./penny.png?v=78" alt="Penny welcoming you">
     <h1>Welcome Eca 🐼!🌻</h1>
     <p>I'm Penny! Let's take care of your little money dreams together.✨✨</p>
     <button type="button" onclick="walletContinueToPin()">Continue to PIN</button>
@@ -1714,7 +1742,7 @@ main{padding-bottom:22px!important}
 
 <div id="walletAfterPinWelcome">
   <div class="penny-welcome-card">
-    <img src="./Penny%20Waving.gif?v=2" alt="Penny waving hello">
+    <img src="./penny.png?v=78" alt="Penny welcoming you">
     <h1>Welcome back!</h1>
     <p>Penny is happy to see you 🐼! Your little money world is ready. 💕</p>
     <button type="button" onclick="walletGoToDashboard()">Let's go to my dashboard!</button>
@@ -1767,17 +1795,16 @@ main{padding-bottom:22px!important}
 
 <section id="home" class="panel">
 <div class="penny-hero">
-  <img
-    src="./Penny%20for%20mean%20time.gif?v=3"
-    alt="Penny welcoming you"
-  >
-
+  <img src="./Penny%20for%20mean%20time.gif?v=3" alt="Penny welcoming you">
   <div class="penny-welcome-text">
     <h2>My Little Wallet</h2>
-<p>Hi! Let’s make your money dreams come true. Penny is cheering you on, one little step at a time.</p>
+    <p>Hi! Let’s make your money dreams come true. Penny is cheering you on, one little step at a time.</p>
   </div>
-<span class="welcome-sparkles" aria-hidden="true">♡ ✧ ♡</span>
-<div class="penny-home-cheer"><span id="pennyHomeMessage">Little steps still move big dreams forward.</span><button type="button" onclick="pennyHomeCheer()">A little encouragement</button></div>
+  <span class="welcome-sparkles" aria-hidden="true">♡ ✧ ♡</span>
+</div>
+<div class="penny-home-cheer">
+  <span id="pennyHomeMessage">Little steps still move big dreams forward.</span>
+  <button type="button" onclick="pennyHomeCheer()">A little encouragement</button>
 </div>
 
 <div class="home-launcher card" id="homeLauncher">
@@ -1864,14 +1891,15 @@ main{padding-bottom:22px!important}
   </div>
 </div>
 
-
-<div class="notice">🔒 Your records are stored in this browser on this device. They are not automatically uploaded or synced. Export a backup regularly. Keep this device and browser profile safe, and download backups regularly.</div>
-<div class="card"><h2>Recent activity</h2><div id="recent" class="muted">No entries yet. Add your first record in a section above.</div></div>
 <div class="card tracked-networth-card">
   <div class="networth-heading"><div><span class="money-overview-kicker">YOUR BIG-PICTURE CHECK-IN</span><h2>Tracked Financial Snapshot</h2><p class="muted">An estimate using balances and obligations entered in this wallet.</p></div><span class="networth-sparkle">✦</span></div>
   <div id="trackedNetWorth" aria-live="polite"><p class="muted">Your snapshot will appear as you add records.</p></div>
   <p class="muted networth-footnote">Not a bank-verified net-worth statement. Unrecorded cash, property value and other debts are excluded.</p>
 </div>
+
+<div class="notice">🔒 Your records are stored in this browser on this device. They are not automatically uploaded or synced. Export a backup regularly. Keep this device and browser profile safe, and download backups regularly.</div>
+<div class="card"><h2>Recent activity</h2><div id="recent" class="muted">No entries yet. Add your first record in a section above.</div></div>
+
 
 <div class="chart-card home-yearly-chart">
   <h3>🐼 My Yearly Money Journey</h3>
