@@ -2481,7 +2481,15 @@ main{padding-bottom:22px!important}
 <div class="row"><div><label>Amount (₱)</label><input id="sAmount" type="number" min="0" step=".01"></div><div><label>Goal (optional)</label><input id="sGoal" placeholder="e.g. Emergency fund"></div></div>
 <label>Reason / where spent / notes</label><input id="sNote" placeholder="Required for withdrawals: what was it used for?">
 <button class="primary" onclick="addSaving()">Save savings transaction</button></div>
-<div class="card savings-snapshot-card"><h3>Your savings snapshot</h3><div class="grid"><div class="metric"><small>Total tracked savings</small><strong id="savingsSnapshotTotal">₱0.00</strong></div><div class="metric"><small>Accounts tracked</small><strong id="savingsSnapshotCount">0</strong></div><div class="metric"><small>Accounts below zero</small><strong id="savingsSnapshotNegative">0</strong></div><div class="metric"><small>Largest account</small><strong id="savingsSnapshotLargest">—</strong></div></div><p class="muted" id="savingsSnapshotNote" aria-live="polite">Your account summary will appear when you add savings transactions.</p></div><div class="card"><h3>Balances by account</h3><div id="sAccounts"></div></div><div class="card sinking-funds-card">
+<div class="card savings-snapshot-card"><h3>Your savings snapshot</h3><div class="grid"><div class="metric"><small>Total tracked savings</small><strong id="savingsSnapshotTotal">₱0.00</strong></div><div class="metric"><small>Accounts tracked</small><strong id="savingsSnapshotCount">0</strong></div><div class="metric"><small>Accounts below zero</small><strong id="savingsSnapshotNegative">0</strong></div><div class="metric"><small>Largest account</small><strong id="savingsSnapshotLargest">—</strong></div></div><p class="muted" id="savingsSnapshotNote" aria-live="polite">Your account summary will appear when you add savings transactions.</p></div><div class="card savings-center-card" id="savingsCenterCard">
+  <h3>Savings Center · Monthly activity</h3>
+  <p class="muted">A separate view of recorded savings deposits, withdrawals and transfers. This report does not change account balances.</p>
+  <label for="savingsCenterMonth">Activity month</label>
+  <input id="savingsCenterMonth" type="month" onchange="renderSavingsCenter()">
+  <div id="savingsCenterSummary" class="grid"></div>
+  <div id="savingsCenterAccounts"></div>
+</div>
+<div class="card"><h3>Balances by account</h3><div id="sAccounts"></div></div><div class="card sinking-funds-card">
   <h3>Sinking Funds · Savings Envelopes</h3>
   <p class="muted">Set aside part of your existing tracked savings for specific purposes. These are virtual envelopes only — allocating or releasing money does not create a bank transaction or change your actual account balance.</p>
   <div class="row"><div><label for="sfName">Fund name</label><input id="sfName" placeholder="e.g. Emergency fund"></div><div><label for="sfTarget">Target (₱, optional)</label><input id="sfTarget" type="number" min="0" step=".01" placeholder="e.g. 20000"></div></div>
@@ -2573,6 +2581,7 @@ main{padding-bottom:22px!important}
     <input id="apTenantReportMonth" type="month" onchange="renderApartmentV3()">
     <div id="apTenantCollectionSummary" class="grid"></div>
     <div id="apTenantCollectionList" aria-live="polite"></div>
+    <div id="apRentStatusSummary" class="grid" aria-live="polite"></div>
   </div>
 
   <div class="card" id="tenantDetail" style="display:none">
@@ -3794,6 +3803,9 @@ function renderApartmentV3(){
       <b>${money(figures.due)}</b>
     </div>
   `).join('')||'<span class="muted">Add a tenant to see the monthly collection report.</span>';
+  const rentStatusTotals=tenantMonthFigures.reduce((s,x)=>{s.expected+=Number(x.figures.rent)||0;s.due+=Number(x.figures.due)||0;if(x.figures.due<=0)s.covered++;else if((Number(x.figures.monthly)||0)+(Number(x.figures.advance)||0)+(Number(x.figures.credits)||0)>0)s.partial++;else s.unpaid++;return s;},{expected:0,due:0,covered:0,partial:0,unpaid:0});
+  $('apRentStatusSummary').innerHTML='<div class="metric"><small>Rent due for '+esc(reportMonth)+'</small><strong>'+money(rentStatusTotals.expected)+'</strong></div><div class="metric"><small>Still unpaid</small><strong>'+money(rentStatusTotals.due)+'</strong></div><div class="metric"><small>Fully covered tenants</small><strong>'+rentStatusTotals.covered+'</strong></div><div class="metric"><small>Part-paid tenants</small><strong>'+rentStatusTotals.partial+'</strong></div><div class="metric"><small>No payment / credit applied</small><strong>'+rentStatusTotals.unpaid+'</strong></div>';
+
 
   $('payTenant').innerHTML=db.tenants.map((t,i)=>
     `<option value="${i}">${esc(t.name)}</option>`
@@ -3983,6 +3995,28 @@ function searchWalletRecords(query){
   }).join('');
 }
 
+function renderSavingsCenter(){
+  const monthInput=$('savingsCenterMonth'),summary=$('savingsCenterSummary'),accountsBox=$('savingsCenterAccounts');
+  if(!monthInput||!summary||!accountsBox)return;
+  if(!monthInput.value)monthInput.value=today.slice(0,7);
+  const month=monthInput.value;
+  const rows=(db.savings||[]).filter(x=>(x.date||'').startsWith(month));
+  const incoming=rows.filter(x=>x.type==='Deposit'||x.type==='Transfer in');
+  const outgoing=rows.filter(x=>x.type==='Withdrawal'||x.type==='Transfer out');
+  const deposits=incoming.reduce((s,x)=>s+(Number(x.amount)||0),0);
+  const withdrawals=outgoing.reduce((s,x)=>s+(Number(x.amount)||0),0);
+  const net=deposits-withdrawals;
+  summary.innerHTML='<div class="metric"><small>Deposits + transfers in</small><strong>'+money(deposits)+'</strong></div><div class="metric"><small>Withdrawals + transfers out</small><strong>'+money(withdrawals)+'</strong></div><div class="metric"><small>Net recorded activity</small><strong>'+money(net)+'</strong></div><div class="metric"><small>Transactions</small><strong>'+rows.length+'</strong></div>';
+  const names=[...new Set(rows.map(x=>x.account||'Unspecified'))];
+  const accountRows=names.map(name=>{
+    const items=rows.filter(x=>(x.account||'Unspecified')===name);
+    const plus=items.filter(x=>x.type==='Deposit'||x.type==='Transfer in').reduce((s,x)=>s+(Number(x.amount)||0),0);
+    const minus=items.filter(x=>x.type==='Withdrawal'||x.type==='Transfer out').reduce((s,x)=>s+(Number(x.amount)||0),0);
+    return {name,plus,minus,net:plus-minus,count:items.length};
+  }).sort((a,b)=>b.net-a.net);
+  accountsBox.innerHTML='<h4>By savings account</h4>'+(accountRows.length?accountRows.map(x=>'<div class="item"><div><b>'+esc(x.name)+'</b><div class="muted">'+x.count+' entr'+(x.count===1?'y':'ies')+' · In '+money(x.plus)+' · Out '+money(x.minus)+'</div></div><b>'+money(x.net)+'</b></div>').join(''):'<p class="muted">No savings transactions recorded for this month.</p>');
+}
+
 function addBill(){
   let name=val('bName').trim(),total=Number(val('bTotal')),paid=Number(val('bPaid'))||0;
   if(!name||!Number.isFinite(total)||total<=0)return alert('Enter a bill name and a valid total amount.');
@@ -4038,6 +4072,7 @@ function renderV2(){
   }
 
   if($('repMonth'))renderReports();
+if($('savingsCenterCard'))renderSavingsCenter();
 if($('trashList'))renderTrash();
 if($('tenantDetail'))renderApartmentV3();
 }
