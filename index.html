@@ -2038,7 +2038,7 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 const KEY='myLittleWalletDataV1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"personal":[],"savings":[],"goals":[],"repay":[],"tenants":[],"payments":[],"rentalExpenses":[]}');
 if(!Array.isArray(db.monthlyLetters))db.monthlyLetters=[];if(!Array.isArray(db.walletMemories))db.walletMemories=[];if(!Array.isArray(db.recurringReminders))db.recurringReminders=[];if(!db.dreamHouse||typeof db.dreamHouse!=='object')db.dreamHouse={target:0};
-const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments'];
+const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','monthlyLetters','walletMemories','recurringReminders'];
 collectionKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
 db.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
 const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -2054,7 +2054,35 @@ if(advMonthEl)advMonthEl.value=today.slice(0,7);
 
 let teApplyMonthEl=document.getElementById('teApplyMonth');
 if(teApplyMonthEl)teApplyMonthEl.value=today.slice(0,7);
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render();if(typeof renderDreamlandTools==='function')renderDreamlandTools()}
+function save(){
+  let previous=null;
+  try{previous=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  captureAutomaticWalletMilestones(previous);
+  localStorage.setItem(KEY,JSON.stringify(db));
+  render();
+  if(typeof renderDreamlandTools==='function')renderDreamlandTools();
+}
+function captureAutomaticWalletMilestones(previous){
+  if(!Array.isArray(db.walletMemories))db.walletMemories=[];
+  const has=key=>db.walletMemories.some(x=>x.autoKey===key);
+  const add=(key,title,note)=>{if(!has(key))db.walletMemories.unshift({id:'memory-'+Date.now()+'-'+db.walletMemories.length,autoKey:key,title,note,date:today,kind:'milestone'});};
+  const totalSavings=records=>(records||[]).reduce((sum,x)=>sum+((x.type==='Deposit'||x.type==='Transfer in')?Number(x.amount)||0:-((Number(x.amount)||0))),0);
+  const before=totalSavings(previous?.savings),after=totalSavings(db.savings);
+  [1000,10000].forEach(level=>{if(before<level&&after>=level)add('savings-'+level,'First ₱'+level.toLocaleString('en-PH')+' saved','Your tracked savings crossed ₱'+level.toLocaleString('en-PH')+'. A lovely milestone!');});
+  (db.goals||[]).forEach(g=>{
+    const now=Math.max(0,goalAmount(g.name)),oldGoal=(previous?.goals||[]).find(x=>x.name===g.name);
+    const oldSaved=oldGoal?Math.max(0,(previous?.savings||[]).filter(x=>x.goal===g.name).reduce((sum,x)=>sum+((x.type==='Deposit'||x.type==='Transfer in')?Number(x.amount)||0:-((Number(x.amount)||0))),0)):0;
+    const key='goal-complete-'+(g.id||g.name);
+    if(oldSaved<Number(g.target||0)&&now>=Number(g.target||0))add(key,'Completed savings goal: '+g.name,'You reached your savings target of '+dreamMoney(g.target)+'. Penny is celebrating this achievement!');
+  });
+  (db.bills||[]).forEach((b,i)=>{
+    const old=(previous?.bills||[]).find((x,j)=>(b.id&&x.id===b.id)||(!b.id&&j===i&&x.name===b.name));
+    const oldDue=old?Math.max(0,(Number(old.total)||0)-(Number(old.paid)||0)):Math.max(0,Number(b.total)||0);
+    const newDue=Math.max(0,(Number(b.total)||0)-(Number(b.paid)||0));
+    const key='debt-paid-'+(b.id||b.name||i);
+    if(oldDue>0&&newDue<=0)add(key,'Paid off: '+(b.name||'a bill or debt'),'You cleared this payment. One less balance to carry—well done!');
+  });
+}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function line(title,sub,amount,key,index){
   let action=key!==undefined&&index!==undefined
@@ -2156,6 +2184,7 @@ function importData(){
       let d=JSON.parse(r.result);
       if(!d||!Array.isArray(d.personal)||!Array.isArray(d.savings)||!Array.isArray(d.tenants))throw new Error('Invalid backup');
       collectionKeys.forEach(k=>{if(!Array.isArray(d[k]))d[k]=[];});
+      if(!d.dreamHouse||typeof d.dreamHouse!=='object')d.dreamHouse={target:0};
       d.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
       if(!confirm('Replace the records currently on this device with this backup? Make sure your current backup is safely stored.'))return;
       db=d;save();alert('Backup restored successfully. 💗');
