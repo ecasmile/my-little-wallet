@@ -2381,6 +2381,7 @@ main{padding-bottom:22px!important}
     <div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div>
     <div class="money-overview-detail-row"><span>Remaining to reach savings goals</span><strong id="moGoalsLeft">₱0.00</strong></div>
   </div>
+  <div class="money-watchlist" id="moWatchlist" aria-live="polite"></div>
   <div class="money-overview-progress">
     <div class="money-overview-detail-row"><span>Debt repayment progress</span><strong id="moDebtPercent">0%</strong></div>
     <div class="money-overview-track"><span id="moDebtBar"></span></div>
@@ -3727,7 +3728,23 @@ function printTenantStatement(){
   ];
   const w=window.open('','_blank');
   if(!w)return alert('Your browser blocked the statement window. Allow pop-ups for this app, then try again.');
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent statement - '+esc(tenant.name)+'</title><style>body{font:14px/1.5 Arial,sans-serif;color:#333;margin:28px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}p{color:#666;margin:4px 0 18px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.summary div{border:1px solid #ddd;padding:9px;border-radius:7px}.summary b{display:block;margin-top:4px}.due{font-size:18px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f7f2f5}.amount{text-align:right;white-space:nowrap}.note{font-size:11px;color:#777;margin-top:22px}@media print{body{margin:12mm}button{display:none}}</style></head><body><h1>Rent Statement</h1><p>'+esc(tenant.name)+' · '+esc(monthLabel)+'</p><div class="summary">'+rows.map((x,i)=>'<div>'+esc(x[0])+'<b class="'+(i===4?'due':'')+'">'+x[1]+'</b></div>').join('')+'</div><h2>Payment activity recorded during '+esc(monthLabel)+'</h2><table><thead><tr><th>Date</th><th>Purpose</th><th>Notes</th><th class="amount">Amount</th></tr></thead><tbody>'+ (paymentRows||'<tr><td colspan="4">No cash payments recorded during this month.</td></tr>')+'</tbody></table><p class="note">This statement is generated from the records currently saved in My Little Wallet. Advance applications and eligible expense credits are shown separately from cash payments. Please verify details before issuing as an official receipt.</p><button onclick="window.print()">Print / Save PDF</button></body></html>');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent statement - '+esc(tenant.name)+'</title><style>body{font:14px/1.5 Arial,sans-serif;color:#333;margin:28px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}p{color:#666;margin:4px 0 18px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.summary div{border:1px solid #ddd;padding:9px;border-radius:7px}.summary b{display:block;margin-top:4px}.due{font-size:18px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f7f2f5}.amount{text-align:right;white-space:nowrap}.note{font-size:11px;color:#777;margin-top:22px}@media print{body{margin:12mm}button{display:none}}</style></head><body><h1>Rent Statement</h1><p>'+esc(tenant.name)+' · '+esc(monthLabel)+'</p><div class="summary">'+rows.map((x,i)=>'<div>'+esc(x[0])+'<b class="'+(i===4?'due':'')+'">'+x[1]+'</b></div>').join('')+'</div><h2>Payment activity recorded during '+esc(monthLabel)+'</h2><table><thead><tr><th>Date</th><th>Purpose</th><th>Notes</th><th class="amount">Amount</th></tr></thead><tbody>'+ (paymentRows||'<tr><td colspan="4">No cash payments recorded during this month.</td></tr>')+'</tbody></table><p class="note">This statement is generated from the records currently saved in My Little Wallet. Advance applications and eligible expense credits are shown separately from cash payments. Please verify details before issuing as an official receipt.</p><button onclick="window.print()">Print / Save PDF</button>
+<style id="money-watchlist-upgrade">
+.money-watchlist{margin:14px 0 18px;padding:15px;border:1px solid #f0deeb;border-radius:19px;background:linear-gradient(135deg,#fff9fc,#f8f5ff)}
+.money-watchlist-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.money-watchlist-heading b{display:block;color:#68465f;font-size:15px}
+.money-watchlist-heading small,.money-watch-name small{display:block;color:#927b8d;font-size:11px;margin-top:3px}
+.money-watchlist-heading button{border:0;border-radius:12px;padding:8px 11px;background:#f3e7fa;color:#704f78;font-weight:750}
+.money-watch-item{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:11px 2px;border:0;border-top:1px solid #f0e5ed;background:transparent;color:#604d5c}
+.money-watch-status{flex:0 0 auto;font-size:9px;letter-spacing:.05em;font-weight:850;border-radius:8px;padding:5px 6px}
+.money-watch-status.late{background:#ffe5e6;color:#a64f5a}
+.money-watch-status.soon{background:#fff1cf;color:#8a6a25}
+.money-watch-name{min-width:0;flex:1}
+.money-watch-name b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.money-watch-item>strong{font-size:13px;white-space:nowrap;color:#68465f}
+.money-watch-empty{font-size:12px;color:#8b7887;margin:8px 0 2px}
+</style>
+</body></html>');
 
 
   w.document.close();
@@ -3812,6 +3829,17 @@ function renderMoneyOverview(){
   put('moSafe',money(safe));
   put('moRentDue',money(apartmentDue));
   put('moDueCount',overdue.length+' overdue · '+upcoming.length+' due in 30 days');
+  const watchItems=bills.map((b,index)=>({...b,index})).filter(b=>b.remaining>0&&b.due).sort((a,b)=>a.due.localeCompare(b.due));
+  const visibleWatch=watchItems.filter(b=>new Date(b.due+'T00:00:00')<=soon).slice(0,5);
+  const watchHost=$('moWatchlist');
+  if(watchHost){
+    watchHost.innerHTML='<div class="money-watchlist-heading"><div><b>Payment watchlist</b><small>Overdue and upcoming · next 30 days</small></div><button type="button" onclick="moneyOverviewGo(\'bills\')">View all</button></div>'+
+      (visibleWatch.length?visibleWatch.map(b=>{
+        const dueDate=new Date(b.due+'T00:00:00'),isLate=dueDate<now;
+        const dateLabel=dueDate.toLocaleDateString('en-PH',{day:'numeric',month:'short',year:'numeric'});
+        return '<button type="button" class="money-watch-item" onclick="moneyOverviewGo(\'bills\')"><span class="money-watch-status '+(isLate?'late':'soon')+'">'+(isLate?'OVERDUE':'UPCOMING')+'</span><span class="money-watch-name"><b>'+esc(b.name)+'</b><small>Due '+dateLabel+'</small></span><strong>'+money(b.remaining)+'</strong></button>';
+      }).join(''):'<p class="money-watch-empty">Nothing due in the next 30 days. Keep adding due dates to your bills so Penny can remind you here.</p>');
+  }
   const watch=$('moDueList');
   if(watch){
     const watchItems=[...overdue.map(b=>({...b,status:'Overdue'})),...upcoming.sort((a,b)=>a.due.localeCompare(b.due)).map(b=>({...b,status:'Due soon'}))].slice(0,5);
