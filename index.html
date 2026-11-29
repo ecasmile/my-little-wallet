@@ -2577,6 +2577,8 @@ main{padding-bottom:22px!important}
     <h3>Payment history for selected month</h3>
     <p class="muted">This history and its totals use the payment date, not the rent coverage month.</p>
     <div id="tdPaymentSummary" class="grid"></div>
+    <h4>Selected year collection</h4>
+    <div id="tdYearPaymentSummary" class="grid"></div>
     <button type="button" class="secondary" onclick="printTenantStatement()">Print / Save PDF statement</button>
     <div id="tdPayments"></div>
 
@@ -3855,6 +3857,25 @@ function refreshTenantMonth(){
     else purposeTotals.other+=amount;
   });
   const cashTotal=monthPayments.reduce((sum,x)=>sum+(Number(x.p.amount)||0),0);
+  const selectedYear=selectedMonth.slice(0,4);
+  const yearPayments=db.payments.filter(p=>p.tenant===t.name&&(p.date||'').startsWith(selectedYear));
+  const yearPurposeTotals={monthly:0,old:0,advance:0,other:0};
+  yearPayments.forEach(p=>{
+    const amount=Number(p.amount)||0;
+    if(p.purpose==='Monthly rent')yearPurposeTotals.monthly+=amount;
+    else if(p.purpose==='Old balance')yearPurposeTotals.old+=amount;
+    else if(p.purpose==='Advance rent')yearPurposeTotals.advance+=amount;
+    else yearPurposeTotals.other+=amount;
+  });
+  const yearCashTotal=yearPayments.reduce((sum,p)=>sum+(Number(p.amount)||0),0);
+  $('tdYearPaymentSummary').innerHTML=`
+    <div class="metric"><small>${selectedYear} cash received</small><strong>${money(yearCashTotal)}</strong></div>
+    <div class="metric"><small>Payments recorded</small><strong>${yearPayments.length}</strong></div>
+    <div class="metric"><small>Monthly rent</small><strong>${money(yearPurposeTotals.monthly)}</strong></div>
+    <div class="metric"><small>Old balance</small><strong>${money(yearPurposeTotals.old)}</strong></div>
+    <div class="metric"><small>Advance rent</small><strong>${money(yearPurposeTotals.advance)}</strong></div>
+    <div class="metric"><small>Other</small><strong>${money(yearPurposeTotals.other)}</strong></div>
+  `;
   $('tdPaymentSummary').innerHTML=`
     <div class="metric"><small>Actual cash received</small><strong>${money(cashTotal)}</strong></div>
     <div class="metric"><small>Payments recorded</small><strong>${monthPayments.length}</strong></div>
