@@ -4102,4 +4102,19 @@ document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
 .penny-hero,.penny-hero img,.snapshot-heading,.snapshot-heading img{overflow:hidden}
 @media(min-width:620px){#home .home-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
+
+<style id="welcome-gif-edge-repair">
+/* Keep Penny's welcome GIF inside a soft pastel frame and crop dark edge pixels */
+#walletOpeningWelcome .penny-welcome-card,
+#walletAfterPinWelcome .penny-welcome-card{overflow:hidden!important}
+#walletOpeningWelcome .penny-welcome-card img,
+#walletAfterPinWelcome .penny-welcome-card img{
+ display:block!important;width:min(76%,260px)!important;height:230px!important;
+ margin:0 auto 12px!important;object-fit:contain!important;
+ border:0!important;border-radius:24px!important;
+ clip-path:inset(5px round 22px)!important;
+ background:linear-gradient(145deg,#fff0f8,#eee7ff)!important;
+ box-shadow:none!important;
+}
+</style>
 </body></html>
