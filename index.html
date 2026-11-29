@@ -2378,6 +2378,7 @@ main{padding-bottom:22px!important}
     <p class="money-overview-note">Conservative estimate: tracked personal funds minus all unpaid bills and debts. Keep records updated; this is not a bank balance.</p>
     <div class="money-overview-detail-row"><span>Apartment rent still due this month</span><strong id="moRentDue">₱0.00</strong></div>
     <div class="money-overview-detail-row"><span>Upcoming / overdue payments</span><strong id="moDueCount">0</strong></div>
+    <div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div>
     <div class="money-overview-detail-row"><span>Remaining to reach savings goals</span><strong id="moGoalsLeft">₱0.00</strong></div>
   </div>
   <div class="money-overview-progress">
@@ -3811,6 +3812,11 @@ function renderMoneyOverview(){
   put('moSafe',money(safe));
   put('moRentDue',money(apartmentDue));
   put('moDueCount',overdue.length+' overdue · '+upcoming.length+' due in 30 days');
+  const watch=$('moDueList');
+  if(watch){
+    const watchItems=[...overdue.map(b=>({...b,status:'Overdue'})),...upcoming.sort((a,b)=>a.due.localeCompare(b.due)).map(b=>({...b,status:'Due soon'}))].slice(0,5);
+    watch.innerHTML=watchItems.length?watchItems.map(b=>'<div class="money-watch-row '+(b.status==='Overdue'?'overdue':'')+'"><div><b>'+esc(b.name)+'</b><small>'+(b.status==='Overdue'?'Overdue · ':'Due ')+esc(b.due)+'</small></div><strong>'+money(b.remaining)+'</strong></div>').join(''):'<p class="money-overview-note">'+(unpaid>0?'No dated payments due in the next 30 days. '+money(unpaid)+' remains on records without an upcoming due date.':'No unpaid bills or debts with a due date in the next 30 days.')+'</p>';
+  }
   put('moGoalsLeft',money(goals));
   put('moDebtPercent',pct+'%');
   const bar=$('moDebtBar');if(bar)bar.style.width=pct+'%';
@@ -5548,6 +5554,17 @@ label{color:#80647b!important;font-weight:750!important}
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+</style>
+
+<style id="money-overview-payment-watchlist-v100">
+.money-overview-watchlist{display:grid;gap:7px;margin:9px 0 12px}
+.money-watch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #e8e0ed;border-radius:14px;background:linear-gradient(120deg,#fff,#f8f4fc)}
+.money-watch-row>div{min-width:0;display:grid;gap:2px}
+.money-watch-row b{font-size:12px;color:#674b63;overflow-wrap:anywhere}
+.money-watch-row small{font-size:10px;color:#8c7890}
+.money-watch-row>strong{flex:0 0 auto;font-size:13px;color:#72516c;font-variant-numeric:tabular-nums}
+.money-watch-row.overdue{border-color:#efc3c9;background:linear-gradient(120deg,#fff5f4,#fff0f5)}
+.money-watch-row.overdue small,.money-watch-row.overdue>strong{color:#b45c69}
 </style>
 
 <style id="welcome-screen-and-penny-cloud-home-v68">
