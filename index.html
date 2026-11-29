@@ -2843,7 +2843,7 @@ main{padding-bottom:22px!important}
       <b>Important about receipt photos</b><br>
       Spending receipt photos are stored separately in this browser's local storage database. They are not included in the JSON backup yet. If you clear Chrome site data, uninstall/reset the browser, or move to another device, those photos may be lost.
     </div>
-    <p class="muted">Your JSON backup includes wallet records, but it does not back up your PIN or receipt photo files. Your PIN is an app screen lock, not encryption.</p>
+    <p class="muted">Your JSON backup includes wallet records and any available linked receipt photos. It does not back up your PIN. Your PIN is an app screen lock, not encryption.</p>
     <p class="muted"><b>Safe habit:</b> download a fresh JSON backup regularly and keep a copy outside this phone. Do not clear site data to troubleshoot an app update.</p>
   </div>
 
@@ -3202,23 +3202,60 @@ function addRentalExpense(){
   $('eDesc').value='';
   $('eAmount').value='';
 }
-function exportData(){let b=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='my-little-wallet-backup-'+today+'.json';a.click();URL.revokeObjectURL(u)}
-function importData(){
-  let f=document.getElementById('importFile').files[0];
-  if(!f)return alert('Choose a backup file first.');
-  let r=new FileReader();
-  r.onload=()=>{
-    try{
-      let d=JSON.parse(r.result);
-      if(!d||!Array.isArray(d.personal)||!Array.isArray(d.savings)||!Array.isArray(d.tenants))throw new Error('Invalid backup');
-      collectionKeys.forEach(k=>{if(!Array.isArray(d[k]))d[k]=[];});
-      if(!d.dreamHouse||typeof d.dreamHouse!=='object')d.dreamHouse={target:0};
-      d.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
-      if(!confirm('Replace the records currently on this device with this backup? Make sure your current backup is safely stored.'))return;
-      db=d;save();alert('Backup restored successfully. 💗');
-    }catch(e){alert('That file does not look like a valid My Little Wallet backup. Your current records were not replaced.');}
-  };
-  r.readAsText(f);
+async function exportData(){
+ try{
+  const payload={...db},photos=[];let missing=0;
+  const receiptIds=[...new Set((db.hubSpend||[]).map(x=>x.receiptId).filter(Boolean))];
+  if(receiptIds.length){
+   const database=await hubReceiptOpenDb();
+   try{
+    for(const id of receiptIds){
+     const item=await new Promise((resolve,reject)=>{const tx=database.transaction('receipts','readonly');const req=tx.objectStore('receipts').get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+     if(!item||!item.blob){missing++;continue;}
+     const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(item.blob);});
+     photos.push({id,type:item.blob.type||'image/jpeg',dataUrl,createdAt:item.createdAt||''});
+    }
+   }finally{database.close();}
+  }
+  payload.receiptPhotos=photos;
+  const json=JSON.stringify(payload,null,2),sizeMB=new Blob([json]).size/1048576;
+  if(missing&&!confirm(missing+' receipt photo(s) linked to spending records could not be found. Continue backing up the available records and photos?'))return;
+  if(sizeMB>25&&!confirm('This backup is about '+sizeMB.toFixed(1)+' MB because it includes receipt photos. It may take longer to save or share. Continue?'))return;
+  const blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='my-little-wallet-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  alert('Backup prepared with '+photos.length+' receipt photo(s). Keep this JSON file somewhere safe.');
+ }catch(error){alert('Could not create the backup: '+(error.message||'storage error'));}
+}
+async function importData(){
+ const f=document.getElementById('importFile').files[0];
+ if(!f)return alert('Choose a backup file first.');
+ try{
+  const raw=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsText(f);});
+  const d=JSON.parse(raw);
+  if(!d||!Array.isArray(d.personal)||!Array.isArray(d.savings)||!Array.isArray(d.tenants))throw new Error('Invalid backup');
+  collectionKeys.forEach(k=>{if(!Array.isArray(d[k]))d[k]=[];});
+  if(!d.dreamHouse||typeof d.dreamHouse!=='object')d.dreamHouse={target:0};
+  d.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
+  const photos=Array.isArray(d.receiptPhotos)?d.receiptPhotos:[];
+  for(const photo of photos){if(!photo||typeof photo.id!=='string'||typeof photo.dataUrl!=='string'||!photo.dataUrl.startsWith('data:image/'))throw new Error('Invalid receipt photo in backup');}
+  if(!confirm('Replace the records currently on this device with this backup? Make sure your current backup is safely stored. Receipt photos in this backup will also be restored.'))return;
+  if(photos.length){
+   const database=await hubReceiptOpenDb();
+   try{
+    await new Promise((resolve,reject)=>{
+     const tx=database.transaction('receipts','readwrite'),store=tx.objectStore('receipts');
+     photos.forEach(photo=>{
+      const parts=photo.dataUrl.split(','),match=parts[0].match(/data:([^;]+)/),binary=atob(parts[1]||''),bytes=new Uint8Array(binary.length);
+      for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+      store.put({id:photo.id,blob:new Blob([bytes],{type:photo.type||(match&&match[1])||'image/jpeg'}),createdAt:photo.createdAt||new Date().toISOString()});
+     });
+     tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Receipt restore failed.'));tx.onabort=()=>reject(tx.error||new Error('Receipt restore was cancelled.'));
+    });
+   }finally{database.close();}
+  }
+  delete d.receiptPhotos;db=d;save();
+  alert('Backup restored successfully, including '+photos.length+' receipt photo(s).');
+ }catch(e){alert('Backup could not be restored. Your wallet records were not replaced. '+(e.message||''));}
 }
 
 function hubMoneyRows(){return [...db.personal.map(x=>({...x})),...db.hubSalary.map(x=>({type:'Income',date:x.date,cat:'Salary',amount:+x.amount||0})),...db.hubSpend.map(x=>({type:'Expense',date:x.date,cat:x.category||'Other',amount:+x.amount||0}))];}
