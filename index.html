@@ -4272,7 +4272,22 @@ function renderMonthlyMoneyReview(month,rows,income,spending,categories){
   const net=income-spending;
   const budgetTotal=Object.values(categoryBudgets).reduce((sum,x)=>sum+(Number(x)||0),0);
   const budgetedSpent=Object.keys(categoryBudgets).reduce((sum,key)=>sum+(Number(categories[key])||0),0);
-  const monthLabel=new Date(month+'-01T12:00:00').toLocaleDateString('en-PH',{month:'long',year:'numeric'});
+  const monthDate=new Date(month+'-01T12:00:00');
+  const previousDate=new Date(monthDate.getFullYear(),monthDate.getMonth()-1,1);
+  const previousMonth=previousDate.getFullYear()+'-'+String(previousDate.getMonth()+1).padStart(2,'0');
+  const previousRows=hubMoneyRows().filter(x=>(x.date||'').startsWith(previousMonth));
+  const previousIncome=previousRows.filter(x=>x.type==='Income').reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+  const previousSpending=previousRows.filter(x=>x.type==='Expense').reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+  const previousLabel=previousDate.toLocaleDateString('en-PH',{month:'long',year:'numeric'});
+  const monthLabel=monthDate.toLocaleDateString('en-PH',{month:'long',year:'numeric'});
+  const changeLabel=(current,previous,isSpending)=>{
+    const difference=current-previous;
+    if(previous===0)return current===0?'No change':'No previous-month records';
+    const percent=Math.abs(difference/previous*100).toFixed(1);
+    const direction=difference>0?'higher':difference<0?'lower':'unchanged';
+    return (difference===0?'No change':money(Math.abs(difference))+' ('+percent+'%) '+direction)+(isSpending?(difference>0?' spending':' spending'):' income');
+  };
+  const comparisonHtml='<p><b>Compared with '+esc(previousLabel)+'</b></p><div class="grid"><div class="metric"><small>Income change</small><strong>'+esc(changeLabel(income,previousIncome,false))+'</strong><small>Previous: '+money(previousIncome)+'</small></div><div class="metric"><small>Spending change</small><strong>'+esc(changeLabel(spending,previousSpending,true))+'</strong><small>Previous: '+money(previousSpending)+'</small></div></div>';
   const alerts=Object.keys(categoryBudgets).map(key=>{
     const limit=Math.max(0,Number(categoryBudgets[key])||0),used=Number(categories[key])||0;
     if(!limit||used<limit*.8)return null;
@@ -4280,7 +4295,7 @@ function renderMonthlyMoneyReview(month,rows,income,spending,categories){
   }).filter(Boolean).sort((a,b)=>(b.used/b.limit)-(a.used/a.limit));
   const alertHtml=alerts.length?'<div class="spending-alerts"><b>Budget check-in</b>'+alerts.map(a=>'<p>'+(a.over?'Over budget':'Close to limit')+': <b>'+esc(a.category)+'</b> · '+money(a.used)+' of '+money(a.limit)+'</p>').join('')+'</div>':'<p class="muted">No category budget alerts this month. Keep tracking at your own pace.</p>';
   const insight=net>=0?'Your recorded personal income was higher than spending this month.':'Your recorded spending was higher than income this month. Review the categories below without judgment.';
-  host.innerHTML='<p><b>'+esc(monthLabel)+'</b></p><div class="grid"><div class="metric"><small>Income</small><strong>'+money(income)+'</strong></div><div class="metric"><small>Spending</small><strong>'+money(spending)+'</strong></div><div class="metric"><small>Net</small><strong>'+money(net)+'</strong></div><div class="metric"><small>Savings deposits</small><strong>'+money(deposits)+'</strong></div></div><p class="muted">'+esc(insight)+'</p><p class="muted">Largest spending category: <b>'+(top?esc(top[0])+' · '+money(top[1]):'No spending recorded')+'</b></p>'+alertHtml+(budgetTotal?'<p class="muted">Budgets set: '+money(budgetTotal)+' · Spending in budgeted categories: '+money(budgetedSpent)+'</p>':'<p class="muted">Set category budgets above to compare your spending with your monthly plans.</p>');
+  host.innerHTML='<p><b>'+esc(monthLabel)+'</b></p><div class="grid"><div class="metric"><small>Income</small><strong>'+money(income)+'</strong></div><div class="metric"><small>Spending</small><strong>'+money(spending)+'</strong></div><div class="metric"><small>Net</small><strong>'+money(net)+'</strong></div><div class="metric"><small>Savings deposits</small><strong>'+money(deposits)+'</strong></div></div>'+comparisonHtml+'<p class="muted">'+esc(insight)+'</p><p class="muted">Largest spending category: <b>'+(top?esc(top[0])+' · '+money(top[1]):'No spending recorded')+'</b></p>'+alertHtml+(budgetTotal?'<p class="muted">Budgets set: '+money(budgetTotal)+' · Spending in budgeted categories: '+money(budgetedSpent)+'</p>':'<p class="muted">Set category budgets above to compare your spending with your monthly plans.</p>');
 }
 
 function renderReports(){
