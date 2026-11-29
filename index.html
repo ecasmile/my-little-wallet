@@ -1662,7 +1662,16 @@ main{padding-bottom:24px!important}
 @media(max-width:380px){.home-launcher-grid{gap:8px}.home-launcher-grid button{min-height:105px;padding:11px}}
 @media(prefers-reduced-motion:reduce){.home-launcher-grid button{transition:none}}
 </style>
-</head>
+<style id="dashboard-navigation-revision">
+#nav,.nav,.dream-bottom-nav{display:none!important}
+main{padding-bottom:22px!important}
+.section-home-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:22px 0 8px;padding:13px;border:1px solid #efd8e8;border-radius:18px;background:linear-gradient(120deg,#fff,#fff0f7 55%,#f1ecff);color:#9b5e83;font-weight:700;box-shadow:0 4px 12px #9f6d8d12;cursor:pointer}
+.reports-switcher,.backup-switcher{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px;padding:6px;border-radius:17px;background:#f8eff7}
+.reports-switcher button,.backup-switcher button{flex:1;min-width:120px;border:0;border-radius:12px;padding:11px;background:transparent;color:#82677f;font-weight:700}
+.reports-switcher button.active,.backup-switcher button.active{background:linear-gradient(120deg,#f6dce9,#e9e1fa);color:#684d65;box-shadow:0 2px 8px #9f6d8d18}
+.hub-subpanel{margin:12px 0}
+.hidden{display:none!important}
+</style></head>
 <body>
 
 <div id="walletOpeningWelcome">
@@ -1732,43 +1741,7 @@ main{padding-bottom:24px!important}
 </header>
   
 <main>
-<div class="nav" id="nav">
-  <button class="active" data-tab="home">
-  <span class="nav-emoji">
-    <img src="./Penny%20home.webp?v=1" alt="Home">
-  </span>
-  Home
-  </button>
-<button data-tab="moneyhub"><span class="nav-emoji"><img src="./icons/money-hub.svg?v=1" alt=""></span>Money Hub</button>
-<button data-tab="personal"><span class="nav-emoji"><img src="./icons/personal.png" alt=""></span>Personal</button>
-<button data-tab="savings"><span class="nav-emoji"><img src="./icons/savings.png" alt=""></span>Savings</button>
-<button data-tab="apartment"><span class="nav-emoji"><img src="./icons/apartment.png" alt=""></span>Apartment</button>
-<button data-tab="bills"><span class="nav-emoji"><img src="./icons/bills-debts.png" alt=""></span>Bills & Debts</button>
-<button data-tab="repay"><span class="nav-emoji"><img src="./icons/repayments.png" alt=""></span>Repayments</button>
-<button data-tab="dreamland"><span class="nav-emoji" aria-hidden="true">📖</span>Dreamland</button>
-<button data-tab="goals"><span class="nav-emoji"><img src="./icons/panda-race.png" alt=""></span>Panda Race</button>
-<button data-tab="reports"><span class="nav-emoji"><img src="./icons/reports.png" alt=""></span>Reports</button>
-<button data-tab="backup"><span class="nav-emoji"><img src="./icons/backup.png" alt=""></span>Backup</button>
-<button data-tab="trash"><span class="nav-emoji" aria-hidden="true">🗑️</span>Trash</button>
-</div>
 
-<nav class="dream-bottom-nav" id="dreamBottomNav" aria-label="Main navigation">
-  <button type="button" data-shortcut="home" class="is-current" aria-label="Home">
-    <span class="bottom-icon"><img src="./Penny%20home.webp?v=1" alt=""></span><span>Home</span>
-  </button>
-  <button type="button" data-shortcut="moneyhub" aria-label="Money Hub">
-    <span class="bottom-icon"><img src="./icons/money-hub.svg?v=1" alt=""></span><span>Money</span>
-  </button>
-  <button type="button" data-shortcut="savings" aria-label="Savings">
-    <span class="bottom-icon"><img src="./icons/savings.png" alt=""></span><span>Savings</span>
-  </button>
-  <button type="button" data-shortcut="apartment" aria-label="Apartment">
-    <span class="bottom-icon"><img src="./icons/apartment.png" alt=""></span><span>Apartment</span>
-  </button>
-  <button type="button" data-shortcut="more" aria-expanded="false" aria-controls="nav">
-    <span class="bottom-icon more-flower" aria-hidden="true">✿</span><span>More</span>
-  </button>
-</nav>
 
 <section id="home" class="panel">
 <div class="penny-hero">
@@ -1870,97 +1843,16 @@ main{padding-bottom:24px!important}
     <button type="button" onclick="walletGo('apartment')"><span>🏠</span><b>Apartment</b><small>Tenants, rent & expenses</small></button>
     <button type="button" onclick="walletGo('bills')"><span>🧾</span><b>Bills & Debts</b><small>Due dates & payments</small></button>
     <button type="button" onclick="walletGo('repay')"><span>💗</span><b>Repayments</b><small>Track money to repay</small></button>
-    <button type="button" onclick="walletGo('dreamland')"><span>🌸</span><b>Dreamland</b><small>Plans, letters & memories</small></button>
     <button type="button" onclick="walletGo('goals')"><span>🏁</span><b>Panda Race</b><small>Goals & rewards</small></button>
     <button type="button" onclick="walletGo('reports')"><span>📊</span><b>Reports</b><small>See your money progress</small></button>
-    <button type="button" onclick="walletGo('backup')"><span>🗂️</span><b>Backup</b><small>Export & restore records</small></button>
-    <button type="button" onclick="walletGo('trash')"><span>🗑️</span><b>Trash</b><small>Restore deleted records</small></button>
+    <button type="button" onclick="walletGo('backup')"><span>🗂️</span><b>Backup & Trash</b><small>Backup, restore & deleted records</small></button>
   </div>
 </div>
 </section>
 
-<section id="dreamland" class="panel hidden">
-  <div class="dreamland-tools">
-    <span class="dream-pill">PENNY'S PRIVATE CORNER</span>
-    <h2>Dreamland Journal</h2>
-    <p class="dream-muted">A quiet place to celebrate progress, remember little wins, and plan your future. Everything stays in this browser.</p>
-  </div>
 
-  <div class="dreamland-tools">
-    <h2>My Dream House & Lot</h2>
-    <p class="dream-muted">A long-term tracker for your future home. Contributions are counted only when you record a Savings deposit and assign it to the exact goal name shown below.</p>
-    <div class="dream-grid grid">
-      <div class="dream-metric"><small>Saved toward home</small><strong id="dreamHouseSaved">₱0.00</strong></div>
-      <div class="dream-metric"><small>Target amount</small><strong id="dreamHouseTarget">Not set</strong></div>
-      <div class="dream-metric"><small>Still needed</small><strong id="dreamHouseLeft">Not set</strong></div>
-    </div>
-    <div class="progress"><span id="dreamHouseBar" style="width:0%"></span></div>
-    <p class="dream-muted" id="dreamHousePercent">Set a target to begin.</p>
-    <label for="dreamHouseTargetInput">House & lot target (₱)</label>
-    <input id="dreamHouseTargetInput" type="number" min="1" step="0.01" placeholder="Enter your dream home target">
-    <button class="primary" type="button" onclick="saveDreamHouseTarget()">Save house goal</button>
-    <p class="dream-muted">Savings goal name to select in Savings: <b>Dream House & Lot</b></p>
-  </div>
 
-  <div class="dreamland-tools">
-    <h2>Penny's Monthly Letter</h2>
-    <p class="dream-muted">A recap of your income, spending, savings, and little wins for the selected month.</p>
-    <label for="monthlyLetterMonth">Choose month</label>
-    <input id="monthlyLetterMonth" type="month">
-    <button class="secondary" type="button" onclick="renderMonthlyLetter()">Prepare Penny's letter</button>
-    <div id="monthlyLetterPreview" class="dream-entry">Choose a month to prepare your letter.</div>
-    <button class="primary" type="button" onclick="saveMonthlyLetter()">Save this month's letter</button>
-    <h3>Saved letters</h3>
-    <div id="monthlyLetterArchive" class="dream-muted">No saved letters yet.</div>
-  </div>
 
-  <div class="dreamland-tools">
-    <h2>Memory Book & Milestone Album</h2>
-    <p class="dream-muted">Keep meaningful financial moments, from your first ₱1,000 saved to a fully paid debt or a big step toward your future home.</p>
-    <label for="memoryTitle">Milestone / memory title</label>
-    <input id="memoryTitle" maxlength="90" placeholder="e.g. My first ₱10,000 saved">
-    <label for="memoryNote">A little note (optional)</label>
-    <textarea id="memoryNote" maxlength="500" placeholder="What made this moment special?"></textarea>
-    <button class="primary" type="button" onclick="addWalletMemory()">Add to my Memory Book</button>
-    <div id="walletMemoryList"></div>
-  </div>
-
-  <div class="dreamland-tools">
-    <h2>Money Calendar & Search</h2>
-    <p class="dream-muted">Search across your saved wallet records or view a date's activity. This is a read-only view; it does not change balances.</p>
-    <label for="walletGlobalSearch">Search description, category, account, tenant, notes, or amount</label>
-    <input id="walletGlobalSearch" type="search" placeholder="Try groceries, ₱500, rent..." oninput="searchWalletRecords()">
-    <label for="walletCalendarDate">View activity on a date</label>
-    <input id="walletCalendarDate" type="date" onchange="searchWalletRecords()">
-    <div id="dreamSearchResults" class="dream-muted">Enter a search term or choose a date.</div>
-  </div>
-
-  <div class="dreamland-tools">
-    <h2>Recurring Payment Reminders</h2>
-    <p class="dream-muted">Save a reminder template for repeated bills. These are reminders only; Penny will never automatically post a payment or deduct money.</p>
-    <label for="recurringName">Payment name</label>
-    <input id="recurringName" maxlength="90" placeholder="e.g. Netflix subscription">
-    <div class="row">
-      <div><label for="recurringAmount">Usual amount (₱)</label><input id="recurringAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
-      <div><label for="recurringDay">Due day of month</label><input id="recurringDay" type="number" min="1" max="31" placeholder="e.g. 15"></div>
-    </div>
-    <label for="recurringNotes">Notes (optional)</label>
-    <input id="recurringNotes" maxlength="180" placeholder="Account or payment details">
-    <button class="primary" type="button" onclick="addRecurringReminder()">Save reminder</button>
-    <div id="recurringReminderList"></div>
-  </div>
-</section>
-
-<section id="personal" class="panel hidden"><div class="card"><h2>Personal money</h2>
-<div class="forms">
-<div><label>Entry type</label><select id="pType"><option>Income</option><option>Expense</option></select></div>
-<div><label>Date</label><input id="pDate" type="date"></div>
-<div><label>Description</label><input id="pDesc" placeholder="e.g. Salary, groceries"></div>
-<div><label>Category / income source</label><select id="pCat"><option>Salary</option><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select></div>
-<div><label>Cutoff</label><select id="pCut"><option>15th</option><option>End-month</option><option>Other</option></select></div>
-<div><label>Amount (₱)</label><input id="pAmount" type="number" min="0" step=".01" placeholder="0.00"></div>
-<div><label>Payment method</label><input id="pMethod" placeholder="Cash, bank, e-wallet"></div>
-</div><label>Notes</label><textarea id="pNotes" placeholder="Optional"></textarea><button class="primary" onclick="addPersonal()">Save personal entry</button></div><div class="card"><h3>Personal history</h3><div id="pList"></div></div></section>
 <section id="savings" class="panel hidden"><div class="card"><h2>Savings accounts & transactions</h2>
 <label>Institution / account name</label><input id="sAccount" placeholder="e.g. Bank, cooperative, cash wallet">
 <div class="row"><div><label>Transaction</label><select id="sType"><option>Deposit</option><option>Withdrawal</option><option>Transfer in</option><option>Transfer out</option></select></div><div><label>Date</label><input id="sDate" type="date"></div></div>
@@ -2134,8 +2026,9 @@ main{padding-bottom:24px!important}
 <div class="card"><h3>Record partial or full payment</h3><label>Bill / debt</label><select id="bSelect"></select><div class="row"><div><label>Date paid</label><input id="bpDate" type="date"></div><div><label>Amount (₱)</label><input id="bpAmount" type="number" min="0" step=".01"></div></div><button class="primary" onclick="payBill()">Record payment</button></div><div class="card"><h3>Outstanding balances</h3><div id="bList"></div></div>
 <div class="card"><h3>Debt-Free Countdown</h3><p class="muted">Estimate how long it may take to clear your recorded bills and debts if you pay the same amount every month. This estimate does not include interest, fees, or new borrowing.</p><label for="debtPlanMonthly">Planned total payment per month (₱)</label><input id="debtPlanMonthly" type="number" min="0.01" step="0.01" placeholder="e.g. 3000"><button class="secondary" type="button" onclick="calculateDebtCountdown()">Estimate my debt-free date</button><div id="debtCountdownResult" class="muted">Enter a monthly payment amount to see your estimate.</div></div></section>
 <section id="reports" class="panel hidden">
-
-  <div class="card">
+<div class="reports-switcher"><button type="button" class="active" onclick="reportsShow('main')">Reports</button><button type="button" onclick="reportsShow('dreamland')">Dreamland Journal</button></div>
+<div id="reportsMainPanel">
+<div class="card">
     <h2>📊 Monthly & yearly reports</h2>
     <div class="row">
       <div>
@@ -2199,19 +2092,104 @@ main{padding-bottom:24px!important}
     <canvas id="chartYear" class="report-chart"></canvas>
   </div>
 
-</div></section>
+</div>
+</div>
+<div id="reportsDreamlandPanel" class="reports-subpanel hidden">
+  <div class="dreamland-tools">
+    <span class="dream-pill">PENNY'S PRIVATE CORNER</span>
+    <h2>Dreamland Journal</h2>
+    <p class="dream-muted">A quiet place to celebrate progress, remember little wins, and plan your future. Everything stays in this browser.</p>
+  </div>
+
+  <div class="dreamland-tools">
+    <h2>My Dream House & Lot</h2>
+    <p class="dream-muted">A long-term tracker for your future home. Contributions are counted only when you record a Savings deposit and assign it to the exact goal name shown below.</p>
+    <div class="dream-grid grid">
+      <div class="dream-metric"><small>Saved toward home</small><strong id="dreamHouseSaved">₱0.00</strong></div>
+      <div class="dream-metric"><small>Target amount</small><strong id="dreamHouseTarget">Not set</strong></div>
+      <div class="dream-metric"><small>Still needed</small><strong id="dreamHouseLeft">Not set</strong></div>
+    </div>
+    <div class="progress"><span id="dreamHouseBar" style="width:0%"></span></div>
+    <p class="dream-muted" id="dreamHousePercent">Set a target to begin.</p>
+    <label for="dreamHouseTargetInput">House & lot target (₱)</label>
+    <input id="dreamHouseTargetInput" type="number" min="1" step="0.01" placeholder="Enter your dream home target">
+    <button class="primary" type="button" onclick="saveDreamHouseTarget()">Save house goal</button>
+    <p class="dream-muted">Savings goal name to select in Savings: <b>Dream House & Lot</b></p>
+  </div>
+
+  <div class="dreamland-tools">
+    <h2>Penny's Monthly Letter</h2>
+    <p class="dream-muted">A recap of your income, spending, savings, and little wins for the selected month.</p>
+    <label for="monthlyLetterMonth">Choose month</label>
+    <input id="monthlyLetterMonth" type="month">
+    <button class="secondary" type="button" onclick="renderMonthlyLetter()">Prepare Penny's letter</button>
+    <div id="monthlyLetterPreview" class="dream-entry">Choose a month to prepare your letter.</div>
+    <button class="primary" type="button" onclick="saveMonthlyLetter()">Save this month's letter</button>
+    <h3>Saved letters</h3>
+    <div id="monthlyLetterArchive" class="dream-muted">No saved letters yet.</div>
+  </div>
+
+  <div class="dreamland-tools">
+    <h2>Memory Book & Milestone Album</h2>
+    <p class="dream-muted">Keep meaningful financial moments, from your first ₱1,000 saved to a fully paid debt or a big step toward your future home.</p>
+    <label for="memoryTitle">Milestone / memory title</label>
+    <input id="memoryTitle" maxlength="90" placeholder="e.g. My first ₱10,000 saved">
+    <label for="memoryNote">A little note (optional)</label>
+    <textarea id="memoryNote" maxlength="500" placeholder="What made this moment special?"></textarea>
+    <button class="primary" type="button" onclick="addWalletMemory()">Add to my Memory Book</button>
+    <div id="walletMemoryList"></div>
+  </div>
+
+  <div class="dreamland-tools">
+    <h2>Money Calendar & Search</h2>
+    <p class="dream-muted">Search across your saved wallet records or view a date's activity. This is a read-only view; it does not change balances.</p>
+    <label for="walletGlobalSearch">Search description, category, account, tenant, notes, or amount</label>
+    <input id="walletGlobalSearch" type="search" placeholder="Try groceries, ₱500, rent..." oninput="searchWalletRecords()">
+    <label for="walletCalendarDate">View activity on a date</label>
+    <input id="walletCalendarDate" type="date" onchange="searchWalletRecords()">
+    <div id="dreamSearchResults" class="dream-muted">Enter a search term or choose a date.</div>
+  </div>
+
+  <div class="dreamland-tools">
+    <h2>Recurring Payment Reminders</h2>
+    <p class="dream-muted">Save a reminder template for repeated bills. These are reminders only; Penny will never automatically post a payment or deduct money.</p>
+    <label for="recurringName">Payment name</label>
+    <input id="recurringName" maxlength="90" placeholder="e.g. Netflix subscription">
+    <div class="row">
+      <div><label for="recurringAmount">Usual amount (₱)</label><input id="recurringAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div><label for="recurringDay">Due day of month</label><input id="recurringDay" type="number" min="1" max="31" placeholder="e.g. 15"></div>
+    </div>
+    <label for="recurringNotes">Notes (optional)</label>
+    <input id="recurringNotes" maxlength="180" placeholder="Account or payment details">
+    <button class="primary" type="button" onclick="addRecurringReminder()">Save reminder</button>
+    <div id="recurringReminderList"></div>
+  </div>
+</div>
+</section>
 
 
 <section id="moneyhub" class="panel hidden">
 <div class="card"><h2>Money Hub</h2><p class="muted">Track salary, spending, transfers, and money lent. Transfers are not income or expenses. Loans are receivables, not spending.</p><div class="grid">
 <div class="metric"><small>Salary available</small><strong id="hubSalaryBalance">₱0.00</strong></div><div class="metric"><small>Extra Money</small><strong id="hubExtraBalance">₱0.00</strong></div><div class="metric"><small>Money lent outstanding</small><strong id="hubLoanBalance">₱0.00</strong></div><div class="metric"><small>Apartment cash available</small><strong id="hubApartmentBalance">₱0.00</strong></div></div></div>
-<div class="hub-personal-link"><button type="button" onclick="walletGo('personal')">Open Personal income & spending</button><span>Personal records stay separate from transfers.</span></div>
-<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')">Salary</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')">Money Lent</button></div>
+<div id="hubPersonalPanel" class="hub-subpanel hidden"><div class="card"><h2>Personal money</h2>
+<div class="forms">
+<div><label>Entry type</label><select id="pType"><option>Income</option><option>Expense</option></select></div>
+<div><label>Date</label><input id="pDate" type="date"></div>
+<div><label>Description</label><input id="pDesc" placeholder="e.g. Salary, groceries"></div>
+<div><label>Category / income source</label><select id="pCat"><option>Salary</option><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select></div>
+<div><label>Cutoff</label><select id="pCut"><option>15th</option><option>End-month</option><option>Other</option></select></div>
+<div><label>Amount (₱)</label><input id="pAmount" type="number" min="0" step=".01" placeholder="0.00"></div>
+<div><label>Payment method</label><input id="pMethod" placeholder="Cash, bank, e-wallet"></div>
+</div><label>Notes</label><textarea id="pNotes" placeholder="Optional"></textarea><button class="primary" onclick="addPersonal()">Save personal entry</button></div><div class="card"><h3>Personal history</h3><div id="pList"></div></div></div>
+<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')">Salary</button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')">Personal</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')">Money Lent</button></div>
 <div id="hubSalaryPanel" class="hub-subpanel"><div class="card"><h3>Salary Register</h3><p class="muted">Enter the amount actually received, date, and cutoff only. Coverage is calculated automatically.</p><div class="form-grid"><label>Date received<input id="hubSalaryDate" type="date"></label><label>Cutoff<select id="hubSalaryCutoff"><option value="15th">15th salary · covers 16th–month end</option><option value="end">End-month salary · covers 1st–15th next month</option></select></label><label>Amount received (₱)<input id="hubSalaryAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label></div><button class="primary" onclick="hubAddSalary()">Add salary</button></div><div class="card"><div class="hub-filter-row"><h3>Salary history</h3><label>Month received<input id="hubMonthFilter" type="month" onchange="hubRender()"></label><label>Cutoff<select id="hubSalaryFilter" onchange="hubRender()"><option value="">All cutoffs</option><option value="15th">15th</option><option value="end">End-month</option></select></label></div><div id="hubSalaryTable" class="hub-table-wrap"></div></div></div>
 <div id="hubSpendingPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Spending</h3><p class="muted">Choose the fund used. Apartment spending reduces apartment cash only once.</p><div class="form-grid"><label>Date<input id="hubSpendDate" type="date"></label><label>Description<input id="hubSpendDesc" placeholder="What did you spend on?"></label><label>Category<select id="hubSpendCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select></label><label>Money source<select id="hubSpendSource" onchange="hubRender()"><option>Salary</option><option>Apartment</option><option>Savings</option><option>Extra Money</option></select></label><label id="hubSpendAccountWrap" class="hidden">Savings account<input id="hubSpendAccount" placeholder="Exact savings account name"></label><label>Amount (₱)<input id="hubSpendAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubSpendNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddSpend()">Save spending</button></div><div class="card"><h3>Spending history</h3><div id="hubSpendTable" class="hub-table-wrap"></div></div></div>
 <div id="hubTransfersPanel" class="hub-subpanel hidden"><div class="card"><h3>Transfer / Allocate Money</h3><p class="muted">Move money between Salary, Extra Money, and Savings. Transfers do not count as income or expenses.</p><div class="form-grid"><label>Date<input id="hubTransferDate" type="date"></label><label>From<select id="hubTransferFrom"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label>To<select id="hubTransferTo"><option>Extra Money</option><option>Savings</option><option>Salary</option></select></label><label id="hubTransferAccountWrap" class="hidden">Savings account<input id="hubTransferAccount" placeholder="Exact savings account name"></label><label>Amount (₱)<input id="hubTransferAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubTransferNotes" placeholder="e.g. Savings allocation"></label></div><button class="primary" onclick="hubAddTransfer()">Save transfer</button></div><div class="card"><h3>Transfer history</h3><div id="hubTransferTable" class="hub-table-wrap"></div></div></div>
 <div id="hubLoansPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Money Lent</h3><div class="form-grid"><label>Borrower<input id="hubLoanBorrower" placeholder="Borrower's name"></label><label>Date lent<input id="hubLoanDate" type="date"></label><label>Reason<input id="hubLoanReason" placeholder="Reason / description"></label><label>Amount lent (₱)<input id="hubLoanAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Money source<select id="hubLoanSource"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubLoanAccountWrap" class="hidden">Savings account<input id="hubLoanAccount" placeholder="Exact savings account name"></label><label>Repayment arrangement<select id="hubLoanPlan"><option>One-time</option><option>Installments</option></select></label><label>Expected installments<input id="hubLoanInstallments" type="number" min="1" step="1" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoan()">Save money lent</button></div><div class="card"><h3>Record a Repayment</h3><div class="form-grid"><label>Loan / borrower<select id="hubRepayLoan"></select></label><label>Date received<input id="hubRepayDate" type="date"></label><label>Amount received (₱)<input id="hubRepayAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Put repayment into<select id="hubRepayDestination"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubRepayAccountWrap" class="hidden">Savings account<input id="hubRepayAccount" placeholder="Exact savings account name"></label><label>Notes<input id="hubRepayNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoanRepayment()">Save repayment</button></div><div class="card"><h3>Borrower ledger</h3><label>Filter borrower<input id="hubBorrowerFilter" placeholder="Type a borrower's name" oninput="hubRender()"></label><div id="hubLoansTable" class="hub-table-wrap"></div></div><div class="card"><h3>Repayment history</h3><div id="hubLoanRepaymentsTable" class="hub-table-wrap"></div></div></div>
 </section><section id="backup" class="panel hidden">
+<div class="backup-switcher"><button type="button" class="active" onclick="backupShow('backup')">Backup & Restore</button><button type="button" onclick="backupShow('trash')">Trash Bin</button></div>
+<div id="backupDataPanel">
+
   <div class="card">
     <h2>💾 Backup & Restore</h2>
     <p class="muted">Keep a safe copy of your My Little Wallet records.</p>
@@ -2249,6 +2227,17 @@ main{padding-bottom:24px!important}
 <button onclick="exportCSV('advanceApplications')">Advance Applications</button>
 <button onclick="exportCSV('tenantExpenseApplications')">Tenant Expense Credits</button>
   </div>
+
+</div>
+<div id="backupTrashPanel" class="backup-subpanel hidden">
+  <div class="card">
+    <h2>🗑️ Trash Bin</h2>
+    <p class="muted">Deleted records stay here until you restore or permanently delete them.</p>
+    <div id="trashList">
+      <p class="muted">Your Trash Bin is empty. 💗</p>
+    </div>
+  </div>
+</div>
 </section>
   
 <section id="security" class="panel hidden">
@@ -2311,15 +2300,7 @@ main{padding-bottom:24px!important}
 
 </section>
   
-<section id="trash" class="panel hidden">
-  <div class="card">
-    <h2>🗑️ Trash Bin</h2>
-    <p class="muted">Deleted records stay here until you restore or permanently delete them.</p>
-    <div id="trashList">
-      <p class="muted">Your Trash Bin is empty. 💗</p>
-    </div>
-  </div>
-</section>
+
 
 <footer>Made with care for your little money goals 🐼🌸</footer>
 </main>
@@ -2575,32 +2556,6 @@ eList.innerHTML=db.rentalExpenses.map((x,i)=>
 recent.innerHTML=[...db.personal.slice(0,3).map(x=>line(x.desc,x.date+' · Personal',x.amount)),...db.savings.slice(0,2).map(x=>line(x.account,x.date+' · Savings '+x.type,x.amount))].join('')||'No entries yet.';
  hubRender();
 }
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active');
-  document.querySelectorAll('.panel').forEach(x=>x.classList.add('hidden'));
-  document.getElementById(b.dataset.tab).classList.remove('hidden');
-  document.getElementById('nav').classList.remove('more-open');
-  document.querySelectorAll('.dream-bottom-nav [data-shortcut]').forEach(x=>{
-    x.classList.toggle('is-current',x.dataset.shortcut===b.dataset.tab);
-  });
-  const moreButton=document.querySelector('.dream-bottom-nav [data-shortcut="more"]');
-  if(moreButton)moreButton.setAttribute('aria-expanded','false');
-  if(b.dataset.tab==='reports')requestAnimationFrame(()=>renderReports());
-  if(b.dataset.tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
-}));
-
-document.querySelectorAll('.dream-bottom-nav [data-shortcut]').forEach(b=>b.addEventListener('click',()=>{
-  if(b.dataset.shortcut==='more'){
-    const menu=document.getElementById('nav');
-    const open=menu.classList.toggle('more-open');
-    b.setAttribute('aria-expanded',String(open));
-    return;
-  }
-  const target=document.querySelector('.nav button[data-tab="'+b.dataset.shortcut+'"]');
-  if(target)target.click();
-}));
-
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
 // V2 add-ons; existing V1 records remain in place on this device.
@@ -4102,17 +4057,29 @@ function walletGoToDashboard() {
 </script>
 <script id="dashboard-first-navigation-logic">
 function walletGo(tab){
-  const target=document.querySelector('.nav button[data-tab="'+tab+'"]');
-  if(target) target.click();
+ const target=document.getElementById(tab);if(!target)return;
+ document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
+ target.classList.remove('hidden');
+ if(tab==='reports'){reportsShow('main');requestAnimationFrame(()=>renderReports());}
+ if(tab==='backup')backupShow('backup');
+ if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
+ window.scrollTo({top:0,behavior:'auto'});
+}
+function reportsShow(which){
+ const a=document.getElementById('reportsMainPanel'),b=document.getElementById('reportsDreamlandPanel');
+ if(a)a.classList.toggle('hidden',which!=='main');if(b)b.classList.toggle('hidden',which!=='dreamland');
+ document.querySelectorAll('.reports-switcher button').forEach((x,i)=>x.classList.toggle('active',(which==='main'&&i===0)||(which==='dreamland'&&i===1)));
+}
+function backupShow(which){
+ const a=document.getElementById('backupDataPanel'),b=document.getElementById('backupTrashPanel');
+ if(a)a.classList.toggle('hidden',which!=='backup');if(b)b.classList.toggle('hidden',which!=='trash');
+ document.querySelectorAll('.backup-switcher button').forEach((x,i)=>x.classList.toggle('active',(which==='backup'&&i===0)||(which==='trash'&&i===1)));
 }
 document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
-  if(panel.querySelector('.section-home-button')) return;
-  const homeButton=document.createElement('button');
-  homeButton.type='button';
-  homeButton.className='section-home-button';
-  homeButton.innerHTML='<span aria-hidden="true">⌂</span> Home';
-  homeButton.addEventListener('click',()=>walletGo('home'));
-  panel.insertBefore(homeButton,panel.firstChild);
+ if(panel.querySelector('.section-home-button'))return;
+ const btn=document.createElement('button');btn.type='button';btn.className='section-home-button';
+ btn.innerHTML='<span aria-hidden="true">⌂</span> Home';btn.addEventListener('click',()=>walletGo('home'));
+ panel.appendChild(btn);
 });
 </script>
 </body></html>
