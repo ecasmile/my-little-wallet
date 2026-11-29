@@ -1415,6 +1415,107 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 .money-overview-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .money-overview-actions button{flex:1;min-width:105px;padding:9px 10px;border:1px solid #e9bfd8;border-radius:12px;background:#fff5fa;color:#88466f;font-size:11px;font-weight:800}
 @media(max-width:390px){.money-overview{padding:12px!important}.money-overview-heading img{width:62px;height:62px}.money-overview-tile{padding:10px}.money-overview-detail-row{font-size:11px}}
+
+/* 2026 pastel-rainbow + Korean-clean + Dreamland finish */
+:root{
+ --pink:#f8dce9;--rose:#e889b4;--rose-deep:#b85f8c;
+ --lav:#e8dff8;--lav-deep:#9277bd;--cream:#fffaf4;
+ --mint:#dcefe6;--peach:#ffe7d9;--butter:#fff1cb;
+ --ink:#554653;--muted:#927e8d;--line:#eee0e8;
+ --shadow:0 7px 22px rgba(142,105,137,.10);
+}
+body{
+ color:var(--ink);
+ background:
+  radial-gradient(ellipse at 8% 8%,#fce7f0 0,transparent 32%),
+  radial-gradient(ellipse at 94% 20%,#eee7fb 0,transparent 31%),
+  linear-gradient(180deg,#fffaf7 0%,#fffdfb 52%,#f8f5fc 100%);
+}
+.brand-header{background:linear-gradient(112deg,#f9dce9 0%,#e9e1f7 54%,#fff0d9 100%);box-shadow:0 5px 18px #9b789018}
+.brand-inner h1{color:#9b5e80;text-shadow:none}
+.nav{background:rgba(255,251,249,.94);border-bottom:1px solid #f1e6ec}
+.nav button{
+ border:1px solid #eee2ea;border-radius:15px;
+ background:linear-gradient(145deg,#fff,#fff8fb);
+ color:#796579;box-shadow:0 2px 7px #92758d12;
+}
+.nav button.active{background:linear-gradient(120deg,#e98db6,#aa93d2);border-color:transparent}
+.card,.dream-card,.chart-card{
+ border:1px solid #eee2ea;border-radius:20px;
+ background:linear-gradient(145deg,#fff 0%,#fffafd 100%);
+ box-shadow:0 5px 18px rgba(126,94,124,.075);
+}
+.card h2,.card h3,.chart-card h3{color:#9e6487}
+.metric{border:1px solid #f0e5ed;box-shadow:inset 0 1px #fff,0 2px 7px #92758d0b}
+.metric:nth-child(4n+1){background:linear-gradient(145deg,#fff1f7,#fffafd)}
+.metric:nth-child(4n+2){background:linear-gradient(145deg,#f2edff,#fffafd)}
+.metric:nth-child(4n+3){background:linear-gradient(145deg,#eaf6ef,#fffafd)}
+.metric:nth-child(4n){background:linear-gradient(145deg,#fff2e9,#fffafd)}
+.metric strong{color:#9c6285}
+input,select,textarea{border-color:#e9dfe7;background:#fffefd}
+input:focus,select:focus,textarea:focus{border-color:#c9b3df;box-shadow:0 0 0 3px #eee7f8}
+button.primary{background:linear-gradient(120deg,#e88eb6,#a895d3);box-shadow:0 4px 11px #ad83b522}
+button.secondary{background:#f3eff9;border-color:#e6dff0;color:#78658f}
+.penny-hero{
+ max-width:100%;flex-direction:row;align-items:center;text-align:left;
+ gap:15px;padding:15px 18px;border:1px solid #f0e0eb;
+ background:linear-gradient(112deg,#fbe5ef,#eee8fa 58%,#fff2e4);
+}
+.penny-hero img{width:clamp(92px,23vw,132px);height:clamp(92px,23vw,132px);object-fit:contain}
+.penny-welcome-text{flex:1;min-width:0}
+.penny-welcome-text h2{font-size:clamp(16px,3.6vw,21px);line-height:1.3}
+.penny-welcome-text p{max-width:34em}
+.penny-hero .welcome-sparkles{opacity:.65}
+.metric-icon,.dream-action span{
+ border:1px solid #eee2ee;
+ background:linear-gradient(145deg,#fff,#f8edf6 55%,#eee8fa);
+ box-shadow:inset 0 1px 0 #fff,0 3px 8px #8d6a8d20;
+}
+.metric-icon img,.dream-action span img{filter:drop-shadow(0 2px 2px #94718b22)}
+.dream-action{
+ border:1px solid #eee2ed;border-radius:18px;
+ background:linear-gradient(145deg,#fff,#fbf4fb 58%,#f2effa);
+ box-shadow:0 4px 12px #92758d12;color:#785d78;
+}
+.dream-action:nth-child(4n+1){background:linear-gradient(145deg,#fff2f7,#fff)}
+.dream-action:nth-child(4n+2){background:linear-gradient(145deg,#f2edff,#fff)}
+.dream-action:nth-child(4n+3){background:linear-gradient(145deg,#eaf6ef,#fff)}
+.dream-action:nth-child(4n){background:linear-gradient(145deg,#fff2e8,#fff)}
+.dream-action span{margin-bottom:5px}
+.panda-race-intro{
+ border:1px solid #eadfed;border-radius:23px;
+ background:linear-gradient(120deg,#f9e1ee,#eee7fb 58%,#fff0dc);
+ box-shadow:0 7px 20px #92758d12;
+}
+.panda-race-card{border:1px solid #ebdfeb;border-radius:23px;overflow:hidden;box-shadow:0 7px 20px #92758d14}
+.race-scene{
+ border:1px solid #fff;border-radius:20px;
+ background:
+  radial-gradient(circle at 15% 18%,#ffffffd9 0 2px,transparent 3px),
+  radial-gradient(circle at 82% 25%,#ffffffc9 0 3px,transparent 4px),
+  linear-gradient(180deg,#e8e2f8 0%,#f8e8f0 58%,#e4f1e8 59%,#d9ecdf 100%);
+}
+.theme-garden .race-scene{background:linear-gradient(180deg,#e4eefa 0%,#f9e8f0 58%,#e1f1e4 59%,#d6ead9 100%)}
+.theme-travel .race-scene{background:linear-gradient(180deg,#e1eff8 0%,#f8e9e0 58%,#f5e9d2 59%,#e8dfc9 100%)}
+.theme-gadget .race-scene{background:linear-gradient(180deg,#e9e2f8 0%,#f8e5f0 58%,#f4e5dc 59%,#eadbd5 100%)}
+.race-panda-button img{filter:drop-shadow(0 7px 7px #80617a30)}
+.race-world-object{filter:drop-shadow(0 3px 3px #7c637b28);animation:dreamFloat 2.8s ease-in-out infinite}
+@keyframes dreamFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.race-speech{border:1px solid #fff;background:#ffffffdf;box-shadow:0 3px 10px #876a8a18}
+.race-track{background:#fff9;border:1px solid #fff}
+.race-track-fill{background:linear-gradient(90deg,#e98eb6,#b4a0dd,#9acdb0)}
+.race-milestone{border-color:#e8ddec;background:#fff}
+.race-milestone.unlocked{background:linear-gradient(135deg,#fff0d2,#f5e9ff);border-color:#e9d3ef}
+.dream-entry{border-color:#eee4eb}
+.notice{background:linear-gradient(120deg,#fff7e8,#fff3f8);border-color:#f0e2d5}
+@media(max-width:520px){
+ .penny-hero{gap:10px;padding:12px}
+ .penny-hero img{width:88px;height:88px}
+ .penny-welcome-text h2{font-size:15px}
+ .nav button{padding:8px 11px}
+}
+@media(prefers-reduced-motion:reduce){.race-world-object{animation:none}}
+
 </style></head>
 <body>
 
@@ -2253,7 +2354,7 @@ gList.innerHTML=db.goals.map((g,i)=>{
       <button class="race-world-object object-flower" type="button" onclick="pandaRaceCollect(this,'flower')" aria-label="Collect a magic flower">🌸</button>
       <button class="race-world-object object-star" type="button" onclick="pandaRaceCollect(this,'star')" aria-label="Collect a dream star">⭐</button>
       <button class="race-world-object object-chest" type="button" onclick="pandaRaceCollect(this,'chest')" aria-label="Open the treasure chest">🎁</button>
-      <button class="race-panda-button stage-${stage}" type="button" style="left:clamp(8px,calc(${p}% - 48px),calc(100% - 96px))" onclick="pandaRaceReact(this)" aria-label="Tap Penny for a reaction"><span class="race-panda-shadow"></span><img class="race-panda-face" src="./penny.png" alt="Penny in the ${esc(themeName)} world"></button>
+      <button class="race-panda-button stage-${stage}" type="button" style="left:clamp(8px,calc(${p}% - 48px),calc(100% - 96px))" onclick="pandaRaceReact(this)" aria-label="Tap Penny for a reaction"><span class="race-panda-shadow"></span><img class="race-panda-face" src="./Penny%20for%20mean%20time.gif?v=3" alt="Penny in the ${esc(themeName)} world"></button>
       <div class="race-track"><div class="race-track-fill" style="width:${p}%"></div><span class="race-start-flag">START</span><span class="race-finish-flag">FINISH</span><span class="race-runner" style="left:clamp(22px, calc(${p}% - 17px), calc(100% - 22px))">✦</span></div>
       <div class="race-scene-ground"></div>
     </div>
