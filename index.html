@@ -4532,4 +4532,73 @@ label{color:#80647b!important;font-weight:750!important}
  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
+
+<style id="welcome-screen-and-penny-cloud-home-v68">
+/* Welcome art: hide the square image corners that appeared black on Android,
+   remove the tiny white card, and let Penny's artwork breathe at phone width. */
+#walletOpeningWelcome,#walletAfterPinWelcome{
+ padding:clamp(12px,3.5vw,24px)!important;
+ overflow-y:auto!important;
+ background:
+  radial-gradient(ellipse at 18% 10%,#fff9 0 8%,transparent 38%),
+  radial-gradient(ellipse at 88% 88%,#f3eaff 0 10%,transparent 42%),
+  linear-gradient(155deg,#fff0f7 0%,#ffe8f3 48%,#eee8ff 100%)!important;
+}
+.penny-welcome-card{
+ width:100%!important;max-width:470px!important;
+ padding:10px 10px 18px!important;
+ margin:auto!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;
+}
+.penny-welcome-card img{
+ display:block!important;
+ width:min(88vw,410px)!important;
+ max-width:100%!important;
+ height:auto!important;
+ aspect-ratio:1/1!important;
+ object-fit:cover!important;
+ object-position:center!important;
+ margin:0 auto 16px!important;
+ border:0!important;
+ border-radius:25%!important;
+ clip-path:inset(0 round 25%)!important;
+ background:linear-gradient(145deg,#ffeaf5,#eee5ff)!important;
+ box-shadow:0 14px 30px #a879a52b,0 0 0 5px #fff9!important;
+ filter:drop-shadow(0 8px 9px #9a6a8d26)!important;
+}
+.penny-welcome-card h1{margin:12px 0 7px!important;color:#a45e91!important;text-shadow:0 2px 0 #fff!important}
+.penny-welcome-card p{max-width:340px;margin:8px auto 18px!important;color:#846d8c!important}
+.penny-welcome-card button{
+ max-width:360px!important;margin:0 auto!important;
+ border:1px solid #f6cfe2!important;border-radius:19px!important;
+ background:linear-gradient(145deg,#ffeef7,#f5d8eb 55%,#e7dcfa)!important;
+ color:#754d70!important;box-shadow:0 5px 0 #ddb9d2,0 10px 18px #966b8a25,inset 0 1px 0 #fff!important;
+}
+@media(max-height:720px){
+ .penny-welcome-card img{width:min(70vw,300px)!important;margin-bottom:8px!important}
+ .penny-welcome-card{padding:4px 8px 10px!important}
+}
+.section-home-button{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:2px!important;min-width:116px!important;min-height:92px!important;
+ margin:24px auto 10px!important;padding:29px 22px 12px!important;
+ border:0!important;border-radius:0!important;
+ -webkit-clip-path:var(--classic-cloud)!important;clip-path:var(--classic-cloud)!important;
+ background:
+  radial-gradient(ellipse 28% 12% at 32% 24%,#fff9 0 35%,transparent 100%),
+  linear-gradient(145deg,#fff 0%,#fff0f7 48%,#e7defa 100%)!important;
+ color:#76516f!important;font-weight:850!important;
+ filter:drop-shadow(0 5px 0 #d9bbd4) drop-shadow(0 10px 13px #8f638b30)!important;
+}
+.section-home-button:before{
+ content:"";display:block;width:48px;height:42px;margin:-17px auto 0;
+ background:url("./penny.png") center/contain no-repeat;
+ filter:drop-shadow(0 4px 4px #76506b40);
+}
+.section-home-button span{display:none!important}
+.section-home-button:after{content:"Home";font-size:13px;line-height:1.1;color:#704969}
+.section-home-button:active{transform:translateY(3px) scale(.97)!important}
+@media(prefers-reduced-motion:reduce){.section-home-button{transition:none!important}}
+</style>
 </body></html>
