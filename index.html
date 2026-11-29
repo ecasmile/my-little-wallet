@@ -1640,6 +1640,28 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
   #home button.primary::after,#home button.secondary::after{animation:none!important}
 }
 </style>
+
+<style id="dashboard-first-navigation">
+/* Dashboard-first navigation: keep the existing tab engine hidden, not removed. */
+#nav,.dream-bottom-nav{display:none!important}
+main{padding-bottom:24px!important}
+.home-launcher{margin:18px 0 22px;padding:18px!important;border:1px solid #f0dce9!important;border-radius:25px!important;background:linear-gradient(145deg,#fffafd,#fff2f8 52%,#f4efff)!important}
+.home-launcher-heading h2{margin:5px 0;font-size:20px}
+.home-launcher-heading p{margin:0 0 13px;color:#927e8d;font-size:13px}
+.home-launcher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-launcher-grid button{position:relative;min-height:112px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:13px;border:1px solid #f0dce9;border-radius:19px;background:linear-gradient(145deg,#fff,#fff5fa 65%,#f5f0ff);color:#554653;text-align:left;font:inherit;box-shadow:0 4px 12px #9f6d8d12;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.home-launcher-grid button:active{transform:scale(.97)}
+.home-launcher-grid button:focus-visible,.hub-personal-link button:focus-visible,.section-home-button:focus-visible{outline:3px solid #b99cdb;outline-offset:3px}
+.home-launcher-grid button>span{font-size:25px;line-height:1.1}
+.home-launcher-grid button b{font-size:14px}
+.home-launcher-grid button small{font-size:11px;line-height:1.3;color:#927e8d}
+.hub-personal-link{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 14px;padding:12px;border:1px solid #efdeeb;border-radius:17px;background:#fff8fc}
+.hub-personal-link button{border:0;border-radius:13px;padding:10px 13px;background:linear-gradient(120deg,#f7dce9,#e9e1fa);color:#76536e;font-weight:700}
+.hub-personal-link span{font-size:11px;color:#927e8d}
+.section-home-button{display:inline-flex;align-items:center;gap:7px;margin:0 0 14px;padding:9px 14px;border:1px solid #efd8e8;border-radius:999px;background:linear-gradient(120deg,#fff,#fff0f7);color:#9b5e83;font-weight:700;box-shadow:0 3px 10px #9f6d8d12;cursor:pointer}
+@media(max-width:380px){.home-launcher-grid{gap:8px}.home-launcher-grid button{min-height:105px;padding:11px}}
+@media(prefers-reduced-motion:reduce){.home-launcher-grid button{transition:none}}
+</style>
 </head>
 <body>
 
@@ -1839,6 +1861,22 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
   <div class="money-overview-actions"><button type="button" onclick="moneyOverviewGo('bills')">Review bills & debts</button><button type="button" onclick="moneyOverviewGo('moneyhub')">Open Money Hub</button><button type="button" onclick="moneyOverviewGo('goals')">View savings goals</button></div>
 </div>
   
+
+<div class="home-launcher card" id="homeLauncher">
+  <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
+  <div class="home-launcher-grid">
+    <button type="button" onclick="walletGo('moneyhub')"><span>👛</span><b>Money Hub</b><small>Personal, transfers & money lent</small></button>
+    <button type="button" onclick="walletGo('savings')"><span>🐼</span><b>Savings</b><small>Accounts, deposits & goals</small></button>
+    <button type="button" onclick="walletGo('apartment')"><span>🏠</span><b>Apartment</b><small>Tenants, rent & expenses</small></button>
+    <button type="button" onclick="walletGo('bills')"><span>🧾</span><b>Bills & Debts</b><small>Due dates & payments</small></button>
+    <button type="button" onclick="walletGo('repay')"><span>💗</span><b>Repayments</b><small>Track money to repay</small></button>
+    <button type="button" onclick="walletGo('dreamland')"><span>🌸</span><b>Dreamland</b><small>Plans, letters & memories</small></button>
+    <button type="button" onclick="walletGo('goals')"><span>🏁</span><b>Panda Race</b><small>Goals & rewards</small></button>
+    <button type="button" onclick="walletGo('reports')"><span>📊</span><b>Reports</b><small>See your money progress</small></button>
+    <button type="button" onclick="walletGo('backup')"><span>🗂️</span><b>Backup</b><small>Export & restore records</small></button>
+    <button type="button" onclick="walletGo('trash')"><span>🗑️</span><b>Trash</b><small>Restore deleted records</small></button>
+  </div>
+</div>
 </section>
 
 <section id="dreamland" class="panel hidden">
@@ -2167,6 +2205,7 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 <section id="moneyhub" class="panel hidden">
 <div class="card"><h2>Money Hub</h2><p class="muted">Track salary, spending, transfers, and money lent. Transfers are not income or expenses. Loans are receivables, not spending.</p><div class="grid">
 <div class="metric"><small>Salary available</small><strong id="hubSalaryBalance">₱0.00</strong></div><div class="metric"><small>Extra Money</small><strong id="hubExtraBalance">₱0.00</strong></div><div class="metric"><small>Money lent outstanding</small><strong id="hubLoanBalance">₱0.00</strong></div><div class="metric"><small>Apartment cash available</small><strong id="hubApartmentBalance">₱0.00</strong></div></div></div>
+<div class="hub-personal-link"><button type="button" onclick="walletGo('personal')">Open Personal income & spending</button><span>Personal records stay separate from transfers.</span></div>
 <div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')">Salary</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')">Money Lent</button></div>
 <div id="hubSalaryPanel" class="hub-subpanel"><div class="card"><h3>Salary Register</h3><p class="muted">Enter the amount actually received, date, and cutoff only. Coverage is calculated automatically.</p><div class="form-grid"><label>Date received<input id="hubSalaryDate" type="date"></label><label>Cutoff<select id="hubSalaryCutoff"><option value="15th">15th salary · covers 16th–month end</option><option value="end">End-month salary · covers 1st–15th next month</option></select></label><label>Amount received (₱)<input id="hubSalaryAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label></div><button class="primary" onclick="hubAddSalary()">Add salary</button></div><div class="card"><div class="hub-filter-row"><h3>Salary history</h3><label>Month received<input id="hubMonthFilter" type="month" onchange="hubRender()"></label><label>Cutoff<select id="hubSalaryFilter" onchange="hubRender()"><option value="">All cutoffs</option><option value="15th">15th</option><option value="end">End-month</option></select></label></div><div id="hubSalaryTable" class="hub-table-wrap"></div></div></div>
 <div id="hubSpendingPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Spending</h3><p class="muted">Choose the fund used. Apartment spending reduces apartment cash only once.</p><div class="form-grid"><label>Date<input id="hubSpendDate" type="date"></label><label>Description<input id="hubSpendDesc" placeholder="What did you spend on?"></label><label>Category<select id="hubSpendCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select></label><label>Money source<select id="hubSpendSource" onchange="hubRender()"><option>Salary</option><option>Apartment</option><option>Savings</option><option>Extra Money</option></select></label><label id="hubSpendAccountWrap" class="hidden">Savings account<input id="hubSpendAccount" placeholder="Exact savings account name"></label><label>Amount (₱)<input id="hubSpendAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubSpendNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddSpend()">Save spending</button></div><div class="card"><h3>Spending history</h3><div id="hubSpendTable" class="hub-table-wrap"></div></div></div>
@@ -4060,4 +4099,20 @@ function walletGoToDashboard() {
     walletShowOpeningWelcome();
   }
   
-</script></body></html>
+</script>
+<script id="dashboard-first-navigation-logic">
+function walletGo(tab){
+  const target=document.querySelector('.nav button[data-tab="'+tab+'"]');
+  if(target) target.click();
+}
+document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
+  if(panel.querySelector('.section-home-button')) return;
+  const homeButton=document.createElement('button');
+  homeButton.type='button';
+  homeButton.className='section-home-button';
+  homeButton.innerHTML='<span aria-hidden="true">⌂</span> Home';
+  homeButton.addEventListener('click',()=>walletGo('home'));
+  panel.insertBefore(homeButton,panel.firstChild);
+});
+</script>
+</body></html>
