@@ -3265,10 +3265,10 @@ async function importData(){
    }finally{database.close();}
   }
   if(extras){
+   extrasWritten=true;
    if(extras.pandaRace!==undefined)localStorage.setItem(RACE_KEY,JSON.stringify(extras.pandaRace));
    if(extras.sinkingFunds!==undefined)localStorage.setItem(SINKING_FUND_KEY,JSON.stringify(extras.sinkingFunds));
    if(extras.categoryBudgets!==undefined)localStorage.setItem(CATEGORY_BUDGET_KEY,JSON.stringify(extras.categoryBudgets));
-   extrasWritten=true;
    if(extras.pandaRace!==undefined)raceData=extras.pandaRace;
    if(extras.sinkingFunds!==undefined)sinkingFunds=extras.sinkingFunds;
    if(extras.categoryBudgets!==undefined)categoryBudgets=extras.categoryBudgets;
@@ -3277,7 +3277,12 @@ async function importData(){
   alert('Backup restored successfully, including '+photos.length+' receipt photo(s)'+(extras?' and supported extra wallet data.':'.'));
  }catch(e){
   db=previousDb;
-  if(extrasWritten){extraKeys.forEach(k=>{try{if(oldExtras[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,oldExtras[k]);}catch(rollbackError){}});}
+  if(extrasWritten){
+   extraKeys.forEach(k=>{try{if(oldExtras[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,oldExtras[k]);}catch(rollbackError){}});
+   try{raceData=JSON.parse(oldExtras[RACE_KEY]||'{"goals":{}}');}catch(rollbackError){raceData={goals:{}};}
+   try{sinkingFunds=JSON.parse(oldExtras[SINKING_FUND_KEY]||'[]');}catch(rollbackError){sinkingFunds=[];}
+   try{categoryBudgets=JSON.parse(oldExtras[CATEGORY_BUDGET_KEY]||'{}');}catch(rollbackError){categoryBudgets={};}
+  }
   alert('Backup could not be restored. Your wallet records were not replaced. '+(e.message||''));
  }
 }
