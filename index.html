@@ -1907,6 +1907,33 @@ main{padding-bottom:22px!important}
   #home .home-launcher-grid>button .menu-icon{animation:none!important}
 }
 </style>
+
+<style id="penny-uploaded-icons-v84">
+/* Use the uploaded illustrated panda icons as the actual launcher and Money Hub art. */
+#home .home-launcher-grid>button .menu-icon{
+ width:88px!important;height:82px!important;top:-3px!important;
+}
+#home .home-launcher-grid>button .menu-icon img{
+ width:100%!important;height:100%!important;object-fit:contain!important;
+ filter:drop-shadow(0 7px 6px #76516f45)!important;
+}
+.hub-tabs .hub-tab{
+ display:inline-flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:4px!important;
+ min-width:92px!important;min-height:88px!important;padding:8px 10px!important;
+ white-space:normal!important;
+}
+.hub-tabs .hub-tab img{
+ display:block!important;width:48px!important;height:46px!important;
+ object-fit:contain!important;filter:drop-shadow(0 4px 4px #8c668d28)!important;
+}
+@media(max-width:390px){
+ #home .home-launcher-grid>button .menu-icon{width:76px!important;height:72px!important}
+ .hub-tabs .hub-tab{min-width:78px!important;min-height:78px!important;padding:6px!important}
+ .hub-tabs .hub-tab img{width:40px!important;height:38px!important}
+}
+</style>
+
 </head>
 <body>
 
@@ -1989,14 +2016,14 @@ main{padding-bottom:22px!important}
 <div class="home-launcher card" id="homeLauncher">
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
   <div class="home-launcher-grid">
-    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon"><img src="./penny.png" alt=""></span><b>Money Hub</b><small>Personal, transfers & money lent</small></button>
+    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon"><img src="./icons/money-hub.png" alt=""></span><b>Money Hub</b><small>Personal, transfers & money lent</small></button>
     <button type="button" onclick="walletGo('savings')"><span class="menu-icon"><img src="./icons/savings.png" alt=""></span><b>Savings</b><small>Accounts, deposits & goals</small></button>
     <button type="button" onclick="walletGo('apartment')"><span class="menu-icon"><img src="./icons/apartment.png" alt=""></span><b>Apartment</b><small>Tenants, rent & expenses</small></button>
     <button type="button" onclick="walletGo('bills')"><span class="menu-icon"><img src="./icons/bills-debts.png" alt=""></span><b>Bills & Debts</b><small>Due dates & payments</small></button>
     <button type="button" onclick="walletGo('repay')"><span class="menu-icon"><img src="./icons/repayments.png" alt=""></span><b>Repayments</b><small>Track money to repay</small></button>
     <button type="button" onclick="walletGo('goals')"><span class="menu-icon"><img src="./icons/panda-race.png" alt=""></span><b>Panda Race</b><small>Goals & rewards</small></button>
     <button type="button" onclick="walletGo('reports')"><span class="menu-icon"><img src="./icons/reports.png" alt=""></span><b>Reports</b><small>See your money progress</small></button>
-    <button type="button" onclick="walletGo('backup')"><span class="menu-icon"><img src="./icons/backup.png" alt=""></span><b>Backup & Trash</b><small>Backup, restore & deleted records</small></button>
+    <button type="button" onclick="walletGo('backup')"><span class="menu-icon"><img src="./icons/backup-trash.png" alt=""></span><b>Backup & Trash</b><small>Backup, restore & deleted records</small></button>
   </div>
 </div>
 
@@ -2453,7 +2480,7 @@ main{padding-bottom:22px!important}
 <section id="moneyhub" class="panel hidden">
 <div class="card"><h2>Money Hub</h2><p class="muted">Track salary, spending, transfers, and money lent. Transfers are not income or expenses. Loans are receivables, not spending.</p><div class="grid">
 <div class="metric"><small>Salary available</small><strong id="hubSalaryBalance">₱0.00</strong></div><div class="metric"><small>Extra Money</small><strong id="hubExtraBalance">₱0.00</strong></div><div class="metric"><small>Money lent outstanding</small><strong id="hubLoanBalance">₱0.00</strong></div><div class="metric"><small>Apartment cash available</small><strong id="hubApartmentBalance">₱0.00</strong></div></div></div>
-<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')">Salary</button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')">Personal</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')">Money Lent</button></div>
+<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')"><img src="./icons/salary.png" alt="">Salary</button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')"><img src="./icons/personal.png" alt="">Personal</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')"><img src="./icons/spending.png" alt="">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')"><img src="./icons/transfers.png" alt="">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')"><img src="./icons/money-lent.png" alt="">Money Lent</button></div>
 <div id="hubPersonalPanel" class="hub-subpanel hidden"><div class="card"><h2>Personal money</h2>
 <div class="forms">
 <div><label>Entry type</label><select id="pType"><option>Income</option><option>Expense</option></select></div>
