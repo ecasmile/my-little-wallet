@@ -1437,6 +1437,8 @@ main{width:min(100%,980px);padding:8px 10px 82px}
       autocomplete="off"
       placeholder="••••"
       aria-label="Four digit PIN"
+      enterkeyhint="go"
+      onkeydown="if(event.key==='Enter'||event.key==='Go'){event.preventDefault();walletLockSubmit();}"
     >
 
     <p id="walletLockMessage"></p>
@@ -3493,7 +3495,10 @@ function walletStartRecovery() {
 }
 
 
+const WALLET_SESSION_UNLOCK = 'myLittleWalletSessionUnlockedV1';
+
 function walletUnlock() {
+  try { sessionStorage.setItem(WALLET_SESSION_UNLOCK, 'yes'); } catch (error) {}
   document.getElementById('walletLockScreen').style.display = 'none';
   document.getElementById('walletWelcomeToast').style.display = 'none';
 
@@ -3516,7 +3521,22 @@ function walletGoToDashboard() {
   document.querySelectorAll('.nav button').forEach(button => button.classList.remove('active'));
 }
 
-  walletLock();
-walletShowOpeningWelcome();
+  const walletAlreadyUnlockedThisTab =
+    sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
+    !!localStorage.getItem(WALLET_PIN_HASH);
+
+  if (walletAlreadyUnlockedThisTab) {
+    document.getElementById('walletOpeningWelcome').style.display = 'none';
+    document.getElementById('walletLockScreen').style.display = 'none';
+    document.getElementById('walletAfterPinWelcome').style.display = 'none';
+    document.querySelectorAll('.panel').forEach(panel => panel.classList.add('hidden'));
+    document.getElementById('home').classList.remove('hidden');
+    document.querySelectorAll('.nav button').forEach(button => button.classList.remove('active'));
+    const homeButton = document.querySelector('.nav button[data-tab="home"]');
+    if (homeButton) homeButton.classList.add('active');
+  } else {
+    walletLock();
+    walletShowOpeningWelcome();
+  }
   
 </script></body></html>
