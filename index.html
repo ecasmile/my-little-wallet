@@ -2836,6 +2836,19 @@ main{padding-bottom:22px!important}
 <div class="backup-switcher"><button type="button" class="active" onclick="backupShow('backup')">Backup & Restore</button><button type="button" onclick="backupShow('trash')">Trash Bin</button></div>
 <div id="backupDataPanel">
 
+  <div id="walletDataSafetyCard" class="card" role="note" aria-label="Wallet data safety">
+    <h3>Protect your wallet data</h3>
+    <p class="muted">Your money records are saved privately in this browser on this device. Keep a recent JSON backup somewhere safe, especially before changing devices or browsers.</p>
+    <div class="notice">
+      <b>Important about receipt photos</b><br>
+      Spending receipt photos are stored separately in this browser's local storage database. They are not included in the JSON backup yet. If you clear Chrome site data, uninstall/reset the browser, or move to another device, those photos may be lost.
+    </div>
+    <p class="muted">Your JSON backup includes wallet records, but it does not back up your PIN or receipt photo files. Your PIN is an app screen lock, not encryption.</p>
+    <p class="muted"><b>Safe habit:</b> download a fresh JSON backup regularly and keep a copy outside this phone. Do not clear site data to troubleshoot an app update.</p>
+  </div>
+
+  
+
   <div class="card">
     <h2>💾 Backup & Restore</h2>
     <p class="muted">Keep a safe copy of your My Little Wallet records.</p>
