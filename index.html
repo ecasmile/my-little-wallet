@@ -1573,7 +1573,7 @@ main{width:min(100%,980px);padding:8px 10px 82px}
     <p id="moCoachText">Penny is checking your money picture...</p>
     <div class="penny-coach-tip" id="moCoachTip">A little planning can make payday feel easier.</div>
   </div>
-  <div class="money-overview-actions"><button type="button" onclick="switchTab('bills')">Review bills & debts</button><button type="button" onclick="switchTab('hub')">Open Money Hub</button><button type="button" onclick="switchTab('goals')">View savings goals</button></div>
+  <div class="money-overview-actions"><button type="button" onclick="moneyOverviewGo('bills')">Review bills & debts</button><button type="button" onclick="moneyOverviewGo('moneyhub')">Open Money Hub</button><button type="button" onclick="moneyOverviewGo('goals')">View savings goals</button></div>
 </div>
   
 </section>
@@ -2500,6 +2500,14 @@ if($('trashList'))renderTrash();
 if($('tenantDetail'))renderApartmentV3();
 }
 
+function moneyOverviewGo(tab){
+  document.querySelectorAll('.panel').forEach(panel=>panel.classList.add('hidden'));
+  const target=document.getElementById(tab);
+  if(target)target.classList.remove('hidden');
+  document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===tab));
+  if(tab==='reports'&&typeof renderReports==='function')requestAnimationFrame(()=>renderReports());
+  if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
+}
 function renderMoneyOverview(){
   const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
   const savingsBalances=hubSavingsBalances();
