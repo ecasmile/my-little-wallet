@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f7dce8"><meta name="description" content="My Little Wallet - private offline money tracker">
 
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=83">
+<link rel="icon" type="image/png" href="./favicon.png?v=89">
 
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=24">
 <title>My Little Wallet 🐼</title>
@@ -3365,56 +3365,7 @@ function printTenantStatement(){
   ];
   const w=window.open('','_blank');
   if(!w)return alert('Your browser blocked the statement window. Allow pop-ups for this app, then try again.');
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent statement - '+esc(tenant.name)+'</title><style>body{font:14px/1.5 Arial,sans-serif;color:#333;margin:28px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}p{color:#666;margin:4px 0 18px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.summary div{border:1px solid #ddd;padding:9px;border-radius:7px}.summary b{display:block;margin-top:4px}.due{font-size:18px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f7f2f5}.amount{text-align:right;white-space:nowrap}.note{font-size:11px;color:#777;margin-top:22px}@media print{body{margin:12mm}button{display:none}}</style></head><body><h1>Rent Statement</h1><p>'+esc(tenant.name)+' · '+esc(monthLabel)+'</p><div class="summary">'+rows.map((x,i)=>'<div>'+esc(x[0])+'<b class="'+(i===4?'due':'')+'">'+x[1]+'</b></div>').join('')+'</div><h2>Payment activity recorded during '+esc(monthLabel)+'</h2><table><thead><tr><th>Date</th><th>Purpose</th><th>Notes</th><th class="amount">Amount</th></tr></thead><tbody>'+ (paymentRows||'<tr><td colspan="4">No cash payments recorded during this month.</td></tr>')+'</tbody></table><p class="note">This statement is generated from the records currently saved in My Little Wallet. Advance applications and eligible expense credits are shown separately from cash payments. Please verify details before issuing as an official receipt.</p><button onclick="window.print()">Print / Save PDF</button><style id="launcher-popout-final-override-v83">
-/* Final override: later legacy styles had been clipping the icon and cloud together. */
-#home .home-launcher-grid,
-#home .home-launcher-grid>button{overflow:visible!important}
-#home .home-launcher-grid>button{
- position:relative!important;isolation:isolate!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
- min-height:184px!important;padding:94px 9px 17px!important;gap:3px!important;
- -webkit-clip-path:none!important;clip-path:none!important;
- -webkit-mask:none!important;mask:none!important;
- border:0!important;border-radius:0!important;background:transparent!important;
- box-shadow:none!important;filter:none!important;
-}
-#home .home-launcher-grid>button:before{
- content:""!important;display:block!important;position:absolute!important;z-index:0!important;
- inset:43px 0 7px!important;
- -webkit-clip-path:var(--classic-cloud)!important;clip-path:var(--classic-cloud)!important;
- background:
-  radial-gradient(ellipse 27% 12% at 34% 31%,#fff 0 24%,transparent 100%),
-  radial-gradient(ellipse 23% 10% at 70% 28%,#fff9 0 25%,transparent 100%),
-  linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 46%,var(--cloud-deep,#e9dff9) 100%)!important;
- filter:drop-shadow(0 6px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 11px 12px #8c5b7930)!important;
-}
-#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
- position:absolute!important;z-index:5!important;top:0!important;left:50%!important;
- transform:translateX(-50%)!important;display:grid!important;place-items:center!important;
- width:78px!important;height:74px!important;margin:0!important;padding:0!important;
- border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
- animation:walletIconFloat 3.4s ease-in-out infinite!important;pointer-events:none!important;
-}
-#home .home-launcher-grid>button .menu-icon img{
- display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
- filter:drop-shadow(0 7px 5px #76506b48) drop-shadow(0 0 4px #fff9)!important;
-}
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{
- position:relative!important;z-index:2!important;display:block!important;max-width:100%!important;text-align:center!important;
-}
-#home .home-launcher-grid>button>b{margin:0!important;font-size:13px!important;line-height:1.2!important;color:#68445f!important}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25!important;color:#866d83!important}
-@media(max-width:390px){
- #home .home-launcher-grid{overflow:visible!important;row-gap:19px!important;padding:15px 3px 18px!important}
- #home .home-launcher-grid>button{min-height:170px!important;padding:87px 7px 15px!important}
- #home .home-launcher-grid>button:before{inset:40px 0 6px!important}
- #home .home-launcher-grid>button .menu-icon{width:70px!important;height:66px!important}
-}
-@media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button .menu-icon{animation:none!important}}
-</style>
-
-</body></html>');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent statement - '+esc(tenant.name)+'</title><style>body{font:14px/1.5 Arial,sans-serif;color:#333;margin:28px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}p{color:#666;margin:4px 0 18px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.summary div{border:1px solid #ddd;padding:9px;border-radius:7px}.summary b{display:block;margin-top:4px}.due{font-size:18px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f7f2f5}.amount{text-align:right;white-space:nowrap}.note{font-size:11px;color:#777;margin-top:22px}@media print{body{margin:12mm}button{display:none}}</style></head><body><h1>Rent Statement</h1><p>'+esc(tenant.name)+' · '+esc(monthLabel)+'</p><div class="summary">'+rows.map((x,i)=>'<div>'+esc(x[0])+'<b class="'+(i===4?'due':'')+'">'+x[1]+'</b></div>').join('')+'</div><h2>Payment activity recorded during '+esc(monthLabel)+'</h2><table><thead><tr><th>Date</th><th>Purpose</th><th>Notes</th><th class="amount">Amount</th></tr></thead><tbody>'+ (paymentRows||'<tr><td colspan="4">No cash payments recorded during this month.</td></tr>')+'</tbody></table><p class="note">This statement is generated from the records currently saved in My Little Wallet. Advance applications and eligible expense credits are shown separately from cash payments. Please verify details before issuing as an official receipt.</p><button onclick="window.print()">Print / Save PDF</button></body></html>');
   w.document.close();
   w.focus();
 }
@@ -5353,5 +5304,53 @@ button.primary:active,button.secondary:active,.reports-switcher button:active,.b
 }
 @keyframes walletCardArrive{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.home-launcher-grid button{animation:none!important}}
+</style>
+<style id="launcher-popout-final-override-v83">
+/* Final override: later legacy styles had been clipping the icon and cloud together. */
+#home .home-launcher-grid,
+#home .home-launcher-grid>button{overflow:visible!important}
+#home .home-launcher-grid>button{
+ position:relative!important;isolation:isolate!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
+ min-height:184px!important;padding:94px 9px 17px!important;gap:3px!important;
+ -webkit-clip-path:none!important;clip-path:none!important;
+ -webkit-mask:none!important;mask:none!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;filter:none!important;
+}
+#home .home-launcher-grid>button:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ inset:43px 0 7px!important;
+ -webkit-clip-path:var(--classic-cloud)!important;clip-path:var(--classic-cloud)!important;
+ background:
+  radial-gradient(ellipse 27% 12% at 34% 31%,#fff 0 24%,transparent 100%),
+  radial-gradient(ellipse 23% 10% at 70% 28%,#fff9 0 25%,transparent 100%),
+  linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 46%,var(--cloud-deep,#e9dff9) 100%)!important;
+ filter:drop-shadow(0 6px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 11px 12px #8c5b7930)!important;
+}
+#home .home-launcher-grid>button:after{content:none!important;display:none!important}
+#home .home-launcher-grid>button .menu-icon{
+ position:absolute!important;z-index:5!important;top:0!important;left:50%!important;
+ transform:translateX(-50%)!important;display:grid!important;place-items:center!important;
+ width:78px!important;height:74px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ animation:walletIconFloat 3.4s ease-in-out infinite!important;pointer-events:none!important;
+}
+#home .home-launcher-grid>button .menu-icon img{
+ display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+ filter:drop-shadow(0 7px 5px #76506b48) drop-shadow(0 0 4px #fff9)!important;
+}
+#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{
+ position:relative!important;z-index:2!important;display:block!important;max-width:100%!important;text-align:center!important;
+}
+#home .home-launcher-grid>button>b{margin:0!important;font-size:13px!important;line-height:1.2!important;color:#68445f!important}
+#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25!important;color:#866d83!important}
+@media(max-width:390px){
+ #home .home-launcher-grid{overflow:visible!important;row-gap:19px!important;padding:15px 3px 18px!important}
+ #home .home-launcher-grid>button{min-height:170px!important;padding:87px 7px 15px!important}
+ #home .home-launcher-grid>button:before{inset:40px 0 6px!important}
+ #home .home-launcher-grid>button .menu-icon{width:70px!important;height:66px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button .menu-icon{animation:none!important}}
 </style>
 </body></html>
