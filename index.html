@@ -2262,6 +2262,7 @@ main{padding-bottom:22px!important}
 }
 </style>
 <style id="savings-snapshot-v105">.savings-snapshot-card .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.savings-snapshot-card .metric{min-height:76px}.savings-snapshot-card .metric strong{overflow-wrap:anywhere}.savings-snapshot-card #savingsSnapshotNote{margin:12px 2px 0;line-height:1.5}@media(min-width:620px){.savings-snapshot-card .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
+<style id="yearly-cashflow-insight-v110">#ryRate{font-variant-numeric:tabular-nums}.metric:has(#ryRate){background:linear-gradient(135deg,#f2faf5,#fff8fc)}</style>
 <style id="goal-savings-pace-v109">.race-savings-pace{margin:7px 0 12px;padding:10px 12px;border-radius:12px;background:#f0f8f4;color:#456b5b;font-size:13px;line-height:1.45}</style>
 <style id="goal-account-breakdown-v108">.race-goal-accounts{margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:#fff8fc;border:1px solid #f1dce8}.race-goal-accounts>small{display:block;font-weight:700;color:#9b6b86;margin-bottom:7px}.race-goal-accounts>div{display:flex;flex-wrap:wrap;gap:6px}.goal-account-chip{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#f5e8f5;color:#76536f;font-size:12px;overflow-wrap:anywhere}</style>
 </head>
@@ -2722,6 +2723,8 @@ main{padding-bottom:22px!important}
       <div class="metric"><small>Average monthly income</small><strong id="ryAvg">₱0</strong></div>
       <div class="metric"><small>Average monthly spending</small><strong id="ryAvgSpend">₱0</strong></div>
       <div class="metric"><small>Yearly net</small><strong id="ryNet">₱0</strong></div>
+      <div class="metric"><small>Income remaining after spending</small><strong id="ryRate">—</strong></div>
+      <div class="metric"><small>Average monthly net</small><strong id="ryAvgNet">₱0</strong></div>
       <div class="metric"><small>Top spending category</small><strong id="ryTop">—</strong></div>
     </div>
   </div>
@@ -4378,6 +4381,8 @@ function renderReports(){
   $('ryAvg').textContent=money(yi/monthsInAverage);
   $('ryAvgSpend').textContent=money(ye/monthsInAverage);
   $('ryNet').textContent=money(yi-ye);
+  $('ryRate').textContent=yi>0?((yi-ye)/yi*100).toFixed(1)+'%':'—';
+  $('ryAvgNet').textContent=money((yi-ye)/monthsInAverage);
   $('ryTop').textContent=Object.entries(yc)
     .sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
 
