@@ -2262,6 +2262,7 @@ main{padding-bottom:22px!important}
 }
 </style>
 <style id="savings-snapshot-v105">.savings-snapshot-card .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.savings-snapshot-card .metric{min-height:76px}.savings-snapshot-card .metric strong{overflow-wrap:anywhere}.savings-snapshot-card #savingsSnapshotNote{margin:12px 2px 0;line-height:1.5}@media(min-width:620px){.savings-snapshot-card .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
+<style id="goal-account-breakdown-v108">.race-goal-accounts{margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:#fff8fc;border:1px solid #f1dce8}.race-goal-accounts>small{display:block;font-weight:700;color:#9b6b86;margin-bottom:7px}.race-goal-accounts>div{display:flex;flex-wrap:wrap;gap:6px}.goal-account-chip{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#f5e8f5;color:#76536f;font-size:12px;overflow-wrap:anywhere}</style>
 </head>
 <body>
 
@@ -3382,6 +3383,8 @@ sList.innerHTML=db.savings.map((x,i)=>{const incoming=x.type==='Deposit'||x.type
 renderSinkingFunds();
 gList.innerHTML=db.goals.map((g,i)=>{
   let a=Math.max(0,goalAmount(g.name)),p=Math.max(0,Math.min(100,a/(+g.target||1)*100)),theme=g.theme||'dreamland';
+  let goalAccounts={};db.savings.filter(x=>x.goal===g.name).forEach(x=>{let account=x.account||'Unspecified';goalAccounts[account]=(goalAccounts[account]||0)+((x.type==='Deposit'||x.type==='Transfer in')?1:-1)*(Number(x.amount)||0);});
+  let goalAccountRows=Object.entries(goalAccounts).filter(([,amount])=>Math.abs(amount)>.005).sort((x,y)=>y[1]-x[1]).map(([account,amount])=>'<span class="goal-account-chip">'+esc(account)+' · '+money(amount)+'</span>').join('');
   let stage=p>=100?'winner':p>=80?'almost':p>=60?'cheering':p>=40?'running':p>=20?'walking':'starting';
   let stageText=p>=100?'Goal achieved!':p>=80?'Almost at the finish line!':p>=60?'Look at you go!':p>=40?'Halfway adventure!':p>=20?'Penny is warming up!':'Every journey starts with one step.';
   let themeName={garden:'Flower Garden',travel:'Travel Adventure',gadget:'Gadget Shop',dreamland:'Dreamland Race'}[theme]||'Dreamland Race';
@@ -3407,6 +3410,7 @@ gList.innerHTML=db.goals.map((g,i)=>{
     </div>
     <div class="race-game-score">Dreamland treasures collected: <strong>${raceStateNow.stars+(Number(g.gameStars)||0)}</strong></div>
     <div class="race-progress-row"><strong>${p.toFixed(0)}% complete</strong><span>${money(Math.max(0,(+g.target||0)-a))} to go</span></div>
+    <div class="race-goal-accounts"><small>Saved by account</small><div>${goalAccountRows||'<span class="muted">No account allocation recorded for this goal yet.</span>'}</div></div>
     <div class="race-milestones">${milestones}</div>
     <p class="race-stage-note">${p>=100?'Penny earned her Dreamland trophy!':deadlineText}</p>
     ${p>=100?'<div class="race-victory">🏆 Dreamland champion! You did it!</div>':''}
