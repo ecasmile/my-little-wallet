@@ -2658,7 +2658,7 @@ main{padding-bottom:22px!important}
 <section id="bills" class="panel hidden"><div class="card"><h2>🧾 Bills, subscriptions & debts</h2>
 <label>Name</label><input id="bName" placeholder="Netflix, Shopee, loan..."><div class="row"><div><label>Type</label><select id="bType"><option>Bill</option><option>Subscription</option><option>Installment</option><option>Debt</option></select></div><div><label>Total amount (₱)</label><input id="bTotal" type="number" min="0" step=".01"></div></div>
 <div class="row"><div><label>Due date</label><input id="bDue" type="date"></div><div><label>Already paid (₱)</label><input id="bPaid" type="number" min="0" step=".01" value="0"></div></div><label>Notes</label><input id="bNote"><button class="primary" onclick="addBill()">Add bill or debt</button></div>
-<div class="card"><h3>Record partial or full payment</h3><label>Bill / debt</label><select id="bSelect"></select><div class="row"><div><label>Date paid</label><input id="bpDate" type="date"></div><div><label>Amount (₱)</label><input id="bpAmount" type="number" min="0" step=".01"></div></div><button class="primary" onclick="payBill()">Record payment</button></div><div class="card"><h3>Outstanding balances</h3><div id="bList"></div></div>
+<div class="card"><h3>Record partial or full payment</h3><label>Bill / debt</label><select id="bSelect"></select><div class="row"><div><label>Date paid</label><input id="bpDate" type="date"></div><div><label>Amount (₱)</label><input id="bpAmount" type="number" min="0" step=".01"></div></div><button class="primary" onclick="payBill()">Record payment</button></div><div class="card"><h3>Bills & debts at a glance</h3><div id="bSummary" class="grid"></div><p class="muted">Due-date status is based on the date saved for each bill. Items without a due date are included in outstanding totals but not in overdue or upcoming counts.</p></div><div class="card"><h3>Outstanding balances</h3><div id="bList"></div></div>
 <div class="card"><h3>Debt-Free Countdown</h3><p class="muted">Estimate how long it may take to clear your recorded bills and debts if you pay the same amount every month. This estimate does not include interest, fees, or new borrowing.</p><label for="debtPlanMonthly">Planned total payment per month (₱)</label><input id="debtPlanMonthly" type="number" min="0.01" step="0.01" placeholder="e.g. 3000"><button class="secondary" type="button" onclick="calculateDebtCountdown()">Estimate my debt-free date</button><div id="debtCountdownResult" class="muted">Enter a monthly payment amount to see your estimate.</div></div></section>
 <section id="reports" class="panel hidden">
 <div class="reports-switcher"><button type="button" class="active" onclick="reportsShow('main')">Reports</button><button type="button" onclick="reportsShow('dreamland')">Dreamland Journal</button></div>
@@ -3951,17 +3951,37 @@ function addBill(){
 function payBill(){let b=db.bills[+val('bSelect')],a=+val('bpAmount');if(!b||!Number.isFinite(a)||a<=0)return alert('Choose a bill and enter a valid positive payment.');if(a>b.total-b.paid+0.001)return alert('Payment is greater than the remaining balance.');b.paid+=a;db.billPayments.unshift({name:b.name,date:val('bpDate'),amount:a});db.personal.unshift({type:'Expense',date:val('bpDate'),desc:'Payment: '+b.name,cat:'Bills / subscriptions',cut:'Other',amount:a,method:'',notes:'Added from Bills & Debts'});save();$('bpAmount').value='';}
 function renderV2(){
   if($('bSelect')){
-    $('bSelect').innerHTML=db.bills.map((b,i)=>
-      `<option value="${i}">${esc(b.name)} · remaining ${money(Math.max(0,b.total-b.paid))}</option>`
+    const billRows=(db.bills||[]).map((b,i)=>{
+      const total=Math.max(0,Number(b.total)||0),paid=Math.max(0,Number(b.paid)||0);
+      const remaining=Math.max(0,total-paid);
+      const status=remaining<=0?'Paid in full':!b.due?'No due date':b.due<today?'Overdue':b.due===today?'Due today':'Upcoming';
+      return {b,i,total,paid,remaining,status};
+    });
+    const overdue=billRows.filter(x=>x.remaining>0&&x.b.due&&x.b.due<today);
+    const dueToday=billRows.filter(x=>x.remaining>0&&x.b.due===today);
+    const nextDate=new Date(today+'T12:00:00');nextDate.setDate(nextDate.getDate()+7);
+    const nextLimit=nextDate.getFullYear()+'-'+String(nextDate.getMonth()+1).padStart(2,'0')+'-'+String(nextDate.getDate()).padStart(2,'0');
+    const upcoming=billRows.filter(x=>x.remaining>0&&x.b.due>today&&x.b.due<=nextLimit);
+    const outstanding=billRows.reduce((sum,x)=>sum+x.remaining,0);
+    const paidOff=billRows.filter(x=>x.remaining<=0).length;
+    $('bSummary').innerHTML=`
+      <div class="metric"><small>Total outstanding</small><strong>${money(outstanding)}</strong></div>
+      <div class="metric"><small>Overdue amount</small><strong>${money(overdue.reduce((sum,x)=>sum+x.remaining,0))}</strong></div>
+      <div class="metric"><small>Overdue items</small><strong>${overdue.length}</strong></div>
+      <div class="metric"><small>Due today</small><strong>${dueToday.length}</strong></div>
+      <div class="metric"><small>Due in next 7 days</small><strong>${upcoming.length}</strong></div>
+      <div class="metric"><small>Paid in full</small><strong>${paidOff}</strong></div>
+    `;
+    $('bSelect').innerHTML=billRows.map(x=>
+      `<option value="${x.i}">${esc(x.b.name)} · remaining ${money(x.remaining)}</option>`
     ).join('');
-
-    $('bList').innerHTML=db.bills.map((b,i)=>
+    $('bList').innerHTML=billRows.map(x=>
       line(
-        b.name,
-        b.type+' · Due '+(b.due||'not set')+' · '+money(b.paid)+' paid of '+money(b.total),
-        Math.max(0,b.total-b.paid),
+        x.b.name,
+        x.b.type+' · '+x.status+' · Due '+(x.b.due||'not set')+' · '+money(x.paid)+' paid of '+money(x.total),
+        x.remaining,
         'bills',
-        i
+        x.i
       )
     ).join('')||'<span class="muted">No bills or debts yet.</span>';
   }
