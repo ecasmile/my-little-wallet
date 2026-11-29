@@ -1976,6 +1976,7 @@ main{padding-bottom:22px!important}
 
     <div class="divider"></div>
     <h3>Payment history</h3>
+    <button type="button" class="secondary" onclick="printTenantStatement()">Print / Save PDF statement</button>
     <div id="tdPayments"></div>
 
     <div class="divider"></div>
@@ -2947,6 +2948,30 @@ function refreshTenantMonth(){
     </div>
   `;
              }
+function printTenantStatement(){
+  const tenant=db.tenants[selectedTenantIndex];
+  if(!tenant)return alert('Open a tenant sheet first.');
+  const month=$('tdCheckMonth')?.value||today.slice(0,7);
+  const figures=tenantRentFigures(tenant,month);
+  const monthLabel=new Date(month+'-01T12:00:00').toLocaleDateString('en-PH',{month:'long',year:'numeric'});
+  const payments=db.payments.filter(x=>x.tenant===tenant.name&&(x.date||'').startsWith(month));
+  const paymentRows=payments.map(x=>'<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.purpose||'Payment')+(x.month?' · '+esc(x.month):'')+'</td><td>'+esc(x.note||'')+'</td><td class="amount">'+money(x.amount)+'</td></tr>').join('');
+  const rows=[
+    ['Monthly rent',money(figures.rent)],
+    ['Monthly rent payments applied',money(figures.monthly)],
+    ['Advance rent applied',money(figures.advance)],
+    ['Eligible expense credits applied',money(figures.credits)],
+    ['Rent still due for '+monthLabel,money(figures.due)],
+    ['Overpayment / credit for '+monthLabel,money(figures.overpaid)],
+    ['Current old balance on tenant account',money(tenant.old)],
+    ['Available advance credit',money(tenantAdvanceAvailable(tenant))]
+  ];
+  const w=window.open('','_blank');
+  if(!w)return alert('Your browser blocked the statement window. Allow pop-ups for this app, then try again.');
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent statement - '+esc(tenant.name)+'</title><style>body{font:14px/1.5 Arial,sans-serif;color:#333;margin:28px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}p{color:#666;margin:4px 0 18px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.summary div{border:1px solid #ddd;padding:9px;border-radius:7px}.summary b{display:block;margin-top:4px}.due{font-size:18px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f7f2f5}.amount{text-align:right;white-space:nowrap}.note{font-size:11px;color:#777;margin-top:22px}@media print{body{margin:12mm}button{display:none}}</style></head><body><h1>Rent Statement</h1><p>'+esc(tenant.name)+' · '+esc(monthLabel)+'</p><div class="summary">'+rows.map((x,i)=>'<div>'+esc(x[0])+'<b class="'+(i===4?'due':'')+'">'+x[1]+'</b></div>').join('')+'</div><h2>Payment activity recorded during '+esc(monthLabel)+'</h2><table><thead><tr><th>Date</th><th>Purpose</th><th>Notes</th><th class="amount">Amount</th></tr></thead><tbody>'+ (paymentRows||'<tr><td colspan="4">No cash payments recorded during this month.</td></tr>')+'</tbody></table><p class="note">This statement is generated from the records currently saved in My Little Wallet. Advance applications and eligible expense credits are shown separately from cash payments. Please verify details before issuing as an official receipt.</p><button onclick="window.print()">Print / Save PDF</button></body></html>');
+  w.document.close();
+  w.focus();
+}
 const _oldRender=render;
 render=function(){_oldRender();renderV2();};
 function addBill(){
