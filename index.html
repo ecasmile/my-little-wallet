@@ -1696,7 +1696,7 @@ main{width:min(100%,980px);padding:8px 10px 82px}
   <div class="card">
     <h3>📊 Export individual sections</h3>
     <p class="muted">Download individual records as CSV files.</p>
-    <button onclick="exportCSV('personal')">Personal</button>
+    <button onclick="exportCSV('hubSalary')">Money Hub Salary</button><button onclick="exportCSV('hubSpend')">Money Hub Spending</button><button onclick="exportCSV('hubTransfers')">Money Hub Transfers</button><button onclick="exportCSV('hubLoans')">Money Lent</button><button onclick="exportCSV('hubLoanRepayments')">Loan Repayments</button><button onclick="exportCSV('personal')">Personal</button>
     <button onclick="exportCSV('savings')">Savings</button>
     <button onclick="exportCSV('goals')">Panda Race</button>
     <button onclick="exportCSV('repay')">Repayments</button>
@@ -1797,7 +1797,7 @@ const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:
 const val=id=>document.getElementById(id).value;
 const localNow=new Date();
 const today=localNow.getFullYear()+'-'+String(localNow.getMonth()+1).padStart(2,'0')+'-'+String(localNow.getDate()).padStart(2,'0');
-['pDate','sDate','rDate','payDate','eDate','teDate','oeDate'].forEach(id=>{
+['pDate','sDate','rDate','payDate','eDate','teDate','oeDate','hubSalaryDate','hubSpendDate','hubTransferDate','hubLoanDate','hubRepayDate'].forEach(id=>{
   let el=document.getElementById(id);
   if(el)el.value=today;
 });
@@ -2418,6 +2418,7 @@ async function moveToTrash(key,index){
   let record=db[key]?.[index];
   if(!record)return;
 
+  if(key==='hubLoans'&&db.hubLoanRepayments.some(r=>r.loanId===record.id)){alert('This loan has linked repayments. Move its repayment records to Trash first so the history stays connected.');return;}
   if(key==='bills'&&record.paid>0){
     alert('This bill has recorded payments, so it cannot be moved to Trash.');
     return;
@@ -2453,7 +2454,7 @@ async function moveToTrash(key,index){
     key:key,
     record:record,
     index:index,
-    title:record.desc||record.account||record.ref||record.name||record.tenant||'Deleted record',
+    title:record.desc||record.account||record.ref||record.name||record.tenant||record.borrower||'Deleted record',
     section:key
   });
 
@@ -2525,7 +2526,7 @@ function editRecord(key,index){
       }
     }
 
-    if(field==='name'||field==='desc'||field==='account'||field==='ref'){
+    if(field==='name'||field==='desc'||field==='account'||field==='ref'||field==='borrower'){
       value=String(value).trim();
       if(!value){
         alert('This field cannot be empty.');
@@ -2536,6 +2537,8 @@ function editRecord(key,index){
     changes[field]=value;
   }
 
+  if(key==='hubLoanRepayments'){let loan=db.hubLoans.find(l=>l.id===x.loanId);let otherPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.loanId&&r!==x).reduce((n,r)=>n+(+r.amount||0),0);if(!loan||changes.amount>loan.amount-otherPaid){alert('Repayment cannot exceed the linked loan balance.');return;}}
+  if(key==='hubLoans'){let alreadyPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.id).reduce((n,r)=>n+(+r.amount||0),0);if(changes.amount<alreadyPaid){alert('Loan principal cannot be lower than repayments already recorded.');return;}}
   if(key==='bills'&&changes.total<x.paid){
     alert('Total cannot be lower than the amount already paid.');
     return;
@@ -2838,7 +2841,7 @@ function drawPieChart(id,entries){
 }
 
 function drawReportCharts(month,year){
-  let monthRows=db.personal.filter(x=>(x.date||'').startsWith(month));
+  let monthRows=hubMoneyRows().filter(x=>(x.date||'').startsWith(month));
 
   let monthIncome=monthRows
     .filter(x=>x.type==='Income')
