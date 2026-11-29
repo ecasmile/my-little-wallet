@@ -1372,6 +1372,22 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 @keyframes racePandaCheer{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-15px) scale(1.08)}65%{transform:translateY(-4px) scale(.97)}}
 @media(max-width:390px){#goals .race-scene{min-height:212px}#goals .race-world-object{width:35px;height:35px;font-size:19px}#goals .race-panda-button{top:50px}}
 @media(prefers-reduced-motion:reduce){#goals .race-sky-cloud,#goals .race-world-decor,#goals .race-world-object{animation:none!important}}
+
+/* Dreamland journal, memory book and planning tools */
+.dreamland-tools{background:linear-gradient(145deg,#fff7fc,#f1eaff);border:1px solid #efc9df;border-radius:22px;padding:15px;margin:10px 0;box-shadow:0 5px 15px #a94b9818}
+.dreamland-tools h2,.dreamland-tools h3{color:#a52c73}
+.dreamland-tools .dream-metric{background:#fff;border:1px solid #f1d4e5;border-radius:15px;padding:11px;min-width:0}
+.dreamland-tools .dream-metric small{display:block;color:#98718d;font-size:11px}
+.dreamland-tools .dream-metric strong{display:block;color:#a52c73;font-size:18px;overflow-wrap:anywhere}
+.dreamland-tools .dream-entry{padding:11px 0;border-bottom:1px solid #f0dce8}
+.dreamland-tools .dream-entry:last-child{border-bottom:0}
+.dreamland-tools .dream-muted{font-size:12px;color:#987c91}
+.dreamland-tools .dream-pill{display:inline-block;border-radius:99px;padding:4px 9px;background:#f4eaff;color:#825ca0;font-size:11px}
+.dreamland-tools .dream-actions{display:flex;gap:7px;flex-wrap:wrap}
+.dreamland-tools button{margin-top:7px}
+#dreamSearchResults .dream-entry{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+@media(min-width:620px){.dreamland-tools .dream-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 </style><style>
 .money-overview{margin-top:22px!important;padding:17px!important;border:1px solid #f0c5df!important;background:linear-gradient(145deg,#fff9fc,#f8f2ff)!important;box-shadow:0 8px 24px rgba(164,83,139,.12)!important}
 .money-overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -1486,6 +1502,7 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 <button data-tab="reports"><span class="nav-emoji"><img src="./icons/reports.png" alt=""></span>Reports</button>
 <button data-tab="backup"><span class="nav-emoji"><img src="./icons/backup.png" alt=""></span>Backup</button>
 <button data-tab="trash"><span class="nav-emoji" aria-hidden="true">🗑️</span>Trash</button>
+<button data-tab="dreamland"><span class="nav-emoji" aria-hidden="true">📖</span>Dreamland</button>
 </div>
 
 <section id="home" class="panel">
@@ -1580,6 +1597,79 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 </div>
   
 </section>
+
+<section id="dreamland" class="panel hidden">
+  <div class="dreamland-tools">
+    <span class="dream-pill">PENNY'S PRIVATE CORNER</span>
+    <h2>Dreamland Journal</h2>
+    <p class="dream-muted">A quiet place to celebrate progress, remember little wins, and plan your future. Everything stays in this browser.</p>
+  </div>
+
+  <div class="dreamland-tools">
+    <h2>My Dream House & Lot</h2>
+    <p class="dream-muted">A long-term tracker for your future home. Contributions are counted only when you record a Savings deposit and assign it to the exact goal name shown below.</p>
+    <div class="dream-grid grid">
+      <div class="dream-metric"><small>Saved toward home</small><strong id="dreamHouseSaved">₱0.00</strong></div>
+      <div class="dream-metric"><small>Target amount</small><strong id="dreamHouseTarget">Not set</strong></div>
+      <div class="dream-metric"><small>Still needed</small><strong id="dreamHouseLeft">Not set</strong></div>
+    </div>
+    <div class="progress"><span id="dreamHouseBar" style="width:0%"></span></div>
+    <p class="dream-muted" id="dreamHousePercent">Set a target to begin.</p>
+    <label for="dreamHouseTargetInput">House & lot target (₱)</label>
+    <input id="dreamHouseTargetInput" type="number" min="1" step="0.01" placeholder="Enter your dream home target">
+    <button class="primary" type="button" onclick="saveDreamHouseTarget()">Save house goal</button>
+    <p class="dream-muted">Savings goal name to select in Savings: <b>Dream House & Lot</b></p>
+  </div>
+
+  <div class="dreamland-tools">
+    <h2>Penny's Monthly Letter</h2>
+    <p class="dream-muted">A recap of your income, spending, savings, and little wins for the selected month.</p>
+    <label for="monthlyLetterMonth">Choose month</label>
+    <input id="monthlyLetterMonth" type="month">
+    <button class="secondary" type="button" onclick="renderMonthlyLetter()">Prepare Penny's letter</button>
+    <div id="monthlyLetterPreview" class="dream-entry">Choose a month to prepare your letter.</div>
+    <button class="primary" type="button" onclick="saveMonthlyLetter()">Save this month's letter</button>
+    <h3>Saved letters</h3>
+    <div id="monthlyLetterArchive" class="dream-muted">No saved letters yet.</div>
+  </div>
+
+  <div class="dreamland-tools">
+    <h2>Memory Book & Milestone Album</h2>
+    <p class="dream-muted">Keep meaningful financial moments, from your first ₱1,000 saved to a fully paid debt or a big step toward your future home.</p>
+    <label for="memoryTitle">Milestone / memory title</label>
+    <input id="memoryTitle" maxlength="90" placeholder="e.g. My first ₱10,000 saved">
+    <label for="memoryNote">A little note (optional)</label>
+    <textarea id="memoryNote" maxlength="500" placeholder="What made this moment special?"></textarea>
+    <button class="primary" type="button" onclick="addWalletMemory()">Add to my Memory Book</button>
+    <div id="walletMemoryList"></div>
+  </div>
+
+  <div class="dreamland-tools">
+    <h2>Money Calendar & Search</h2>
+    <p class="dream-muted">Search across your saved wallet records or view a date's activity. This is a read-only view; it does not change balances.</p>
+    <label for="walletGlobalSearch">Search description, category, account, tenant, notes, or amount</label>
+    <input id="walletGlobalSearch" type="search" placeholder="Try groceries, ₱500, rent..." oninput="searchWalletRecords()">
+    <label for="walletCalendarDate">View activity on a date</label>
+    <input id="walletCalendarDate" type="date" onchange="searchWalletRecords()">
+    <div id="dreamSearchResults" class="dream-muted">Enter a search term or choose a date.</div>
+  </div>
+
+  <div class="dreamland-tools">
+    <h2>Recurring Payment Reminders</h2>
+    <p class="dream-muted">Save a reminder template for repeated bills. These are reminders only; Penny will never automatically post a payment or deduct money.</p>
+    <label for="recurringName">Payment name</label>
+    <input id="recurringName" maxlength="90" placeholder="e.g. Netflix subscription">
+    <div class="row">
+      <div><label for="recurringAmount">Usual amount (₱)</label><input id="recurringAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div><label for="recurringDay">Due day of month</label><input id="recurringDay" type="number" min="1" max="31" placeholder="e.g. 15"></div>
+    </div>
+    <label for="recurringNotes">Notes (optional)</label>
+    <input id="recurringNotes" maxlength="180" placeholder="Account or payment details">
+    <button class="primary" type="button" onclick="addRecurringReminder()">Save reminder</button>
+    <div id="recurringReminderList"></div>
+  </div>
+</section>
+
 <section id="personal" class="panel hidden"><div class="card"><h2>Personal money</h2>
 <div class="forms">
 <div><label>Entry type</label><select id="pType"><option>Income</option><option>Expense</option></select></div>
@@ -1947,6 +2037,7 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 });
 const KEY='myLittleWalletDataV1';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"personal":[],"savings":[],"goals":[],"repay":[],"tenants":[],"payments":[],"rentalExpenses":[]}');
+if(!Array.isArray(db.monthlyLetters))db.monthlyLetters=[];if(!Array.isArray(db.walletMemories))db.walletMemories=[];if(!Array.isArray(db.recurringReminders))db.recurringReminders=[];if(!db.dreamHouse||typeof db.dreamHouse!=='object')db.dreamHouse={target:0};
 const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments'];
 collectionKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
 db.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
@@ -1963,7 +2054,7 @@ if(advMonthEl)advMonthEl.value=today.slice(0,7);
 
 let teApplyMonthEl=document.getElementById('teApplyMonth');
 if(teApplyMonthEl)teApplyMonthEl.value=today.slice(0,7);
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();if(typeof renderDreamlandTools==='function')renderDreamlandTools()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function line(title,sub,amount,key,index){
   let action=key!==undefined&&index!==undefined
@@ -3190,6 +3281,116 @@ if(!$('repYear').value)$('repYear').value=today.slice(0,4);
 
 // Data-preserving upgrade: wallet collections are never cleared automatically.
 render();
+
+
+/* DREAMLAND JOURNAL - additive, data-preserving tools */
+function dreamMoney(n){return '₱'+(Number(n)||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function dreamHouseGoalName(){return 'Dream House & Lot'}
+function saveDreamHouseTarget(){
+  const target=Number($('dreamHouseTargetInput')?.value);
+  if(!Number.isFinite(target)||target<=0)return alert('Enter a house and lot target greater than zero.');
+  db.dreamHouse={...(db.dreamHouse||{}),target};
+  const existing=db.goals.find(g=>g.name===dreamHouseGoalName());
+  if(!existing)db.goals.push({id:'goal-dream-house-'+Date.now(),name:dreamHouseGoalName(),target,deadline:'',theme:'dreamland',dreamHouse:true});
+  else existing.target=target;
+  save();
+}
+function monthlyLetterData(month){
+  const rows=hubMoneyRows().filter(x=>(x.date||'').startsWith(month));
+  const income=rows.filter(x=>x.type==='Income').reduce((s,x)=>s+(+x.amount||0),0);
+  const spending=rows.filter(x=>x.type==='Expense').reduce((s,x)=>s+(+x.amount||0),0);
+  const savings=db.savings.filter(x=>(x.date||'').startsWith(month));
+  const deposits=savings.filter(x=>x.type==='Deposit'||x.type==='Transfer in').reduce((s,x)=>s+(+x.amount||0),0);
+  const withdrawals=savings.filter(x=>x.type==='Withdrawal'||x.type==='Transfer out').reduce((s,x)=>s+(+x.amount||0),0);
+  const rent=db.payments.filter(x=>(x.date||'').startsWith(month)).reduce((s,x)=>s+(+x.amount||0),0);
+  const net=income-spending;
+  const top={};rows.filter(x=>x.type==='Expense').forEach(x=>{const k=x.cat||'Other';top[k]=(top[k]||0)+(+x.amount||0)});
+  const topCategory=Object.entries(top).sort((a,b)=>b[1]-a[1])[0]?.[0]||'No spending recorded';
+  const monthLabel=new Date(month+'-01T12:00:00').toLocaleDateString('en-PH',{month:'long',year:'numeric'});
+  return {month,label:monthLabel,income,spending,net,deposits,withdrawals,rent,topCategory};
+}
+function renderMonthlyLetter(){
+  const month=$('monthlyLetterMonth')?.value;
+  if(!month)return;
+  const d=monthlyLetterData(month);
+  const message=d.net>=0?'You finished this month with more recorded income than spending. That is a helpful step toward your goals.':'This month had more recorded spending than income. No judgment—use the numbers as a guide for next month.';
+  $('monthlyLetterPreview').innerHTML='<b>Dear wallet dreamer,</b><p>Here is your '+esc(d.label)+' money story.</p><div class="dream-grid grid"><div class="dream-metric"><small>Income</small><strong>'+dreamMoney(d.income)+'</strong></div><div class="dream-metric"><small>Spending</small><strong>'+dreamMoney(d.spending)+'</strong></div><div class="dream-metric"><small>Net</small><strong>'+dreamMoney(d.net)+'</strong></div><div class="dream-metric"><small>Savings deposits</small><strong>'+dreamMoney(d.deposits)+'</strong></div><div class="dream-metric"><small>Savings withdrawals</small><strong>'+dreamMoney(d.withdrawals)+'</strong></div><div class="dream-metric"><small>Apartment collected</small><strong>'+dreamMoney(d.rent)+'</strong></div></div><p>'+esc(message)+'</p><p>Your biggest recorded spending category was <b>'+esc(d.topCategory)+'</b>.</p><p>Keep going gently. Every honest check-in is progress.</p><small>Love, Penny</small>';
+}
+function saveMonthlyLetter(){
+  const month=$('monthlyLetterMonth')?.value;if(!month)return alert('Choose a month first.');
+  const data=monthlyLetterData(month);
+  const old=db.monthlyLetters.findIndex(x=>x.month===month);
+  const entry={...data,savedAt:new Date().toISOString()};
+  if(old>=0)db.monthlyLetters[old]=entry;else db.monthlyLetters.unshift(entry);
+  save();alert('Penny’s monthly letter has been saved in your wallet.');
+}
+function addWalletMemory(){
+  const title=$('memoryTitle')?.value.trim(),note=$('memoryNote')?.value.trim();
+  if(!title)return alert('Give this memory a title first.');
+  db.walletMemories.unshift({id:'memory-'+Date.now(),title,note,date:today,kind:'personal'});
+  $('memoryTitle').value='';$('memoryNote').value='';save();
+}
+function deleteWalletMemory(index){
+  if(!Number.isInteger(index)||!db.walletMemories[index])return;
+  if(!confirm('Remove this memory from your Memory Book?'))return;
+  db.walletMemories.splice(index,1);save();
+}
+function addRecurringReminder(){
+  const name=$('recurringName')?.value.trim(),amount=Number($('recurringAmount')?.value),day=Number($('recurringDay')?.value);
+  if(!name)return alert('Enter a payment name.');
+  if(!Number.isFinite(amount)||amount<0)return alert('Enter a valid amount.');
+  if(!Number.isInteger(day)||day<1||day>31)return alert('Enter a due day from 1 to 31.');
+  db.recurringReminders.unshift({id:'reminder-'+Date.now(),name,amount,day,notes:$('recurringNotes').value.trim(),active:true});
+  ['recurringName','recurringAmount','recurringDay','recurringNotes'].forEach(id=>$(id).value='');save();
+}
+function toggleRecurringReminder(index){
+  const item=db.recurringReminders[index];if(!item)return;item.active=!item.active;save();
+}
+function removeRecurringReminder(index){
+  if(!db.recurringReminders[index])return;
+  if(!confirm('Delete this reminder template?'))return;
+  db.recurringReminders.splice(index,1);save();
+}
+function walletSearchRows(){
+  const out=[];
+  const add=(key,label,record,date,amount,details)=>{
+    if(!record||typeof record!=='object')return;
+    out.push({key,label,record,date:date||'',amount:Number(amount)||0,details:String(details||'')});
+  };
+  (db.personal||[]).forEach(x=>add('personal','Personal',x,x.date,x.amount,[x.desc,x.cat,x.type,x.notes].join(' ')));
+  (db.savings||[]).forEach(x=>add('savings','Savings',x,x.date,x.amount,[x.account,x.goal,x.type,x.note].join(' ')));
+  (db.hubSalary||[]).forEach(x=>add('hubSalary','Money Hub salary',x,x.date,x.amount,[x.cutoff,x.notes].join(' ')));
+  (db.hubSpend||[]).forEach(x=>add('hubSpend','Money Hub spending',x,x.date,x.amount,[x.desc,x.cat,x.source,x.notes].join(' ')));
+  (db.hubTransfers||[]).forEach(x=>add('hubTransfers','Transfer',x,x.date,x.amount,[x.from,x.to,x.notes].join(' ')));
+  (db.hubLoans||[]).forEach(x=>add('hubLoans','Money lent',x,x.date,x.amount,[x.borrower,x.reason].join(' ')));
+  (db.hubLoanRepayments||[]).forEach(x=>add('hubLoanRepayments','Loan repayment',x,x.date,x.amount,[x.notes,x.destination].join(' ')));
+  (db.payments||[]).forEach(x=>add('payments','Tenant payment',x,x.date,x.amount,[x.tenant,x.purpose,x.note].join(' ')));
+  (db.rentalExpenses||[]).forEach(x=>add('rentalExpenses','Apartment expense',x,x.date,x.amount,[x.desc,x.category,x.notes].join(' ')));
+  (db.bills||[]).forEach(x=>add('bills','Bill / debt',x,x.due,x.total,[x.name,x.type,x.notes].join(' ')));
+  return out.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+}
+function searchWalletRecords(){
+  const term=($('walletGlobalSearch')?.value||'').trim().toLowerCase(),date=$('walletCalendarDate')?.value||'';
+  const rows=walletSearchRows().filter(x=>(!date||x.date===date)&&(!term||(x.label+' '+x.date+' '+x.amount+' '+x.details).toLowerCase().includes(term)));
+  $('dreamSearchResults').innerHTML=rows.slice(0,80).map(x=>'<div class="dream-entry"><div><b>'+esc(x.label)+'</b><div class="dream-muted">'+esc(x.date)+' · '+esc(x.details)+'</div></div><b>'+dreamMoney(x.amount)+'</b></div>').join('')||(term||date?'No matching records found.':'Enter a search term or choose a date.');
+}
+function renderDreamlandTools(){
+  if(!$('dreamHouseSaved'))return;
+  const houseGoal=db.goals.find(g=>g.name===dreamHouseGoalName());
+  const saved=houseGoal?Math.max(0,goalAmount(houseGoal.name)):0;
+  const target=Number(db.dreamHouse?.target||houseGoal?.target||0);
+  const left=Math.max(0,target-saved),pct=target?Math.min(100,saved/target*100):0;
+  $('dreamHouseSaved').textContent=dreamMoney(saved);
+  $('dreamHouseTarget').textContent=target?dreamMoney(target):'Not set';
+  $('dreamHouseLeft').textContent=target?dreamMoney(left):'Not set';
+  $('dreamHouseBar').style.width=pct+'%';
+  $('dreamHousePercent').textContent=target?Math.round(pct)+'% complete · '+(pct>=100?'Your dream home goal has been reached!':'Keep adding deposits to the “'+dreamHouseGoalName()+'” savings goal.'):'Set a target to begin.';
+  if($('dreamHouseTargetInput')&&target&&!$('dreamHouseTargetInput').value)$('dreamHouseTargetInput').value=target;
+  $('monthlyLetterArchive').innerHTML=(db.monthlyLetters||[]).map(x=>'<div class="dream-entry"><b>'+esc(x.label||x.month)+'</b><div class="dream-muted">Income '+dreamMoney(x.income)+' · Spending '+dreamMoney(x.spending)+' · Savings deposits '+dreamMoney(x.deposits)+'</div></div>').join('')||'No saved letters yet.';
+  $('walletMemoryList').innerHTML=(db.walletMemories||[]).map((x,i)=>'<div class="dream-entry"><div><span class="dream-pill">'+esc(x.date||'Memory')+'</span><b>'+esc(x.title)+'</b><p class="dream-muted">'+esc(x.note||'A little step worth remembering.')+'</p><button type="button" onclick="deleteWalletMemory('+i+')">Remove memory</button></div></div>').join('')||'<p class="dream-muted">Your milestone album is waiting for its first memory.</p>';
+  $('recurringReminderList').innerHTML=(db.recurringReminders||[]).map((x,i)=>'<div class="dream-entry"><b>'+esc(x.name)+'</b><div class="dream-muted">'+dreamMoney(x.amount)+' · Due every month on day '+x.day+' · '+(x.active?'Active':'Paused')+'</div><p class="dream-muted">'+esc(x.notes||'Reminder only; no automatic deduction.')+'</p><button type="button" onclick="toggleRecurringReminder('+i+')">'+(x.active?'Pause':'Activate')+'</button><button type="button" onclick="removeRecurringReminder('+i+')">Delete</button></div>').join('')||'<p class="dream-muted">No recurring reminders saved yet.</p>';
+  if($('dreamSearchResults'))searchWalletRecords();
+}
 
 function drawHomeChartIfReady(){
   // renderReports owns the chart helpers and redraws the home chart too.
