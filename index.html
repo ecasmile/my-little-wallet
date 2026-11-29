@@ -3453,7 +3453,9 @@ function renderReports(){
   $('rentalYearCosts').textContent=money(yearCosts);
   $('rentalYearNet').textContent=money(yearRent-yearCosts);
 
-  const calendarMonth=$("moneyCalendarMonth");if(calendarMonth&&calendarMonth.value!==m)calendarMonth.value=m;\n  renderMoneyCalendar(m);\n  drawReportCharts(m,y);
+  const calendarMonth=$("moneyCalendarMonth");if(calendarMonth&&calendarMonth.value!==m)calendarMonth.value=m;
+  renderMoneyCalendar(m);
+  drawReportCharts(m,y);
   /* 🎀 PINK PANDA REPORT CHART ENGINE */
  
 function chartCanvas(id,height=230){
