@@ -3378,7 +3378,7 @@ savingsPut('savingsSnapshotTotal',money(sav));savingsPut('savingsSnapshotCount',
 savingsPut('savingsSnapshotNote',!savingsNames.length?'Add a savings transaction to start tracking your accounts.':negativeSavings.length?negativeSavings.length+' account balance'+(negativeSavings.length===1?' is':'s are')+' below zero. Review the recorded withdrawals and transfers.':'All tracked account balances are zero or positive.');
 pList.innerHTML=db.personal.map((x,i)=>line(x.desc,x.date+' · '+x.type+' · '+x.cat,(x.type==='Expense'?-1:1)*x.amount,'personal',i)).join('')||'<span class="muted">No personal entries yet.</span>';
 sAccounts.innerHTML=Object.keys(bal).map(k=>line(k,'Current tracked balance',bal[k])).join('')||'<span class="muted">No accounts yet.</span>';
-sList.innerHTML=db.savings.map((x,i)=>line(x.account,x.date+' · '+x.type+' · '+(x.note||x.goal),x.amount,'savings',i)).join('')||'<span class="muted">No savings entries yet.</span>';
+sList.innerHTML=db.savings.map((x,i)=>{const incoming=x.type==='Deposit'||x.type==='Transfer in';const signed=(incoming?1:-1)*(Number(x.amount)||0);const detail=[x.date,x.type,x.goal?'Goal: '+x.goal:'',x.note||''].filter(Boolean).join(' · ');return line(x.account,detail,signed,'savings',i);}).join('')||'<span class="muted">No savings entries yet.</span>';
 renderSinkingFunds();
 gList.innerHTML=db.goals.map((g,i)=>{
   let a=Math.max(0,goalAmount(g.name)),p=Math.max(0,Math.min(100,a/(+g.target||1)*100)),theme=g.theme||'dreamland';
