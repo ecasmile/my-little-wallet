@@ -1850,7 +1850,8 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 <section id="bills" class="panel hidden"><div class="card"><h2>🧾 Bills, subscriptions & debts</h2>
 <label>Name</label><input id="bName" placeholder="Netflix, Shopee, loan..."><div class="row"><div><label>Type</label><select id="bType"><option>Bill</option><option>Subscription</option><option>Installment</option><option>Debt</option></select></div><div><label>Total amount (₱)</label><input id="bTotal" type="number" min="0" step=".01"></div></div>
 <div class="row"><div><label>Due date</label><input id="bDue" type="date"></div><div><label>Already paid (₱)</label><input id="bPaid" type="number" min="0" step=".01" value="0"></div></div><label>Notes</label><input id="bNote"><button class="primary" onclick="addBill()">Add bill or debt</button></div>
-<div class="card"><h3>Record partial or full payment</h3><label>Bill / debt</label><select id="bSelect"></select><div class="row"><div><label>Date paid</label><input id="bpDate" type="date"></div><div><label>Amount (₱)</label><input id="bpAmount" type="number" min="0" step=".01"></div></div><button class="primary" onclick="payBill()">Record payment</button></div><div class="card"><h3>Outstanding balances</h3><div id="bList"></div></div></section>
+<div class="card"><h3>Record partial or full payment</h3><label>Bill / debt</label><select id="bSelect"></select><div class="row"><div><label>Date paid</label><input id="bpDate" type="date"></div><div><label>Amount (₱)</label><input id="bpAmount" type="number" min="0" step=".01"></div></div><button class="primary" onclick="payBill()">Record payment</button></div><div class="card"><h3>Outstanding balances</h3><div id="bList"></div></div>
+<div class="card"><h3>Debt-Free Countdown</h3><p class="muted">Estimate how long it may take to clear your recorded bills and debts if you pay the same amount every month. This estimate does not include interest, fees, or new borrowing.</p><label for="debtPlanMonthly">Planned total payment per month (₱)</label><input id="debtPlanMonthly" type="number" min="0.01" step="0.01" placeholder="e.g. 3000"><button class="secondary" type="button" onclick="calculateDebtCountdown()">Estimate my debt-free date</button><div id="debtCountdownResult" class="muted">Enter a monthly payment amount to see your estimate.</div></div></section>
 <section id="reports" class="panel hidden">
 
   <div class="card">
@@ -1898,6 +1899,16 @@ main{width:min(100%,980px);padding:8px 10px 82px}
       <div class="metric"><small>Spending</small><strong id="rySpend">₱0</strong></div>
       <div class="metric"><small>Average monthly income</small><strong id="ryAvg">₱0</strong></div>
       <div class="metric"><small>Top spending category</small><strong id="ryTop">—</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Apartment Rental Year Summary</h3>
+    <p class="muted">Rental cash collected minus recorded rental expenses for the selected report year. Personal salary and savings are kept separate.</p>
+    <div class="grid">
+      <div class="metric"><small>Rent collected</small><strong id="rentalYearIncome">₱0.00</strong></div>
+      <div class="metric"><small>Rental expenses</small><strong id="rentalYearCosts">₱0.00</strong></div>
+      <div class="metric"><small>Rental net</small><strong id="rentalYearNet">₱0.00</strong></div>
     </div>
   </div>
 
@@ -2631,6 +2642,16 @@ function moneyOverviewGo(tab){
   if(tab==='reports'&&typeof renderReports==='function')requestAnimationFrame(()=>renderReports());
   if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
 }
+function calculateDebtCountdown(){
+  const monthly=Number($('debtPlanMonthly')?.value);
+  const remaining=(db.bills||[]).reduce((sum,b)=>sum+Math.max(0,(Number(b.total)||0)-(Number(b.paid)||0)),0);
+  const output=$('debtCountdownResult');
+  if(!Number.isFinite(monthly)||monthly<=0){output.textContent='Enter a monthly payment greater than zero.';return;}
+  if(remaining<=0){output.textContent='No unpaid bills or debts are currently recorded. Penny is celebrating your progress!';return;}
+  const months=Math.ceil(remaining/monthly),date=new Date();date.setDate(1);date.setMonth(date.getMonth()+months);
+  const label=date.toLocaleDateString('en-PH',{month:'long',year:'numeric'});
+  output.textContent='Based on '+money(monthly)+' per month toward '+money(remaining)+' currently outstanding, your estimated debt-free month is '+label+' ('+months+' month'+(months===1?'':'s')+'). This is a simple estimate, not a lender payoff quote.';
+}
 function renderMoneyOverview(){
   const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
   const savingsBalances=hubSavingsBalances();
@@ -3047,6 +3068,16 @@ function renderReports(){
   $('ryAvg').textContent=money(yi/12);
   $('ryTop').textContent=Object.entries(yc)
     .sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
+
+  const yearRent=db.payments.filter(x=>(x.date||'').startsWith(y)).reduce((s,x)=>s+(+x.amount||0),0);
+  const yearShared=db.rentalExpenses.filter(x=>(x.date||'').startsWith(y)&&x.deductFromApartmentCash!==false).reduce((s,x)=>s+(+x.amount||0),0);
+  const yearTenant=db.tenantExpenses.filter(x=>(x.date||'').startsWith(y)&&x.deductFromApartmentCash===true).reduce((s,x)=>s+(+x.amount||0),0);
+  const yearOwner=db.ownerExpenses.filter(x=>(x.date||'').startsWith(y)&&x.deductFromApartmentCash===true).reduce((s,x)=>s+(+x.amount||0),0);
+  const yearHub=db.hubSpend.filter(x=>x.source==='Apartment'&&(x.date||'').startsWith(y)).reduce((s,x)=>s+(+x.amount||0),0);
+  const yearCosts=yearShared+yearTenant+yearOwner+yearHub;
+  $('rentalYearIncome').textContent=money(yearRent);
+  $('rentalYearCosts').textContent=money(yearCosts);
+  $('rentalYearNet').textContent=money(yearRent-yearCosts);
 
   drawReportCharts(m,y);
   /* 🎀 PINK PANDA REPORT CHART ENGINE */
