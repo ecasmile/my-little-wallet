@@ -1,4 +1,4 @@
-const CACHE='my-little-wallet-v82';
+const CACHE='my-little-wallet-v83';
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./app-icon.svg','./apple-touch-icon.png','./favicon.png','./penny.png','./dreamland-banner.jpg','./Penny%20for%20mean%20time.gif','./icons/personal.png','./icons/savings.png','./icons/backup.png','./icons/money-hub.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('my-little-wallet-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
