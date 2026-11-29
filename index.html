@@ -2715,6 +2715,19 @@ main{padding-bottom:22px!important}
     <div id="rmCats"></div>
   </div>
 
+  <div class="card" id="monthlyApartmentBreakdown">
+    <h3>Apartment rental breakdown</h3>
+    <p class="muted">Cash received and expenses recorded during the selected report month. Only expenses marked to deduct from apartment cash are included.</p>
+    <div class="grid">
+      <div class="metric"><small>Tenant cash received</small><strong id="rmRentCash">₱0.00</strong></div>
+      <div class="metric"><small>Shared expenses</small><strong id="rmSharedCosts">₱0.00</strong></div>
+      <div class="metric"><small>Tenant expenses</small><strong id="rmTenantCosts">₱0.00</strong></div>
+      <div class="metric"><small>Owner bills / withdrawals</small><strong id="rmOwnerCosts">₱0.00</strong></div>
+      <div class="metric"><small>Money Hub apartment spending</small><strong id="rmHubApartmentCosts">₱0.00</strong></div>
+      <div class="metric"><small>Rental cash after expenses</small><strong id="rmApartmentBreakdownNet">₱0.00</strong></div>
+    </div>
+  </div>
+
   <div class="chart-card">
     <h3>💗 Monthly Income vs Spending</h3>
     <p class="chart-note">Compare your total income and expenses for the selected month.</p>
@@ -4399,7 +4412,14 @@ function renderReports(){
     .reduce((s,x)=>s+(+x.amount||0),0);
 
   let hubApartmentSpending=db.hubSpend.filter(x=>x.source==='Apartment'&&(x.date||'').startsWith(m)).reduce((s,x)=>s+(+x.amount||0),0);
-  $('rmApartment').textContent=money(rents-sharedCosts-tenantCosts-ownerCosts-hubApartmentSpending);
+  const apartmentMonthNet=rents-sharedCosts-tenantCosts-ownerCosts-hubApartmentSpending;
+  $('rmApartment').textContent=money(apartmentMonthNet);
+  $('rmRentCash').textContent=money(rents);
+  $('rmSharedCosts').textContent=money(sharedCosts);
+  $('rmTenantCosts').textContent=money(tenantCosts);
+  $('rmOwnerCosts').textContent=money(ownerCosts);
+  $('rmHubApartmentCosts').textContent=money(hubApartmentSpending);
+  $('rmApartmentBreakdownNet').textContent=money(apartmentMonthNet);
 
   let cats={};
 
