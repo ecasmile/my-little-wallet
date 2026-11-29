@@ -2719,7 +2719,11 @@ main{padding-bottom:22px!important}
     <h3>Apartment rental breakdown</h3>
     <p class="muted">Cash received and expenses recorded during the selected report month. Only expenses marked to deduct from apartment cash are included.</p>
     <div class="grid">
-      <div class="metric"><small>Tenant cash received</small><strong id="rmRentCash">₱0.00</strong></div>
+      <div class="metric"><small>Total tenant cash received</small><strong id="rmRentCash">₱0.00</strong></div>
+      <div class="metric"><small>Monthly rent payments</small><strong id="rmRentPurposeMonthly">₱0.00</strong></div>
+      <div class="metric"><small>Old balance payments</small><strong id="rmRentPurposeOld">₱0.00</strong></div>
+      <div class="metric"><small>Advance rent payments</small><strong id="rmRentPurposeAdvance">₱0.00</strong></div>
+      <div class="metric"><small>Other / unspecified payments</small><strong id="rmRentPurposeOther">₱0.00</strong></div>
       <div class="metric"><small>Shared expenses</small><strong id="rmSharedCosts">₱0.00</strong></div>
       <div class="metric"><small>Tenant expenses</small><strong id="rmTenantCosts">₱0.00</strong></div>
       <div class="metric"><small>Owner bills / withdrawals</small><strong id="rmOwnerCosts">₱0.00</strong></div>
@@ -4398,8 +4402,14 @@ function renderReports(){
   $('rmSpend').textContent=money(sp);
   $('rmNet').textContent=money(inc-sp);
 
-  let rents=db.payments.filter(x=>(x.date||'').startsWith(m))
-    .reduce((s,x)=>s+(+x.amount||0),0);
+  const monthPayments=db.payments.filter(x=>(x.date||'').startsWith(m));
+  let rents=monthPayments.reduce((s,x)=>s+(+x.amount||0),0);
+  const rentByPurpose={
+    monthly:monthPayments.filter(x=>x.purpose==='Monthly rent').reduce((s,x)=>s+(+x.amount||0),0),
+    old:monthPayments.filter(x=>x.purpose==='Old balance').reduce((s,x)=>s+(+x.amount||0),0),
+    advance:monthPayments.filter(x=>x.purpose==='Advance rent').reduce((s,x)=>s+(+x.amount||0),0),
+    other:monthPayments.filter(x=>!['Monthly rent','Old balance','Advance rent'].includes(x.purpose)).reduce((s,x)=>s+(+x.amount||0),0)
+  };
 
   let sharedCosts=db.rentalExpenses
     .filter(x=>(x.date||'').startsWith(m)&&x.deductFromApartmentCash!==false)
@@ -4415,6 +4425,10 @@ function renderReports(){
   const apartmentMonthNet=rents-sharedCosts-tenantCosts-ownerCosts-hubApartmentSpending;
   $('rmApartment').textContent=money(apartmentMonthNet);
   $('rmRentCash').textContent=money(rents);
+  $('rmRentPurposeMonthly').textContent=money(rentByPurpose.monthly);
+  $('rmRentPurposeOld').textContent=money(rentByPurpose.old);
+  $('rmRentPurposeAdvance').textContent=money(rentByPurpose.advance);
+  $('rmRentPurposeOther').textContent=money(rentByPurpose.other);
   $('rmSharedCosts').textContent=money(sharedCosts);
   $('rmTenantCosts').textContent=money(tenantCosts);
   $('rmOwnerCosts').textContent=money(ownerCosts);
