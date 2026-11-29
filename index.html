@@ -1339,6 +1339,39 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 #goals .stage-starting:after{content:"♡"}#goals .stage-walking:after{content:"☺"}#goals .stage-running:after{content:"✦"}#goals .stage-cheering:after{content:"★"}#goals .stage-almost:after{content:"!"}#goals .stage-winner:after{content:"♛"}
 #goals .stage-walking img{animation:pandaStep 1.3s ease-in-out infinite}#goals .stage-running img{animation:pandaRun .65s ease-in-out infinite}#goals .stage-cheering img{animation:pandaCheer .8s ease-in-out infinite}#goals .stage-almost img{animation:pandaReady .8s ease-in-out infinite}#goals .stage-winner img{animation:pandaWin 1.4s ease-in-out infinite}
 @keyframes pandaStep{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}@keyframes pandaRun{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(6deg)}}@keyframes pandaCheer{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.06)}}@keyframes pandaReady{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-4deg)}75%{transform:translateX(3px) rotate(4deg)}}@keyframes pandaWin{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-12px) rotate(4deg) scale(1.08)}}
+
+/* Panda Race mini-game: living scenery, collectible objects and Penny reactions */
+#goals .race-scene{min-height:224px;isolation:isolate;background-image:linear-gradient(180deg,#dff4ff 0%,#fff2fb 68%,#d5edcf 100%)}
+#goals .theme-garden .race-scene{background-image:linear-gradient(180deg,#d9f4ff 0%,#f5ffe9 68%,#bfe6bd 100%)}
+#goals .theme-travel .race-scene{background-image:linear-gradient(180deg,#bfe7ff 0%,#f4f3ff 68%,#d4e5ff 100%)}
+#goals .theme-gadget .race-scene{background-image:linear-gradient(180deg,#ffe7b8 0%,#fff5e8 68%,#f6d7e7 100%)}
+#goals .race-sky-cloud{position:absolute;z-index:0;width:68px;height:23px;border-radius:30px;background:#fffde9;filter:drop-shadow(0 4px 3px #8d83b022);opacity:.9;animation:raceCloudDrift 13s ease-in-out infinite alternate}
+#goals .race-sky-cloud:before,#goals .race-sky-cloud:after{content:"";position:absolute;bottom:5px;border-radius:50%;background:inherit}
+#goals .race-sky-cloud:before{width:31px;height:31px;left:12px}#goals .race-sky-cloud:after{width:25px;height:25px;right:10px}
+#goals .cloud-one{top:52px;left:7%}#goals .cloud-two{top:73px;right:8%;transform:scale(.72);animation-delay:-5s}
+#goals .race-world-decor{position:absolute;z-index:1;bottom:24px;font-size:35px;filter:drop-shadow(0 4px 3px #65435b33);animation:raceDecorSway 3s ease-in-out infinite alternate;pointer-events:none}
+#goals .decor-left{left:3%}#goals .decor-right{right:3%;animation-delay:-1.3s}
+#goals .race-world-object{position:absolute;z-index:5;display:grid;place-items:center;width:39px;height:39px;padding:0!important;border:2px solid #fff!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#ffe7f4)!important;box-shadow:0 4px 9px #704b7535;font-size:22px;animation:raceObjectBob 2.2s ease-in-out infinite;touch-action:manipulation}
+#goals .object-flower{top:82px;left:25%;animation-delay:-.4s}#goals .object-star{top:58px;right:27%;animation-delay:-1.1s}#goals .object-chest{top:112px;right:8%;animation-delay:-.8s}
+#goals .race-world-object:active{transform:scale(.82) rotate(-10deg)}
+#goals .race-panda-button{top:47px}
+#goals .race-panda-button.reaction-wave img{animation:racePandaWave .8s ease}
+#goals .race-panda-button.reaction-wink img{animation:racePandaWink .7s ease}
+#goals .race-panda-button.reaction-dance img{animation:racePandaDance .9s ease}
+#goals .race-panda-button.reaction-hug img{animation:racePandaHug .8s ease}
+#goals .race-panda-button.reaction-cheer img{animation:racePandaCheer .75s ease}
+#goals .race-game-score{margin:-2px 4px 9px;text-align:right;color:#956d8b;font-size:11px}
+#goals .race-game-score strong{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:9px;background:#fff0a9;color:#9a5a76;box-shadow:0 2px 5px #a96a8b25}
+@keyframes raceCloudDrift{from{translate:-5px 0}to{translate:18px 5px}}
+@keyframes raceDecorSway{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(5deg) translateY(-4px)}}
+@keyframes raceObjectBob{0%,100%{translate:0 0;rotate:-4deg}50%{translate:0 -9px;rotate:5deg}}
+@keyframes racePandaWave{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-12deg) translateY(-8px)}55%{transform:rotate(12deg) translateY(-5px)}}
+@keyframes racePandaWink{0%,100%{transform:scale(1)}35%{transform:scale(1.12,.88) rotate(5deg)}70%{transform:scale(.96,1.05)}}
+@keyframes racePandaDance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-12px) rotate(-12deg)}50%{transform:translateY(0) rotate(12deg)}75%{transform:translateY(-8px) rotate(-8deg)}}
+@keyframes racePandaHug{0%,100%{transform:scale(1)}45%{transform:scale(1.17)}}
+@keyframes racePandaCheer{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-15px) scale(1.08)}65%{transform:translateY(-4px) scale(.97)}}
+@media(max-width:390px){#goals .race-scene{min-height:212px}#goals .race-world-object{width:35px;height:35px;font-size:19px}#goals .race-panda-button{top:50px}}
+@media(prefers-reduced-motion:reduce){#goals .race-sky-cloud,#goals .race-world-decor,#goals .race-world-object{animation:none!important}}
 </style></head>
 <body>
 
@@ -1884,7 +1917,29 @@ function addPersonal(){let a=+val('pAmount');if(!a||!val('pDesc'))return alert('
 function addSaving(){let a=+val('sAmount'),n=val('sAccount').trim();if(!a||!n)return alert('Enter an account name and amount.');if(val('sType')==='Withdrawal'&&!val('sNote').trim())return alert('Please enter where or what the withdrawal was spent on.');db.savings.unshift({account:n,type:val('sType'),date:val('sDate'),amount:a,goal:val('sGoal'),note:val('sNote')});save();['sAmount','sGoal','sNote'].forEach(x=>document.getElementById(x).value='')}
 function addGoal(){let n=val('gName').trim(),t=+val('gTarget');if(!n||!Number.isFinite(t)||t<=0)return alert('Enter a goal name and a target greater than zero.');db.goals.push({id:'goal-'+Date.now()+'-'+Math.floor(Math.random()*10000),name:n,target:t,deadline:val('gDate'),theme:val('gTheme')||'dreamland'});save();['gName','gTarget','gDate'].forEach(id=>$(id).value='');}
 function goalAmount(name){return db.savings.filter(x=>x.goal===name).reduce((s,x)=>s+((x.type==='Deposit'||x.type==='Transfer in')?+x.amount:-(+x.amount||0)),0)}
-function pandaRaceReact(button){let face=button.querySelector('.race-panda-face');if(!face)return;let lines=['You are doing wonderfully!','One little step at a time!','Penny believes in this goal!','Your future self says thank you!'];let next=(+(button.dataset.reaction||0)+1)%lines.length;button.dataset.reaction=next;let bubble=button.closest('.race-scene').querySelector('.race-speech');bubble.textContent=lines[next];button.classList.remove('panda-bounce');void button.offsetWidth;button.classList.add('panda-bounce');}
+function pandaRaceReact(button){
+  let face=button.querySelector('.race-panda-face');if(!face)return;
+  let reactions=[
+    {text:'Penny says hello! You can do this!',cls:'reaction-wave'},
+    {text:'A little wink for your hard work!',cls:'reaction-wink'},
+    {text:'Penny is doing a happy dance!',cls:'reaction-dance'},
+    {text:'Sending you a big panda hug!',cls:'reaction-hug'},
+    {text:'You make every little step count!',cls:'reaction-cheer'}
+  ];
+  let next=(+(button.dataset.reaction||-1)+1)%reactions.length;
+  button.dataset.reaction=next;
+  let bubble=button.closest('.race-scene').querySelector('.race-speech');
+  bubble.textContent=reactions[next].text;
+  button.classList.remove('panda-bounce','reaction-wave','reaction-wink','reaction-dance','reaction-hug','reaction-cheer');
+  void button.offsetWidth;
+  button.classList.add(reactions[next].cls);
+}
+function pandaRaceCollect(button,kind){
+  let card=button.closest('.panda-race-card'),index=Number(card?.dataset.goalIndex),goal=db.goals[index];
+  if(!goal)return;
+  goal.gameStars=(+goal.gameStars||0)+1;
+  save();
+}
 function pandaRaceMilestone(button,milestone,progress){let bubble=button.closest('.panda-race-card').querySelector('.race-speech');bubble.textContent=progress>=milestone?milestone+'% milestone unlocked! Keep going!':'You will unlock this reward at '+milestone+'%. Penny is cheering for you!';}
 function pandaRaceMoney(index,type){let goal=db.goals[index];if(!goal)return;let amount=+$('raceAmount'+index).value,account=$('raceAccount'+index).value,reason=$('raceReason'+index).value.trim();if(!Number.isFinite(amount)||amount<=0)return alert('Enter an amount greater than zero.');if(!account)return alert('Please choose a savings account.');let balances=hubSavingsBalances(),available=balances[account]||0,progress=goalAmount(goal.name);if(type==='Withdrawal'&&amount>available+.00001)return alert('That savings account does not have enough available money.');if(type==='Withdrawal'&&amount>progress+.00001)return alert('You cannot withdraw more than the amount saved toward this goal.');if(type==='Withdrawal'&&!reason)return alert('Please add a short note for this withdrawal.');db.savings.unshift({account,type,date:today,amount,goal:goal.name,note:reason||(type==='Deposit'?'Panda Race deposit':'Panda Race withdrawal')});save();}
 function addRepay(){let a=+val('rAmount');if(!a||!val('rRef'))return alert('Enter a reference and amount.');db.repay.unshift({ref:val('rRef'),type:val('rType'),date:val('rDate'),amount:a});save();document.getElementById('rAmount').value=''}
@@ -1996,15 +2051,21 @@ gList.innerHTML=db.goals.map((g,i)=>{
   let accounts=Object.keys(hubSavingsBalances());
   let accountOptions=accounts.map(k=>'<option value="'+esc(k)+'">'+esc(k)+' · '+money(hubSavingsBalances()[k])+'</option>').join('');
   let milestones=[20,40,60,80,100].map(m=>'<button type="button" class="race-milestone '+(p>=m?'unlocked':'')+'" onclick="pandaRaceMilestone(this,'+m+','+p+')" title="Tap to check '+m+'% reward">'+m+'%</button>').join('');
-  return `<article class="panda-race-card theme-${theme}" style="--race-progress:${p}%">
+  return `<article class="panda-race-card theme-${theme}" data-goal-index="${i}" style="--race-progress:${p}%">
     <div class="race-card-top"><div><span class="race-kicker">${esc(themeName)}</span><h3>${esc(g.name)}</h3><div class="race-target-line">${money(a)} <span>of ${money(g.target)}</span></div></div><button class="race-edit" onclick="recordMenu('goals',${i})" aria-label="Edit or delete ${esc(g.name)}">•••</button></div>
     <div class="race-scene">
+      <div class="race-sky-cloud cloud-one"></div><div class="race-sky-cloud cloud-two"></div>
       <div class="race-scene-sparkle sparkle-a">✦</div><div class="race-scene-sparkle sparkle-b">✧</div>
       <div class="race-speech">${esc(stageText)}</div>
-      <button class="race-panda-button stage-${stage}" type="button" style="left:clamp(8px,calc(${p}% - 48px),calc(100% - 96px))" onclick="pandaRaceReact(this)" aria-label="Tap Penny for encouragement"><span class="race-panda-shadow"></span><img class="race-panda-face" src="./penny.png" alt="Penny cheering for ${esc(g.name)}"></button>
+      <div class="race-world-decor decor-left">🌳</div><div class="race-world-decor decor-right">🌷</div>
+      <button class="race-world-object object-flower" type="button" onclick="pandaRaceCollect(this,'flower')" aria-label="Collect a magic flower">🌸</button>
+      <button class="race-world-object object-star" type="button" onclick="pandaRaceCollect(this,'star')" aria-label="Collect a dream star">⭐</button>
+      <button class="race-world-object object-chest" type="button" onclick="pandaRaceCollect(this,'chest')" aria-label="Open the treasure chest">🎁</button>
+      <button class="race-panda-button stage-${stage}" type="button" style="left:clamp(8px,calc(${p}% - 48px),calc(100% - 96px))" onclick="pandaRaceReact(this)" aria-label="Tap Penny for a reaction"><span class="race-panda-shadow"></span><img class="race-panda-face" src="./penny.png" alt="Penny in the ${esc(themeName)} world"></button>
       <div class="race-track"><div class="race-track-fill" style="width:${p}%"></div><span class="race-start-flag">START</span><span class="race-finish-flag">FINISH</span><span class="race-runner" style="left:clamp(22px, calc(${p}% - 17px), calc(100% - 22px))">✦</span></div>
       <div class="race-scene-ground"></div>
     </div>
+    <div class="race-game-score">Dreamland treasures collected: <strong>${+g.gameStars||0}</strong></div>
     <div class="race-progress-row"><strong>${p.toFixed(0)}% complete</strong><span>${money(Math.max(0,(+g.target||0)-a))} to go</span></div>
     <div class="race-milestones">${milestones}</div>
     <p class="race-stage-note">${p>=100?'Penny earned her Dreamland trophy!':(g.deadline?'Target date: '+esc(g.deadline):'No deadline — save whenever you can.')}</p>
