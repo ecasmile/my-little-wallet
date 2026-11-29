@@ -3705,22 +3705,36 @@ function renderApartmentV3(){
     </div>
   `).join('')||'<span class="muted">Add your first tenant.</span>';
 
-  const tenantMonthFigures=db.tenants.map(t=>({tenant:t,figures:tenantRentFigures(t,reportMonth)}));
+  const tenantMonthFigures=db.tenants.map(t=>{
+    const figures=tenantRentFigures(t,reportMonth);
+    const cashPayments=db.payments.filter(p=>p.tenant===t.name&&(p.date||'').startsWith(reportMonth));
+    const cashReceived=cashPayments.reduce((sum,p)=>sum+(Number(p.amount)||0),0);
+    const oldReceived=cashPayments.filter(p=>p.purpose==='Old balance').reduce((sum,p)=>sum+(Number(p.amount)||0),0);
+    const advanceReceived=cashPayments.filter(p=>p.purpose==='Advance rent').reduce((sum,p)=>sum+(Number(p.amount)||0),0);
+    return {tenant,figures,cashReceived,oldReceived,advanceReceived};
+  });
   const tenantExpected=tenantMonthFigures.reduce((sum,x)=>sum+x.figures.rent,0);
   const tenantCovered=tenantMonthFigures.reduce((sum,x)=>sum+Math.min(x.figures.rent,x.figures.monthly+x.figures.advance+x.figures.credits),0);
   const tenantDue=tenantMonthFigures.reduce((sum,x)=>sum+x.figures.due,0);
+  const tenantCashReceived=tenantMonthFigures.reduce((sum,x)=>sum+x.cashReceived,0);
+  const tenantOldReceived=tenantMonthFigures.reduce((sum,x)=>sum+x.oldReceived,0);
+  const tenantAdvanceReceived=tenantMonthFigures.reduce((sum,x)=>sum+x.advanceReceived,0);
   const tenantCoverage=tenantExpected>0?tenantCovered/tenantExpected*100:0;
   $('apTenantCollectionSummary').innerHTML=`
     <div class="metric"><small>Rent expected</small><strong>${money(tenantExpected)}</strong></div>
-    <div class="metric"><small>Covered by payments / credits</small><strong>${money(tenantCovered)}</strong></div>
+    <div class="metric"><small>Rent covered</small><strong>${money(tenantCovered)}</strong></div>
     <div class="metric"><small>Rent still due</small><strong>${money(tenantDue)}</strong></div>
     <div class="metric"><small>Coverage</small><strong>${tenantExpected>0?tenantCoverage.toFixed(1)+'%':'—'}</strong></div>
+    <div class="metric"><small>Cash received this month</small><strong>${money(tenantCashReceived)}</strong></div>
+    <div class="metric"><small>Old balance payments</small><strong>${money(tenantOldReceived)}</strong></div>
+    <div class="metric"><small>Advance rent received</small><strong>${money(tenantAdvanceReceived)}</strong></div>
   `;
-  $('apTenantCollectionList').innerHTML=tenantMonthFigures.map(({tenant,figures})=>`
+  $('apTenantCollectionList').innerHTML=tenantMonthFigures.map(({tenant,figures,cashReceived,oldReceived,advanceReceived})=>`
     <div class="item">
       <div style="min-width:0;flex:1">
         <b>${esc(tenant.name)}</b>
-        <div class="muted">Rent ${money(figures.rent)} · Payments ${money(figures.monthly)} · Advance ${money(figures.advance)} · Expense credits ${money(figures.credits)}</div>
+        <div class="muted">Rent ${money(figures.rent)} · Rent payments applied ${money(figures.monthly)} · Advance applied ${money(figures.advance)} · Expense credits ${money(figures.credits)}</div>
+        <div class="muted">Actual cash received this month: ${money(cashReceived)} · Old balance received: ${money(oldReceived)} · Advance received: ${money(advanceReceived)}</div>
         <div class="progress"><span style="width:${figures.rent>0?Math.min(100,(figures.monthly+figures.advance+figures.credits)/figures.rent*100):0}%"></span></div>
         <div class="muted">${figures.due>0?'Still due: '+money(figures.due):figures.overpaid>0?'Covered; excess applied amount: '+money(figures.overpaid):'Fully covered'}</div>
       </div>
