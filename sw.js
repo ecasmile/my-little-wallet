@@ -1,4 +1,4 @@
-const CACHE='my-little-wallet-v124';
+const CACHE='my-little-wallet-v125';
 const FILES=[
  './','./index.html','./manifest.json','./icon-192.png','./icon-512.png',
  './app-icon.svg','./apple-touch-icon.png','./favicon.png','./penny.png',
