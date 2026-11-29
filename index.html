@@ -2772,6 +2772,16 @@ main{padding-bottom:22px!important}
     </div>
   </div>
 
+  <div class="card">
+    <h3>Apartment expense breakdown</h3>
+    <p class="muted">See which recorded expense categories reduced apartment rental cash. Shared expenses are grouped by description because they do not have a separate category field.</p>
+    <h4>Selected month</h4>
+    <div id="rentalExpenseMonthGroups"><span class="muted">No deductible rental expenses for this month.</span></div>
+    <div class="divider"></div>
+    <h4>Selected year</h4>
+    <div id="rentalExpenseYearGroups"><span class="muted">No deductible rental expenses for this year.</span></div>
+  </div>
+
   <div class="chart-card">
     <h3>📈 Yearly Income vs Spending</h3>
     <p class="chart-note">Compare your income and expenses month by month for the selected year.</p>
@@ -4495,6 +4505,21 @@ function renderReports(){
   $('rentalYearOther').textContent=money(yearRentOther);
   $('rentalYearCosts').textContent=money(yearCosts);
   $('rentalYearNet').textContent=money(yearRent-yearCosts);
+
+  const rentalExpenseBreakdown=(period)=>{
+    const matches=(x)=> (x.date||'').startsWith(period);
+    const grouped={};
+    const add=(label,amount)=>{const value=Number(amount)||0;if(value>0)grouped[label]=(grouped[label]||0)+value;};
+    db.rentalExpenses.filter(x=>matches(x)&&x.deductFromApartmentCash!==false).forEach(x=>add('Shared · '+(x.desc||'Unspecified'),x.amount));
+    db.tenantExpenses.filter(x=>matches(x)&&x.deductFromApartmentCash===true).forEach(x=>add('Tenant · '+(x.category||'Other'),x.amount));
+    db.ownerExpenses.filter(x=>matches(x)&&x.deductFromApartmentCash===true).forEach(x=>add('Owner · '+(x.category||'Other'),x.amount));
+    db.hubSpend.filter(x=>x.source==='Apartment'&&matches(x)).forEach(x=>add('Money Hub · '+(x.category||'Other'),x.amount));
+    return Object.entries(grouped).sort((a,b)=>b[1]-a[1]);
+  };
+  const monthRentalGroups=rentalExpenseBreakdown(m);
+  const yearRentalGroups=rentalExpenseBreakdown(y);
+  $('rentalExpenseMonthGroups').innerHTML=monthRentalGroups.map(([name,amount])=>line(name,'Deducted from apartment cash',amount)).join('')||'<span class="muted">No deductible rental expenses for this month.</span>';
+  $('rentalExpenseYearGroups').innerHTML=yearRentalGroups.map(([name,amount])=>line(name,'Deducted from apartment cash',amount)).join('')||'<span class="muted">No deductible rental expenses for this year.</span>';
 
   renderCategoryBudgets(m);
   renderMonthlyMoneyReview(m,rows,inc,sp,cats);
