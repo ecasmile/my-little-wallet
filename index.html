@@ -345,8 +345,18 @@ main{width:min(100%,980px);padding:8px 10px 82px}
   display: none !important;
 }
 /* Hide navigation buttons only on Home */
-#nav:has(button[data-tab="home"].active) {
-  display: none !important;
+.nav button[data-tab="home"] .nav-emoji img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+  vertical-align: middle;
+  filter: drop-shadow(0 2px 3px #a94b9840);
+}
+
+.nav button[data-tab="home"] {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 /* Keep Penny visible in the header */
@@ -1347,7 +1357,10 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 <main>
 <div class="nav" id="nav">
   <button class="active" data-tab="home">
-  <span class="nav-emoji">🏠</span>Home
+  <span class="nav-emoji">
+    <img src="./Penny%20home.webp?v=1" alt="Home">
+  </span>
+  Home
   </button>
 <button data-tab="personal"><span class="nav-emoji"><img src="./icons/personal.png" alt=""></span>Personal</button>
 <button data-tab="savings"><span class="nav-emoji"><img src="./icons/savings.png" alt=""></span>Savings</button>
