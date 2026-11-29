@@ -1372,6 +1372,33 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 @keyframes racePandaCheer{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-15px) scale(1.08)}65%{transform:translateY(-4px) scale(.97)}}
 @media(max-width:390px){#goals .race-scene{min-height:212px}#goals .race-world-object{width:35px;height:35px;font-size:19px}#goals .race-panda-button{top:50px}}
 @media(prefers-reduced-motion:reduce){#goals .race-sky-cloud,#goals .race-world-decor,#goals .race-world-object{animation:none!important}}
+</style><style>
+.money-overview{margin-top:22px!important;padding:17px!important;border:1px solid #f0c5df!important;background:linear-gradient(145deg,#fff9fc,#f8f2ff)!important;box-shadow:0 8px 24px rgba(164,83,139,.12)!important}
+.money-overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.money-overview-heading h2{margin:3px 0;color:#873d70;font-size:22px}
+.money-overview-heading p{margin:4px 0;color:#956b8b;font-size:12px}
+.money-overview-heading img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 4px 5px #b86b9a30)}
+.money-overview-kicker{font-size:9px;letter-spacing:1.4px;font-weight:900;color:#b45b91}
+.money-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.money-overview-tile{padding:12px;border-radius:15px;min-width:0;border:1px solid #ffffffb8}
+.money-overview-tile small,.money-overview-tile span{display:block;font-size:10px;color:#78556f}
+.money-overview-tile strong{display:block;font-size:clamp(16px,4.5vw,21px);margin:5px 0;color:#633454;overflow-wrap:anywhere}
+.money-overview-tile.savings{background:#f1eaff}.money-overview-tile.funds{background:#ffeaf3}.money-overview-tile.debt{background:#fff0df}.money-overview-tile.lent{background:#e9f5eb}
+.money-overview-detail,.money-overview-progress{margin-top:13px;padding:12px;background:#fff;border:1px solid #f3dfeb;border-radius:14px}
+.money-overview-detail-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:7px 0;font-size:12px;color:#76566d}
+.money-overview-detail-row+ .money-overview-detail-row{border-top:1px solid #f6eaf1}
+.money-overview-detail-row strong{color:#713c63;text-align:right}
+.money-overview-note{font-size:10px;line-height:1.45;color:#997b91;margin:3px 0 7px}
+.money-overview-track{height:9px;border-radius:20px;background:#f3e6ef;overflow:hidden}
+.money-overview-track span{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#e98ab9,#a88be7);transition:width .35s ease}
+.penny-coach{margin-top:13px;padding:14px;border-radius:16px;background:linear-gradient(135deg,#ffe8f3,#f0eaff)}
+.penny-coach-title{display:flex;align-items:center;gap:9px}.penny-coach-title>span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#c45b99;font-size:19px}
+.penny-coach-title h3{margin:0;color:#783d69;font-size:15px}.penny-coach-title small{color:#956b8b;font-size:10px}
+#moCoachText{font-size:13px;line-height:1.5;color:#67465f;margin:11px 0 7px}
+.penny-coach-tip{padding:9px 11px;border-radius:11px;background:#ffffffb8;color:#875879;font-size:11px;line-height:1.45}
+.money-overview-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.money-overview-actions button{flex:1;min-width:105px;padding:9px 10px;border:1px solid #e9bfd8;border-radius:12px;background:#fff5fa;color:#88466f;font-size:11px;font-weight:800}
+@media(max-width:390px){.money-overview{padding:12px!important}.money-overview-heading img{width:62px;height:62px}.money-overview-tile{padding:10px}.money-overview-detail-row{font-size:11px}}
 </style></head>
 <body>
 
@@ -1516,6 +1543,37 @@ main{width:min(100%,980px);padding:8px 10px 82px}
   <label for="homeChartYear">Choose year</label>
   <input id="homeChartYear" type="number" min="2000" max="2100">
   <canvas id="chartHomeYear" class="report-chart"></canvas>
+</div>
+
+<div class="money-overview card" id="moneyOverview">
+  <div class="money-overview-heading">
+    <div><span class="money-overview-kicker">PENNY'S FINANCIAL CHECKUP</span><h2>Money Overview</h2><p>One clear picture of your money, payments, and goals.</p></div>
+    <img src="./penny.png" alt="Penny the panda">
+  </div>
+  <div class="money-overview-grid">
+    <div class="money-overview-tile savings"><small>Total savings</small><strong id="moSavings">₱0.00</strong><span>Across tracked accounts</span></div>
+    <div class="money-overview-tile funds"><small>Tracked personal funds</small><strong id="moFunds">₱0.00</strong><span>Salary + Extra Money funds</span></div>
+    <div class="money-overview-tile debt"><small>Unpaid bills & debts</small><strong id="moDebt">₱0.00</strong><span id="moDebtProgress">No payment records yet</span></div>
+    <div class="money-overview-tile lent"><small>Money owed to you</small><strong id="moLent">₱0.00</strong><span>Outstanding loans to collect</span></div>
+  </div>
+  <div class="money-overview-detail">
+    <div class="money-overview-detail-row"><span>Safe-to-spend estimate</span><strong id="moSafe">₱0.00</strong></div>
+    <p class="money-overview-note">Conservative estimate: tracked personal funds minus all unpaid bills and debts. Keep records updated; this is not a bank balance.</p>
+    <div class="money-overview-detail-row"><span>Apartment rent still due this month</span><strong id="moRentDue">₱0.00</strong></div>
+    <div class="money-overview-detail-row"><span>Upcoming / overdue payments</span><strong id="moDueCount">0</strong></div>
+    <div class="money-overview-detail-row"><span>Remaining to reach savings goals</span><strong id="moGoalsLeft">₱0.00</strong></div>
+  </div>
+  <div class="money-overview-progress">
+    <div class="money-overview-detail-row"><span>Debt repayment progress</span><strong id="moDebtPercent">0%</strong></div>
+    <div class="money-overview-track"><span id="moDebtBar"></span></div>
+    <p class="money-overview-note" id="moDebtCaption">Your paid and remaining amounts will appear here.</p>
+  </div>
+  <div class="penny-coach">
+    <div class="penny-coach-title"><span>✦</span><div><h3>Penny's Money Coach</h3><small>Suggestions based on your saved records</small></div></div>
+    <p id="moCoachText">Penny is checking your money picture...</p>
+    <div class="penny-coach-tip" id="moCoachTip">A little planning can make payday feel easier.</div>
+  </div>
+  <div class="money-overview-actions"><button type="button" onclick="switchTab('bills')">Review bills & debts</button><button type="button" onclick="switchTab('hub')">Open Money Hub</button><button type="button" onclick="switchTab('goals')">View savings goals</button></div>
 </div>
   
 </section>
@@ -2441,6 +2499,54 @@ function renderV2(){
 if($('trashList'))renderTrash();
 if($('tenantDetail'))renderApartmentV3();
 }
+
+function renderMoneyOverview(){
+  const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+  const savingsBalances=hubSavingsBalances();
+  const savingsTotal=Object.values(savingsBalances).reduce((sum,n)=>sum+(Number(n)||0),0);
+  const personalFunds=hubFundBalance('Salary')+hubFundBalance('Extra Money');
+  const bills=(db.bills||[]).map(b=>({name:b.name||'Payment',due:b.due||'',remaining:Math.max(0,(+b.total||0)-(+b.paid||0)),total:Math.max(0,+b.total||0),paid:Math.max(0,+b.paid||0)}));
+  const unpaid=bills.reduce((sum,b)=>sum+b.remaining,0);
+  const totalOriginal=bills.reduce((sum,b)=>sum+b.total,0);
+  const totalPaid=bills.reduce((sum,b)=>sum+b.paid,0);
+  const lent=(db.hubLoans||[]).reduce((sum,loan)=>sum+hubLoanOutstanding(loan),0);
+  const now=new Date();now.setHours(0,0,0,0);
+  const soon=new Date(now);soon.setDate(soon.getDate()+30);
+  const dueSoon=bills.filter(b=>b.remaining>0&&b.due&&new Date(b.due+'T00:00:00')<=soon);
+  const overdue=dueSoon.filter(b=>new Date(b.due+'T00:00:00')<now);
+  const upcoming=dueSoon.filter(b=>new Date(b.due+'T00:00:00')>=now);
+  const month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  let apartmentDue=0;
+  (db.tenants||[]).forEach(t=>{try{apartmentDue+=Math.max(0,+t.old||0)+tenantRentFigures(t,month).due;}catch(e){}});
+  const goals=(db.goals||[]).reduce((sum,g)=>sum+Math.max(0,(+g.target||0)-Math.max(0,goalAmount(g.name))),0);
+  const safe=Math.max(0,personalFunds-unpaid);
+  const pct=totalOriginal>0?Math.min(100,Math.round(totalPaid/totalOriginal*100)):0;
+  put('moSavings',money(savingsTotal));
+  put('moFunds',money(personalFunds));
+  put('moDebt',money(unpaid));
+  put('moDebtProgress',totalOriginal?money(totalPaid)+' paid of '+money(totalOriginal):'No bills or debts recorded');
+  put('moLent',money(lent));
+  put('moSafe',money(safe));
+  put('moRentDue',money(apartmentDue));
+  put('moDueCount',overdue.length+' overdue · '+upcoming.length+' due in 30 days');
+  put('moGoalsLeft',money(goals));
+  put('moDebtPercent',pct+'%');
+  const bar=$('moDebtBar');if(bar)bar.style.width=pct+'%';
+  put('moDebtCaption',totalOriginal?money(totalPaid)+' paid · '+money(unpaid)+' remaining':'Add bills or debts to track repayment progress.');
+  let headline='Your money records are looking ready for a checkup.';
+  let tip='Keep your next payday plan realistic: cover commitments first, then decide what you can save.';
+  if(overdue.length){headline='You have '+overdue.length+' overdue payment'+(overdue.length===1?'':'s')+'. Penny suggests reviewing '+overdue.map(x=>x.name).slice(0,2).join(' and ')+(overdue.length>2?' and other overdue items':'')+' first.';tip='Check the due amount and contact the provider if you need to arrange a later payment.';}
+  else if(upcoming.length){let next=upcoming.sort((a,b)=>a.due.localeCompare(b.due))[0];headline='Your next recorded payment is '+next.name+', due '+next.due+'.';tip='Consider setting that amount aside before making optional purchases.';}
+  else if(unpaid>0){headline='You have '+money(unpaid)+' in unpaid bills or debts recorded.';tip='Choose one payment to prioritize, and update its paid amount whenever you make a payment.';}
+  else if(goals>0){headline='No unpaid bills are recorded. Your savings goals still need '+money(goals)+'.';tip='Choose a small payday deposit that does not affect money needed for essentials.';}
+  else if(totalOriginal>0&&unpaid<=0){headline='Wonderful progress — all recorded bills and debts are paid.';tip='Keep a little buffer for unexpected expenses before increasing optional spending.';}
+  if(personalFunds<=0){tip='No positive Salary or Extra Money balance is currently tracked in Money Hub. Check your fund entries before treating any amount as spendable.';}
+  put('moCoachText',headline);
+  put('moCoachTip',tip);
+}
+const _moneyOverviewPreviousRender=render;
+render=function(){_moneyOverviewPreviousRender();renderMoneyOverview();};
+
 function renderTrash(){
   let box=$('trashList');
   if(!box)return;
