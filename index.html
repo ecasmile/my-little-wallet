@@ -1582,6 +1582,64 @@ main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 @keyframes navFloat{0%,100%{transform:translateY(0) rotate(-5deg);opacity:.75}50%{transform:translateY(-4px) rotate(8deg);opacity:1}}
 @media(prefers-reduced-motion:reduce){.dream-bottom-nav button,.dream-bottom-nav button::after{animation:none!important;transition:none!important}}
 </style>
+<style id="home-cloud-flower-buttons">
+/* Home page buttons: soft cloud puffs, flower accents and floating sparkles */
+#home .money-overview-actions{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;
+  gap:11px!important;margin-top:16px!important;
+}
+#home .money-overview-actions button,
+#home button.primary,
+#home button.secondary{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+  min-height:48px!important;padding:13px 17px!important;
+  border:1px solid #f1d6e7!important;border-radius:19px!important;
+  background:linear-gradient(145deg,#fff 0%,#fff1f8 62%,#f3edff 100%)!important;
+  color:#895477!important;font-weight:750!important;
+  box-shadow:0 4px 12px rgba(176,111,157,.14),inset 0 1px 0 #fff!important;
+  transition:transform .18s ease,box-shadow .18s ease!important;
+}
+#home .money-overview-actions button::before,
+#home button.primary::before,
+#home button.secondary::before{
+  content:"";position:absolute;z-index:-1;inset:-4px 12px auto;height:15px;
+  border-radius:50%;background:#fff;opacity:.9;
+  box-shadow:-9px 4px 0 -1px #fff,9px 4px 0 -1px #fff;
+  pointer-events:none;
+}
+#home .money-overview-actions button::after,
+#home button.primary::after,
+#home button.secondary::after{
+  content:"✿";position:absolute;right:9px;top:-8px;
+  color:#d99abd;font-size:14px;line-height:1;
+  text-shadow:0 2px 4px #e8c5dc;
+  animation:homeFlowerDrift 3.4s ease-in-out infinite;
+  pointer-events:none;
+}
+#home .money-overview-actions button:nth-child(2)::after,
+#home button.primary::after{content:"✧";color:#b49cdd;animation-delay:.7s}
+#home .money-overview-actions button:nth-child(3)::after,
+#home button.secondary::after{content:"♡";color:#e6ae83;animation-delay:1.2s}
+#home .money-overview-actions button:active,
+#home button.primary:active,
+#home button.secondary:active{
+  transform:translateY(2px) scale(.98)!important;
+  box-shadow:0 2px 6px rgba(176,111,157,.16)!important;
+}
+#home .money-overview-actions button:focus-visible,
+#home button.primary:focus-visible,
+#home button.secondary:focus-visible{
+  outline:3px solid #d9b9ed!important;outline-offset:3px!important;
+}
+@keyframes homeFlowerDrift{
+  0%,100%{transform:translateY(0) rotate(-7deg)}
+  50%{transform:translateY(-4px) rotate(8deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  #home .money-overview-actions button::after,
+  #home button.primary::after,#home button.secondary::after{animation:none!important}
+}
+</style>
 </head>
 <body>
 
