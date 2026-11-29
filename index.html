@@ -2367,6 +2367,14 @@ main{padding-bottom:22px!important}
   </div>
 </div>
 
+<div class="card wallet-search-card" id="walletSearchCard">
+  <h3>Search My Little Wallet</h3>
+  <p class="muted">Find saved transactions, savings entries, bills, rent payments and expenses on this device.</p>
+  <label for="walletSearchInput">Search records</label>
+  <input id="walletSearchInput" type="search" placeholder="Try a name, category, note or amount..." oninput="searchWalletRecords(this.value)" autocomplete="off">
+  <div id="walletSearchResults" aria-live="polite"><p class="muted">Type at least 2 characters to search your saved records.</p></div>
+</div>
+
 <div class="money-overview card" id="moneyOverview">
   <div class="money-overview-heading">
     <div><span class="money-overview-kicker">PENNY'S FINANCIAL CHECKUP</span><h2>Money Overview</h2><p>One clear picture of your money, payments, and goals.</p></div>
@@ -3941,6 +3949,40 @@ function printTenantStatement(){
 }
 const _oldRender=render;
 render=function(){_oldRender();renderV2();};
+function searchWalletRecords(query){
+  const box=$('walletSearchResults');if(!box)return;
+  const term=String(query||'').trim().toLowerCase();
+  if(term.length<2){box.innerHTML='<p class="muted">Type at least 2 characters to search your saved records.</p>';return;}
+  const sources=[
+    ['Personal',db.personal||[],x=>[x.desc,x.date,x.type,x.cat,x.cut,x.method,x.notes,x.amount]],
+    ['Savings',db.savings||[],x=>[x.account,x.type,x.date,x.goal,x.note,x.amount]],
+    ['Bills & Debts',db.bills||[],x=>[x.name,x.type,x.due,x.note,x.total,x.paid]],
+    ['Bill Payments',db.billPayments||[],x=>[x.name,x.date,x.amount]],
+    ['Rent Payments',db.payments||[],x=>[x.tenant,x.date,x.purpose,x.month,x.note,x.amount]],
+    ['Apartment Expenses',db.rentalExpenses||[],x=>[x.desc,x.date,x.paidBy,x.amount]],
+    ['Tenant Expenses',db.tenantExpenses||[],x=>[x.tenant,x.desc,x.date,x.category,x.paidBy,x.note,x.amount]],
+    ['Owner Expenses',db.ownerExpenses||[],x=>[x.desc,x.date,x.category,x.paidBy,x.note,x.amount]],
+    ['Money Hub Spending',db.hubSpend||[],x=>[x.desc,x.date,x.category,x.source,x.note,x.amount]],
+    ['Money Hub Income',db.hubIncome||[],x=>[x.desc,x.date,x.category,x.source,x.note,x.amount]],
+    ['Transfers',db.hubTransfers||[],x=>[x.date,x.from,x.to,x.source,x.destination,x.note,x.amount]],
+    ['Money Lent',db.loans||[],x=>[x.name,x.person,x.date,x.note,x.amount,x.paid]],
+    ['Repayments',db.repayments||[],x=>[x.name,x.person,x.date,x.note,x.amount]]
+  ];
+  const matches=[];
+  sources.forEach(([label,items,fields])=>items.forEach((item,index)=>{
+    const hay=fields(item).filter(v=>v!==undefined&&v!==null).join(' ').toLowerCase();
+    if(hay.includes(term))matches.push({label,item,index});
+  }));
+  if(!matches.length){box.innerHTML='<p class="muted">No matching records found. Try another word, name or amount.</p>';return;}
+  const shown=matches.slice(0,60);
+  box.innerHTML='<p class="muted">'+matches.length+' matching record'+(matches.length===1?'':'s')+(matches.length>60?' · showing first 60':'')+'</p>'+shown.map(({label,item})=>{
+    const title=item.desc||item.name||item.tenant||item.account||item.person||item.category||label;
+    const detail=[label,item.date||item.due,item.type||item.purpose||item.category,item.note||item.notes].filter(Boolean).join(' · ');
+    const amount=Number(item.amount??item.total??0);
+    return '<div class="item"><div><b>'+esc(title)+'</b><div class="muted">'+esc(detail)+'</div></div><b>'+money(amount)+'</b></div>';
+  }).join('');
+}
+
 function addBill(){
   let name=val('bName').trim(),total=Number(val('bTotal')),paid=Number(val('bPaid'))||0;
   if(!name||!Number.isFinite(total)||total<=0)return alert('Enter a bill name and a valid total amount.');
