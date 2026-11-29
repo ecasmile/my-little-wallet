@@ -1729,39 +1729,71 @@ main{padding-bottom:22px!important}
 }
 </style>
 
-<style id="welcome-gif-and-cloud-icon-pop-v79">
+<style id="welcome-gif-and-cloud-icon-float-v80">
 /* Keep the welcome layout steady while allowing Penny's GIFs to animate naturally. */
 #walletOpeningWelcome .penny-welcome-card img,
 #walletAfterPinWelcome .penny-welcome-card img{
- width:min(76vw,330px)!important;
- height:min(76vw,330px)!important;
- max-width:100%!important;
- aspect-ratio:1/1!important;
- object-fit:contain!important;
- object-position:center!important;
+ width:min(76vw,330px)!important;height:min(76vw,330px)!important;
+ max-width:100%!important;aspect-ratio:1/1!important;
+ object-fit:contain!important;object-position:center!important;
 }
 #walletOpeningWelcome .penny-welcome-card *,
 #walletAfterPinWelcome .penny-welcome-card *{animation:none!important;transition:none!important}
 #walletOpeningWelcome .penny-welcome-card img,
 #walletAfterPinWelcome .penny-welcome-card img{animation:initial!important;transition:none!important}
-/* Icons sit proudly in the middle of each puffy cloud, without a separate square tile. */
-#home .home-launcher-grid>button{justify-content:flex-start!important;padding-top:25px!important;gap:4px!important}
+/* Let the launcher artwork float ABOVE each cloud, rather than being clipped inside it. */
+#home .home-launcher-grid{row-gap:23px!important;padding-top:20px!important}
+#home .home-launcher-grid>button{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ -webkit-clip-path:none!important;clip-path:none!important;
+ min-height:157px!important;padding:54px 10px 14px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:flex-end!important;gap:3px!important;
+ background:transparent!important;filter:none!important;
+}
+#home .home-launcher-grid>button:before{
+ content:""!important;display:block!important;position:absolute!important;
+ z-index:0!important;inset:24px 0 0!important;
+ -webkit-clip-path:var(--classic-cloud)!important;clip-path:var(--classic-cloud)!important;
+ background:
+  radial-gradient(ellipse 28% 12% at 34% 27%,#fff9 0 30%,transparent 100%),
+  radial-gradient(ellipse 24% 10% at 70% 25%,#fff8 0 30%,transparent 100%),
+  linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 46%,var(--cloud-deep,#e9dff9) 100%)!important;
+ filter:drop-shadow(0 6px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 12px 13px #8c5b7938)!important;
+ pointer-events:none!important;
+}
+#home .home-launcher-grid>button:after{content:none!important;display:none!important}
 #home .home-launcher-grid>button .menu-icon{
  display:grid!important;place-items:center!important;
- width:68px!important;height:61px!important;
- margin:0 auto 3px!important;padding:0!important;
- position:relative!important;z-index:3!important;
- border:0!important;border-radius:0!important;
- background:transparent!important;box-shadow:none!important;
+ position:absolute!important;z-index:3!important;top:-7px!important;left:50%!important;
+ transform:translateX(-50%)!important;
+ width:74px!important;height:68px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ animation:walletCloudIconHover 3.4s ease-in-out infinite!important;
 }
 #home .home-launcher-grid>button .menu-icon img{
  display:block!important;width:100%!important;height:100%!important;
  object-fit:contain!important;
- filter:drop-shadow(0 5px 5px #76516f38)!important;
+ filter:drop-shadow(0 7px 6px #76516f55) drop-shadow(0 0 5px #fff9)!important;
 }
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{text-align:center!important}
+#home .home-launcher-grid>button>b,
+#home .home-launcher-grid>button>small{
+ position:relative!important;z-index:2!important;text-align:center!important;
+}
+#home .home-launcher-grid>button>b{margin-top:0!important}
+#home .home-launcher-grid>button>small{max-width:95%!important}
+#home .home-launcher-grid>button:nth-child(even) .menu-icon{animation-delay:-1.7s!important}
+@keyframes walletCloudIconHover{
+ 0%,100%{transform:translate(-50%,0) rotate(-2deg)}
+ 50%{transform:translate(-50%,-7px) rotate(2deg)}
+}
 @media(max-width:390px){
- #home .home-launcher-grid>button .menu-icon{width:61px!important;height:55px!important}
+ #home .home-launcher-grid{row-gap:19px!important}
+ #home .home-launcher-grid>button{min-height:148px!important;padding:51px 8px 13px!important}
+ #home .home-launcher-grid>button .menu-icon{width:65px!important;height:60px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .home-launcher-grid>button .menu-icon{animation:none!important;transform:translateX(-50%)!important}
 }
 </style>
 </head>
