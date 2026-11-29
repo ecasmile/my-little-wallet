@@ -2881,18 +2881,7 @@ if(!$('bpDate').value)$('bpDate').value=today;
 if(!$('repMonth').value)$('repMonth').value=today.slice(0,7);
 if(!$('repYear').value)$('repYear').value=today.slice(0,4);
 
-// ONE-TIME SAMPLE DATA CLEANUP
-const DEMO_CLEANUP_FLAG='myLittleWalletDemoCleanupV1';
-
-if(localStorage.getItem(DEMO_CLEANUP_FLAG)!=='done'){
-  collectionKeys.forEach(k=>{
-    db[k]=[];
-  });
-
-  localStorage.setItem(KEY,JSON.stringify(db));
-  localStorage.setItem(DEMO_CLEANUP_FLAG,'done');
-}
-
+// Data-preserving upgrade: wallet collections are never cleared automatically.
 render();
 
 function drawHomeChartIfReady(){
