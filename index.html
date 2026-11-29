@@ -1733,12 +1733,7 @@ main{padding-bottom:22px!important}
   Welcome back! I missed you!
 </div>
   
-<header class="brand-header">
-  <div class="brand-inner">
-    <div><h1>🌻 My Little Wallet 💗</h1><p>Your little money buddy · private · offline-first ✨</p></div>
- <img src="./icon-192.png" alt="Penny sunflower panda app icon">
-  </div>
-</header>
+
   
 <main>
 
@@ -1752,10 +1747,66 @@ main{padding-bottom:22px!important}
 
   <div class="penny-welcome-text">
     <h2>Hi! Eca🌻,Let's make your money dreams come true!✨</h2>
+<div class="penny-hero">
+  <img
+    src="./Penny%20for%20mean%20time.gif?v=3"
+    alt="Penny welcoming you"
+  >
+
+  <div class="penny-welcome-text">
+    <h2>My Little Wallet</h2><p class="home-welcome-line">Hi! Let’s make your money dreams come true!</p>
 <p>Penny is cheering you on 🐼, one little step at a time.🐾</p>
   </div>
 <span class="welcome-sparkles" aria-hidden="true">♡ ✧ ♡</span>
 </div>
+
+<div class="home-launcher card" id="homeLauncher">
+  <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
+  <div class="home-launcher-grid">
+    <button type="button" onclick="walletGo('moneyhub')"><span>👛</span><b>Money Hub</b><small>Personal, transfers & money lent</small></button>
+    <button type="button" onclick="walletGo('savings')"><span>🐼</span><b>Savings</b><small>Accounts, deposits & goals</small></button>
+    <button type="button" onclick="walletGo('apartment')"><span>🏠</span><b>Apartment</b><small>Tenants, rent & expenses</small></button>
+    <button type="button" onclick="walletGo('bills')"><span>🧾</span><b>Bills & Debts</b><small>Due dates & payments</small></button>
+    <button type="button" onclick="walletGo('repay')"><span>💗</span><b>Repayments</b><small>Track money to repay</small></button>
+    <button type="button" onclick="walletGo('goals')"><span>🏁</span><b>Panda Race</b><small>Goals & rewards</small></button>
+    <button type="button" onclick="walletGo('reports')"><span>📊</span><b>Reports</b><small>See your money progress</small></button>
+    <button type="button" onclick="walletGo('backup')"><span>🗂️</span><b>Backup & Trash</b><small>Backup, restore & deleted records</small></button>
+  </div>
+</div>
+
+<div class="money-overview card" id="moneyOverview">
+  <div class="money-overview-heading">
+    <div><span class="money-overview-kicker">PENNY'S FINANCIAL CHECKUP</span><h2>Money Overview</h2><p>One clear picture of your money, payments, and goals.</p></div>
+    <img src="./penny.png" alt="Penny the panda">
+  </div>
+  <div class="money-overview-grid">
+    <div class="money-overview-tile savings"><small>Total savings</small><strong id="moSavings">₱0.00</strong><span>Across tracked accounts</span></div>
+    <div class="money-overview-tile funds"><small>Tracked personal funds</small><strong id="moFunds">₱0.00</strong><span>Salary + Extra Money funds</span></div>
+    <div class="money-overview-tile debt"><small>Unpaid bills & debts</small><strong id="moDebt">₱0.00</strong><span id="moDebtProgress">No payment records yet</span></div>
+    <div class="money-overview-tile lent"><small>Money owed to you</small><strong id="moLent">₱0.00</strong><span>Outstanding loans to collect</span></div>
+  </div>
+  <div class="money-overview-detail">
+    <div class="money-overview-detail-row"><span>Safe-to-spend estimate</span><strong id="moSafe">₱0.00</strong></div>
+    <p class="money-overview-note">Conservative estimate: tracked personal funds minus all unpaid bills and debts. Keep records updated; this is not a bank balance.</p>
+    <div class="money-overview-detail-row"><span>Apartment rent still due this month</span><strong id="moRentDue">₱0.00</strong></div>
+    <div class="money-overview-detail-row"><span>Upcoming / overdue payments</span><strong id="moDueCount">0</strong></div>
+    <div class="money-overview-detail-row"><span>Remaining to reach savings goals</span><strong id="moGoalsLeft">₱0.00</strong></div>
+  </div>
+  <div class="money-overview-progress">
+    <div class="money-overview-detail-row"><span>Debt repayment progress</span><strong id="moDebtPercent">0%</strong></div>
+    <div class="money-overview-track"><span id="moDebtBar"></span></div>
+    <p class="money-overview-note" id="moDebtCaption">Your paid and remaining amounts will appear here.</p>
+  </div>
+  <div class="penny-coach">
+    <div class="penny-coach-title"><span>✦</span><div><h3>Penny's Money Coach</h3><small>Suggestions based on your saved records</small></div></div>
+    <p id="moCoachText">Penny is checking your money picture...</p>
+    <div class="penny-coach-tip" id="moCoachTip">A little planning can make payday feel easier.</div>
+  </div>
+  <div class="money-overview-actions"><button type="button" onclick="moneyOverviewGo('bills')">Review bills & debts</button><button type="button" onclick="moneyOverviewGo('moneyhub')">Open Money Hub</button><button type="button" onclick="moneyOverviewGo('goals')">View savings goals</button></div>
+</div>
+  
+
+
 
 <div class="snapshot-heading">
   <h2>🌻 Your Financial Snapshot</h2>
@@ -1792,6 +1843,8 @@ main{padding-bottom:22px!important}
 </div>
 
 
+
+
 <div class="notice">🔒 Your records are stored in this browser on this device. They are not automatically uploaded or synced. Export a backup regularly. Keep this device and browser profile safe, and download backups regularly.</div>
 <div class="card"><h2>Recent activity</h2><div id="recent" class="muted">No entries yet. Add your first record in a section above.</div></div>
 
@@ -1803,59 +1856,8 @@ main{padding-bottom:22px!important}
   <canvas id="chartHomeYear" class="report-chart"></canvas>
 </div>
 
-<div class="money-overview card" id="moneyOverview">
-  <div class="money-overview-heading">
-    <div><span class="money-overview-kicker">PENNY'S FINANCIAL CHECKUP</span><h2>Money Overview</h2><p>One clear picture of your money, payments, and goals.</p></div>
-    <img src="./penny.png" alt="Penny the panda">
-  </div>
-  <div class="money-overview-grid">
-    <div class="money-overview-tile savings"><small>Total savings</small><strong id="moSavings">₱0.00</strong><span>Across tracked accounts</span></div>
-    <div class="money-overview-tile funds"><small>Tracked personal funds</small><strong id="moFunds">₱0.00</strong><span>Salary + Extra Money funds</span></div>
-    <div class="money-overview-tile debt"><small>Unpaid bills & debts</small><strong id="moDebt">₱0.00</strong><span id="moDebtProgress">No payment records yet</span></div>
-    <div class="money-overview-tile lent"><small>Money owed to you</small><strong id="moLent">₱0.00</strong><span>Outstanding loans to collect</span></div>
-  </div>
-  <div class="money-overview-detail">
-    <div class="money-overview-detail-row"><span>Safe-to-spend estimate</span><strong id="moSafe">₱0.00</strong></div>
-    <p class="money-overview-note">Conservative estimate: tracked personal funds minus all unpaid bills and debts. Keep records updated; this is not a bank balance.</p>
-    <div class="money-overview-detail-row"><span>Apartment rent still due this month</span><strong id="moRentDue">₱0.00</strong></div>
-    <div class="money-overview-detail-row"><span>Upcoming / overdue payments</span><strong id="moDueCount">0</strong></div>
-    <div class="money-overview-detail-row"><span>Remaining to reach savings goals</span><strong id="moGoalsLeft">₱0.00</strong></div>
-  </div>
-  <div class="money-overview-progress">
-    <div class="money-overview-detail-row"><span>Debt repayment progress</span><strong id="moDebtPercent">0%</strong></div>
-    <div class="money-overview-track"><span id="moDebtBar"></span></div>
-    <p class="money-overview-note" id="moDebtCaption">Your paid and remaining amounts will appear here.</p>
-  </div>
-  <div class="penny-coach">
-    <div class="penny-coach-title"><span>✦</span><div><h3>Penny's Money Coach</h3><small>Suggestions based on your saved records</small></div></div>
-    <p id="moCoachText">Penny is checking your money picture...</p>
-    <div class="penny-coach-tip" id="moCoachTip">A little planning can make payday feel easier.</div>
-  </div>
-  <div class="money-overview-actions"><button type="button" onclick="moneyOverviewGo('bills')">Review bills & debts</button><button type="button" onclick="moneyOverviewGo('moneyhub')">Open Money Hub</button><button type="button" onclick="moneyOverviewGo('goals')">View savings goals</button></div>
-</div>
-  
-
-<div class="home-launcher card" id="homeLauncher">
-  <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
-  <div class="home-launcher-grid">
-    <button type="button" onclick="walletGo('moneyhub')"><span>👛</span><b>Money Hub</b><small>Personal, transfers & money lent</small></button>
-    <button type="button" onclick="walletGo('savings')"><span>🐼</span><b>Savings</b><small>Accounts, deposits & goals</small></button>
-    <button type="button" onclick="walletGo('apartment')"><span>🏠</span><b>Apartment</b><small>Tenants, rent & expenses</small></button>
-    <button type="button" onclick="walletGo('bills')"><span>🧾</span><b>Bills & Debts</b><small>Due dates & payments</small></button>
-    <button type="button" onclick="walletGo('repay')"><span>💗</span><b>Repayments</b><small>Track money to repay</small></button>
-    <button type="button" onclick="walletGo('goals')"><span>🏁</span><b>Panda Race</b><small>Goals & rewards</small></button>
-    <button type="button" onclick="walletGo('reports')"><span>📊</span><b>Reports</b><small>See your money progress</small></button>
-    <button type="button" onclick="walletGo('backup')"><span>🗂️</span><b>Backup & Trash</b><small>Backup, restore & deleted records</small></button>
-  </div>
-</div>
 </section>
-
-
-
-
-<section id="savings" class="panel hidden"><div class="card"><h2>Savings accounts & transactions</h2>
-<label>Institution / account name</label><input id="sAccount" placeholder="e.g. Bank, cooperative, cash wallet">
-<div class="row"><div><label>Transaction</label><select id="sType"><option>Deposit</option><option>Withdrawal</option><option>Transfer in</option><option>Transfer out</option></select></div><div><label>Date</label><input id="sDate" type="date"></div></div>
+ansaction</label><select id="sType"><option>Deposit</option><option>Withdrawal</option><option>Transfer in</option><option>Transfer out</option></select></div><div><label>Date</label><input id="sDate" type="date"></div></div>
 <div class="row"><div><label>Amount (₱)</label><input id="sAmount" type="number" min="0" step=".01"></div><div><label>Goal (optional)</label><input id="sGoal" placeholder="e.g. Emergency fund"></div></div>
 <label>Reason / where spent / notes</label><input id="sNote" placeholder="Required for withdrawals: what was it used for?">
 <button class="primary" onclick="addSaving()">Save savings transaction</button></div>
@@ -2181,11 +2183,12 @@ main{padding-bottom:22px!important}
 <div><label>Amount (₱)</label><input id="pAmount" type="number" min="0" step=".01" placeholder="0.00"></div>
 <div><label>Payment method</label><input id="pMethod" placeholder="Cash, bank, e-wallet"></div>
 </div><label>Notes</label><textarea id="pNotes" placeholder="Optional"></textarea><button class="primary" onclick="addPersonal()">Save personal entry</button></div><div class="card"><h3>Personal history</h3><div id="pList"></div></div></div>
-<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')">Salary</button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')">Personal</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')">Money Lent</button></div>
+
 <div id="hubSalaryPanel" class="hub-subpanel"><div class="card"><h3>Salary Register</h3><p class="muted">Enter the amount actually received, date, and cutoff only. Coverage is calculated automatically.</p><div class="form-grid"><label>Date received<input id="hubSalaryDate" type="date"></label><label>Cutoff<select id="hubSalaryCutoff"><option value="15th">15th salary · covers 16th–month end</option><option value="end">End-month salary · covers 1st–15th next month</option></select></label><label>Amount received (₱)<input id="hubSalaryAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label></div><button class="primary" onclick="hubAddSalary()">Add salary</button></div><div class="card"><div class="hub-filter-row"><h3>Salary history</h3><label>Month received<input id="hubMonthFilter" type="month" onchange="hubRender()"></label><label>Cutoff<select id="hubSalaryFilter" onchange="hubRender()"><option value="">All cutoffs</option><option value="15th">15th</option><option value="end">End-month</option></select></label></div><div id="hubSalaryTable" class="hub-table-wrap"></div></div></div>
 <div id="hubSpendingPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Spending</h3><p class="muted">Choose the fund used. Apartment spending reduces apartment cash only once.</p><div class="form-grid"><label>Date<input id="hubSpendDate" type="date"></label><label>Description<input id="hubSpendDesc" placeholder="What did you spend on?"></label><label>Category<select id="hubSpendCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select></label><label>Money source<select id="hubSpendSource" onchange="hubRender()"><option>Salary</option><option>Apartment</option><option>Savings</option><option>Extra Money</option></select></label><label id="hubSpendAccountWrap" class="hidden">Savings account<input id="hubSpendAccount" placeholder="Exact savings account name"></label><label>Amount (₱)<input id="hubSpendAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubSpendNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddSpend()">Save spending</button></div><div class="card"><h3>Spending history</h3><div id="hubSpendTable" class="hub-table-wrap"></div></div></div>
 <div id="hubTransfersPanel" class="hub-subpanel hidden"><div class="card"><h3>Transfer / Allocate Money</h3><p class="muted">Move money between Salary, Extra Money, and Savings. Transfers do not count as income or expenses.</p><div class="form-grid"><label>Date<input id="hubTransferDate" type="date"></label><label>From<select id="hubTransferFrom"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label>To<select id="hubTransferTo"><option>Extra Money</option><option>Savings</option><option>Salary</option></select></label><label id="hubTransferAccountWrap" class="hidden">Savings account<input id="hubTransferAccount" placeholder="Exact savings account name"></label><label>Amount (₱)<input id="hubTransferAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubTransferNotes" placeholder="e.g. Savings allocation"></label></div><button class="primary" onclick="hubAddTransfer()">Save transfer</button></div><div class="card"><h3>Transfer history</h3><div id="hubTransferTable" class="hub-table-wrap"></div></div></div>
 <div id="hubLoansPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Money Lent</h3><div class="form-grid"><label>Borrower<input id="hubLoanBorrower" placeholder="Borrower's name"></label><label>Date lent<input id="hubLoanDate" type="date"></label><label>Reason<input id="hubLoanReason" placeholder="Reason / description"></label><label>Amount lent (₱)<input id="hubLoanAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Money source<select id="hubLoanSource"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubLoanAccountWrap" class="hidden">Savings account<input id="hubLoanAccount" placeholder="Exact savings account name"></label><label>Repayment arrangement<select id="hubLoanPlan"><option>One-time</option><option>Installments</option></select></label><label>Expected installments<input id="hubLoanInstallments" type="number" min="1" step="1" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoan()">Save money lent</button></div><div class="card"><h3>Record a Repayment</h3><div class="form-grid"><label>Loan / borrower<select id="hubRepayLoan"></select></label><label>Date received<input id="hubRepayDate" type="date"></label><label>Amount received (₱)<input id="hubRepayAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Put repayment into<select id="hubRepayDestination"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubRepayAccountWrap" class="hidden">Savings account<input id="hubRepayAccount" placeholder="Exact savings account name"></label><label>Notes<input id="hubRepayNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoanRepayment()">Save repayment</button></div><div class="card"><h3>Borrower ledger</h3><label>Filter borrower<input id="hubBorrowerFilter" placeholder="Type a borrower's name" oninput="hubRender()"></label><div id="hubLoansTable" class="hub-table-wrap"></div></div><div class="card"><h3>Repayment history</h3><div id="hubLoanRepaymentsTable" class="hub-table-wrap"></div></div></div>
+<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')">Salary</button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')">Personal</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')">Money Lent</button></div>
 </section><section id="backup" class="panel hidden">
 <div class="backup-switcher"><button type="button" class="active" onclick="backupShow('backup')">Backup & Restore</button><button type="button" onclick="backupShow('trash')">Trash Bin</button></div>
 <div id="backupDataPanel">
@@ -4082,4 +4085,37 @@ document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
  panel.appendChild(btn);
 });
 </script>
+
+<style id="dashboard-cloud-banner-polish">
+.brand-header{display:none!important}
+#home .penny-hero{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;gap:15px!important;min-height:132px;padding:17px 18px!important;margin:8px 0 16px!important;border:1px solid #f1c6df!important;border-radius:28px!important;overflow:hidden!important;background:linear-gradient(120deg,#ffd9e9 0%,#e8ddff 62%,#fff0d9 100%)!important;box-shadow:0 7px 20px #a94b9824!important}
+#home .penny-hero img{display:block!important;flex:0 0 auto!important;width:clamp(88px,25vw,126px)!important;height:clamp(88px,25vw,126px)!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important}
+#home .penny-welcome-text{position:relative;z-index:1;min-width:0}
+#home .penny-welcome-text h2{font-size:clamp(18px,4.5vw,24px)!important;line-height:1.2!important;margin:0 0 6px!important}
+#home .penny-welcome-text p{font-size:12px!important;line-height:1.45!important}
+#home .home-welcome-line{margin:0!important}
+#home .penny-hero:after{content:"♡  ✧  ♡";right:13px;top:8px}
+#home .home-launcher{margin:0 0 12px!important}
+#home .home-launcher-heading{margin-bottom:9px}
+#home .home-launcher-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px 10px!important;padding:5px 2px 8px!important}
+#home .home-launcher-grid>button{position:relative!important;isolation:isolate!important;overflow:visible!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;min-height:112px!important;padding:17px 9px 13px!important;border:1px solid #f2c6df!important;border-radius:42% 42% 30% 30% / 48% 48% 32% 32%!important;background:linear-gradient(145deg,#fff 0%,#fff0f8 58%,#eee6ff 100%)!important;box-shadow:inset 0 2px 0 #fff,0 5px 13px #a94b9820!important;color:#8d3471!important;text-align:center!important}
+#home .home-launcher-grid>button:before,#home .home-launcher-grid>button:after{content:"";position:absolute;z-index:-1;display:block;border:1px solid #f2c6df;background:linear-gradient(145deg,#fff 0%,#fff0f8 58%,#eee6ff 100%);border-radius:50%;width:34px;height:34px;top:-5px}
+#home .home-launcher-grid>button:before{left:15%}
+#home .home-launcher-grid>button:after{right:15%;width:40px;height:40px;top:-9px}
+#home .home-launcher-grid>button>span,#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{position:relative;z-index:1}
+#home .home-launcher-grid>button>span{font-size:27px;line-height:1.15;margin-bottom:3px}
+#home .home-launcher-grid>button>b{font-size:13px;line-height:1.2}
+#home .home-launcher-grid>button>small{font-size:10px;line-height:1.25;color:#9a718c}
+#home .home-launcher-grid>button:active{transform:scale(.97)}
+#home .money-overview{margin-top:8px!important}
+#home .snapshot-heading{margin-top:13px!important}
+#home .snapshot-heading img{border-radius:18px;object-fit:contain}
+.dreamland-banner{overflow:hidden!important;border-radius:23px!important;background:#f3e7f7!important;isolation:isolate}
+.dreamland-banner>img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border:0!important;border-radius:inherit!important;background:transparent!important;clip-path:inset(0 round 20px)}
+.penny-hero,.penny-hero img,.penny-welcome-picture{overflow:hidden}
+#moneyhub .hub-tabs{display:flex!important;order:99!important;gap:8px!important;overflow-x:auto!important;padding:13px 2px 7px!important;margin:12px 0 0!important;border-top:1px solid #f1d8e7!important;background:linear-gradient(90deg,#fff5fa,#f6f0ff)!important;border-radius:18px!important}
+#moneyhub .hub-tab{flex:0 0 auto!important;border-radius:999px!important}
+@media(max-width:390px){#home .penny-hero{gap:9px!important;padding:13px!important;min-height:112px!important}#home .penny-hero img{width:82px!important;height:82px!important}#home .home-launcher-grid>button{min-height:103px!important}}
+@media(min-width:620px){#home .home-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+</style>
 </body></html>
