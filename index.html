@@ -2261,6 +2261,7 @@ main{padding-bottom:22px!important}
  #home .penny-hero .penny-sparkle{animation:none!important}
 }
 </style>
+<style id="savings-snapshot-v105">.savings-snapshot-card .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.savings-snapshot-card .metric{min-height:76px}.savings-snapshot-card .metric strong{overflow-wrap:anywhere}.savings-snapshot-card #savingsSnapshotNote{margin:12px 2px 0;line-height:1.5}@media(min-width:620px){.savings-snapshot-card .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
 </head>
 <body>
 
@@ -2466,7 +2467,7 @@ main{padding-bottom:22px!important}
 <div class="row"><div><label>Amount (₱)</label><input id="sAmount" type="number" min="0" step=".01"></div><div><label>Goal (optional)</label><input id="sGoal" placeholder="e.g. Emergency fund"></div></div>
 <label>Reason / where spent / notes</label><input id="sNote" placeholder="Required for withdrawals: what was it used for?">
 <button class="primary" onclick="addSaving()">Save savings transaction</button></div>
-<div class="card"><h3>Balances by account</h3><div id="sAccounts"></div></div><div class="card sinking-funds-card">
+<div class="card savings-snapshot-card"><h3>Your savings snapshot</h3><div class="grid"><div class="metric"><small>Total tracked savings</small><strong id="savingsSnapshotTotal">₱0.00</strong></div><div class="metric"><small>Accounts tracked</small><strong id="savingsSnapshotCount">0</strong></div><div class="metric"><small>Accounts below zero</small><strong id="savingsSnapshotNegative">0</strong></div><div class="metric"><small>Largest account</small><strong id="savingsSnapshotLargest">—</strong></div></div><p class="muted" id="savingsSnapshotNote" aria-live="polite">Your account summary will appear when you add savings transactions.</p></div><div class="card"><h3>Balances by account</h3><div id="sAccounts"></div></div><div class="card sinking-funds-card">
   <h3>Sinking Funds · Savings Envelopes</h3>
   <p class="muted">Set aside part of your existing tracked savings for specific purposes. These are virtual envelopes only — allocating or releasing money does not create a bank transaction or change your actual account balance.</p>
   <div class="row"><div><label for="sfName">Fund name</label><input id="sfName" placeholder="e.g. Emergency fund"></div><div><label for="sfTarget">Target (₱, optional)</label><input id="sfTarget" type="number" min="0" step=".01" placeholder="e.g. 20000"></div></div>
@@ -3371,6 +3372,10 @@ let financial=hubMoneyRows(),inc=financial.filter(x=>x.type==='Income').reduce((
 let bal=hubSavingsBalances();
 let sav=Object.values(bal).reduce((s,x)=>s+x,0),rent=db.payments.reduce((s,x)=>s+x.amount,0);
 mIncome.textContent=money(inc);mSpend.textContent=money(sp);mSavings.textContent=money(sav);mRent.textContent=money(rent);
+const savingsNames=Object.keys(bal),negativeSavings=savingsNames.filter(name=>bal[name]<-.005),largestSavings=savingsNames.sort((a,b)=>(bal[b]||0)-(bal[a]||0))[0];
+const savingsPut=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+savingsPut('savingsSnapshotTotal',money(sav));savingsPut('savingsSnapshotCount',String(savingsNames.length));savingsPut('savingsSnapshotNegative',String(negativeSavings.length));savingsPut('savingsSnapshotLargest',largestSavings?largestSavings+' · '+money(bal[largestSavings]):'—');
+savingsPut('savingsSnapshotNote',!savingsNames.length?'Add a savings transaction to start tracking your accounts.':negativeSavings.length?negativeSavings.length+' account balance'+(negativeSavings.length===1?' is':'s are')+' below zero. Review the recorded withdrawals and transfers.':'All tracked account balances are zero or positive.');
 pList.innerHTML=db.personal.map((x,i)=>line(x.desc,x.date+' · '+x.type+' · '+x.cat,(x.type==='Expense'?-1:1)*x.amount,'personal',i)).join('')||'<span class="muted">No personal entries yet.</span>';
 sAccounts.innerHTML=Object.keys(bal).map(k=>line(k,'Current tracked balance',bal[k])).join('')||'<span class="muted">No accounts yet.</span>';
 sList.innerHTML=db.savings.map((x,i)=>line(x.account,x.date+' · '+x.type+' · '+(x.note||x.goal),x.amount,'savings',i)).join('')||'<span class="muted">No savings entries yet.</span>';
