@@ -3691,6 +3691,12 @@ async function hubReceiptSave(id,file){
  try{await new Promise((resolve,reject)=>{const tx=database.transaction('receipts','readwrite');tx.objectStore('receipts').put({id,blob:file,createdAt:new Date().toISOString()});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Could not save receipt photo.'));tx.onabort=()=>reject(tx.error||new Error('Receipt save was cancelled.'));});}
  finally{database.close();}
 }
+async function hubReceiptDelete(id){
+ if(!id)return;
+ const database=await hubReceiptOpenDb();
+ try{await new Promise((resolve,reject)=>{const tx=database.transaction('receipts','readwrite');tx.objectStore('receipts').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Could not delete receipt photo.'));tx.onabort=()=>reject(tx.error||new Error('Receipt deletion was cancelled.'));});}
+ finally{database.close();}
+}
 async function hubViewReceipt(id){
  const tab=window.open('about:blank','_blank');
  try{const database=await hubReceiptOpenDb();let item;try{item=await new Promise((resolve,reject)=>{const tx=database.transaction('receipts','readonly');const req=tx.objectStore('receipts').get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}finally{database.close();}
@@ -4497,13 +4503,18 @@ function restoreRecord(index){
 async function permanentDelete(index){
   let x=db.trash[index];
   if(!x)return;
-
   if(!await pennyConfirm(
     'This record will be permanently deleted and cannot be restored. Are you sure?',
     'Delete Forever'
   ))return;
-
-    db.trash.splice(index,1);
+  const receiptIds=[...new Set([x.record,...(x.linkedRecords||[]).map(link=>link.record)].filter(Boolean).map(record=>record.receiptId).filter(Boolean))];
+  try{
+    for(const receiptId of receiptIds)await hubReceiptDelete(receiptId);
+  }catch(error){
+    alert('The record is still in Trash because its receipt photo could not be removed safely. Please try again. '+(error.message||''));
+    return;
+  }
+  db.trash.splice(index,1);
   save();
 }
 function closeStuckOverlays(){
@@ -5481,14 +5492,27 @@ function renderSmartSpendingInsights(){
  const top=Object.entries(groups).sort((a,b)=>b[1]-a[1])[0],change=prior>0?((spent-prior)/prior*100):null,comparison=change===null?(spent?'No previous-month baseline yet.':'No spending recorded yet.'):Math.abs(change).toFixed(1)+'% '+(change>0?'higher':change<0?'lower':'unchanged')+' than last month';
  host.innerHTML='<div class="grid"><div class="metric"><small>This month</small><strong>'+money(spent)+'</strong></div><div class="metric"><small>Last month</small><strong>'+money(prior)+'</strong></div><div class="metric"><small>Daily average so far</small><strong>'+money(spent/days)+'</strong></div><div class="metric"><small>Top spending category</small><strong>'+esc(top?top[0]:'—')+'</strong><small>'+(top?money(top[1]):'No entries')+'</small></div></div><p class="muted">'+comparison+'. This is a descriptive comparison, not a prediction.</p>';
 }
+async function walletReadAutoBackupSummary(){
+ let database;
+ try{
+  database=await walletAutoBackupOpenDb();
+  const rows=await new Promise((resolve,reject)=>{const tx=database.transaction('snapshots','readonly'),req=tx.objectStore('snapshots').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error||new Error('Could not read backup history.'));});
+  rows.sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+  const latest=rows[0];
+  return {count:rows.length,latest:latest||null};
+ }catch(error){return {count:null,latest:null,error:error.message||'Backup history unavailable'};}
+ finally{if(database)database.close();}
+}
 async function renderWalletSafetyCenter(){
  const summary=$('walletSafetySummary'),details=$('walletSafetyDetails');if(!summary||!details)return;let usage='Not available',quota='Not available',persisted='Not available';
  try{if(navigator.storage?.estimate){const e=await navigator.storage.estimate();usage=Number.isFinite(e.usage)?(e.usage/1048576).toFixed(1)+' MB':'Not available';quota=Number.isFinite(e.quota)?(e.quota/1048576).toFixed(1)+' MB':'Not available';}}catch(e){}
  try{if(navigator.storage?.persisted)persisted=await navigator.storage.persisted()?'Persistent':'Not persistent';}catch(e){}
- let last='No backup recorded from this app yet';try{const raw=localStorage.getItem('myLittleWalletLastBackupV1');if(raw){const d=new Date(raw);last=isNaN(d)?'Backup date unavailable':d.toLocaleString('en-PH');}}catch(e){}
+ let manual='No downloaded backup recorded';try{const raw=localStorage.getItem('myLittleWalletLastBackupV1');if(raw){const d=new Date(raw);manual=isNaN(d)?'Backup date unavailable':d.toLocaleString('en-PH');}}catch(e){}
+ const auto=await walletReadAutoBackupSummary();
+ const autoText=auto.latest&&auto.latest.createdAt?new Date(auto.latest.createdAt).toLocaleString('en-PH'):'No automatic copy found';
  const count=['personal','savings','goals','repay','tenants','payments','rentalExpenses','bills','billPayments','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments'].reduce((n,k)=>n+(Array.isArray(db[k])?db[k].length:0),0);
  summary.innerHTML='<div class="metric"><small>Browser storage used</small><strong>'+usage+'</strong></div><div class="metric"><small>Estimated storage quota</small><strong>'+quota+'</strong></div><div class="metric"><small>Storage protection</small><strong>'+esc(persisted)+'</strong></div><div class="metric"><small>Tracked records</small><strong>'+count+'</strong></div>';
- details.textContent='Last backup created from this app: '+last+'. Browser storage estimates are approximate; export a backup regularly and keep a copy outside this device.';
+ details.textContent='Latest automatic on-device backup: '+autoText+(auto.count===null?' · '+auto.error:' · '+auto.count+' saved copies')+'. Last downloaded full backup: '+manual+'. Automatic copies remain inside this browser; they are not an off-device backup. Browser storage estimates are approximate, so download a JSON backup regularly and keep it somewhere separate.';
 }
 async function requestWalletPersistence(){
  if(!navigator.storage?.persist)return alert('This browser does not offer a storage-persistence request. Please keep regular backups.');
