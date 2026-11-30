@@ -3187,6 +3187,15 @@ html,body{max-width:100%;overflow-x:hidden}
     </button>
   </div>
 
+  <div class="card" id="automaticBackupCard">
+    <h3>Automatic midnight backup</h3>
+    <p class="muted">My Little Wallet saves a private backup on this device every day at 12:00 midnight. If the app is closed at midnight, it creates the missed daily backup the next time you open the app.</p>
+    <div id="walletAutoBackupStatus" class="notice" aria-live="polite">Checking automatic backup status…</div>
+    <p class="muted">Keeps the latest 7 daily backups, including receipt photos and supported extra wallet data. These copies stay in this browser on this device.</p>
+    <button class="secondary" type="button" onclick="walletAutoBackupNow()" style="width:100%">Create an automatic backup now</button>
+    <button type="button" onclick="walletDownloadLatestAutoBackup()" style="width:100%;margin-top:8px">Download latest automatic backup</button>
+  </div>
+
   <div class="card">
     <h3>📤 Restore a backup</h3>
     <p class="muted">Choose a previously saved JSON backup file.</p>
@@ -3554,6 +3563,40 @@ async function exportData(){
   alert('Backup prepared with '+photos.length+' receipt photo(s). Keep this JSON file somewhere safe.');
  }catch(error){alert('Could not create the backup: '+(error.message||'storage error'));}
 }
+const WALLET_AUTO_BACKUP_DB='MyLittleWalletAutoBackupsV1';
+const WALLET_AUTO_BACKUP_DAY_KEY='myLittleWalletAutoBackupDayV1';
+function walletLocalDayKey(date=new Date()){return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');}
+function walletAutoBackupStatus(message){const host=document.getElementById('walletAutoBackupStatus');if(host)host.textContent=message;}
+function walletAutoBackupOpenDb(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(new Error('This browser does not support local automatic backups.'));return;}const req=indexedDB.open(WALLET_AUTO_BACKUP_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('snapshots'))req.result.createObjectStore('snapshots',{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Could not open automatic backup storage.'));});}
+async function walletBuildAutoBackup(){
+ const payload={...db,walletBackupMeta:{app:'My Little Wallet',formatVersion:2,createdAt:new Date().toISOString(),includesReceiptPhotos:true,backupType:'automatic'},walletExtras:{pandaRace:raceData,sinkingFunds,categoryBudgets}},photos=[];
+ const ids=[...new Set((db.hubSpend||[]).map(x=>x.receiptId).filter(Boolean))];
+ if(ids.length){const database=await hubReceiptOpenDb();try{for(const id of ids){const item=await new Promise((resolve,reject)=>{const tx=database.transaction('receipts','readonly'),req=tx.objectStore('receipts').get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});if(!item||!item.blob)continue;const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(item.blob);});photos.push({id,type:item.blob.type||'image/jpeg',dataUrl,createdAt:item.createdAt||''});}}finally{database.close();}}
+ payload.receiptPhotos=photos;
+ const json=JSON.stringify(payload);JSON.parse(json);
+ return {blob:new Blob([json],{type:'application/json'}),photos:photos.length,records:collectionKeys.reduce((n,k)=>n+(Array.isArray(db[k])?db[k].length:0),0)};
+}
+async function walletAutoBackupRun(force=false){
+ const day=walletLocalDayKey();
+ if(!force&&localStorage.getItem(WALLET_AUTO_BACKUP_DAY_KEY)===day){walletAutoBackupStatus('Automatic backup is up to date for '+day+'. The latest copy is stored on this device.');return true;}
+ walletAutoBackupStatus('Creating today’s automatic backup…');
+ let database;
+ try{
+  const built=await walletBuildAutoBackup(),createdAt=new Date().toISOString();
+  database=await walletAutoBackupOpenDb();
+  await new Promise((resolve,reject)=>{const tx=database.transaction('snapshots','readwrite'),store=tx.objectStore('snapshots');store.put({id:'daily-'+day,day,createdAt,blob:built.blob,records:built.records,photos:built.photos});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Could not save the automatic backup.'));tx.onabort=()=>reject(tx.error||new Error('Automatic backup was cancelled.'));});
+  await new Promise((resolve,reject)=>{const tx=database.transaction('snapshots','readwrite'),store=tx.objectStore('snapshots'),req=store.getAll();req.onsuccess=()=>{const rows=(req.result||[]).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));rows.slice(7).forEach(row=>store.delete(row.id));};req.onerror=()=>reject(req.error);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Could not tidy older backups.'));});
+  localStorage.setItem(WALLET_AUTO_BACKUP_DAY_KEY,day);
+  walletAutoBackupStatus('Last automatic backup: '+new Date(createdAt).toLocaleString()+'. Saved '+built.records+' records and '+built.photos+' receipt photos. Latest 7 daily copies are kept on this device.');
+  return true;
+ }catch(error){walletAutoBackupStatus('Automatic backup could not be completed: '+(error.message||'storage error')+'. Please use Download Full Backup.');return false;}
+ finally{if(database)database.close();}
+}
+async function walletAutoBackupNow(){const ok=await walletAutoBackupRun(true);if(ok)alert('Your automatic backup has been saved on this device. For protection if this phone is lost or browser data is cleared, also download a JSON backup and keep it somewhere else.');}
+async function walletDownloadLatestAutoBackup(){let database;try{database=await walletAutoBackupOpenDb();const row=await new Promise((resolve,reject)=>{const tx=database.transaction('snapshots','readonly'),req=tx.objectStore('snapshots').getAll();req.onsuccess=()=>resolve((req.result||[]).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)))[0]||null);req.onerror=()=>reject(req.error);});if(!row)return alert('There is no automatic backup yet.');const url=URL.createObjectURL(row.blob),a=document.createElement('a');a.href=url;a.download='my-little-wallet-auto-backup-'+row.day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(error){alert('Could not download the automatic backup: '+(error.message||'storage error'));}finally{if(database)database.close();}}
+function walletStartMidnightBackup(){walletAutoBackupRun(false);const schedule=()=>{const now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,5,0),delay=Math.max(1000,next-now);setTimeout(async()=>{await walletAutoBackupRun(false);schedule();},delay);};schedule();}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)walletAutoBackupRun(false);});
+setTimeout(walletStartMidnightBackup,2500);
 async function importData(){
  const f=document.getElementById('importFile').files[0];
  if(!f)return alert('Choose a backup file first.');
