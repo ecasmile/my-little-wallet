@@ -4303,14 +4303,17 @@ function renderSavingsCenter(){
   const withdrawals=outgoing.reduce((s,x)=>s+(Number(x.amount)||0),0);
   const net=deposits-withdrawals;
   summary.innerHTML='<div class="metric"><small>Deposits + transfers in</small><strong>'+money(deposits)+'</strong></div><div class="metric"><small>Withdrawals + transfers out</small><strong>'+money(withdrawals)+'</strong></div><div class="metric"><small>Net recorded activity</small><strong>'+money(net)+'</strong></div><div class="metric"><small>Transactions</small><strong>'+rows.length+'</strong></div>';
-  const names=[...new Set(rows.map(x=>x.account||'Unspecified'))];
+  const balances=hubSavingsBalances();
+  const totalBalance=Object.values(balances).reduce((sum,value)=>sum+(Number(value)||0),0);
+  summary.innerHTML+='<div class="metric"><small>Current total savings balance</small><strong>'+money(totalBalance)+'</strong></div>';
+  const names=[...new Set([...Object.keys(balances),...rows.map(x=>x.account||'Unspecified')])];
   const accountRows=names.map(name=>{
     const items=rows.filter(x=>(x.account||'Unspecified')===name);
     const plus=items.filter(x=>x.type==='Deposit'||x.type==='Transfer in').reduce((s,x)=>s+(Number(x.amount)||0),0);
     const minus=items.filter(x=>x.type==='Withdrawal'||x.type==='Transfer out').reduce((s,x)=>s+(Number(x.amount)||0),0);
-    return {name,plus,minus,net:plus-minus,count:items.length};
-  }).sort((a,b)=>b.net-a.net);
-  accountsBox.innerHTML='<h4>By savings account</h4>'+(accountRows.length?accountRows.map(x=>'<div class="item"><div><b>'+esc(x.name)+'</b><div class="muted">'+x.count+' entr'+(x.count===1?'y':'ies')+' · In '+money(x.plus)+' · Out '+money(x.minus)+'</div></div><b>'+money(x.net)+'</b></div>').join(''):'<p class="muted">No savings transactions recorded for this month.</p>');
+    return {name,plus,minus,net:plus-minus,count:items.length,balance:Number(balances[name])||0};
+  }).sort((a,b)=>b.balance-a.balance);
+  accountsBox.innerHTML='<h4>By savings account</h4>'+(accountRows.length?accountRows.map(x=>'<div class="item"><div><b>'+esc(x.name)+'</b><div class="muted">Current balance '+money(x.balance)+' · This month: '+x.count+' entr'+(x.count===1?'y':'ies')+' · In '+money(x.plus)+' · Out '+money(x.minus)+'</div></div><b>'+money(x.net)+'</b></div>').join(''):'<p class="muted">No savings accounts recorded yet.</p>');
 }
 
 function addBill(){
@@ -4908,16 +4911,16 @@ function renderMonthlyMoneyReview(month,rows,income,spending,categories){
 }
 
 function renderReports(){
-  let m=val('repMonth')||new Date().toISOString().slice(0,7);
-  let y=String(val('repYear')||new Date().getFullYear());
+  let m=val('repMonth')||today.slice(0,7);
+  let y=String(val('repYear')||today.slice(0,4));
 
   let rows=hubMoneyRows().filter(x=>(x.date||'').startsWith(m));
 
   let inc=rows.filter(x=>x.type==='Income')
-    .reduce((s,x)=>s+x.amount,0);
+    .reduce((s,x)=>s+(Number(x.amount)||0),0);
 
   let sp=rows.filter(x=>x.type==='Expense')
-    .reduce((s,x)=>s+x.amount,0);
+    .reduce((s,x)=>s+(Number(x.amount)||0),0);
 
   $('rmIncome').textContent=money(inc);
   $('rmSpend').textContent=money(sp);
@@ -4959,7 +4962,7 @@ function renderReports(){
   let cats={};
 
   rows.filter(x=>x.type==='Expense').forEach(x=>{
-    cats[x.cat]=(cats[x.cat]||0)+x.amount;
+    cats[x.cat]=(cats[x.cat]||0)+(Number(x.amount)||0);
   });
 
   $('rmCats').innerHTML=Object.entries(cats)
@@ -4970,15 +4973,15 @@ function renderReports(){
   let yr=hubMoneyRows().filter(x=>(x.date||'').startsWith(y));
 
   let yi=yr.filter(x=>x.type==='Income')
-    .reduce((s,x)=>s+x.amount,0);
+    .reduce((s,x)=>s+(Number(x.amount)||0),0);
 
   let ye=yr.filter(x=>x.type==='Expense')
-    .reduce((s,x)=>s+x.amount,0);
+    .reduce((s,x)=>s+(Number(x.amount)||0),0);
 
   let yc={};
 
   yr.filter(x=>x.type==='Expense').forEach(x=>{
-    yc[x.cat]=(yc[x.cat]||0)+x.amount;
+    yc[x.cat]=(yc[x.cat]||0)+(Number(x.amount)||0);
   });
 
   const reportNow=new Date();
@@ -5478,7 +5481,9 @@ function renderPaydayPlan(){
  if(plan)[['payPlanIncome','income'],['payPlanBills','bills'],['payPlanEssentials','essentials'],['payPlanSavings','savings'],['payPlanPersonal','personal']].forEach(([id,key])=>{const el=$(id);if(el&&document.activeElement!==el)el.value=Number(plan[key])||0;});
  const values=plan||{income:0,bills:0,essentials:0,savings:0,personal:0},allocated=['bills','essentials','savings','personal'].reduce((sum,k)=>sum+(Number(values[k])||0),0);
  const actual=hubMoneyRows().filter(x=>x.type==='Expense'&&x.date>=period.start&&x.date<=period.end).reduce((sum,x)=>sum+(Number(x.amount)||0),0);
- host.innerHTML='<div class="grid"><div class="metric"><small>Planned income</small><strong>'+money(values.income)+'</strong></div><div class="metric"><small>Planned allocations</small><strong>'+money(allocated)+'</strong></div><div class="metric"><small>Planned amount left</small><strong>'+money((Number(values.income)||0)-allocated)+'</strong></div><div class="metric"><small>Recorded spending this cutoff</small><strong>'+money(actual)+'</strong></div></div><p class="muted">Coverage: '+period.start+' to '+period.end+'. Recorded spending is compared with the plan; savings targets are not counted as expenses.</p>';
+ const remaining=(Number(values.income)||0)-allocated;
+ const warning=allocated>(Number(values.income)||0)+.005?'<p class="notice"><b>Plan check:</b> Your planned allocations are '+money(allocated-(Number(values.income)||0))+' higher than your expected take-home pay. Adjust the plan before relying on it.</p>':'<p class="muted">Your planned allocations fit within the expected take-home pay.</p>';
+ host.innerHTML='<div class="grid"><div class="metric"><small>Planned income</small><strong>'+money(values.income)+'</strong></div><div class="metric"><small>Planned allocations</small><strong>'+money(allocated)+'</strong></div><div class="metric"><small>Planned amount left</small><strong>'+money(remaining)+'</strong></div><div class="metric"><small>Recorded spending this cutoff</small><strong>'+money(actual)+'</strong></div></div>'+warning+'<p class="muted">Coverage: '+period.start+' to '+period.end+'. Recorded spending is compared with the plan; savings targets are not counted as expenses.</p>';
 }
 function savePaydayPlan(){
  const month=$('payPlanMonth')?.value||today.slice(0,7),cutoff=$('payPlanCutoff')?.value||'15th';if(!/^\d{4}-\d{2}$/.test(month))return alert('Choose a valid planning month.');
