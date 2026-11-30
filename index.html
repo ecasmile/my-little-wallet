@@ -7386,4 +7386,30 @@ input,select,textarea{
   #home .home-launcher-grid>button .menu-icon{width:49px!important;height:47px!important}
 }
 </style>
+
+<style id="remove-dashboard-launcher-rectangle-v175">
+/* Remove the card-shaped panel around the dashboard shortcuts.
+   Keep the individual cloud platforms on each launcher button. */
+#home #homeLauncher,
+#home .home-launcher#homeLauncher{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+#home #homeLauncher:before,
+#home #homeLauncher:after{
+  content:none!important;
+  display:none!important;
+}
+#home #homeLauncher .home-launcher-heading{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+</style>
+
 </body></html>
