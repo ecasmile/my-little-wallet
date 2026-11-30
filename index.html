@@ -4270,7 +4270,7 @@ function addBill(){
   db.bills.push({name,type:val('bType'),total,paid,due:val('bDue'),note:val('bNote')});
   save();$('bName').value='';$('bTotal').value='';$('bPaid').value='0';
 }
-function payBill(){let b=db.bills[+val('bSelect')],a=Number(val('bpAmount')),source=val('bpSource')||'Salary',account=val('bpAccount').trim(),date=val('bpDate')||today;if(!b||!Number.isFinite(a)||a<=0)return alert('Choose a bill and enter a valid positive payment.');let remaining=Math.max(0,(Number(b.total)||0)-(Number(b.paid)||0));if(a>remaining+.001)return alert('Payment is greater than the remaining balance.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(a>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money. Choose another source or update its balance first.');const id='billpay-'+Date.now()+'-'+Math.floor(Math.random()*100000);b.paid=(Number(b.paid)||0)+a;db.billPayments.unshift({id,name:b.name,date,amount:a,source,account:source==='Savings'?account:'',hubLinkId:id});db.hubSpend.unshift({id,personalLinkId:source==='Apartment'?'':id,date,desc:'Payment: '+b.name,category:'Bills / subscriptions',source,account:source==='Savings'?account:'',amount:a,notes:'Added from Bills & Debts'});if(source!=='Apartment')db.personal.unshift({id,hubLinkId:id,type:'Expense',date,desc:'Payment: '+b.name,cat:'Bills / subscriptions',cut:'Other',moneySource:source,amount:a,method:'',notes:'Added from Bills & Debts'});save();$('bpAmount').value='';$('bpAccount').value='';}
+function payBill(){let b=db.bills[+val('bSelect')],a=Number(val('bpAmount')),source=val('bpSource')||'Salary',account=val('bpAccount').trim(),date=val('bpDate')||today;if(!b||!Number.isFinite(a)||a<=0)return alert('Choose a bill and enter a valid positive payment.');let remaining=Math.max(0,(Number(b.total)||0)-(Number(b.paid)||0));if(a>remaining+.001)return alert('Payment is greater than the remaining balance.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(a>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money. Choose another source or update its balance first.');if(!b.id)b.id='bill-'+Date.now()+'-'+Math.floor(Math.random()*100000);const id='billpay-'+Date.now()+'-'+Math.floor(Math.random()*100000);b.paid=(Number(b.paid)||0)+a;db.billPayments.unshift({id,billId:b.id,name:b.name,date,amount:a,source,account:source==='Savings'?account:'',hubLinkId:id});db.hubSpend.unshift({id,personalLinkId:source==='Apartment'?'':id,billPaymentId:id,billId:b.id,date,desc:'Payment: '+b.name,category:'Bills / subscriptions',source,account:source==='Savings'?account:'',amount:a,notes:'Added from Bills & Debts'});if(source!=='Apartment')db.personal.unshift({id,hubLinkId:id,type:'Expense',date,desc:'Payment: '+b.name,cat:'Bills / subscriptions',cut:'Other',moneySource:source,amount:a,method:'',notes:'Added from Bills & Debts'});save();$('bpAmount').value='';$('bpAccount').value='';}
 function renderV2(){
   if($('bSelect')){
     const billRows=(db.bills||[]).map((b,i)=>{
@@ -4445,6 +4445,8 @@ function restoreRecord(index){
 
   db[x.key].splice(Math.min(x.index,db[x.key].length),0,x.record);
   (x.linkedRecords||[]).forEach(link=>{if(Array.isArray(db[link.key])&&!db[link.key].includes(link.record))db[link.key].splice(Math.min(link.index,db[link.key].length),0,link.record);});
+  const restoredBillPayment=x.key==='billPayments'?x.record:(x.linkedRecords||[]).find(link=>link.key==='billPayments')?.record;
+  if(restoredBillPayment?.billId){const bill=db.bills.find(b=>b.id===restoredBillPayment.billId);if(bill)bill.paid=(Number(bill.paid)||0)+(Number(restoredBillPayment.amount)||0);}
   db.trash.splice(index,1);
   save();
 }
@@ -4520,8 +4522,8 @@ async function moveToTrash(key,index){
   if(!record)return;
 
   if(key==='hubLoans'&&db.hubLoanRepayments.some(r=>r.loanId===record.id)){alert('This loan has linked repayments. Move its repayment records to Trash first so the history stays connected.');return;}
-  if(key==='bills'&&record.paid>0){
-    alert('This bill has recorded payments, so it cannot be moved to Trash.');
+  if(key==='bills'&&(record.paid>0||(record.id&&db.trash.some(t=>[t.record,...(t.linkedRecords||[]).map(l=>l.record)].some(r=>r&&r.billId===record.id))))){
+    alert('This bill has recorded or recoverable payments. Restore or permanently delete those payment records first.');
     return;
   }
 
@@ -4554,6 +4556,8 @@ async function moveToTrash(key,index){
   const linkedRecords=[];
   if(key==='personal'&&record.hubLinkId){const j=db.hubSpend.findIndex(x=>(x.personalLinkId||x.id)===record.hubLinkId);if(j>=0)linkedRecords.push({key:'hubSpend',record:db.hubSpend[j],index:j});}
   if(key==='hubSpend'&&(record.personalLinkId||record.id)){const j=db.personal.findIndex(x=>x.hubLinkId===(record.personalLinkId||record.id));if(j>=0)linkedRecords.push({key:'personal',record:db.personal[j],index:j});}
+  const spendRecord=key==='hubSpend'?record:linkedRecords.find(x=>x.key==='hubSpend')?.record;
+  if(spendRecord?.billPaymentId){const j=db.billPayments.findIndex(x=>x.id===spendRecord.billPaymentId);if(j>=0){const payment=db.billPayments[j];linkedRecords.push({key:'billPayments',record:payment,index:j});const bill=db.bills.find(x=>x.id===payment.billId);if(bill)bill.paid=Math.max(0,(Number(bill.paid)||0)-(Number(payment.amount)||0));}}
   db.trash.unshift({key:key,record:record,index:index,linkedRecords,title:record.desc||record.account||record.ref||record.name||record.tenant||record.borrower||'Deleted record',section:key});
   db[key].splice(index,1);
   linkedRecords.forEach(link=>{const j=db[link.key].indexOf(link.record);if(j>=0)db[link.key].splice(j,1);});
