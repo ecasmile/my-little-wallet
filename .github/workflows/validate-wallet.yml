@@ -37,7 +37,20 @@ jobs:
               raise SystemExit("No inline JavaScript blocks were found.")
           print(f"Extracted {count} inline JavaScript blocks.")
           PY
-          for file in /tmp/wallet-inline-*.js; do
-            echo "Checking $file"
-            node --check "$file"
-          done
+          npm install --no-save acorn@8
+          node - <<'JS'
+          const fs = require('fs');
+          const acorn = require('acorn');
+          let failed = false;
+          for (const file of fs.readdirSync('/tmp').filter(x => /^wallet-inline-.*\\.js$/.test(x))) {
+            const path = '/tmp/' + file;
+            try {
+              acorn.parse(fs.readFileSync(path, 'utf8'), { ecmaVersion: 'latest', sourceType: 'script' });
+              console.log('Syntax OK:', file);
+            } catch (error) {
+              failed = true;
+              console.error('Syntax error:', file, error.message, error.loc || '');
+            }
+          }
+          if (failed) process.exit(1);
+          JS
