@@ -4328,6 +4328,70 @@ function printTenantStatement(){
  };
 })();
 </script>
+
+<style id="pink-panda-dreamland-cute-finish-v155">
+/* Extra cute finish: soft plush surfaces, tiny sparkles and gentle motion */
+:root{
+ --panda-pink:#f7c8dc;--panda-lav:#dcccf8;--panda-peach:#ffcdb8;
+ --panda-mint:#bfe9d8;--panda-yellow:#ffe69a;--panda-sky:#bfe3f5;
+}
+#home .penny-orbit-stage:before,
+#home .penny-orbit-stage:after{
+ content:"✦";position:absolute;z-index:0;pointer-events:none;
+ color:#e5a5c9;font-size:19px;text-shadow:0 2px 5px #e5a5c966;
+ animation:pandaTwinkle 3.4s ease-in-out infinite;
+}
+#home .penny-orbit-stage:before{top:18px;left:16px}
+#home .penny-orbit-stage:after{right:18px;bottom:22px;color:#bba5e9;animation-delay:1.3s}
+#home .penny-orbit-stage>*{position:relative;z-index:1}
+@keyframes pandaTwinkle{0%,100%{opacity:.45;transform:scale(.82) rotate(-10deg)}50%{opacity:1;transform:scale(1.16) rotate(12deg)}}
+.card,.dream-card,.chart-card{
+ position:relative;
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+.card:active,.dream-card:active,.chart-card:active{
+ transform:translateY(1px);
+}
+.metric{
+ background:linear-gradient(145deg,#fffafd 0%,#fff0f7 52%,#f0eaff 100%);
+}
+.metric:nth-child(4n+2){background:linear-gradient(145deg,#fffdf5,#fff3dc)}
+.metric:nth-child(4n+3){background:linear-gradient(145deg,#f8fffb,#eaf8f1)}
+.metric:nth-child(4n+4){background:linear-gradient(145deg,#f8fcff,#eaf4ff)}
+.dream-action,.home-launcher-grid>button{
+ -webkit-tap-highlight-color:transparent;
+}
+.dream-action:focus-visible,.home-launcher-grid>button:focus-visible,
+button:focus-visible{
+ outline:3px solid #d9b8ee;outline-offset:3px;
+}
+button.primary,button.secondary,.nav button,.dream-action{
+ transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+button.primary:active,button.secondary:active,.nav button:active,.dream-action:active{
+ transform:translateY(2px) scale(.985);
+ filter:saturate(1.08);
+}
+input,select,textarea{
+ border-radius:16px;
+}
+.progress span,.dream-progress span{
+ position:relative;overflow:hidden;
+}
+.progress span:after,.dream-progress span:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(110deg,transparent 20%,#ffffff80 48%,transparent 72%);
+ transform:translateX(-100%);animation:pandaProgressShimmer 3.8s ease-in-out infinite;
+}
+@keyframes pandaProgressShimmer{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+footer:before{content:"✿  ";color:#df91b9}
+footer:after{content:"  ✿";color:#b99be8}
+@media(prefers-reduced-motion:reduce){
+ #home .penny-orbit-stage:before,#home .penny-orbit-stage:after,
+ .progress span:after,.dream-progress span:after{animation:none!important}
+}
+</style>
+
 </body></html>');
 
 
