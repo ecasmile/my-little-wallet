@@ -4959,8 +4959,10 @@ button.primary:active,button.secondary:active,.section-home-button:active{transf
 </style>
 
 <script>
-const _oldRender=render;
-render=function(){_oldRender();renderV2();};
+(function(){
+  const previousRender=render;
+  render=function(){previousRender();renderV2();};
+})();
 function searchWalletHubRecords(query){
   const box=$('walletSearchResults');if(!box)return;
   const term=String(query||'').trim().toLowerCase();
