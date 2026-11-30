@@ -50,6 +50,19 @@ jobs:
             } catch (error) {
               failed = true;
               console.error('Syntax error:', file, error.message, error.loc || '');
+              const source = fs.readFileSync(path, 'utf8');
+              const tokenizer = acorn.tokenizer(source, { ecmaVersion: 'latest' });
+              const stack = [];
+              let token;
+              while ((token = tokenizer.getToken()).type.label !== 'eof') {
+                if (token.type.label === '{') stack.push(token.start);
+                if (token.type.label === '}' && stack.length) stack.pop();
+              }
+              console.error('Unclosed opening braces:', stack.map(pos => {
+                const before = source.slice(0, pos);
+                return { line: before.split('\\n').length, column: pos - before.lastIndexOf('\\n') - 1, context: source.slice(pos, pos + 100) };
+              }));
+              try { acorn.parse(source + '\\n}', { ecmaVersion: 'latest', sourceType: 'script' }); console.error('Appending one closing brace would parse.'); } catch (e) { console.error('One closing brace is not sufficient:', e.message); }
             }
           }
           if (failed) process.exit(1);
