@@ -37,7 +37,8 @@ jobs:
           test -s package/dist/worker.min.js
           cp package/dist/tesseract.min.js "$GITHUB_WORKSPACE/ocr/"
           cp package/dist/worker.min.js "$GITHUB_WORKSPACE/ocr/"
-          cp package/LICENSE "$GITHUB_WORKSPACE/ocr/LICENSE.tesseract.js"
+          LICENSE_JS="$(find package -maxdepth 2 -iname 'LICENSE*' -print -quit)"
+          test -n "$LICENSE_JS" && cp "$LICENSE_JS" "$GITHUB_WORKSPACE/ocr/LICENSE.tesseract.js"
 
           cd /tmp/tesscore
           npm pack tesseract.js-core@5.0.0 --silent
@@ -48,7 +49,8 @@ jobs:
           test -n "$CORE_WASM" && test -s "$CORE_WASM"
           cp "$CORE_JS" "$GITHUB_WORKSPACE/ocr/"
           cp "$CORE_WASM" "$GITHUB_WORKSPACE/ocr/"
-          cp package/LICENSE "$GITHUB_WORKSPACE/ocr/LICENSE.tesseract-core.js"
+          LICENSE_CORE="$(find package -maxdepth 2 -iname 'LICENSE*' -print -quit)"
+          test -n "$LICENSE_CORE" && cp "$LICENSE_CORE" "$GITHUB_WORKSPACE/ocr/LICENSE.tesseract-core.js"
 
           curl --fail --location --retry 3 --output "$GITHUB_WORKSPACE/ocr/lang/eng.traineddata.gz" https://tessdata.projectnaptha.com/4.0.0/eng.traineddata.gz
           test -s "$GITHUB_WORKSPACE/ocr/lang/eng.traineddata.gz"
