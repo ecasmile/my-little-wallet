@@ -4826,7 +4826,7 @@ button.primary:active,button.secondary:active,.section-home-button:active{transf
 <script>
 (function(){
   const previousRender=render;
-  render=function(){previousRender();renderV2();};
+  render=function(){previousRender();try{renderV2();}catch(e){console.error('Wallet V2 render error:',e);}};
 })();
 function searchWalletHubRecords(query){
   const box=$('walletSearchResults');if(!box)return;
@@ -5017,7 +5017,7 @@ function renderMoneyOverview(){
   put('moCoachTip',tip);
 }
 const _moneyOverviewPreviousRender=render;
-render=function(){_moneyOverviewPreviousRender();renderMoneyOverview();};
+render=function(){_moneyOverviewPreviousRender();try{renderMoneyOverview();}catch(e){console.error('Money overview render error:',e);}};
 
 function renderTrash(){
   let box=$('trashList');
@@ -7182,7 +7182,7 @@ window.renderFinancialHealth=function(){const host=el('financialHealthContent');
 window.renderDreamlandCollection=function(){const host=el('dreamlandCollection');if(!host||typeof raceData==='undefined')return;const states=Object.values(raceData.goals||{}),stars=states.reduce((n,x)=>n+(+x.stars||0)+(+x.gameStars||0),0),claimed=states.reduce((n,x)=>n+(Array.isArray(x.milestones)?x.milestones.length:0),0),items=[{n:1,t:'Penny’s First Star'},{n:5,t:'Blossom Badge'},{n:10,t:'Dream Cloud Cushion'},{n:20,t:'Golden Bamboo Trophy'}];host.innerHTML='<div class="grid"><div class="metric"><small>Dream stars</small><strong>'+stars+'</strong></div><div class="metric"><small>Milestones claimed</small><strong>'+claimed+'</strong></div></div>'+items.map(x=>'<div class="money-watch-row"><div><b>'+x.t+'</b><small>Unlock at '+x.n+' dream stars</small></div><strong>'+(stars>=x.n?'Unlocked':'Locked')+'</strong></div>').join('')+'<p class="muted">Decorative collection rewards; they do not change money balances.</p>';};
 window.previewWalletBackup=async function(){const file=el('importFile')?.files?.[0],host=el('walletBackupPreview');if(!host)return;if(!file){host.textContent='Choose a backup file.';return;}try{const d=JSON.parse(await file.text());if(!d||typeof d!=='object'||Array.isArray(d)||!Array.isArray(d.personal)||!Array.isArray(d.savings)||!Array.isArray(d.tenants))throw Error('This does not look like a complete My Little Wallet backup. Required sections are missing.');if(d.walletBackupMeta!==undefined&&(!d.walletBackupMeta||d.walletBackupMeta.app!=='My Little Wallet'||Number(d.walletBackupMeta.formatVersion)>2))throw Error('This backup format is not supported.');const keys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','tenantExpenses','ownerExpenses','advanceApplications','tenantExpenseApplications','bills','billPayments','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','trash','monthlyLetters','walletMemories'],sections=keys.filter(k=>Array.isArray(d[k])&&d[k].length).map(k=>k+': '+d[k].length),count=keys.reduce((n,k)=>n+(Array.isArray(d[k])?d[k].length:0),0),photos=Array.isArray(d.receiptPhotos)?d.receiptPhotos.length:0,created=d.walletBackupMeta?.createdAt?new Date(d.walletBackupMeta.createdAt).toLocaleString():'Older backup (no creation date saved)';if(keys.some(k=>d[k]!==undefined&&!Array.isArray(d[k])))throw Error('At least one data section is damaged. Do not restore this file.');host.textContent='BACKUP PREVIEW — '+file.name+' · '+(file.size/1048576).toFixed(2)+' MB. Created: '+created+'. '+count+' records across '+sections.length+' populated sections ('+sections.join(' · ')+'). '+photos+' receipt photos. '+(d.walletExtras?'Includes Panda Race progress, savings envelopes and category budgets. ':'No separate wallet extras found. ')+(d.walletBackupMeta?'Format v'+d.walletBackupMeta.formatVersion+'. ':'Older backup format. ')+'Preview only: your current wallet has not been changed. Restoring will replace current records after a separate confirmation.';}catch(e){host.textContent='Could not safely preview this backup: '+e.message+'. Your wallet has not been changed.';}};
 function refresh(){try{window.renderFinancialHealth();window.renderDreamlandCollection();}catch(e){}}
-if(typeof render==='function'){const old=render;window.render=function(){old.apply(this,arguments);refresh();};}
+if(typeof render==='function'){const old=render;window.render=function(){old.apply(this,arguments);try{refresh();}catch(e){console.error('Wallet refresh error:',e);}};}
 if(typeof renderReports==='function'){const oldReports=renderReports;renderReports=function(){oldReports.apply(this,arguments);window.renderFinancialHealth();};}
 if(typeof pandaRaceMilestone==='function'){const oldMilestone=pandaRaceMilestone;pandaRaceMilestone=function(){oldMilestone.apply(this,arguments);window.renderDreamlandCollection();};}
 document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
