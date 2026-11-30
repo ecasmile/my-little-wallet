@@ -2446,6 +2446,26 @@ html,body{max-width:100%;overflow-x:hidden}
  width:min(100%,300px)!important;max-width:300px!important;margin:12px auto 0!important;
 }
 </style>
+
+<style id="launcher-artwork-upgrade-v160">
+/* Standalone glossy dimensional illustrations, floating above the cloud platforms. */
+#home .home-launcher-grid>button .menu-icon{
+ width:76px!important;height:72px!important;top:-5px!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;padding:0!important;overflow:visible!important;
+}
+#home .home-launcher-grid>button .menu-icon .launcher-art{
+ display:block!important;width:100%!important;height:100%!important;overflow:visible;
+ filter:drop-shadow(0 7px 5px #74506b38);
+}
+#home .home-launcher-grid>button .menu-icon img{display:none!important}
+@media(max-width:390px){
+ #home .home-launcher-grid>button .menu-icon{width:66px!important;height:63px!important;top:-3px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .home-launcher-grid>button .menu-icon{animation:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -2537,14 +2557,46 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="home-launcher card" id="homeLauncher">
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
   <div class="home-launcher-grid">
-    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon"><img src="./icons/money-hub.png" alt=""></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
-    <button type="button" onclick="walletGo('moneyhub','personal')"><span class="menu-icon"><img src="./icons/personal.png" alt=""></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
-    <button type="button" onclick="walletGo('savings')"><span class="menu-icon"><img src="./icons/savings.png" alt=""></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
-    <button type="button" onclick="walletGo('goals')"><span class="menu-icon"><img src="./icons/panda-race.png" alt=""></span><b>Panda Race</b><small>Goals, progress & rewards</small></button>
-    <button type="button" onclick="walletGo('apartment')"><span class="menu-icon"><img src="./icons/apartment.png" alt=""></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
-    <button type="button" onclick="walletGo('bills')"><span class="menu-icon"><img src="./icons/bills-debts.png" alt=""></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
-    <button type="button" onclick="walletGo('reports')"><span class="menu-icon"><img src="./icons/reports.png" alt=""></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
-    <button type="button" onclick="walletGo('backup')"><span class="menu-icon"><img src="./icons/backup-trash.png" alt=""></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
+    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon"><svg class="launcher-art" viewBox="0 0 120 120" role="img" aria-hidden="true"><defs>
+<linearGradient id="huba" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#f6a8ca" offset=".48"/><stop stop-color="#bd8de5" offset="1"/></linearGradient>
+<linearGradient id="hubb" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7" offset="0"/><stop stop-color="#fff0" offset="1"/></linearGradient>
+<filter id="hubs" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g filter="url(#hubs)"><path d="M19 43Q19 32 31 32h59q12 0 12 12v42q0 10-12 10H30Q19 96 19 85Z" fill="url(#huba)" stroke="#c78dbd" stroke-width="3"/><path d="M25 48h69v10H25z" fill="#fff9"/><path d="M72 59h31v22H72q-12 0-12-11t12-11" fill="#f7d9f0" stroke="#b77bab" stroke-width="3"/><circle cx="78" cy="70" r="4" fill="#d48eb6"/><path d="M33 32l9-13h38l9 13" fill="#f7c9df" stroke="#c78dbd" stroke-width="3"/><path d="M39 23h40" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></svg></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
+    <button type="button" onclick="walletGo('moneyhub','personal')"><span class="menu-icon"><svg class="launcher-art" viewBox="0 0 120 120" role="img" aria-hidden="true"><defs>
+<linearGradient id="pera" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#f7c7d9" offset=".48"/><stop stop-color="#d8b8ee" offset="1"/></linearGradient>
+<linearGradient id="perb" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7" offset="0"/><stop stop-color="#fff0" offset="1"/></linearGradient>
+<filter id="pers" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g filter="url(#pers)"><path d="M28 37Q18 14 39 18q13 1 17 18 8-18 24-17 22 4 9 24" fill="#55434e"/><ellipse cx="59" cy="55" rx="38" ry="34" fill="url(#pera)" stroke="#c99db8" stroke-width="3"/><ellipse cx="44" cy="55" rx="5" ry="7" fill="#493b48"/><ellipse cx="74" cy="55" rx="5" ry="7" fill="#493b48"/><ellipse cx="59" cy="67" rx="7" ry="5" fill="#e98fae"/><path d="M52 75q7 8 14 0" fill="none" stroke="#8b536b" stroke-width="3" stroke-linecap="round"/><path d="M28 88q31-22 63 0v16H28z" fill="#b8e4d1" stroke="#82bda9" stroke-width="3"/><path d="M44 88v16m30-16v16" stroke="#fff" stroke-width="3"/></g></svg></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
+    <button type="button" onclick="walletGo('savings')"><span class="menu-icon"><svg class="launcher-art" viewBox="0 0 120 120" role="img" aria-hidden="true"><defs>
+<linearGradient id="sava" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#ffb6d0" offset=".48"/><stop stop-color="#df9bc9" offset="1"/></linearGradient>
+<linearGradient id="savb" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7" offset="0"/><stop stop-color="#fff0" offset="1"/></linearGradient>
+<filter id="savs" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g filter="url(#savs)"><path d="M22 57q0-27 36-29h17q25 0 27 28l-7 25q-6 19-34 19H48Q22 98 19 78Z" fill="url(#sava)" stroke="#c97ca8" stroke-width="3"/><path d="M40 31l5-12 12 12" fill="#f6a8c5" stroke="#c97ca8" stroke-width="3"/><path d="M79 31l10-11 6 15" fill="#f6a8c5" stroke="#c97ca8" stroke-width="3"/><ellipse cx="47" cy="60" rx="4" ry="5" fill="#674b60"/><ellipse cx="76" cy="60" rx="4" ry="5" fill="#674b60"/><ellipse cx="62" cy="70" rx="8" ry="5" fill="#e889aa"/><path d="M50 82q12 9 24 0" fill="none" stroke="#a85d86" stroke-width="3" stroke-linecap="round"/><path d="M58 14q0-8 9-8t9 8v8H58z" fill="#f6d86e" stroke="#c79c49" stroke-width="2"/><circle cx="69" cy="12" r="5" fill="#fff2a9"/></g></svg></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
+    <button type="button" onclick="walletGo('goals')"><span class="menu-icon"><svg class="launcher-art" viewBox="0 0 120 120" role="img" aria-hidden="true"><defs>
+<linearGradient id="racea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#d5b8fa" offset=".48"/><stop stop-color="#8ecfe0" offset="1"/></linearGradient>
+<linearGradient id="raceb" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7" offset="0"/><stop stop-color="#fff0" offset="1"/></linearGradient>
+<filter id="races" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g filter="url(#racs)"><path d="M30 91l13-43 20-14 23 16 8 39-18 12H47z" fill="url(#raca)" stroke="#9b83c6" stroke-width="3"/><circle cx="60" cy="50" r="25" fill="#fff5ed" stroke="#d5a9bc" stroke-width="3"/><path d="M39 34q-17-28 2-25 12 2 14 22M68 31q8-25 22-17 9 7-3 25" fill="#544550"/><circle cx="51" cy="50" r="4" fill="#4c3c4a"/><circle cx="69" cy="50" r="4" fill="#4c3c4a"/><path d="M55 61q6 7 12 0" fill="none" stroke="#bd718f" stroke-width="3" stroke-linecap="round"/><path d="M82 19V4m0 1 21 8-21 8" fill="#ffcc7e" stroke="#b989a5" stroke-width="3"/><path d="M35 91l-12 12m60-12 12 12" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></svg></span><b>Panda Race</b><small>Goals, progress & rewards</small></button>
+    <button type="button" onclick="walletGo('apartment')"><span class="menu-icon"><svg class="launcher-art" viewBox="0 0 120 120" role="img" aria-hidden="true"><defs>
+<linearGradient id="apta" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#ffd1b7" offset=".48"/><stop stop-color="#e99fba" offset="1"/></linearGradient>
+<linearGradient id="aptb" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7" offset="0"/><stop stop-color="#fff0" offset="1"/></linearGradient>
+<filter id="apts" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g filter="url(#apts)"><path d="M18 52L60 18l42 34v49H18Z" fill="url(#apta)" stroke="#c78b9f" stroke-width="3" stroke-linejoin="round"/><path d="M10 54L60 13l50 41" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 101V69q0-12 12-12t12 12v32" fill="#fff0e9" stroke="#c78b9f" stroke-width="3"/><rect x="27" y="61" width="14" height="17" rx="4" fill="#bde6ed" stroke="#8bb8c4" stroke-width="2"/><rect x="82" y="61" width="14" height="17" rx="4" fill="#bde6ed" stroke="#8bb8c4" stroke-width="2"/><path d="M57 27q3-8 7 0" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g></svg></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
+    <button type="button" onclick="walletGo('bills')"><span class="menu-icon"><svg class="launcher-art" viewBox="0 0 120 120" role="img" aria-hidden="true"><defs>
+<linearGradient id="bila" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#f9d88f" offset=".48"/><stop stop-color="#efaa9e" offset="1"/></linearGradient>
+<linearGradient id="bilb" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7" offset="0"/><stop stop-color="#fff0" offset="1"/></linearGradient>
+<filter id="bils" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g filter="url(#bils)"><path d="M31 16h49l13 14v77l-15-7-15 7-15-7-17 7z" fill="url(#bila)" stroke="#c89483" stroke-width="3" stroke-linejoin="round"/><path d="M80 16v17h13" fill="#fff3d7" stroke="#c89483" stroke-width="3"/><path d="M44 48h34M44 61h34M44 74h22" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M59 89q-12-8-12-16 0-10 11-8l4 5 4-5q11-2 11 8 0 8-18 16" fill="#ef8ea9" stroke="#c96e91" stroke-width="2"/></g></svg></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
+    <button type="button" onclick="walletGo('reports')"><span class="menu-icon"><svg class="launcher-art" viewBox="0 0 120 120" role="img" aria-hidden="true"><defs>
+<linearGradient id="repa" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#a9dfd1" offset=".48"/><stop stop-color="#9fc6ed" offset="1"/></linearGradient>
+<linearGradient id="repb" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7" offset="0"/><stop stop-color="#fff0" offset="1"/></linearGradient>
+<filter id="reps" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g filter="url(#reps)"><rect x="20" y="23" width="80" height="76" rx="15" fill="url(#repa)" stroke="#86b9bd" stroke-width="3"/><path d="M34 83V69h12v14m8 0V54h12v29m8 0V42h12v41" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M34 48l18-12 14 8 19-17" fill="none" stroke="#6b9f9e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="85" cy="27" r="13" fill="#f7d4e6" stroke="#c88cac" stroke-width="3"/><path d="M94 37l11 11" stroke="#c88cac" stroke-width="5" stroke-linecap="round"/></g></svg></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
+    <button type="button" onclick="walletGo('backup')"><span class="menu-icon"><svg class="launcher-art" viewBox="0 0 120 120" role="img" aria-hidden="true"><defs>
+<linearGradient id="baka" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#c9b8ed" offset=".48"/><stop stop-color="#f0b6d2" offset="1"/></linearGradient>
+<linearGradient id="bakb" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7" offset="0"/><stop stop-color="#fff0" offset="1"/></linearGradient>
+<filter id="baks" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs><g filter="url(#baks)"><path d="M60 13l39 14v29q0 32-39 51Q21 88 21 56V27Z" fill="url(#baka)" stroke="#a68bc9" stroke-width="3"/><path d="M39 49h42v34H39z" rx="5" fill="#fff1f7" stroke="#bd8fb7" stroke-width="3"/><path d="M35 49l25-17 25 17" fill="#f6c8dc" stroke="#bd8fb7" stroke-width="3" stroke-linejoin="round"/><path d="M60 57v18m-8-8 8 8 8-8" fill="none" stroke="#a77bb5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
   </div>
 </div>
 
