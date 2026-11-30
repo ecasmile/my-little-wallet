@@ -2511,7 +2511,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
 <div id="walletAfterPinWelcome">
   <div class="penny-welcome-card">
-    <img src="./Penny%20Waving.gif" alt="Penny waving hello" onerror="this.onerror=null;this.src='./Penny%20for%20mean%20time.gif'">
+    <img src="./Penny%20Waving.gif?v=179" alt="Penny waving hello" onerror="this.onerror=null;this.src='./Penny%20for%20mean%20time.gif'">
     <h1>Welcome back!</h1>
     <p>Penny is happy to see you 🐼! Your little money world is ready. 💕</p>
     <button type="button" onclick="walletGoToDashboard()">Let's go to my dashboard!</button>
@@ -4456,6 +4456,24 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
  #home #homeLauncher .home-launcher-grid>button .menu-icon{width:58px!important;height:54px!important}
  #home #homeLauncher .home-launcher-grid>button>b{font-size:10px!important}
  #home #homeLauncher .home-launcher-grid>button>small{font-size:8px!important}
+}
+</style>
+
+
+<style id="penny-waving-gif-display-fix-v179">
+/* Keep the existing PIN lock flow; show the complete waving GIF after a successful unlock. */
+#walletAfterPinWelcome{display:none;align-items:center;justify-content:center}
+#walletAfterPinWelcome .penny-welcome-card{overflow:visible!important}
+#walletAfterPinWelcome .penny-welcome-card img{
+ display:block!important;
+ width:min(78vw,340px)!important;height:min(78vw,340px)!important;
+ max-width:100%!important;aspect-ratio:1/1!important;
+ object-fit:contain!important;object-position:center!important;
+ margin:0 auto 14px!important;padding:0!important;
+ background:transparent!important;background-color:transparent!important;
+ border:0!important;border-radius:0!important;
+ clip-path:none!important;-webkit-clip-path:none!important;
+ box-shadow:none!important;filter:drop-shadow(0 8px 10px #9a6a8d26)!important;
 }
 </style>
 
