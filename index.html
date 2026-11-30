@@ -4272,7 +4272,7 @@ function printTenantStatement(){
 </script>
 <style id="wallet-next-improvements-styles">#emergencyFundSummary,#weeklyMoneyReview,#financialHealthScore,#netWorthHistory,#walletDocumentList{margin-top:12px}.wallet-insight-row{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid #f1dce8}.wallet-document{padding:12px 2px;border-bottom:1px solid #f1dce8}.wallet-document-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.wallet-score{font-size:32px;font-weight:850;color:#a83275}.wallet-score-track{height:12px;border-radius:20px;background:#f3e5ef;overflow:hidden;margin:8px 0}.wallet-score-track span{display:block;height:100%;background:linear-gradient(90deg,#ef9abb,#a98bd6)}</style>
 <script id="wallet-next-improvements-v1">
-(function(){
+document.addEventListener("DOMContentLoaded",function(){
  const $=id=>document.getElementById(id),A=x=>Array.isArray(x)?x:[],M=n=>money(Number(n)||0);
  function cfg(){if(!db.walletEmergency||typeof db.walletEmergency!=='object')db.walletEmergency={goalName:'Emergency Fund',months:3,monthlyEssentials:0};return db.walletEmergency;}
  window.walletSaveEmergencySettings=function(){const goal=($('emergencyGoalName').value||'').trim()||'Emergency Fund',months=Number($('emergencyTargetMonths').value)||3,ess=Number($('emergencyEssentialOverride').value)||0;if(ess<0)return alert('Enter a valid monthly amount.');db.walletEmergency={goalName:goal,months,monthlyEssentials:ess};save();renderWalletNextImprovements();};
@@ -4294,11 +4294,11 @@ function printTenantStatement(){
  const oldReports=renderReports;renderReports=function(){oldReports();try{renderWalletNextImprovements();}catch(e){}};
  document.addEventListener('DOMContentLoaded',()=>{if($('walletDocumentDate'))$('walletDocumentDate').value=today;renderWalletNextImprovements();});
  if(document.readyState!=='loading')renderWalletNextImprovements();
-})();
+});
 </script>
 
 <script id="wallet-next-improvements-v2">
-(function(){
+document.addEventListener("DOMContentLoaded",function(){
  window.walletLinkSinkingFund=function(id,account){
   const fund=sinkingFunds.find(x=>x.id===id);if(!fund)return;
   fund.linkedAccount=account||'';
@@ -4341,7 +4341,7 @@ function printTenantStatement(){
   const recurring=Object.entries(merchants).filter(([name,months])=>months.size>=3).slice(0,4);
   host.insertAdjacentHTML('beforeend','<div class="divider"></div><h4>Spending pattern check · last 30 days</h4><p class="muted">'+(spikes.length?'Days with spending more than twice your 30-day daily average:':'No unusually high spending days were detected from the records entered.')+'</p>'+(spikes.map(([d,v])=>'<div class="wallet-insight-row"><span>'+esc(d)+'</span><b>'+money(v)+'</b></div>').join(''))+'<h4>Top categories · last 3 months</h4>'+(top.length?top.map(([c,v])=>'<div class="wallet-insight-row"><span>'+esc(c)+'</span><b>'+money(v)+'</b></div>').join(''):'<p class="muted">Not enough spending records yet.</p>')+'<h4>Possible recurring merchants / descriptions</h4>'+(recurring.length?recurring.map(([n])=>'<div class="wallet-insight-row"><span>'+esc(n)+'</span><b>Seen in 3+ months</b></div>').join(''):'<p class="muted">No description has appeared in 3 different months yet. This is only a pattern clue, not proof of a subscription.</p>')+'<p class="muted">Unusual-day flags are based on recorded expenses only and can reflect planned purchases or missing entries. Review before drawing conclusions.</p>');
  };
-})();
+});
 </script>
 
 <style id="pink-panda-dreamland-cute-finish-v155">
@@ -4588,6 +4588,7 @@ function moneyOverviewGo(tab){
   if(tab==='reports'&&typeof renderReports==='function')requestAnimationFrame(()=>renderReports());
   if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
 }
+<script>
 function calculateDebtCountdown(){
   const monthly=Number($('debtPlanMonthly')?.value);
   const remaining=(db.bills||[]).reduce((sum,b)=>sum+Math.max(0,(Number(b.total)||0)-(Number(b.paid)||0)),0);
