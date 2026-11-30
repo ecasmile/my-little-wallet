@@ -1,4 +1,4 @@
-const CACHE='my-little-wallet-v167';
+const CACHE='my-little-wallet-v168';
 
 /* Keep the first install small and reliable on mobile connections. */
 const CORE_FILES=[
@@ -25,7 +25,8 @@ const OPTIONAL_ASSETS=[
  './favicon.ico',
  './Penny%20for%20mean%20time.gif',
  './Penny%20welcome.gif',
- './Penny%20Waving.gif'
+ './Penny%20Waving.gif',
+ './Penny%20home.webp'
 ];
 
 self.addEventListener('install',event=>{
