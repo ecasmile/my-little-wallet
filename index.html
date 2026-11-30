@@ -2630,7 +2630,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <h3>Search My Little Wallet</h3>
   <p class="muted">Find saved transactions, savings entries, bills, rent payments and expenses on this device.</p>
   <label for="walletSearchInput">Search records</label>
-  <input id="walletSearchInput" type="search" placeholder="Try a name, category, note or amount..." oninput="searchWalletRecords(this.value)" autocomplete="off">
+  <input id="walletSearchInput" type="search" placeholder="Try a name, category, note or amount..." oninput="searchWalletHubRecords(this.value)" autocomplete="off">
   <div id="walletSearchResults" aria-live="polite"><p class="muted">Type at least 2 characters to search your saved records.</p></div>
 </div>
 
@@ -3372,8 +3372,31 @@ if(!raceData.goals||typeof raceData.goals!=='object')raceData.goals={};
 function raceGoalKey(goal,index){return String(goal.id||('goal-'+goal.name+'-'+index));}
 function raceState(goal,index){let key=raceGoalKey(goal,index);if(!raceData.goals[key])raceData.goals[key]={stars:0,days:{},milestones:[]};let state=raceData.goals[key];if(!state.days||typeof state.days!=='object')state.days={};if(!Array.isArray(state.milestones))state.milestones=[];state.stars=Math.max(0,Number(state.stars)||0);return state;}
 function saveRaceData(){try{localStorage.setItem(RACE_KEY,JSON.stringify(raceData));return true;}catch(e){alert('Penny could not save the race progress on this device. Please check available browser storage.');return false;}}
-let db=JSON.parse(localStorage.getItem(KEY)||'{"personal":[],"savings":[],"goals":[],"repay":[],"tenants":[],"payments":[],"rentalExpenses":[]}');
-if(!Array.isArray(db.monthlyLetters))db.monthlyLetters=[];if(!Array.isArray(db.walletMemories))db.walletMemories=[];if(!Array.isArray(db.recurringReminders))db.recurringReminders=[];if(!db.dreamHouse||typeof db.dreamHouse!=='object')db.dreamHouse={target:0};
+const WALLET_EMPTY_DATA={personal:[],savings:[],goals:[],repay:[],tenants:[],payments:[],rentalExpenses:[]};
+const WALLET_DATA_RECOVERY_KEY='myLittleWalletDataRecoveryV1';
+let walletDataLoadWarning='';
+let db;
+try{
+ const storedWalletData=localStorage.getItem(KEY);
+ const parsedWalletData=storedWalletData?JSON.parse(storedWalletData):WALLET_EMPTY_DATA;
+ if(!parsedWalletData||typeof parsedWalletData!=='object'||Array.isArray(parsedWalletData)){
+  throw new Error('Saved wallet data is not a valid wallet object.');
+ }
+ db=parsedWalletData;
+}catch(walletDataError){
+ db={...WALLET_EMPTY_DATA};
+ walletDataLoadWarning='Your saved wallet data could not be read. A copy of the original saved text was kept separately when browser storage allowed it. Do not clear browser data; contact support before attempting recovery.';
+ try{
+  const originalWalletText=localStorage.getItem(KEY);
+  if(originalWalletText!==null&&!localStorage.getItem(WALLET_DATA_RECOVERY_KEY)){
+   localStorage.setItem(WALLET_DATA_RECOVERY_KEY,originalWalletText);
+  }
+ }catch(recoveryError){
+  walletDataLoadWarning='Your saved wallet data could not be read, and the browser could not create a separate recovery copy. Do not clear browser data or save new wallet entries until the original data is recovered.';
+ }
+ console.error('My Little Wallet could not parse saved wallet data:',walletDataError);
+}
+if(!Array.isArray(db.monthlyLetters))db.monthlyLetters=[];if(!Array.isArray(db.walletMemories))db.walletMemories=[];if(!Array.isArray(db.recurringReminders))db.recurringReminders=[];if(!db.dreamHouse||typeof db.dreamHouse!=='object'||Array.isArray(db.dreamHouse))db.dreamHouse={target:0};
 const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance'];
 collectionKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
 db.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
@@ -3394,9 +3417,16 @@ function save(){
   let previous=null;
   try{previous=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   captureAutomaticWalletMilestones(previous);
-  localStorage.setItem(KEY,JSON.stringify(db));
+  try{
+   localStorage.setItem(KEY,JSON.stringify(db));
+  }catch(storageError){
+   console.error('My Little Wallet could not save:',storageError);
+   alert('Your changes could not be saved on this device. Your current screen has not been refreshed. Check available browser storage, then export a backup before continuing.');
+   return false;
+  }
   render();
   if(typeof renderDreamlandTools==='function')renderDreamlandTools();
+  return true;
 }
 function captureAutomaticWalletMilestones(previous){
   if(!Array.isArray(db.walletMemories))db.walletMemories=[];
@@ -4473,7 +4503,7 @@ button.primary:active,button.secondary:active,.section-home-button:active{transf
 <script>
 const _oldRender=render;
 render=function(){_oldRender();renderV2();};
-function searchWalletRecords(query){
+function searchWalletHubRecords(query){
   const box=$('walletSearchResults');if(!box)return;
   const term=String(query||'').trim().toLowerCase();
   if(term.length<2){box.innerHTML='<p class="muted">Type at least 2 characters to search your saved records.</p>';return;}
@@ -6133,6 +6163,9 @@ function walletGoToDashboard() {
 
   // Run startup only after the welcome, PIN, and dashboard elements exist in the page.
   document.addEventListener('DOMContentLoaded', function () {
+    if(walletDataLoadWarning){
+      setTimeout(()=>alert(walletDataLoadWarning),350);
+    }
     const walletAlreadyUnlockedThisTab =
       sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
       !!localStorage.getItem(WALLET_PIN_HASH);
