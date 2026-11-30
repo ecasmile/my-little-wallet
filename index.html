@@ -7934,3 +7934,52 @@ input,select,textarea{
 #home .penny-talk-button{display:block!important;font-size:9px!important;padding:5px 9px!important}
 @media(max-width:390px){#home .penny-orbit-stage{grid-template-rows:repeat(3,minmax(96px,auto))!important;gap:2px!important;padding:8px 2px 12px!important}#home .home-launcher-grid>button{min-height:94px!important;padding:42px 2px 8px!important}#home .home-launcher-grid>button:before{top:35px!important}#home .home-launcher-grid>button .menu-icon{width:55px!important;height:52px!important}#home .penny-hero .penny-welcome-picture img{width:clamp(94px,27vw,124px)!important;max-height:124px!important}#home .penny-orbit-thought{font-size:8px!important;padding:5px 6px!important}}
 </style>
+
+
+<style id="penny-dashboard-absolute-orbit-v189">
+/* Mobile-safe orbit layout: explicit positioning avoids nested-grid flattening issues. */
+#home .penny-orbit-stage{
+  position:relative!important;display:block!important;box-sizing:border-box!important;
+  width:100%!important;max-width:760px!important;height:438px!important;min-height:438px!important;
+  margin:12px auto 20px!important;padding:0!important;overflow:visible!important;
+}
+#home .home-launcher{display:contents!important}
+#home .home-launcher-grid{
+  display:block!important;position:static!important;width:100%!important;height:0!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+}
+#home .home-launcher-grid>button{
+  position:absolute!important;display:flex!important;box-sizing:border-box!important;
+  width:31%!important;height:112px!important;min-height:112px!important;
+  margin:0!important;padding:48px 3px 9px!important;
+}
+#home .home-launcher-grid>button:nth-child(1){left:0!important;top:3px!important}
+#home .home-launcher-grid>button:nth-child(2){left:34.5%!important;top:3px!important}
+#home .home-launcher-grid>button:nth-child(3){right:0!important;top:3px!important}
+#home .home-launcher-grid>button:nth-child(4){left:0!important;top:163px!important}
+#home .home-launcher-grid>button:nth-child(5){right:0!important;top:163px!important}
+#home .home-launcher-grid>button:nth-child(6){left:0!important;bottom:3px!important}
+#home .home-launcher-grid>button:nth-child(7){left:34.5%!important;bottom:3px!important}
+#home .home-launcher-grid>button:nth-child(8){right:0!important;bottom:3px!important}
+#home .penny-hero{
+  position:absolute!important;left:34.5%!important;top:151px!important;
+  width:31%!important;height:132px!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0!important;z-index:6!important;
+}
+#home .penny-hero .penny-welcome-picture{width:100%!important;display:flex!important;justify-content:center!important}
+#home .penny-hero .penny-welcome-picture img{
+  width:clamp(94px,25vw,142px)!important;height:auto!important;max-height:126px!important;
+  object-fit:contain!important;display:block!important
+}
+#home .penny-orbit-thought,#home .penny-talk-button{display:none!important}
+#home .home-launcher-grid>button .menu-icon{left:50%!important;top:0!important;transform:translateX(-50%)!important}
+@media(max-width:420px){
+ #home .penny-orbit-stage{height:398px!important;min-height:398px!important}
+ #home .home-launcher-grid>button{height:102px!important;min-height:102px!important;padding-top:43px!important}
+ #home .home-launcher-grid>button:nth-child(4),#home .home-launcher-grid>button:nth-child(5){top:148px!important}
+ #home .penny-hero{top:139px!important;height:118px!important}
+ #home .penny-hero .penny-welcome-picture img{width:clamp(88px,24vw,116px)!important;max-height:112px!important}
+ #home .home-launcher-grid>button .menu-icon{width:52px!important;height:50px!important}
+}
+</style>
