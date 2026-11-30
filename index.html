@@ -7319,4 +7319,71 @@ input,select,textarea{
   box-shadow:none!important;
 }
 </style>
+
+<style id="penny-surrounding-puffy-clouds-v174">
+/* Eight feature launchers orbit Penny, each resting on its own soft cloud. */
+#home .penny-orbit-stage{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(3,minmax(104px,auto))!important;
+  gap:5px!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:10px 4px 14px!important;
+}
+#home .home-launcher-grid>button{
+  position:relative!important;
+  isolation:isolate!important;
+  min-height:108px!important;
+  padding:39px 5px 10px!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#home .home-launcher-grid>button:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:-1!important;
+  inset:27px 1px 2px!important;
+  border:1px solid #f5dce9!important;
+  border-radius:38% 38% 45% 45% / 42% 42% 48% 48%!important;
+  background:
+    radial-gradient(ellipse at 50% 25%,#fff 0 25%,transparent 26%),
+    radial-gradient(ellipse at 24% 48%,#fff 0 23%,transparent 24%),
+    radial-gradient(ellipse at 76% 48%,#fff 0 23%,transparent 24%),
+    linear-gradient(180deg,#fff 38%,#f9eaf4 100%)!important;
+  box-shadow:0 4px 0 #ead2e2,0 7px 12px #8b668c1c!important;
+}
+#home .home-launcher-grid>button:nth-child(3n+2):before{
+  background:
+    radial-gradient(ellipse at 50% 25%,#fff 0 25%,transparent 26%),
+    radial-gradient(ellipse at 24% 48%,#fff 0 23%,transparent 24%),
+    radial-gradient(ellipse at 76% 48%,#fff 0 23%,transparent 24%),
+    linear-gradient(180deg,#fff 38%,#f0eafa 100%)!important;
+}
+#home .home-launcher-grid>button .menu-icon{
+  top:0!important;
+  width:56px!important;
+  height:53px!important;
+}
+#home .home-launcher-grid>button>b{
+  position:relative!important;
+  z-index:2!important;
+  color:#70496a!important;
+  font-size:11px!important;
+  line-height:1.15!important;
+  text-align:center!important;
+}
+@media(max-width:390px){
+  #home .penny-orbit-stage{grid-template-rows:repeat(3,minmax(96px,auto))!important;gap:2px!important;padding:8px 2px 12px!important}
+  #home .home-launcher-grid>button{min-height:98px!important;padding:35px 3px 8px!important}
+  #home .home-launcher-grid>button:before{inset:25px 0 2px!important}
+  #home .home-launcher-grid>button .menu-icon{width:49px!important;height:47px!important}
+}
+</style>
 </body></html>
