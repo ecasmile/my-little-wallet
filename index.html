@@ -4666,6 +4666,20 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 }
 </style>
 
+
+<style id="prevent-initial-pin-screen-flash-v183">
+/* Prevent the PIN panel flashing before the opening welcome screen is initialized. */
+#walletLockScreen{
+  display:none;
+  animation:none!important;
+  transform:none!important;
+}
+#walletLockScreen .wallet-lock-card{
+  animation:none!important;
+  transform:none!important;
+}
+</style>
+
 </body></html>`);w.document.close();
 }
 </script>
