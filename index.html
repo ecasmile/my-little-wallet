@@ -4322,7 +4322,48 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 <\/script>
 <style>
 .penny-offline-dialog{border:0;border-radius:25px;padding:0;width:min(92vw,440px);max-height:85vh;background:transparent;box-shadow:0 20px 70px #49334d55}.penny-offline-dialog::backdrop{background:#38263c80;backdrop-filter:blur(4px)}.penny-offline-card{position:relative;padding:20px;background:linear-gradient(145deg,#fffafd,#fff0f7 58%,#f0eaff);border:2px solid white;border-radius:25px;color:#69415f}.penny-chat-avatar{display:block;width:105px;height:105px;object-fit:contain;margin:auto}.penny-offline-card h2{text-align:center;margin:5px}.penny-offline-card>p{text-align:center}.penny-close{position:absolute;right:12px;top:10px;border:0;background:#f5dfef;border-radius:50%;width:32px;height:32px;font-size:22px}.penny-chat-messages{max-height:210px;overflow:auto;padding:10px;background:#fff9fd;border-radius:16px}.penny-chat-bubble{padding:10px 13px;border-radius:15px;margin:7px 0;max-width:90%;font-size:13px}.penny-chat-penny{background:#f4eafa;color:#704d7c}.penny-chat-user{background:#fce2ef;color:#77445f;margin-left:auto}.penny-chat-quick{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.penny-chat-quick button{border:1px solid #ebd5e7;background:#fff;border-radius:18px;padding:8px 10px;font-size:12px}.penny-chat-compose{display:flex;gap:7px;margin:10px 0}.penny-chat-compose input{min-width:0;flex:1}.penny-chat-compose button{border:0;border-radius:16px;padding:10px 14px;background:#e98bb8;color:white}.penny-offline-card>small{display:block;color:#967c92;font-size:11px}
-</style></body></html>`);w.document.close();
+</style>
+<style id="launcher-remove-per-icon-rectangles-v176">
+/* Final override: launcher tiles stay fully transparent; only the cloud pseudo-element is visible. */
+#home .home-launcher-grid,
+#home .home-launcher-grid > button,
+#home .home-launcher-grid > button:hover,
+#home .home-launcher-grid > button:focus,
+#home .home-launcher-grid > button:active,
+#home .home-launcher-grid > button .menu-icon,
+#home .home-launcher-grid > button .menu-icon img{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-color:transparent!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  outline-color:transparent!important;
+}
+#home .home-launcher-grid > button{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  overflow:visible!important;
+}
+#home .home-launcher-grid > button:before{
+  /* Keep each separate puffy cloud; this is not a rectangular tile. */
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#home .home-launcher-grid > button:after,
+#home .home-launcher-grid > button .menu-icon:before,
+#home .home-launcher-grid > button .menu-icon:after{
+  content:none!important;
+  display:none!important;
+}
+#home .home-launcher-grid > button .menu-icon img{
+  object-fit:contain!important;
+  filter:drop-shadow(0 5px 4px #76506b35)!important;
+}
+</style>
+
+</body></html>`);w.document.close();
 }
 </script>
 <style id="wallet-next-improvements-styles">#emergencyFundSummary,#weeklyMoneyReview,#financialHealthScore,#netWorthHistory,#walletDocumentList{margin-top:12px}.wallet-insight-row{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid #f1dce8}.wallet-document{padding:12px 2px;border-bottom:1px solid #f1dce8}.wallet-document-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.wallet-score{font-size:32px;font-weight:850;color:#a83275}.wallet-score-track{height:12px;border-radius:20px;background:#f3e5ef;overflow:hidden;margin:8px 0}.wallet-score-track span{display:block;height:100%;background:linear-gradient(90deg,#ef9abb,#a98bd6)}</style>
