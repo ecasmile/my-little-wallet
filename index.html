@@ -2532,6 +2532,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <span id="pennyHomeMessage">Little steps still move big dreams forward.</span>
   <button type="button" onclick="pennyHomeCheer()">A little encouragement</button>
 </div>
+<div class="card" id="homeReceiptShortcut" style="margin:12px 0;text-align:center"><button type="button" class="primary" style="width:100%;font-size:16px;padding:15px" onclick="walletOpenReceiptShortcut()">Scan / Attach Receipt</button><p class="muted" style="margin:7px 0 0">Open your camera or choose a receipt photo, then save it with a purchase.</p></div>
 
 <div class="home-launcher card" id="homeLauncher">
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
@@ -3360,7 +3361,8 @@ function line(title,sub,amount,key,index){
     <b>${money(amount)}</b>
   </div>`;
 }
-function addPersonal(){let a=+val('pAmount');if(!a||!val('pDesc'))return alert('Please enter a description and amount.');db.personal.unshift({type:val('pType'),date:val('pDate'),desc:val('pDesc'),cat:val('pCat'),cut:val('pCut'),moneySource:val('pMoneySource')||'Salary',amount:a,method:val('pMethod'),notes:val('pNotes')});save();['pDesc','pAmount','pMethod','pNotes'].forEach(x=>document.getElementById(x).value='')
+function recordPersonalEntry(entry){const source=entry.moneySource||'Salary';if(entry.type!=='Expense'||!['Salary','Savings','Extra Money','Rent Payment'].includes(source)){db.personal.unshift(entry);return true;}const fund=source==='Rent Payment'?'Apartment':source;let account='';if(fund==='Savings'){account=prompt('Which savings account should this purchase be deducted from? Enter its exact account name:','');if(account===null)return false;account=account.trim();if(!account)return alert('Enter the savings account name so the correct balance is updated.'),false;}if(entry.amount>hubFundBalance(fund,account)+.00001)return alert('There is not enough money in '+(fund==='Apartment'?'Apartment / Rent cash':fund==='Savings'?'the selected savings account':fund)+'. Choose another source or record the available balance first.'),false;const id='spend-'+Date.now()+'-'+Math.floor(Math.random()*100000);db.hubSpend.unshift({id,personalLinkId:id,date:entry.date,desc:entry.desc,category:entry.cat||'Other',source:fund,account,amount:entry.amount,notes:entry.notes||''});db.personal.unshift({...entry,id,hubLinkId:id});return true;}
+function addPersonal(){let a=+val('pAmount');if(!a||!val('pDesc'))return alert('Please enter a description and amount.');const entry={type:val('pType'),date:val('pDate'),desc:val('pDesc'),cat:val('pCat'),cut:val('pCut'),moneySource:val('pMoneySource')||'Salary',amount:a,method:val('pMethod'),notes:val('pNotes')};if(!recordPersonalEntry(entry))return;save();['pDesc','pAmount','pMethod','pNotes'].forEach(x=>document.getElementById(x).value='')
 /* Sinking funds are virtual earmarks; they never alter wallet transactions or account balances. */
 const SINKING_FUND_KEY='myLittleWalletSinkingFundsV1';
 let sinkingFunds=[];
@@ -4442,6 +4444,7 @@ function restoreRecord(index){
   }
 
   db[x.key].splice(Math.min(x.index,db[x.key].length),0,x.record);
+  (x.linkedRecords||[]).forEach(link=>{if(Array.isArray(db[link.key])&&!db[link.key].includes(link.record))db[link.key].splice(Math.min(link.index,db[link.key].length),0,link.record);});
   db.trash.splice(index,1);
   save();
 }
@@ -4548,15 +4551,12 @@ async function moveToTrash(key,index){
     if(record.purpose==='Advance rent')tenant.advance=Math.max(0,tenant.advance-record.amount);
   }
 
-  db.trash.unshift({
-    key:key,
-    record:record,
-    index:index,
-    title:record.desc||record.account||record.ref||record.name||record.tenant||record.borrower||'Deleted record',
-    section:key
-  });
-
+  const linkedRecords=[];
+  if(key==='personal'&&record.hubLinkId){const j=db.hubSpend.findIndex(x=>(x.personalLinkId||x.id)===record.hubLinkId);if(j>=0)linkedRecords.push({key:'hubSpend',record:db.hubSpend[j],index:j});}
+  if(key==='hubSpend'&&(record.personalLinkId||record.id)){const j=db.personal.findIndex(x=>x.hubLinkId===(record.personalLinkId||record.id));if(j>=0)linkedRecords.push({key:'personal',record:db.personal[j],index:j});}
+  db.trash.unshift({key:key,record:record,index:index,linkedRecords,title:record.desc||record.account||record.ref||record.name||record.tenant||record.borrower||'Deleted record',section:key});
   db[key].splice(index,1);
+  linkedRecords.forEach(link=>{const j=db[link.key].indexOf(link.record);if(j>=0)db[link.key].splice(j,1);});
   document.getElementById('recordActionMenu')?.remove();
   save();
 }
@@ -5365,7 +5365,7 @@ function renderRecurringReminderSummary(){
 function quickAddPersonal(){
  const type=$('quickType')?.value||'Expense',date=$('quickDate')?.value||today,desc=$('quickDescription')?.value.trim()||'',cat=$('quickCategory')?.value||'Other',moneySource=$('quickMoneySource')?.value||'Salary',amount=Number($('quickAmount')?.value),cut=$('quickCutoff')?.value||'15th';
  if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter a description and a valid amount greater than zero.');
- db.personal.unshift({type,date,desc,cat,cut,moneySource,amount,method:'',notes:'Added with Quick Add'});save();['quickDescription','quickAmount'].forEach(id=>$(id).value='');
+ if(!recordPersonalEntry({type,date,desc,cat,cut,moneySource,amount,method:'',notes:'Added with Quick Add'}))return;save();['quickDescription','quickAmount'].forEach(id=>$(id).value='');
 }
 function quickSaveFavorite(){
  const desc=$('quickDescription')?.value.trim()||'',type=$('quickType')?.value||'Expense',cat=$('quickCategory')?.value||'Other',cut=$('quickCutoff')?.value||'15th';
@@ -5376,7 +5376,7 @@ function quickSaveFavorite(){
 function quickUseFavorite(index){
  const f=db.quickFavorites[index];if(!f)return;const raw=prompt('Amount for '+f.desc+' (₱):');if(raw===null)return;
  const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0)return alert('Enter a valid amount greater than zero.');
- db.personal.unshift({type:f.type,date:today,desc:f.desc,cat:f.cat,cut:f.cut||'15th',amount,method:'',notes:'Added from Quick Add favorite'});save();
+ if(!recordPersonalEntry({type:f.type,date:today,desc:f.desc,cat:f.cat,cut:f.cut||'15th',moneySource:'Salary',amount,method:'',notes:'Added from Quick Add favorite'}))return;save();
 }
 function quickRemoveFavorite(index){
  if(!db.quickFavorites[index])return;if(!confirm('Remove this quick-entry favorite? Existing transactions will not be affected.'))return;
@@ -5835,6 +5835,7 @@ function walletGoToDashboard() {
   
 </script>
 <script id="dashboard-first-navigation-logic">
+function walletOpenReceiptShortcut(){walletGo('moneyhub','spending');setTimeout(()=>{const input=document.getElementById('hubSpendReceipt');if(input)input.click();else alert('Open Money Hub → Spending to attach a receipt.');},180);}
 function walletGo(tab,subtab){
  if(tab==='repay'){tab='savings';subtab='repayments';}
  if(tab==='personal'){tab='moneyhub';subtab='personal';}
