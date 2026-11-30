@@ -3780,9 +3780,12 @@ function hubAddLoanRepayment(){let loan=db.hubLoans.find(x=>x.id===$('hubRepayLo
 
 function pennyHomeCheer(){
   const messages=['You do not need a perfect month. Just one honest little step.','Every peso you give a purpose is progress.','Rest is part of the plan too. You can continue when you are ready.','A small deposit today can become a lovely milestone tomorrow.','Your budget is a guide, not a measure of your worth.','Penny is proud of you for showing up for your money dreams.','One bill at a time, one goal at a time. You are getting there.'];
+  const reactions=['./Penny%20welcome.gif','./Penny%20Waving.gif','./Penny%20for%20mean%20time.gif'];
   const el=$('pennyHomeMessage');if(!el)return;
   const next=(Number(el.dataset.message||-1)+1)%messages.length;
   el.dataset.message=String(next);el.textContent=messages[next];
+  const penny=document.querySelector('#home .penny-welcome-picture img');
+  if(penny){const reaction=Number(penny.dataset.reaction||-1)+1;penny.dataset.reaction=String(reaction%reactions.length);penny.src=reactions[reaction%reactions.length];}
   el.classList.remove('penny-message-pop');void el.offsetWidth;el.classList.add('penny-message-pop');
 }
 function renderTrackedNetWorth(){
