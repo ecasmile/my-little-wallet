@@ -2406,7 +2406,7 @@ button:not(.primary):not(.secondary){
 
 <div id="walletOpeningWelcome">
   <div class="penny-welcome-card">
-    <img src="./Penny%20welcome.gif?v=87" alt="Penny welcoming you">
+    <img src="./Penny%20welcome.gif" alt="Penny welcoming you">
     <h1>Welcome Eca 🐼!🌻</h1>
     <p>I'm Penny! Let's take care of your little money dreams together.✨✨</p>
     <button type="button" onclick="walletContinueToPin()">Continue to PIN</button>
@@ -2415,7 +2415,7 @@ button:not(.primary):not(.secondary){
 
 <div id="walletAfterPinWelcome">
   <div class="penny-welcome-card">
-    <img src="./Penny%20Waving.gif?v=87" alt="Penny waving hello">
+    <img src="./Penny%20Waving.gif" alt="Penny waving hello">
     <h1>Welcome back!</h1>
     <p>Penny is happy to see you 🐼! Your little money world is ready. 💕</p>
     <button type="button" onclick="walletGoToDashboard()">Let's go to my dashboard!</button>
@@ -2469,7 +2469,7 @@ button:not(.primary):not(.secondary){
 <section id="home" class="panel">
 <div class="penny-hero">
   <div class="penny-welcome-picture">
-    <img src="./Penny%20for%20mean%20time.gif?v=3" alt="Penny the sunflower panda welcoming you" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
+    <img src="./Penny%20for%20mean%20time.gif" alt="Penny the sunflower panda welcoming you" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
     <span class="penny-sparkle sparkle-one" aria-hidden="true">✧</span>
     <span class="penny-sparkle sparkle-two" aria-hidden="true">♡</span>
     <span class="penny-sparkle sparkle-three" aria-hidden="true">✦</span>
@@ -4270,6 +4270,30 @@ function printTenantStatement(){
  };
  document.addEventListener('DOMContentLoaded',setup);if(document.readyState!=='loading')setup();
 })();</script>
+
+
+<style id="penny-pin-and-gif-repair-v132">
+/* Keep the wallet PIN action compact and centered on mobile. */
+#walletLockScreen .wallet-lock-card>button:not(#walletForgotButton){
+ display:block!important;width:min(100%,220px)!important;max-width:220px!important;
+ margin:12px auto 0!important;box-sizing:border-box!important;
+}
+#walletLockScreen #walletForgotButton{
+ display:none;width:min(100%,220px)!important;max-width:220px!important;
+ margin:10px auto 0!important;box-sizing:border-box!important;
+}
+/* Keep Penny's original animated GIFs visible and correctly sized. */
+#walletOpeningWelcome .penny-welcome-card img,
+#walletAfterPinWelcome .penny-welcome-card img{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:min(76vw,300px)!important;height:min(76vw,300px)!important;
+ max-width:100%!important;object-fit:contain!important;object-position:center!important;
+}
+#home .penny-hero .penny-welcome-picture img{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ object-fit:contain!important;object-position:center!important;
+}
+</style>
 
 </body></html>');
 
