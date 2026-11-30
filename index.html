@@ -6809,7 +6809,7 @@ const receiptScanFileInput=$('receiptScanFile');if(receiptScanFileInput)receiptS
     <div class="receipt-scan-heading"><div><small>PENNY'S SMART RECEIPT READER</small><h2 id="receiptScanTitle">Scan a receipt</h2></div><button type="button" class="soft" onclick="receiptScannerClose()">Close</button></div>
     <p class="muted">Your photo is processed on this device. Check every extracted detail before saving.</p>
     <label for="receiptScanFile">Take a photo or choose from gallery</label>
-    <input id="receiptScanFile" type="file" accept="image/*" capture="environment">
+    <input id="receiptScanFile" type="file" accept="image/*" capture="environment" onchange="receiptScanFileChanged()">
     <div id="receiptScanPreviewWrap" class="receipt-scan-preview hidden"><img id="receiptScanPreview" alt="Receipt preview"></div>
     <div id="receiptScanStatus" class="receipt-scan-status" role="status" aria-live="polite">Choose a clear, well-lit receipt photo to begin.</div>
     <div class="receipt-scan-actions"><button id="receiptScanRunButton" type="button" class="primary" onclick="receiptScanRun()" disabled>Read receipt</button><button type="button" class="secondary" onclick="receiptScanManual()">Enter details manually</button></div>
