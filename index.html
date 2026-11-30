@@ -4587,6 +4587,10 @@ function editRecord(key,index){
   }[key];
 
   if(!fields)return;
+  if(key==='personal'&&linkedSpend&&fields.includes('moneySource')){
+    fields=fields.filter(field=>field!=='moneySource');
+    alert('This expense is linked to a Money Hub deduction. To change its funding source or savings account, edit it from Money Hub so the correct balance can be checked.');
+  }
 
   let changes={};
 
@@ -4646,6 +4650,21 @@ function editRecord(key,index){
   if(key==='bills'&&changes.total<x.paid){
     alert('Total cannot be lower than the amount already paid.');
     return;
+  }
+
+  if(key==='hubSpend'){
+    const nextSource=changes.source||x.source;
+    const nextAccount=nextSource==='Savings'?String(changes.account??x.account??'').trim():'';
+    const nextAmount=Number(changes.amount??x.amount)||0;
+    if(nextSource==='Savings'&&!nextAccount){alert('Enter the exact savings account name.');return;}
+    let available=hubFundBalance(nextSource,nextAccount);
+    if(x.source===nextSource&&(nextSource!=='Savings'||String(x.account||'')===nextAccount))available+=(Number(x.amount)||0);
+    if(nextAmount>available+.00001){alert('This edit would exceed the available balance in the selected fund. The original record was left unchanged.');return;}
+  }
+  if(key==='personal'&&linkedSpend&&changes.amount!==undefined){
+    const source=linkedSpend.source||'Salary',account=linkedSpend.account||'';
+    const available=hubFundBalance(source,account)+(Number(linkedSpend.amount)||0);
+    if(Number(changes.amount)>available+.00001){alert('This edit would exceed the available balance in the linked fund. The original record was left unchanged.');return;}
   }
 
   if(key==='goals'&&changes.name!==x.name){
@@ -5377,12 +5396,13 @@ function quickSaveFavorite(){
  const desc=$('quickDescription')?.value.trim()||'',type=$('quickType')?.value||'Expense',cat=$('quickCategory')?.value||'Other',cut=$('quickCutoff')?.value||'15th';
  if(!desc)return alert('Enter a description first so Penny can save it as a favorite.');
  if(db.quickFavorites.some(x=>x.desc.toLowerCase()===desc.toLowerCase()&&x.type===type&&x.cat===cat))return alert('That quick-entry favorite already exists.');
- db.quickFavorites.unshift({desc,type,cat,cut});save();renderQuickFavorites();
+ const moneySource=$('quickMoneySource')?.value||'Salary';
+ db.quickFavorites.unshift({desc,type,cat,cut,moneySource});save();renderQuickFavorites();
 }
 function quickUseFavorite(index){
  const f=db.quickFavorites[index];if(!f)return;const raw=prompt('Amount for '+f.desc+' (₱):');if(raw===null)return;
  const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0)return alert('Enter a valid amount greater than zero.');
- if(!recordPersonalEntry({type:f.type,date:today,desc:f.desc,cat:f.cat,cut:f.cut||'15th',moneySource:'Salary',amount,method:'',notes:'Added from Quick Add favorite'}))return;save();
+ if(!recordPersonalEntry({type:f.type,date:today,desc:f.desc,cat:f.cat,cut:f.cut||'15th',moneySource:f.moneySource||'Salary',amount,method:'',notes:'Added from Quick Add favorite'}))return;save();
 }
 function quickRemoveFavorite(index){
  if(!db.quickFavorites[index])return;if(!confirm('Remove this quick-entry favorite? Existing transactions will not be affected.'))return;
