@@ -4615,6 +4615,57 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 }
 </style>
 
+
+<style id="temporary-no-clouds-no-penny-panel-v182">
+/* Temporary clean dashboard: remove launcher clouds and all Penny welcome panels. */
+#home .home-launcher,
+#home .penny-orbit-stage,
+#home .penny-hero,
+#home .penny-welcome-picture,
+#home .penny-welcome-message{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#home .home-launcher{
+  padding:8px 0!important;
+  margin:10px 0 16px!important;
+}
+#home .penny-hero{
+  padding:6px 0!important;
+  margin:0 auto 8px!important;
+  border-radius:0!important;
+}
+#home .home-launcher-grid>button,
+#home .home-launcher-grid>button:before,
+#home .home-launcher-grid>button:after{
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+#home .home-launcher-grid>button:before,
+#home .home-launcher-grid>button:after{
+  content:none!important;
+  display:none!important;
+}
+#home .home-launcher-grid>button .menu-icon,
+#home .home-launcher-grid>button .menu-icon img{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#home .penny-orbit-stage:before,
+#home .penny-orbit-stage:after,
+#home .penny-hero:before,
+#home .penny-hero:after{
+  content:none!important;
+  display:none!important;
+}
+</style>
+
 </body></html>`);w.document.close();
 }
 </script>
