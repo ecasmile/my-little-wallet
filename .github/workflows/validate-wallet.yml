@@ -42,7 +42,7 @@ jobs:
           const fs = require('fs');
           const acorn = require('acorn');
           let failed = false;
-          for (const file of fs.readdirSync('/tmp').filter(x => /^wallet-inline-.*\\.js$/.test(x))) {
+          for (const file of fs.readdirSync('/tmp').filter(x => /^wallet-inline-.*\.js$/.test(x))) {
             const path = '/tmp/' + file;
             try {
               acorn.parse(fs.readFileSync(path, 'utf8'), { ecmaVersion: 'latest', sourceType: 'script' });
