@@ -3575,7 +3575,7 @@ tList.innerHTML=db.tenants.map((t,i)=>{
     <div class="item" onclick="recordMenu('tenants',${i})" style="cursor:pointer">
       <div>
         <b>${esc(t.name)}</b>
-        <div class="muted">Monthly rent ${money(t.rent)} · Old balance remaining ${money(t.old)} · Advance credit ${money(t.advance)}</div>
+        <div class="muted">Monthly rent ${money(t.rent)} · Old balance remaining ${money(t.old)} · Advance credit ${money(t.advance)}${t.leaseStart?' · Lease starts '+esc(t.leaseStart):''}${t.leaseEnd?' · Lease ends '+esc(t.leaseEnd):''}</div>
       </div>
       <span>✏️</span>
     </div>
@@ -5138,6 +5138,7 @@ function walletSearchRows(){
   (db.hubLoanRepayments||[]).forEach(x=>add('hubLoanRepayments','Loan repayment',x,x.date,x.amount,[x.notes,x.destination].join(' ')));
   (db.payments||[]).forEach(x=>add('payments','Tenant payment',x,x.date,x.amount,[x.tenant,x.purpose,x.note].join(' ')));
   (db.rentalExpenses||[]).forEach(x=>add('rentalExpenses','Apartment expense',x,x.date,x.amount,[x.desc,x.category,x.notes].join(' ')));
+  (db.apartmentMaintenance||[]).forEach(x=>add('apartmentMaintenance','Apartment maintenance',x,x.date,x.cost,[x.unit,x.task,x.status].join(' ')));
   (db.bills||[]).forEach(x=>add('bills','Bill / debt',x,x.due,x.total,[x.name,x.type,x.notes].join(' ')));
   return out.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
 }
