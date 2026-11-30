@@ -2578,7 +2578,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <linearGradient id="racea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#d5b8fa" offset=".48"/><stop stop-color="#8ecfe0" offset="1"/></linearGradient>
 <linearGradient id="raceb" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7" offset="0"/><stop stop-color="#fff0" offset="1"/></linearGradient>
 <filter id="races" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".23"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs><g filter="url(#racs)"><path d="M30 91l13-43 20-14 23 16 8 39-18 12H47z" fill="url(#raca)" stroke="#9b83c6" stroke-width="3"/><circle cx="60" cy="50" r="25" fill="#fff5ed" stroke="#d5a9bc" stroke-width="3"/><path d="M39 34q-17-28 2-25 12 2 14 22M68 31q8-25 22-17 9 7-3 25" fill="#544550"/><circle cx="51" cy="50" r="4" fill="#4c3c4a"/><circle cx="69" cy="50" r="4" fill="#4c3c4a"/><path d="M55 61q6 7 12 0" fill="none" stroke="#bd718f" stroke-width="3" stroke-linecap="round"/><path d="M82 19V4m0 1 21 8-21 8" fill="#ffcc7e" stroke="#b989a5" stroke-width="3"/><path d="M35 91l-12 12m60-12 12 12" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></svg></span><b>Panda Race</b><small>Goals, progress & rewards</small></button>
+</defs><g filter="url(#racs)"><path d="M30 91l13-43 20-14 23 16 8 39-18 12H47z" fill="url(#raca)" stroke="#9b83c6" stroke-width="3"/><circle cx="60" cy="50" r="25" fill="#fff5ed" stroke="#d5a9bc" stroke-width="3"/><path d="M39 34q-17-28 2-25 12 2 14 22M68 31q8-25 22-17 9 7-3 25" fill="#544550"/><circle cx="51" cy="50" r="4" fill="#4c3c4a"/><circle cx="69" cy="50" r="4" fill="#4c3c4a"/><path d="M55 61q6 7 12 0" fill="none" stroke="#bd718f" stroke-width="3" stroke-linecap="round"/><path d="M82 19V4m0 1 21 8-21 8" fill="#ffcc7e" stroke="#b989a5" stroke-width="3"/><path d="M35 91l-12 12m60-12 12 12" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></svg></span><b>Money Garden</b><small>Growing savings goals & rewards</small></button>
     <button type="button" onclick="walletGo('apartment')"><span class="menu-icon"><svg class="launcher-art" viewBox="0 0 120 120" role="img" aria-hidden="true"><defs>
 <linearGradient id="apta" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" offset="0"/><stop stop-color="#ffd1b7" offset=".48"/><stop stop-color="#e99fba" offset="1"/></linearGradient>
 <linearGradient id="aptb" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff7" offset="0"/><stop stop-color="#fff0" offset="1"/></linearGradient>
@@ -2783,7 +2783,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <select id="gTheme"><option value="dreamland">Dreamland Race</option><option value="garden">Flower Garden</option><option value="travel">Travel Adventure</option><option value="gadget">Gadget Shop</option></select>
   <button class="primary" onclick="addGoal()">Plant my savings goal</button>
 </div>
-<div id="gList" class="panda-race-list"></div><div class="card"><h3>Penny’s Dreamland Collection</h3><p class="muted">Earn keepsakes as you collect Panda Race stars.</p><div id="dreamlandCollection">Your collection will appear as you earn stars.</div></div>
+<div id="gList" class="panda-race-list"></div><div class="card"><h3>Penny’s Dreamland Collection</h3><p class="muted">Earn keepsakes as your savings plants grow.</p><div id="dreamlandCollection">Your collection will appear as you earn stars.</div></div>
 </section>
 <section id="repay" class="panel hidden"><div class="card"><h2>Savings used & repayments</h2><p class="muted">Track money taken from savings and how much you have returned. If you physically put the money back into an account, also record a deposit in Savings.</p><label>Withdrawal / reason reference</label><input id="rRef" placeholder="e.g. Used ₱2,000 for repair"><div class="row"><div><label>Type</label><select id="rType"><option>Amount used</option><option>Repayment</option></select></div><div><label>Date</label><input id="rDate" type="date"></div></div><label>Amount (₱)</label><input id="rAmount" type="number" min="0" step=".01"><button class="primary" onclick="addRepay()">Save repayment record</button></div><div class="card"><div id="rList"></div></div></section>
 <section id="apartment" class="panel hidden">
@@ -3270,7 +3270,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <p class="muted">Download individual records as CSV files.</p>
     <button onclick="exportCSV('hubSalary')">Money Hub Salary</button><button onclick="exportCSV('hubSpend')">Money Hub Spending</button><button onclick="exportCSV('hubTransfers')">Money Hub Transfers</button><button onclick="exportCSV('hubLoans')">Money Lent</button><button onclick="exportCSV('hubLoanRepayments')">Loan Repayments</button><button onclick="exportCSV('personal')">Personal</button>
     <button onclick="exportCSV('savings')">Savings</button>
-    <button onclick="exportCSV('goals')">Panda Race</button>
+    <button onclick="exportCSV('goals')">Money Garden</button>
     <button onclick="exportCSV('repay')">Repayments</button>
     <button onclick="exportCSV('bills')">Bills & Debts</button>
     <button onclick="exportCSV('tenants')">Tenants</button>
