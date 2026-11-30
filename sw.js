@@ -5,11 +5,6 @@ const CORE_FILES=[
  './',
  './index.html',
  './manifest.json',
- './ocr/tesseract.min.js',
- './ocr/worker.min.js',
- './ocr/tesseract-core.wasm.js',
- './ocr/tesseract-core.wasm',
- './ocr/lang/eng.traineddata.gz'
 ];
 
 /* Penny's welcome art and app icons are small enough to cache early.
@@ -26,7 +21,14 @@ const OPTIONAL_ASSETS=[
  './Penny%20for%20mean%20time.gif',
  './Penny%20welcome.gif',
  './Penny%20Waving.gif',
- './Penny%20home.webp'
+ './Penny%20home.webp',
+ // OCR is optional: cache it opportunistically so a missing large OCR file
+ // cannot prevent the core wallet app from installing its service worker.
+ './ocr/tesseract.min.js',
+ './ocr/worker.min.js',
+ './ocr/tesseract-core.wasm.js',
+ './ocr/tesseract-core.wasm',
+ './ocr/lang/eng.traineddata.gz'
 ];
 
 self.addEventListener('install',event=>{
