@@ -4264,7 +4264,7 @@ function printTenantStatement(){
  function emergency(){const h=$('emergencyFundSummary');if(!h)return;const c=cfg(),goal=c.goalName||'Emergency Fund',tx=A(db.savings).filter(x=>(x.goal||'').trim().toLowerCase()===goal.toLowerCase()),saved=tx.reduce((n,x)=>n+((x.type==='Deposit'||x.type==='Transfer in'?1:-1)*(Number(x.amount)||0)),0),essential=A(hubMoneyRows()).filter(x=>x.type==='Expense'&&/^(groceries|bills \/ subscriptions|transport|healthcare|household)$/i.test(x.cat||'')),months=[...new Set(essential.map(x=>(x.date||'').slice(0,7)).filter(Boolean))].sort().slice(-3),monthly=Number(c.monthlyEssentials)>0?Number(c.monthlyEssentials):(months.length?months.reduce((n,m)=>n+essential.filter(x=>(x.date||'').startsWith(m)).reduce((v,x)=>v+(Number(x.amount)||0),0),0)/months.length:0),target=monthly*Number(c.months||3),pct=target?Math.max(0,Math.min(100,saved/target*100)):0;h.innerHTML='<div class="grid"><div class="metric"><small>Tagged emergency savings</small><strong>'+M(saved)+'</strong></div><div class="metric"><small>Monthly essentials</small><strong>'+M(monthly)+'</strong></div><div class="metric"><small>Target · '+c.months+' month(s)</small><strong>'+M(target)+'</strong></div><div class="metric"><small>Still needed</small><strong>'+M(Math.max(0,target-saved))+'</strong></div></div><div class="progress"><span style="width:'+pct+'%"></span></div><p class="muted">'+(monthly?(pct.toFixed(0)+'% complete · '+(saved/monthly).toFixed(1)+' month(s) covered.'):'Add essential spending records or enter a monthly estimate to calculate coverage.')+'</p><p class="muted">Use the exact goal name “'+esc(goal)+'” on savings deposits. This tracker does not reserve or transfer money.</p>';if($('emergencyGoalName')&&!$('emergencyGoalName').value)$('emergencyGoalName').value=goal;$('emergencyTargetMonths').value=String(c.months||3);if(c.monthlyEssentials)$('emergencyEssentialOverride').value=c.monthlyEssentials;}
  function weekly(){const h=$('weeklyMoneyReview');if(!h)return;const end=new Date(today+'T12:00:00'),start=new Date(end);start.setDate(start.getDate()-6);const pe=new Date(start);pe.setDate(pe.getDate()-1);const ps=new Date(pe);ps.setDate(ps.getDate()-6);const k=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),rows=hubMoneyRows(),sum=(r,t)=>r.filter(x=>x.type===t).reduce((n,x)=>n+(Number(x.amount)||0),0),cur=rows.filter(x=>(x.date||'')>=k(start)&&(x.date||'')<=k(end)),prev=rows.filter(x=>(x.date||'')>=k(ps)&&(x.date||'')<=k(pe)),ci=sum(cur,'Income'),ce=sum(cur,'Expense'),pi=sum(prev,'Income'),px=sum(prev,'Expense');h.innerHTML='<div class="grid"><div class="metric"><small>Income · last 7 days</small><strong>'+M(ci)+'</strong></div><div class="metric"><small>Spending · last 7 days</small><strong>'+M(ce)+'</strong></div><div class="metric"><small>Net · last 7 days</small><strong>'+M(ci-ce)+'</strong></div><div class="metric"><small>Previous 7-day net</small><strong>'+M(pi-px)+'</strong></div></div><p class="muted">'+(cur.length?cur.length+' recorded item(s) in the last 7 days. ':'No records in the last 7 days. ')+(ce>px?'Spending was higher':ce<px?'Spending was lower':'Spending matched')+' the previous 7-day period. This is a comparison, not a target.</p>';}
  function net(){const savings=Object.values(hubSavingsBalances()).reduce((n,x)=>n+(Number(x)||0),0),salary=hubFundBalance('Salary'),extra=hubFundBalance('Extra Money'),apt=apartmentCashFigures().cash,loans=A(db.hubLoans).reduce((n,x)=>n+hubLoanOutstanding(x),0),bills=A(db.bills).reduce((n,x)=>n+Math.max(0,(Number(x.total)||0)-(Number(x.paid)||0)),0),used=A(db.repay).filter(x=>x.type==='Amount used').reduce((n,x)=>n+(Number(x.amount)||0),0),repaid=A(db.repay).filter(x=>x.type==='Repayment').reduce((n,x)=>n+(Number(x.amount)||0),0);return savings+salary+extra+apt+loans-bills-Math.max(0,used-repaid);}
- function score(){const h=$('financialHealthScore');if(!h)return;const n=net(),month=hubMoneyRows().filter(x=>(x.date||'').startsWith(today.slice(0,7))),inc=month.filter(x=>x.type==='Income').reduce((a,x)=>a+(Number(x.amount)||0),0),sp=month.filter(x=>x.type==='Expense').reduce((a,x)=>a+(Number(x.amount)||0),0),savings=Object.values(hubSavingsBalances()).reduce((a,x)=>a+(Number(x)||0),0),b=A(db.bills),parts=[['Tracked net position is positive',n>0,25],['Tracked savings balance is positive',savings>0,20],['Recorded monthly cash flow is positive',inc>0&&inc>=sp,20],['No recorded bill is overdue',!b.some(x=>(Number(x.total)||0)>(Number(x.paid)||0)&&x.due&&x.due<today),20],['Bills and debts have payment progress',b.length>0&&b.every(x=>Number(x.paid)>0||Number(x.total)===0),15]],v=parts.reduce((a,x)=>a+(x[1]?x[2]:0),0);h.innerHTML='<div class="wallet-score">'+v+' / 100</div><div class="wallet-score-track"><span style="width:'+v+'%"></span></div>'+parts.map(x=>'<div class="wallet-insight-row"><span>'+esc(x[0])+'</span><b>'+(x[1]?'Met':'Not yet')+'</b></div>').join('')+'<p class="muted">This is a simple checklist, not a professional financial assessment. “Not yet” may mean information has not been entered. It is not a measure of your worth.</p>';}
+ function score(){const h=$('financialHealthScore');if(!h)return;const n=net(),month=hubMoneyRows().filter(x=>(x.date||'').startsWith(today.slice(0,7))),inc=month.filter(x=>x.type==='Income').reduce((a,x)=>a+(Number(x.amount)||0),0),sp=month.filter(x=>x.type==='Expense').reduce((a,x)=>a+(Number(x.amount)||0),0),savings=Object.values(hubSavingsBalances()).reduce((a,x)=>a+(Number(x)||0),0),b=A(db.bills),parts=[['Tracked net position is positive',n>0,25],['Tracked savings balance is positive',savings>0,20],['Recorded monthly cash flow is positive',inc>0&&inc>=sp,20],['No recorded bill is overdue',!b.some(x=>(Number(x.total)||0)>(Number(x.paid)||0)&&x.due&&x.due<today),20],['Bills and debts have payment progress',b.length>0&&b.every(x=>Number(x.paid)>=Number(x.total)),15]],v=parts.reduce((a,x)=>a+(x[1]?x[2]:0),0);h.innerHTML='<div class="wallet-score">'+v+' / 100</div><div class="wallet-score-track"><span style="width:'+v+'%"></span></div>'+parts.map(x=>'<div class="wallet-insight-row"><span>'+esc(x[0])+'</span><b>'+(x[1]?'Met':'Not yet')+'</b></div>').join('')+'<p class="muted">This is a simple checklist, not a professional financial assessment. “Not yet” may mean information has not been entered. It is not a measure of your worth.</p>';}
  function history(){const h=$('netWorthHistory');if(!h)return;if(!Array.isArray(db.netWorthSnapshots))db.netWorthSnapshots=[];const v=net(),last=db.netWorthSnapshots[db.netWorthSnapshots.length-1];if(!last||last.date!==today)db.netWorthSnapshots.push({date:today,value:v});else if(Math.abs(Number(last.value)-v)>.005)last.value=v;if(db.netWorthSnapshots.length>180)db.netWorthSnapshots=db.netWorthSnapshots.slice(-180);try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}h.innerHTML=db.netWorthSnapshots.slice(-12).reverse().map(x=>'<div class="wallet-insight-row"><span>'+esc(x.date)+'</span><b>'+M(x.value)+'</b></div>').join('')||'History will build as you update your wallet.';}
  function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('myLittleWalletDocumentsV1',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('files'))r.result.createObjectStore('files',{keyPath:'id'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
  async function storeFile(id,file){const d=await openDB();return new Promise((res,rej)=>{const t=d.transaction('files','readwrite');t.objectStore('files').put({id,blob:file,name:file.name});t.oncomplete=()=>{d.close();res();};t.onerror=()=>{d.close();rej(t.error);};});}
@@ -4279,6 +4279,53 @@ function printTenantStatement(){
  const oldReports=renderReports;renderReports=function(){oldReports();try{renderWalletNextImprovements();}catch(e){}};
  document.addEventListener('DOMContentLoaded',()=>{if($('walletDocumentDate'))$('walletDocumentDate').value=today;renderWalletNextImprovements();});
  if(document.readyState!=='loading')renderWalletNextImprovements();
+})();
+</script>
+
+<script id="wallet-next-improvements-v2">
+(function(){
+ window.walletLinkSinkingFund=function(id,account){
+  const fund=sinkingFunds.find(x=>x.id===id);if(!fund)return;
+  fund.linkedAccount=account||'';
+  if(!saveSinkingFunds())return;
+  renderSinkingFunds();
+ };
+ const oldSinkingRender=renderSinkingFunds;
+ renderSinkingFunds=function(){
+  oldSinkingRender();
+  const host=document.getElementById('sinkingFundList');if(!host)return;
+  const balances=hubSavingsBalances(),accounts=Object.keys(balances).sort();
+  sinkingFunds.forEach((fund,index)=>{
+   const row=host.children[index];if(!row)return;
+   const old=row.querySelector('.wallet-fund-link');if(old)old.remove();
+   const wrap=document.createElement('div');wrap.className='wallet-fund-link';wrap.style.cssText='margin:8px 0 4px;padding:9px;border-radius:12px;background:#fff8fc;border:1px solid #f2d5e6';
+   const label=document.createElement('label');label.textContent='Linked savings account (view only)';
+   const select=document.createElement('select');select.setAttribute('aria-label','Linked savings account for '+fund.name);
+   select.innerHTML='<option value="">No account linked</option>'+accounts.map(name=>'<option value="'+esc(name)+'">'+esc(name)+'</option>').join('');
+   select.value=fund.linkedAccount||'';
+   select.addEventListener('change',()=>walletLinkSinkingFund(fund.id,select.value));
+   wrap.appendChild(label);wrap.appendChild(select);
+   const note=document.createElement('p');note.className='muted';note.style.margin='5px 0 0';
+   note.textContent=fund.linkedAccount?(fund.linkedAccount+' current tracked balance: '+money(balances[fund.linkedAccount]||0)+'. Linking does not transfer or reserve money.'): 'Choose an account only to see its balance beside this virtual envelope.';
+   wrap.appendChild(note);
+   const heading=row.querySelector('.sinking-fund-heading');if(heading)heading.after(wrap);else row.prepend(wrap);
+  });
+ };
+ const oldSmart=renderSmartSpendingInsights;
+ renderSmartSpendingInsights=function(){
+  oldSmart();
+  const host=document.getElementById('smartSpendingInsights');if(!host)return;
+  const rows=hubMoneyRows().filter(x=>x.type==='Expense'&&x.date),end=new Date(today+'T12:00:00'),start=new Date(end);start.setDate(start.getDate()-29);
+  const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const recent=rows.filter(x=>x.date>=key(start)&&x.date<=today),daily={};
+  recent.forEach(x=>daily[x.date]=(daily[x.date]||0)+(Number(x.amount)||0));
+  const total=Object.values(daily).reduce((n,x)=>n+x,0),avg=total/30,spikes=Object.entries(daily).filter(([d,v])=>avg>0&&v>avg*2).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const category={};rows.filter(x=>x.date>=key(new Date(end.getFullYear(),end.getMonth()-2,1))).forEach(x=>{const c=x.cat||'Other';category[c]=(category[c]||0)+(Number(x.amount)||0);});
+  const top=Object.entries(category).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const merchants={};rows.forEach(x=>{const name=String(x.desc||'').trim().toLowerCase();if(!name)return;(merchants[name]||(merchants[name]=new Set())).add((x.date||'').slice(0,7));});
+  const recurring=Object.entries(merchants).filter(([name,months])=>months.size>=3).slice(0,4);
+  host.insertAdjacentHTML('beforeend','<div class="divider"></div><h4>Spending pattern check · last 30 days</h4><p class="muted">'+(spikes.length?'Days with spending more than twice your 30-day daily average:':'No unusually high spending days were detected from the records entered.')+'</p>'+(spikes.map(([d,v])=>'<div class="wallet-insight-row"><span>'+esc(d)+'</span><b>'+money(v)+'</b></div>').join(''))+'<h4>Top categories · last 3 months</h4>'+(top.length?top.map(([c,v])=>'<div class="wallet-insight-row"><span>'+esc(c)+'</span><b>'+money(v)+'</b></div>').join(''):'<p class="muted">Not enough spending records yet.</p>')+'<h4>Possible recurring merchants / descriptions</h4>'+(recurring.length?recurring.map(([n])=>'<div class="wallet-insight-row"><span>'+esc(n)+'</span><b>Seen in 3+ months</b></div>').join(''):'<p class="muted">No description has appeared in 3 different months yet. This is only a pattern clue, not proof of a subscription.</p>')+'<p class="muted">Unusual-day flags are based on recorded expenses only and can reflect planned purchases or missing entries. Review before drawing conclusions.</p>');
+ };
 })();
 </script>
 </body></html>');
