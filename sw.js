@@ -1,15 +1,14 @@
-const CACHE='my-little-wallet-v134';
+const CACHE='my-little-wallet-v135';
 
-/*
- * Install the wallet shell first. Large decorative images are cached
- * individually so one slow/missing icon cannot cancel the whole update.
- */
+/* Keep the first install small and reliable on mobile connections. */
 const CORE_FILES=[
  './',
  './index.html',
  './manifest.json'
 ];
 
+/* Penny's welcome art and app icons are small enough to cache early.
+   Large launcher artwork is cached naturally when first requested. */
 const OPTIONAL_ASSETS=[
  './icon-192.png',
  './icon-512.png',
@@ -19,26 +18,9 @@ const OPTIONAL_ASSETS=[
  './favicon-16.png',
  './favicon-32.png',
  './favicon.ico',
- './penny.png',
  './Penny%20for%20mean%20time.gif',
  './Penny%20welcome.gif',
- './Penny%20Waving.gif',
- './dreamland-banner.jpg',
- './Penny%20home.webp',
- './icons/home.png',
- './icons/money-hub.png',
- './icons/salary.png',
- './icons/personal.png',
- './icons/spending.png',
- './icons/transfers.png',
- './icons/money-lent.png',
- './icons/savings.png',
- './icons/apartment.png',
- './icons/bills-debts.png',
- './icons/repayments.png',
- './icons/panda-race.png',
- './icons/reports.png',
- './icons/backup-trash.png'
+ './Penny%20Waving.gif'
 ];
 
 self.addEventListener('install',event=>{
@@ -73,8 +55,10 @@ self.addEventListener('fetch',event=>{
   try{
    const response=await fetch(request);
    if(response&&response.ok){
-    const copy=response.clone();
-    caches.open(CACHE).then(cache=>cache.put(request,copy)).catch(()=>{});
+    try{
+     const cache=await caches.open(CACHE);
+     await cache.put(request,response.clone());
+    }catch(cacheError){}
    }
    return response;
   }catch(error){
