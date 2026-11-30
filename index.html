@@ -4680,6 +4680,100 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 }
 </style>
 
+
+<style id="launcher-icon-background-cleanup-v184">
+/* Clean icon treatment: standalone artwork, no clouds, tiles, circles or image frames. */
+#home .home-launcher,
+#home .home-launcher.card,
+#home .home-launcher-grid{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#home .home-launcher{padding:0!important;margin:0 0 16px!important}
+#home .home-launcher-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:18px 12px!important;
+  padding:12px 4px!important;
+}
+#home .home-launcher-grid>button,
+#home .home-launcher-grid>button:hover,
+#home .home-launcher-grid>button:focus,
+#home .home-launcher-grid>button:active{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  min-width:0!important;
+  min-height:126px!important;
+  padding:8px 6px!important;
+  border:0!important;
+  border-radius:0!important;
+  outline-offset:3px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+#home .home-launcher-grid>button:before,
+#home .home-launcher-grid>button:after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#home .home-launcher-grid>button .menu-icon,
+#home .home-launcher-grid>button .menu-icon:before,
+#home .home-launcher-grid>button .menu-icon:after{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100px!important;
+  height:92px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+#home .home-launcher-grid>button .menu-icon img{
+  display:block!important;
+  width:100px!important;
+  height:92px!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+#home .home-launcher-grid>button>b,
+#home .home-launcher-grid>button>small{
+  position:relative!important;
+  z-index:1!important;
+  display:block!important;
+  max-width:100%!important;
+  text-align:center!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+@media(max-width:390px){
+ #home .home-launcher-grid{gap:14px 8px!important}
+ #home .home-launcher-grid>button{min-height:116px!important}
+ #home .home-launcher-grid>button .menu-icon,
+ #home .home-launcher-grid>button .menu-icon img{width:84px!important;height:78px!important}
+}
+</style>
+
 </body></html>`);w.document.close();
 }
 </script>
