@@ -55,7 +55,7 @@ jobs:
               const stack = [];
               let token;
               while ((token = tokenizer.getToken()).type.label !== 'eof') {
-                if (token.type.label === '{') stack.push(token.start);
+                if (token.type.label === '{' || token.type.label === '${') stack.push(token.start);
                 if (token.type.label === '}' && stack.length) stack.pop();
               }
               console.error('Unclosed opening braces:', stack.map(pos => {
