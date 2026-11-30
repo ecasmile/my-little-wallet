@@ -4233,63 +4233,43 @@ function printTenantStatement(){
   <div id="pennyPlanResult" class="penny-plan-result" aria-live="polite">Enter your take-home salary to see a suggested breakdown. This is a draft only and won't change wallet records.</div>
  </div>
 </div>
-<script id="penny-companion-orbit-v131">
-(function(){
- const messages=[
-  "I'm glad you're here. One little step at a time!",
-  "Your dreams matter. Let's give today's pesos a purpose.",
-  "You don't need a perfect budget. A gentle, realistic plan is enough.",
-  "Every peso saved is a little promise to your future self.",
-  "Take a breath. We can figure out your money together.",
-  "Small progress is still progress. I'm cheering for you!",
-  "Let's make room for needs, savings, and a little joy too."
- ];
- function pickWelcome(){
-  const bubble=document.getElementById('pennyOrbitThought');if(!bubble)return;
-  let last=-1;try{last=Number(sessionStorage.getItem('pennyWelcomeMessageIndex')||-1)}catch(e){}
-  let next=Math.floor(Math.random()*messages.length);if(messages.length>1&&next===last)next=(next+1)%messages.length;
-  bubble.textContent='“'+messages[next]+'”';try{sessionStorage.setItem('pennyWelcomeMessageIndex',String(next))}catch(e){}
- }
+<script id="penny-companion-orbit-v131">(function(){
+ const messages=["I'm glad you're here. One little step at a time!","Your dreams matter. Let's give today's pesos a purpose.","You don't need a perfect budget. A gentle, realistic plan is enough.","Every peso saved is a little promise to your future self.","Take a breath. We can figure out your money together.","Small progress is still progress. I'm cheering for you!","Let's make room for needs, savings, and a little joy too."];
+ function pickWelcome(){const bubble=document.getElementById('pennyOrbitThought');if(!bubble)return;let last=-1;try{last=Number(sessionStorage.getItem('pennyWelcomeMessageIndex')||-1)}catch(e){}let next=Math.floor(Math.random()*messages.length);if(messages.length>1&&next===last)next=(next+1)%messages.length;bubble.textContent='“'+messages[next]+'”';try{sessionStorage.setItem('pennyWelcomeMessageIndex',String(next))}catch(e){}}
  function setup(){
   const home=document.getElementById('home'),hero=home&&home.querySelector('.penny-hero'),grid=home&&home.querySelector('.home-launcher-grid');
   if(!home||!hero||!grid||home.querySelector('.penny-orbit-stage'))return;
-  const stage=document.createElement('div');stage.className='penny-orbit-stage';stage.setAttribute('aria-label','Penny in the middle, surrounded by wallet shortcuts');
-  hero.parentNode.insertBefore(stage,hero);stage.appendChild(hero);stage.appendChild(grid);
-  const picture=hero.querySelector('.penny-welcome-picture');
+  const stage=document.createElement('div');stage.className='penny-orbit-stage';stage.setAttribute('aria-label','Penny in the middle, surrounded by wallet shortcuts');hero.parentNode.insertBefore(stage,hero);stage.appendChild(hero);stage.appendChild(grid);
   const bubble=document.createElement('button');bubble.type='button';bubble.id='pennyOrbitThought';bubble.className='penny-orbit-thought';bubble.addEventListener('click',()=>window.pennyOpenChat());bubble.setAttribute('aria-label','Penny welcome message. Tap to talk to Penny.');
-  const talk=document.createElement('button');talk.type='button';talk.className='penny-talk-button';talk.textContent='Talk to Penny';talk.addEventListener('click',()=>window.pennyOpenChat());
-  hero.appendChild(bubble);hero.appendChild(talk);
+  const talk=document.createElement('button');talk.type='button';talk.className='penny-talk-button';talk.textContent='Talk to Penny';talk.addEventListener('click',()=>window.pennyOpenChat());hero.appendChild(bubble);hero.appendChild(talk);
   const image=hero.querySelector('img');if(image){image.tabIndex=0;image.setAttribute('role','button');image.setAttribute('aria-label','Tap Penny to talk');image.addEventListener('click',()=>window.pennyOpenChat());image.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.pennyOpenChat()}})}
-  pickWelcome();
-  const input=document.getElementById('pennyChatInput');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter')window.pennySendChat()});
+  pickWelcome();const input=document.getElementById('pennyChatInput');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter')window.pennySendChat()});
  }
- window.pennyOpenChat=function(){const d=document.getElementById('pennyCompanionDialog');if(d){d.classList.add('open');const i=document.getElementById('pennyChatInput');if(i)setTimeout(()=>i.focus(),80)}};
+ window.pennyOpenChat=function(){const d=document.getElementById('pennyCompanionDialog');if(d){d.classList.add('open');const input=document.getElementById('pennyChatInput');if(input)input.focus()}};
  window.pennyCloseChat=function(){const d=document.getElementById('pennyCompanionDialog');if(d)d.classList.remove('open')};
- window.pennyAskPreset=function(q){const i=document.getElementById('pennyChatInput');if(i)i.value=q;window.pennySendChat()};
- function addLine(text,who){const log=document.getElementById('pennyChatLog');if(!log)return;const d=document.createElement('div');d.className='penny-chat-line '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight}
+ window.pennyAskPreset=function(q){const input=document.getElementById('pennyChatInput');if(input)input.value=q;window.pennySendChat()};
+ function addLine(value,who){const log=document.getElementById('pennyChatLog');if(!log)return;const item=document.createElement('div');item.className='penny-chat-line '+who;item.textContent=value;log.appendChild(item);log.scrollTop=log.scrollHeight}
  window.pennySendChat=function(){
   const input=document.getElementById('pennyChatInput');if(!input)return;const q=input.value.trim();if(!q)return;input.value='';addLine(q,'user');
-  const amountMatch=q.replace(/,/g,'').match(/(?:₱|PHP\s*)?(\d+(?:\.\d{1,2})?)/i);
-  const lower=q.toLowerCase();let answer='';
-  if(/salary|payday|divide|budget|allocate/.test(lower)){
-   if(amountMatch){const amount=Number(amountMatch[1]);if(amount>0){document.getElementById('pennyPlanIncome').value=amount;window.pennyCalculatePlan();answer='I made a starting breakdown below using the amount you mentioned. Please adjust the percentages for your real bills and needs before you use it.'}}
-   else answer='Of course! Enter your take-home pay in Let Penny Plan Your Payday below. We can split it between bills, essentials, savings, and personal spending.';
-  }else if(/save|savings|goal/.test(lower))answer='Let's start with an amount you can keep consistently after essentials and bills. A smaller amount you can repeat is better than a target that leaves you short.';
-  else if(/bill|debt|pay first|due/.test(lower))answer='Start by listing due dates, minimum required payments, and consequences for late payment. Cover essentials and required payments first, then decide what extra amount can go toward a debt.';
-  else if(/buy|purchase|afford|shopping/.test(lower))answer='Before buying, check your remaining money after upcoming bills, essentials, and your planned savings. If it would make those short, consider waiting.';
-  else answer='I can help with salary division, savings goals, bills, debt priorities, and spending decisions. Tell me your take-home pay or the decision you're weighing.';
+  const lower=q.toLowerCase(),match=q.replace(/,/g,'').match(/\d+(?:\.\d{1,2})?/);let answer='';
+  if(lower.includes('salary')||lower.includes('payday')||lower.includes('divide')||lower.includes('budget')||lower.includes('allocate')){
+   if(match&&Number(match[0])>0){document.getElementById('pennyPlanIncome').value=Number(match[0]);window.pennyCalculatePlan();answer='I used the amount you mentioned in the payday planner below. Please adjust the suggested percentages to fit your actual bills and needs.'}
+   else{answer='Of course! Enter your take-home pay in the payday planner below. We can divide it between bills, essentials, savings, and personal spending.'}
+  }else if(lower.includes('save')||lower.includes('goal')){answer='Start with an amount you can keep consistently after essentials and bills. A smaller repeatable amount is better than a target that leaves you short.'}
+  else if(lower.includes('bill')||lower.includes('debt')||lower.includes('due')){answer='List due dates and required payments first. Cover essentials and minimum payments, then decide what extra amount can go toward a debt.'}
+  else if(lower.includes('buy')||lower.includes('purchase')||lower.includes('afford')||lower.includes('shopping')){answer='Check what remains after upcoming bills, essentials, and planned savings. If the purchase would make those short, consider waiting.'}
+  else{answer='I can help with salary division, savings goals, bills, debt priorities, and spending decisions. Tell me your take-home pay or the decision you are weighing.'}
   addLine(answer,'penny');
  };
  window.pennyCalculatePlan=function(){
-  const ids=['Bills','Essentials','Savings','Personal'],keys=['pennyPlanBills','pennyPlanEssentials','pennyPlanSavings','pennyPlanPersonal'],amount=Number(document.getElementById('pennyPlanIncome').value),vals=keys.map(id=>Number(document.getElementById(id).value)),host=document.getElementById('pennyPlanResult');
+  const keys=['pennyPlanBills','pennyPlanEssentials','pennyPlanSavings','pennyPlanPersonal'],amount=Number(document.getElementById('pennyPlanIncome').value),values=keys.map(id=>Number(document.getElementById(id).value)),host=document.getElementById('pennyPlanResult');
   if(!(amount>0)){host.textContent='Please enter a take-home salary greater than zero.';return}
-  if(vals.some(x=>!Number.isFinite(x)||x<0||x>100)||Math.abs(vals.reduce((a,b)=>a+b,0)-100)>.001){host.textContent='Please make sure all percentages are between 0 and 100 and add up to exactly 100%.';return}
-  const labels=['Bills & obligations','Essentials','Savings','Personal & buffer'],parts=vals.map((v,i)=>({label:labels[i],amount:amount*v/100,pct:v}));
-  host.innerHTML=parts.map(x=>'<div class="penny-plan-row"><span>'+x.label+' ('+x.pct+'%)</span><strong>₱'+x.amount.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></div>').join('')+'<div class="penny-plan-row"><span>Total planned</span><strong>₱'+amount.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></div><p class="muted">Draft suggestion only. Adjust it to match your actual due dates and necessities. Nothing has been saved or transferred.</p>';
+  if(values.some(x=>!Number.isFinite(x)||x<0||x>100)||Math.abs(values.reduce((a,b)=>a+b,0)-100)>.001){host.textContent='Please make sure the percentages are between 0 and 100 and add up to exactly 100%.';return}
+  const labels=['Bills & obligations','Essentials','Savings','Personal & buffer'];const rows=values.map((v,i)=>({label:labels[i],pct:v,amount:amount*v/100}));
+  host.innerHTML=rows.map(x=>'<div class="penny-plan-row"><span>'+x.label+' ('+x.pct+'%)</span><strong>₱'+x.amount.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></div>').join('')+'<div class="penny-plan-row"><span>Total planned</span><strong>₱'+amount.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></div><p class="muted">Draft suggestion only. Adjust it to match your actual due dates and necessities. Nothing has been saved or transferred.</p>';
  };
  document.addEventListener('DOMContentLoaded',setup);if(document.readyState!=='loading')setup();
-})();
-</script>
+})();</script>
 
 </body></html>');
 
