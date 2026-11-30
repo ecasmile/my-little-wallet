@@ -3306,8 +3306,21 @@ html,body{max-width:100%;overflow-x:hidden}
 </main>
 <script>
   window.addEventListener('error',function(e){
-  alert('Penny found an app error: '+e.message+
-  '\nLine: '+e.lineno);
+  // Ignore failed image/font/media requests; report actual JavaScript exceptions.
+  if(e.target && e.target !== window){
+    console.warn('Wallet asset failed to load:',e.target.src||e.target.href||e.target.tagName);
+    return;
+  }
+  const message=e.message||'Unknown JavaScript error';
+  const where=(e.filename||'index.html')+':'+(e.lineno||'?')+':'+(e.colno||'?');
+  console.error('My Little Wallet runtime error:',message,where,e.error||'');
+  alert('Penny found a JavaScript error: '+message+'\nLocation: '+where);
+});
+window.addEventListener('unhandledrejection',function(e){
+  const reason=e.reason;
+  const message=reason&&reason.message?reason.message:String(reason||'Unknown promise error');
+  console.error('My Little Wallet unhandled promise rejection:',reason);
+  alert('Penny found an app operation error: '+message);
 });
 const KEY='myLittleWalletDataV1';
 // Panda Race progress is kept separately so game rewards never rewrite wallet records.
