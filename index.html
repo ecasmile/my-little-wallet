@@ -2367,6 +2367,51 @@ main{padding-bottom:22px!important}
   </div>
 </div>
 
+
+<div class="card wallet-safety-card" id="walletSafetyCard">
+  <span class="money-overview-kicker">KEEP YOUR WALLET SAFE</span><h3>Wallet Safety Center</h3>
+  <p class="muted">A quick check of this device's storage, backup history and saved records.</p>
+  <div id="walletSafetySummary" class="grid"><div class="metric"><small>Checking device storage</small><strong>…</strong></div></div>
+  <div id="walletSafetyDetails" class="muted" aria-live="polite">Your financial records stay on this device.</div>
+  <button class="secondary" type="button" onclick="requestWalletPersistence()">Protect local storage (if supported)</button>
+  <button class="secondary" type="button" onclick="walletGo('backup')">Open backup & restore</button>
+</div>
+<div class="card quick-add-card" id="quickAddCard">
+  <span class="money-overview-kicker">FAST ENTRY</span><h3>Quick Add</h3>
+  <p class="muted">Add a personal income or expense without opening another page.</p>
+  <div class="form-grid">
+    <div><label for="quickType">Entry type</label><select id="quickType"><option>Expense</option><option>Income</option></select></div>
+    <div><label for="quickDate">Date</label><input id="quickDate" type="date"></div>
+    <div><label for="quickDescription">Description</label><input id="quickDescription" maxlength="100" placeholder="e.g. Lunch"></div>
+    <div><label for="quickCategory">Category</label><select id="quickCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option><option>Salary</option><option>Overtime</option><option>Night differential</option><option>Holiday pay</option><option>Other income</option></select></div>
+    <div><label for="quickAmount">Amount (₱)</label><input id="quickAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
+    <div><label for="quickCutoff">Cutoff</label><select id="quickCutoff"><option>15th</option><option>End-month</option></select></div>
+  </div>
+  <button class="primary" type="button" onclick="quickAddPersonal()">Save entry</button>
+  <button class="secondary" type="button" onclick="quickSaveFavorite()">Save this as a favorite</button>
+  <div id="quickFavoriteList" aria-live="polite"></div>
+</div>
+<div class="card payday-planner-card" id="paydayPlannerCard">
+  <span class="money-overview-kicker">PLAN BEFORE PAYDAY</span><h3>Payday Planner</h3>
+  <p class="muted">Plan each half of the month. These figures are planning notes only and never change your recorded balances.</p>
+  <div class="form-grid">
+    <div><label for="payPlanMonth">Month</label><input id="payPlanMonth" type="month"></div>
+    <div><label for="payPlanCutoff">Payday</label><select id="payPlanCutoff"><option value="15th">15th</option><option value="End-month">End-month</option></select></div>
+    <div><label for="payPlanIncome">Expected take-home pay (₱)</label><input id="payPlanIncome" type="number" min="0" step="0.01"></div>
+    <div><label for="payPlanBills">Bills / debts (₱)</label><input id="payPlanBills" type="number" min="0" step="0.01"></div>
+    <div><label for="payPlanEssentials">Essentials (₱)</label><input id="payPlanEssentials" type="number" min="0" step="0.01"></div>
+    <div><label for="payPlanSavings">Savings target (₱)</label><input id="payPlanSavings" type="number" min="0" step="0.01"></div>
+    <div><label for="payPlanPersonal">Personal spending (₱)</label><input id="payPlanPersonal" type="number" min="0" step="0.01"></div>
+  </div>
+  <button class="primary" type="button" onclick="savePaydayPlan()">Save payday plan</button>
+  <div id="paydayPlanResult" aria-live="polite"></div>
+</div>
+<div class="card spending-insights-card" id="spendingInsightsCard">
+  <span class="money-overview-kicker">SMALL MONEY HABITS, BIG PICTURE</span><h3>Smart Spending Insights</h3>
+  <p class="muted">A read-only comparison of your recorded spending this month and last month.</p>
+  <div id="smartSpendingInsights" aria-live="polite"></div>
+</div>
+
 <div class="card wallet-search-card" id="walletSearchCard">
   <h3>Search My Little Wallet</h3>
   <p class="muted">Find saved transactions, savings entries, bills, rent payments and expenses on this device.</p>
@@ -2540,7 +2585,8 @@ main{padding-bottom:22px!important}
     <input id="tName" placeholder="e.g. Tenant A - Unit 1">
     <div class="row">
       <div><label>Monthly rent (₱)</label><input id="tRent" type="number" min="0" step=".01"></div>
-      <div><label>Previous balance (₱)</label><input id="tOld" type="number" min="0" step=".01"></div>
+      <div><label>Previous balance (₱)</label><input id="tOld" type="number" min="0" step=".01">
+      <div><label>Lease start (optional)</label><input id="tLeaseStart" type="date"></div><div><label>Lease end (optional)</label><input id="tLeaseEnd" type="date"></div></div>
     </div>
     <button class="primary" onclick="addTenant()">Add tenant</button>
   </div>
@@ -2671,6 +2717,21 @@ main{padding-bottom:22px!important}
     <button class="primary" onclick="addOwnerExpense()">Save owner bill / withdrawal</button>
     <div id="oeList"></div>
   </div>
+
+  <div class="card apartment-plus-card">
+    <span class="money-overview-kicker">PROPERTY CARE</span><h3>Apartment Manager Plus</h3>
+    <p class="muted">Keep maintenance work and lease dates together. These notes do not change rent balances.</p>
+    <div class="form-grid">
+      <div><label for="aptMaintUnit">Tenant / unit</label><input id="aptMaintUnit" maxlength="100" placeholder="e.g. Unit 2"></div>
+      <div><label for="aptMaintDate">Date</label><input id="aptMaintDate" type="date"></div>
+      <div><label for="aptMaintTask">Maintenance / repair</label><input id="aptMaintTask" maxlength="120" placeholder="e.g. Fix leaking faucet"></div>
+      <div><label for="aptMaintCost">Cost (₱, optional)</label><input id="aptMaintCost" type="number" min="0" step="0.01" placeholder="0.00"></div>
+      <div><label for="aptMaintStatus">Status</label><select id="aptMaintStatus"><option>Planned</option><option>In progress</option><option>Completed</option></select></div>
+    </div>
+    <button class="primary" type="button" onclick="addApartmentMaintenance()">Save maintenance record</button>
+    <div id="apartmentMaintenanceList" aria-live="polite"></div>
+  </div>
+
 </section>
 <section id="bills" class="panel hidden"><div class="card"><h2>🧾 Bills, subscriptions & debts</h2>
 <label>Name</label><input id="bName" placeholder="Netflix, Shopee, loan..."><div class="row"><div><label>Type</label><select id="bType"><option>Bill</option><option>Subscription</option><option>Installment</option><option>Debt</option></select></div><div><label>Total amount (₱)</label><input id="bTotal" type="number" min="0" step=".01"></div></div>
@@ -3063,7 +3124,7 @@ function raceState(goal,index){let key=raceGoalKey(goal,index);if(!raceData.goal
 function saveRaceData(){try{localStorage.setItem(RACE_KEY,JSON.stringify(raceData));return true;}catch(e){alert('Penny could not save the race progress on this device. Please check available browser storage.');return false;}}
 let db=JSON.parse(localStorage.getItem(KEY)||'{"personal":[],"savings":[],"goals":[],"repay":[],"tenants":[],"payments":[],"rentalExpenses":[]}');
 if(!Array.isArray(db.monthlyLetters))db.monthlyLetters=[];if(!Array.isArray(db.walletMemories))db.walletMemories=[];if(!Array.isArray(db.recurringReminders))db.recurringReminders=[];if(!db.dreamHouse||typeof db.dreamHouse!=='object')db.dreamHouse={target:0};
-const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','monthlyLetters','walletMemories','recurringReminders'];
+const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance'];
 collectionKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
 db.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
 const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -3235,7 +3296,7 @@ function pandaRaceMilestone(button,milestone,progress){
 }
 function pandaRaceMoney(index,type){let goal=db.goals[index];if(!goal)return;let amount=+$('raceAmount'+index).value,account=$('raceAccount'+index).value,reason=$('raceReason'+index).value.trim();if(!Number.isFinite(amount)||amount<=0)return alert('Enter an amount greater than zero.');if(!account)return alert('Please choose a savings account.');let balances=hubSavingsBalances(),available=balances[account]||0,progress=goalAmount(goal.name);if(type==='Withdrawal'&&amount>available+.00001)return alert('That savings account does not have enough available money.');if(type==='Withdrawal'&&amount>progress+.00001)return alert('You cannot withdraw more than the amount saved toward this goal.');if(type==='Withdrawal'&&!reason)return alert('Please add a short note for this withdrawal.');db.savings.unshift({account,type,date:today,amount,goal:goal.name,note:reason||(type==='Deposit'?'Panda Race deposit':'Panda Race withdrawal')});save();}
 function addRepay(){let a=+val('rAmount');if(!a||!val('rRef'))return alert('Enter a reference and amount.');db.repay.unshift({ref:val('rRef'),type:val('rType'),date:val('rDate'),amount:a});save();document.getElementById('rAmount').value=''}
-function addTenant(){let n=val('tName').trim();if(!n)return alert('Enter a tenant name or unit.');db.tenants.push({name:n,rent:+val('tRent')||0,old:+val('tOld')||0,advance:0});save();document.getElementById('tName').value=''}
+function addTenant(){let n=val('tName').trim();if(!n)return alert('Enter a tenant name or unit.');const leaseStart=$('tLeaseStart')?.value||'',leaseEnd=$('tLeaseEnd')?.value||'';if(leaseStart&&leaseEnd&&leaseEnd<leaseStart)return alert('Lease end date cannot be earlier than lease start date.');db.tenants.push({name:n,rent:+val('tRent')||0,old:+val('tOld')||0,advance:0,leaseStart,leaseEnd});save();['tName','tRent','tOld','tLeaseStart','tLeaseEnd'].forEach(id=>{if($(id))$(id).value='';});}
 function addPayment(){
   let t=db.tenants[+val('payTenant')];
   let a=Number(val('payAmount'));
@@ -3306,7 +3367,7 @@ async function exportData(){
   if(missing&&!confirm(missing+' receipt photo(s) linked to spending records could not be found. Continue backing up the available records and photos?'))return;
   if(sizeMB>25&&!confirm('This backup is about '+sizeMB.toFixed(1)+' MB because it includes receipt photos. It may take longer to save or share. Continue?'))return;
   const blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=url;a.download='my-little-wallet-backup-'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  a.href=url;a.download='my-little-wallet-backup-'+today+'.json';a.click();try{localStorage.setItem('myLittleWalletLastBackupV1',new Date().toISOString());}catch(e){}setTimeout(()=>URL.revokeObjectURL(url),60000);
   alert('Backup prepared with '+photos.length+' receipt photo(s). Keep this JSON file somewhere safe.');
  }catch(error){alert('Could not create the backup: '+(error.message||'storage error'));}
 }
@@ -3535,6 +3596,7 @@ const recentRows=[
 recent.innerHTML=recentRows.map(x=>'<div class="item"><div><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.date)+' · '+esc(x.detail)+'</div></div><b>'+((x.amount>0?'+':x.amount<0?'−':'')+money(Math.abs(x.amount)))+'</b></div>').join('')||'No entries yet.';
  renderTrackedNetWorth();
  hubRender();
+ renderUpgradeCards();
 }
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 
@@ -5109,6 +5171,83 @@ function renderRecurringReminderSummary(){
   const dueSoon=active.filter(x=>recurringNextDueDate(x.day)<=limit);
   const soonTotal=dueSoon.reduce((sum,x)=>sum+(Math.max(0,Number(x.amount)||0)),0);
   host.innerHTML='<div class="metric"><small>Active reminders</small><strong>'+active.length+'</strong></div><div class="metric"><small>Usual monthly total</small><strong>'+dreamMoney(total)+'</strong></div><div class="metric"><small>Due in next 30 days</small><strong>'+dueSoon.length+' · '+dreamMoney(soonTotal)+'</strong></div>';
+}
+
+function quickAddPersonal(){
+ const type=$('quickType')?.value||'Expense',date=$('quickDate')?.value||today,desc=$('quickDescription')?.value.trim()||'',cat=$('quickCategory')?.value||'Other',amount=Number($('quickAmount')?.value),cut=$('quickCutoff')?.value||'15th';
+ if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter a description and a valid amount greater than zero.');
+ db.personal.unshift({type,date,desc,cat,cut,amount,method:'',notes:'Added with Quick Add'});save();['quickDescription','quickAmount'].forEach(id=>$(id).value='');
+}
+function quickSaveFavorite(){
+ const desc=$('quickDescription')?.value.trim()||'',type=$('quickType')?.value||'Expense',cat=$('quickCategory')?.value||'Other',cut=$('quickCutoff')?.value||'15th';
+ if(!desc)return alert('Enter a description first so Penny can save it as a favorite.');
+ if(db.quickFavorites.some(x=>x.desc.toLowerCase()===desc.toLowerCase()&&x.type===type&&x.cat===cat))return alert('That quick-entry favorite already exists.');
+ db.quickFavorites.unshift({desc,type,cat,cut});save();renderQuickFavorites();
+}
+function quickUseFavorite(index){
+ const f=db.quickFavorites[index];if(!f)return;const raw=prompt('Amount for '+f.desc+' (₱):');if(raw===null)return;
+ const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0)return alert('Enter a valid amount greater than zero.');
+ db.personal.unshift({type:f.type,date:today,desc:f.desc,cat:f.cat,cut:f.cut||'15th',amount,method:'',notes:'Added from Quick Add favorite'});save();
+}
+function quickRemoveFavorite(index){
+ if(!db.quickFavorites[index])return;if(!confirm('Remove this quick-entry favorite? Existing transactions will not be affected.'))return;
+ db.quickFavorites.splice(index,1);save();renderQuickFavorites();
+}
+function renderQuickFavorites(){
+ const host=$('quickFavoriteList');if(!host)return;
+ host.innerHTML=(db.quickFavorites||[]).map((f,i)=>'<div class="item"><div><b>'+esc(f.desc)+'</b><div class="muted">'+esc(f.type)+' · '+esc(f.cat)+'</div></div><span><button type="button" class="secondary" onclick="quickUseFavorite('+i+')">Add</button> <button type="button" class="secondary" onclick="quickRemoveFavorite('+i+')">Remove</button></span></div>').join('')||'<p class="muted">Save a frequently used entry as a favorite for faster recording.</p>';
+}
+function paydayPlanPeriod(month,cutoff){
+ const [y,m]=month.split('-').map(Number);if(!y||!m)return null;const last=new Date(y,m,0).getDate(),start=cutoff==='15th'?1:16,end=cutoff==='15th'?15:last,pad=n=>String(n).padStart(2,'0');
+ return {start:y+'-'+pad(m)+'-'+pad(start),end:y+'-'+pad(m)+'-'+pad(end)};
+}
+function renderPaydayPlan(){
+ const host=$('paydayPlanResult');if(!host)return;const month=$('payPlanMonth')?.value||today.slice(0,7),cutoff=$('payPlanCutoff')?.value||'15th',period=paydayPlanPeriod(month,cutoff);
+ if(!period){host.textContent='Choose a valid month.';return;}
+ const plan=db.paydayPlans.find(x=>x.month===month&&x.cutoff===cutoff);
+ if(plan)[['payPlanIncome','income'],['payPlanBills','bills'],['payPlanEssentials','essentials'],['payPlanSavings','savings'],['payPlanPersonal','personal']].forEach(([id,key])=>{const el=$(id);if(el&&document.activeElement!==el)el.value=Number(plan[key])||0;});
+ const values=plan||{income:0,bills:0,essentials:0,savings:0,personal:0},allocated=['bills','essentials','savings','personal'].reduce((sum,k)=>sum+(Number(values[k])||0),0);
+ const actual=hubMoneyRows().filter(x=>x.type==='Expense'&&x.date>=period.start&&x.date<=period.end).reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+ host.innerHTML='<div class="grid"><div class="metric"><small>Planned income</small><strong>'+money(values.income)+'</strong></div><div class="metric"><small>Planned allocations</small><strong>'+money(allocated)+'</strong></div><div class="metric"><small>Planned amount left</small><strong>'+money((Number(values.income)||0)-allocated)+'</strong></div><div class="metric"><small>Recorded spending this cutoff</small><strong>'+money(actual)+'</strong></div></div><p class="muted">Coverage: '+period.start+' to '+period.end+'. Recorded spending is compared with the plan; savings targets are not counted as expenses.</p>';
+}
+function savePaydayPlan(){
+ const month=$('payPlanMonth')?.value||today.slice(0,7),cutoff=$('payPlanCutoff')?.value||'15th';if(!/^\d{4}-\d{2}$/.test(month))return alert('Choose a valid planning month.');
+ const plan={month,cutoff};for(const key of ['income','bills','essentials','savings','personal']){const n=Number($('payPlan'+key[0].toUpperCase()+key.slice(1))?.value||0);if(!Number.isFinite(n)||n<0)return alert('Planned amounts must be zero or more.');plan[key]=n;}
+ const index=db.paydayPlans.findIndex(x=>x.month===month&&x.cutoff===cutoff);if(index>=0)db.paydayPlans[index]=plan;else db.paydayPlans.unshift(plan);save();renderPaydayPlan();
+}
+function renderSmartSpendingInsights(){
+ const host=$('smartSpendingInsights');if(!host)return;const now=new Date(today+'T12:00:00'),month=today.slice(0,7),prevDate=new Date(now.getFullYear(),now.getMonth()-1,1),prevMonth=prevDate.getFullYear()+'-'+String(prevDate.getMonth()+1).padStart(2,'0');
+ const rows=hubMoneyRows().filter(x=>x.type==='Expense'),current=rows.filter(x=>(x.date||'').startsWith(month)),previous=rows.filter(x=>(x.date||'').startsWith(prevMonth)),sum=arr=>arr.reduce((n,x)=>n+(Number(x.amount)||0),0),spent=sum(current),prior=sum(previous),days=Math.max(1,now.getDate()),groups={};
+ current.forEach(x=>{const key=x.cat||'Other';groups[key]=(groups[key]||0)+(Number(x.amount)||0);});
+ const top=Object.entries(groups).sort((a,b)=>b[1]-a[1])[0],change=prior>0?((spent-prior)/prior*100):null,comparison=change===null?(spent?'No previous-month baseline yet.':'No spending recorded yet.'):Math.abs(change).toFixed(1)+'% '+(change>0?'higher':change<0?'lower':'unchanged')+' than last month';
+ host.innerHTML='<div class="grid"><div class="metric"><small>This month</small><strong>'+money(spent)+'</strong></div><div class="metric"><small>Last month</small><strong>'+money(prior)+'</strong></div><div class="metric"><small>Daily average so far</small><strong>'+money(spent/days)+'</strong></div><div class="metric"><small>Top spending category</small><strong>'+esc(top?top[0]:'—')+'</strong><small>'+(top?money(top[1]):'No entries')+'</small></div></div><p class="muted">'+comparison+'. This is a descriptive comparison, not a prediction.</p>';
+}
+async function renderWalletSafetyCenter(){
+ const summary=$('walletSafetySummary'),details=$('walletSafetyDetails');if(!summary||!details)return;let usage='Not available',quota='Not available',persisted='Not available';
+ try{if(navigator.storage?.estimate){const e=await navigator.storage.estimate();usage=Number.isFinite(e.usage)?(e.usage/1048576).toFixed(1)+' MB':'Not available';quota=Number.isFinite(e.quota)?(e.quota/1048576).toFixed(1)+' MB':'Not available';}}catch(e){}
+ try{if(navigator.storage?.persisted)persisted=await navigator.storage.persisted()?'Persistent':'Not persistent';}catch(e){}
+ let last='No backup recorded from this app yet';try{const raw=localStorage.getItem('myLittleWalletLastBackupV1');if(raw){const d=new Date(raw);last=isNaN(d)?'Backup date unavailable':d.toLocaleString('en-PH');}}catch(e){}
+ const count=['personal','savings','goals','repay','tenants','payments','rentalExpenses','bills','billPayments','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments'].reduce((n,k)=>n+(Array.isArray(db[k])?db[k].length:0),0);
+ summary.innerHTML='<div class="metric"><small>Browser storage used</small><strong>'+usage+'</strong></div><div class="metric"><small>Estimated storage quota</small><strong>'+quota+'</strong></div><div class="metric"><small>Storage protection</small><strong>'+esc(persisted)+'</strong></div><div class="metric"><small>Tracked records</small><strong>'+count+'</strong></div>';
+ details.textContent='Last backup created from this app: '+last+'. Browser storage estimates are approximate; export a backup regularly and keep a copy outside this device.';
+}
+async function requestWalletPersistence(){
+ if(!navigator.storage?.persist)return alert('This browser does not offer a storage-persistence request. Please keep regular backups.');
+ try{const ok=await navigator.storage.persist();renderWalletSafetyCenter();alert(ok?'The browser granted persistent storage protection. Keep making backups anyway.':'The browser did not grant persistent storage protection. Please keep regular backups.');}
+ catch(e){alert('Could not request storage protection in this browser. Keep regular backups.');}
+}
+function addApartmentMaintenance(){
+ const unit=$('aptMaintUnit')?.value.trim()||'',task=$('aptMaintTask')?.value.trim()||'',date=$('aptMaintDate')?.value||today,cost=Number($('aptMaintCost')?.value||0),status=$('aptMaintStatus')?.value||'Planned';
+ if(!unit||!task)return alert('Enter the tenant/unit and maintenance description.');if(!Number.isFinite(cost)||cost<0)return alert('Enter a valid cost of zero or more.');
+ db.apartmentMaintenance.unshift({unit,task,date,cost,status});save();['aptMaintUnit','aptMaintTask','aptMaintCost'].forEach(id=>$(id).value='');
+}
+function renderApartmentMaintenance(){
+ const host=$('apartmentMaintenanceList');if(!host)return;
+ host.innerHTML=(db.apartmentMaintenance||[]).map((x,i)=>'<div class="item" onclick="recordMenu(\'apartmentMaintenance\','+i+')" style="cursor:pointer"><div><b>'+esc(x.task)+'</b><div class="muted">'+esc(x.unit)+' · '+esc(x.date)+' · '+esc(x.status)+'</div></div><b>'+money(x.cost)+'</b></div>').join('')||'<p class="muted">No maintenance records yet.</p>';
+}
+function renderUpgradeCards(){
+ if($('quickDate')&&!$('quickDate').value)$('quickDate').value=today;if($('payPlanMonth')&&!$('payPlanMonth').value)$('payPlanMonth').value=today.slice(0,7);if($('aptMaintDate')&&!$('aptMaintDate').value)$('aptMaintDate').value=today;
+ renderQuickFavorites();renderPaydayPlan();renderSmartSpendingInsights();renderApartmentMaintenance();renderWalletSafetyCenter();
 }
 function renderDreamlandTools(){
   if(!$('dreamHouseSaved'))return;
