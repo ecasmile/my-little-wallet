@@ -4567,6 +4567,8 @@ async function moveToTrash(key,index){
 function editRecord(key,index){
   let x=db[key]?.[index];
   if(!x)return;
+  const linkedBillSpend=key==='personal'&&x.hubLinkId?db.hubSpend.find(r=>(r.personalLinkId||r.id)===x.hubLinkId):null;
+  if((key==='hubSpend'&&x.billPaymentId)||linkedBillSpend?.billPaymentId){alert('This entry is connected to a Bills & Debts payment. Move it to Trash and record the corrected payment again in Bills & Debts so the bill balance stays accurate.');return;}
 
   let fields={
     personal:['desc','date','type','cat','moneySource','amount','method','notes'],
