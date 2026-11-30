@@ -1,10 +1,15 @@
-const CACHE='my-little-wallet-v140';
+const CACHE='my-little-wallet-v141';
 
 /* Keep the first install small and reliable on mobile connections. */
 const CORE_FILES=[
  './',
  './index.html',
- './manifest.json'
+ './manifest.json',
+ './ocr/tesseract.min.js',
+ './ocr/worker.min.js',
+ './ocr/tesseract-core.wasm.js',
+ './ocr/tesseract-core.wasm',
+ './ocr/lang/eng.traineddata.gz'
 ];
 
 /* Penny's welcome art and app icons are small enough to cache early.
