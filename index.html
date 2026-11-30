@@ -4453,12 +4453,7 @@ button.primary:active,button.secondary:active,.section-home-button:active{transf
 @media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button>span{animation:none!important}}
 </style>
 
-</body></html>');
-
-
-  w.document.close();
-  w.focus();
-}
+<script>
 const _oldRender=render;
 render=function(){_oldRender();renderV2();};
 function searchWalletRecords(query){
@@ -4588,7 +4583,6 @@ function moneyOverviewGo(tab){
   if(tab==='reports'&&typeof renderReports==='function')requestAnimationFrame(()=>renderReports());
   if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
 }
-<script>
 function calculateDebtCountdown(){
   const monthly=Number($('debtPlanMonthly')?.value);
   const remaining=(db.bills||[]).reduce((sum,b)=>sum+Math.max(0,(Number(b.total)||0)-(Number(b.paid)||0)),0);
