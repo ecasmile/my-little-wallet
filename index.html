@@ -5835,7 +5835,7 @@ function walletGoToDashboard() {
   
 </script>
 <script id="dashboard-first-navigation-logic">
-function walletOpenReceiptShortcut(){walletGo('moneyhub','spending');setTimeout(()=>{const input=document.getElementById('hubSpendReceipt');if(input)input.click();else alert('Open Money Hub → Spending to attach a receipt.');},180);}
+function walletOpenReceiptShortcut(){receiptScannerOpen();}
 function walletGo(tab,subtab){
  if(tab==='repay'){tab='savings';subtab='repayments';}
  if(tab==='personal'){tab='moneyhub';subtab='personal';}
@@ -6657,5 +6657,174 @@ document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
  document.addEventListener('DOMContentLoaded',organizeWalletSections);
  if(document.readyState!=='loading')organizeWalletSections();
 })();
+
+// Penny's private, on-device receipt scanner. All OCR assets are served locally.
+let receiptScanSelectedFile=null,receiptScanObjectUrl='',receiptScanCancelled=false,receiptOcrLoading=null;
+function receiptScannerOpen(){
+  const modal=$('receiptScannerModal');if(!modal)return;
+  receiptScanSelectedFile=null;receiptScanCancelled=false;
+  $('receiptScanFile').value='';$('receiptScanPreviewWrap').classList.add('hidden');
+  $('receiptScanReview').classList.add('hidden');$('receiptScanStatus').textContent='Choose a clear, well-lit receipt photo to begin.';
+  $('receiptScanRunButton').disabled=true;$('receiptScanMerchant').value='';$('receiptScanDate').value=today;
+  $('receiptScanAmount').value='';$('receiptScanRaw').value='';$('receiptScanSource').value='Salary';
+  $('receiptScanCategory').value='Groceries';$('receiptScanAccount').value='';
+  receiptScanSourceChanged();modal.classList.remove('hidden');
+  setTimeout(()=>$('receiptScanFile')?.click(),180);
+}
+function receiptScannerClose(){
+  receiptScanCancelled=true;
+  $('receiptScannerModal')?.classList.add('hidden');
+  if(receiptScanObjectUrl){URL.revokeObjectURL(receiptScanObjectUrl);receiptScanObjectUrl='';}
+}
+function receiptScanFileChanged(){
+  const file=$('receiptScanFile')?.files?.[0];receiptScanSelectedFile=file||null;
+  $('receiptScanReview').classList.add('hidden');
+  $('receiptScanRunButton').disabled=!file;
+  if(!file){$('receiptScanStatus').textContent='Choose a clear, well-lit receipt photo to begin.';return;}
+  if(!file.type||!file.type.startsWith('image/')){receiptScanSelectedFile=null;$('receiptScanFile').value='';$('receiptScanRunButton').disabled=true;$('receiptScanStatus').textContent='Please choose an image file.';return;}
+  if(receiptScanObjectUrl)URL.revokeObjectURL(receiptScanObjectUrl);
+  receiptScanObjectUrl=URL.createObjectURL(file);$('receiptScanPreview').src=receiptScanObjectUrl;
+  $('receiptScanPreviewWrap').classList.remove('hidden');
+  $('receiptScanStatus').textContent='Photo ready. Tap Read receipt to recognize the text on your device.';
+}
+async function receiptEnsureOcr(){
+  if(window.Tesseract)return window.Tesseract;
+  if(receiptOcrLoading)return receiptOcrLoading;
+  receiptOcrLoading=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');script.src='./ocr/tesseract.min.js';script.async=true;
+    script.onload=()=>window.Tesseract?resolve(window.Tesseract):reject(new Error('The local OCR library did not initialize.'));
+    script.onerror=()=>reject(new Error('The local OCR library could not be loaded. Open the app once while connected, then try again.'));
+    document.head.appendChild(script);
+  }).finally(()=>{receiptOcrLoading=null;});
+  return receiptOcrLoading;
+}
+function receiptScanExtract(text){
+  const lines=String(text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  let merchant=lines.find(x=>/[A-Za-z]{2,}/.test(x)&&!/(receipt|invoice|cashier|terminal|customer copy)/i.test(x))||'';
+  let date=today,match=String(text||'').match(/\b(20\d{2})[\/.\-](\d{1,2})[\/.\-](\d{1,2})\b/);
+  if(match){date=match[1]+'-'+String(match[2]).padStart(2,'0')+'-'+String(match[3]).padStart(2,'0');}
+  else{
+    match=String(text||'').match(/\b(\d{1,2})[\/.\-](\d{1,2})[\/.\-](20\d{2})\b/);
+    if(match){const mm=Number(match[1]),dd=Number(match[2]);if(mm>=1&&mm<=12&&dd>=1&&dd<=31)date=match[3]+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');}
+  }
+  const amountFrom=line=>{const found=[...line.matchAll(/(?:₱|PHP\s*)?\s*(\d{1,3}(?:,\d{3})*(?:\.\d{2})|\d+\.\d{2}|\d{1,3}(?:,\d{3})*)/gi)];return found.length?Number(found[found.length-1][1].replace(/,/g,'')):NaN;};
+  let total=NaN;
+  for(let i=lines.length-1;i>=0;i--){if(/\b(grand\s*total|amount\s*due|total\s*due|net\s*total|total)\b/i.test(lines[i])){total=amountFrom(lines[i]);if(!Number.isFinite(total)&&lines[i+1])total=amountFrom(lines[i+1]);if(Number.isFinite(total)&&total>0)break;}}
+  if(!Number.isFinite(total)||total<=0){const nums=lines.filter(x=>!/(cash|change|tendered|vat|tax|discount|subtotal)/i.test(x)).map(amountFrom).filter(x=>Number.isFinite(x)&&x>0);if(nums.length)total=Math.max(...nums);}
+  return {merchant,date,total};
+}
+async function receiptScanRun(){
+  if(!receiptScanSelectedFile)return alert('Take a receipt photo or choose one from your gallery first.');
+  const button=$('receiptScanRunButton');button.disabled=true;receiptScanCancelled=false;
+  let worker=null;
+  try{
+    $('receiptScanStatus').textContent='Loading Penny’s offline receipt reader…';
+    const T=await receiptEnsureOcr();if(receiptScanCancelled)return;
+    worker=await T.createWorker('eng',1,{
+      workerPath:'./ocr/worker.min.js',
+      corePath:'./ocr/tesseract-core.wasm.js',
+      langPath:'./ocr/lang/',
+      gzip:true,
+      workerBlobURL:false,
+      logger:m=>{if(m&&m.status){const pct=Number.isFinite(m.progress)?' '+Math.round(m.progress*100)+'%':'';$('receiptScanStatus').textContent='Reading receipt: '+m.status+pct;}}
+    });
+    if(receiptScanCancelled)return;
+    const result=await worker.recognize(receiptScanSelectedFile);if(receiptScanCancelled)return;
+    const raw=result?.data?.text||'';const parsed=receiptScanExtract(raw);
+    $('receiptScanRaw').value=raw;$('receiptScanMerchant').value=parsed.merchant;
+    $('receiptScanDate').value=parsed.date;$('receiptScanAmount').value=Number.isFinite(parsed.total)?parsed.total.toFixed(2):'';
+    $('receiptScanReview').classList.remove('hidden');
+    $('receiptScanStatus').textContent='Scan complete. Please verify the merchant, date, and total against the photo before saving.';
+    receiptScanPopulateAccounts();receiptScanSourceChanged();
+  }catch(error){
+    $('receiptScanStatus').textContent='Automatic reading could not finish: '+(error.message||'OCR error')+'. You can still enter the details manually.';
+    $('receiptScanReview').classList.remove('hidden');receiptScanPopulateAccounts();receiptScanSourceChanged();
+  }finally{
+    if(worker){try{await worker.terminate();}catch(e){}}
+    button.disabled=!receiptScanSelectedFile;
+  }
+}
+function receiptScanManual(){
+  if(!receiptScanSelectedFile)return alert('Choose a receipt photo first so it can be attached to your expense.');
+  $('receiptScanReview').classList.remove('hidden');$('receiptScanDate').value=$('receiptScanDate').value||today;
+  receiptScanPopulateAccounts();receiptScanSourceChanged();
+  $('receiptScanStatus').textContent='Enter the details yourself, then compare them with the attached receipt.';
+}
+function receiptScanPopulateAccounts(){
+  const list=$('receiptScanAccountOptions');if(!list)return;
+  const names=Object.keys(hubSavingsBalances());list.innerHTML=names.map(n=>'<option value="'+esc(n)+'"></option>').join('');
+}
+function receiptScanSourceChanged(){
+  const source=$('receiptScanSource')?.value||'Salary',wrap=$('receiptScanSavingsWrap');
+  if(wrap)wrap.classList.toggle('hidden',source!=='Savings');
+  const account=source==='Savings'?($('receiptScanAccount')?.value.trim()||''):'';
+  const balance=source==='Savings'?(account?hubFundBalance('Savings',account):null):hubFundBalance(source,'');
+  const hint=$('receiptScanBalanceHint');if(hint)hint.textContent=balance===null?'Choose the savings account to check its available balance.':'Available in '+source+(account?' · '+account:'')+': '+money(balance);
+}
+async function receiptScanSave(){
+  const desc=$('receiptScanMerchant').value.trim(),date=$('receiptScanDate').value||today,amount=Number($('receiptScanAmount').value);
+  const source=$('receiptScanSource').value,account=$('receiptScanAccount').value.trim();
+  if(!receiptScanSelectedFile)return alert('Please attach the receipt photo.');
+  if(!desc)return alert('Enter a merchant or purchase description.');
+  if(!date)return alert('Choose the receipt date.');
+  if(!Number.isFinite(amount)||amount<=0)return alert('Check the receipt total and enter an amount greater than zero.');
+  if(source==='Savings'&&!account)return alert('Choose or enter the exact savings account name.');
+  if(amount>hubFundBalance(source,account)+.00001)return alert('There is not enough money in the selected source. Choose another source or correct the available balance.');
+  const button=$('receiptScanSaveButton');button.disabled=true;
+  try{
+    const receiptId='receipt-'+Date.now()+'-'+Math.floor(Math.random()*100000);
+    await hubReceiptSave(receiptId,receiptScanSelectedFile);
+    const id='spend-'+Date.now()+'-'+Math.floor(Math.random()*100000),category=$('receiptScanCategory').value;
+    db.hubSpend.unshift({id,personalLinkId:source==='Apartment'?'':id,date,desc,category,source,account:source==='Savings'?account:'',amount,notes:'Added with Penny receipt scanner',receiptId});
+    if(source!=='Apartment')db.personal.unshift({id,hubLinkId:id,type:'Expense',date,desc,cat:category,cut:'Other',moneySource:source,amount,method:'',notes:'Receipt attached'});
+    save();receiptScannerClose();
+    alert('Receipt and expense saved. The selected fund has been deducted once.');
+  }catch(error){alert('The receipt could not be saved: '+(error.message||'storage error'));}
+  finally{button.disabled=false;}
+}
+const receiptScanFileInput=$('receiptScanFile');if(receiptScanFileInput)receiptScanFileInput.addEventListener('change',receiptScanFileChanged);
+
 </script>
+<style id="receipt-scanner-styles">
+.receipt-scan-overlay{position:fixed;inset:0;z-index:10050;background:rgba(52,34,54,.58);display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+.receipt-scan-overlay.hidden{display:none!important}
+.receipt-scan-card{width:min(100%,560px);max-height:94vh;overflow-y:auto;background:#fffafd;border:1px solid #f0c9df;border-radius:24px;padding:18px;box-shadow:0 18px 60px #35223c55;color:#59475a}
+.receipt-scan-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.receipt-scan-heading small{color:#a45f88;font-weight:800;letter-spacing:.08em;font-size:10px}
+.receipt-scan-heading h2{margin:4px 0 0;font-size:22px}
+.receipt-scan-preview{margin:12px auto;max-height:220px;text-align:center;background:#fff;border:1px solid #f1d5e5;border-radius:16px;padding:8px}
+.receipt-scan-preview img{max-width:100%;max-height:200px;object-fit:contain}
+.receipt-scan-status{margin:12px 0;padding:11px 13px;border-radius:13px;background:#f6effb;color:#6d5273;font-size:13px}
+.receipt-scan-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.receipt-scan-review{border-top:1px solid #f0d9e7;margin-top:16px;padding-top:14px}
+.receipt-scan-review h3{margin:0 0 6px}
+.receipt-scan-balance{font-size:12px;color:#806184;margin:6px 0 12px}
+.receipt-scan-card input,.receipt-scan-card select,.receipt-scan-card textarea{width:100%;box-sizing:border-box}
+.receipt-scan-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.receipt-scan-card #receiptScanSaveButton{width:100%;margin-top:12px}
+@media(max-width:420px){.receipt-scan-card{padding:14px;border-radius:20px}.receipt-scan-card .row{grid-template-columns:1fr}}
+</style>
+<div id="receiptScannerModal" class="receipt-scan-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="receiptScanTitle">
+  <div class="receipt-scan-card">
+    <div class="receipt-scan-heading"><div><small>PENNY'S SMART RECEIPT READER</small><h2 id="receiptScanTitle">Scan a receipt</h2></div><button type="button" class="soft" onclick="receiptScannerClose()">Close</button></div>
+    <p class="muted">Your photo is processed on this device. Check every extracted detail before saving.</p>
+    <label for="receiptScanFile">Take a photo or choose from gallery</label>
+    <input id="receiptScanFile" type="file" accept="image/*" capture="environment">
+    <div id="receiptScanPreviewWrap" class="receipt-scan-preview hidden"><img id="receiptScanPreview" alt="Receipt preview"></div>
+    <div id="receiptScanStatus" class="receipt-scan-status" role="status" aria-live="polite">Choose a clear, well-lit receipt photo to begin.</div>
+    <div class="receipt-scan-actions"><button id="receiptScanRunButton" type="button" class="primary" onclick="receiptScanRun()" disabled>Read receipt</button><button type="button" class="secondary" onclick="receiptScanManual()">Enter details manually</button></div>
+    <div id="receiptScanReview" class="receipt-scan-review hidden">
+      <h3>Review the details</h3>
+      <p class="muted">OCR can misread digits. Please compare the total and date with your receipt.</p>
+      <label for="receiptScanMerchant">Merchant / description</label><input id="receiptScanMerchant" type="text" placeholder="Store or purchase description">
+      <div class="row"><div><label for="receiptScanDate">Receipt date</label><input id="receiptScanDate" type="date"></div><div><label for="receiptScanAmount">Total (₱)</label><input id="receiptScanAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+      <label for="receiptScanCategory">Spending category</label><select id="receiptScanCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select>
+      <label for="receiptScanSource">Deduct this expense from</label><select id="receiptScanSource" onchange="receiptScanSourceChanged()"><option>Salary</option><option>Savings</option><option>Extra Money</option><option>Apartment</option></select>
+      <div id="receiptScanSavingsWrap" class="hidden"><label for="receiptScanAccount">Savings account</label><input id="receiptScanAccount" list="receiptScanAccountOptions" placeholder="Choose or enter exact account name"><datalist id="receiptScanAccountOptions"></datalist></div>
+      <div id="receiptScanBalanceHint" class="receipt-scan-balance"></div>
+      <label for="receiptScanRaw">Recognized text (you can correct it)</label><textarea id="receiptScanRaw" rows="5" placeholder="The receipt text will appear here after scanning."></textarea>
+      <button id="receiptScanSaveButton" type="button" class="primary" onclick="receiptScanSave()">Confirm and save expense</button>
+    </div>
+  </div>
+</div>
 </body></html>
