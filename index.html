@@ -2503,14 +2503,6 @@ button:not(.primary):not(.secondary){
 </div>
 
 
-<div class="card wallet-safety-card" id="walletSafetyCard">
-  <span class="money-overview-kicker">KEEP YOUR WALLET SAFE</span><h3>Wallet Safety Center</h3>
-  <p class="muted">A quick check of this device's storage, backup history and saved records.</p>
-  <div id="walletSafetySummary" class="grid"><div class="metric"><small>Checking device storage</small><strong>…</strong></div></div>
-  <div id="walletSafetyDetails" class="muted" aria-live="polite">Your financial records stay on this device.</div>
-  <button class="secondary" type="button" onclick="requestWalletPersistence()">Protect local storage (if supported)</button>
-  <button class="secondary" type="button" onclick="walletGo('backup')">Open backup & restore</button>
-</div>
 <div class="card quick-add-card" id="quickAddCard">
   <span class="money-overview-kicker">FAST ENTRY</span><h3>Quick Add</h3>
   <p class="muted">Add a personal income or expense without opening another page.</p>
@@ -3115,6 +3107,14 @@ button:not(.primary):not(.secondary){
 </section><section id="backup" class="panel hidden">
 <div class="backup-switcher"><button type="button" class="active" onclick="backupShow('backup')">Backup & Restore</button><button type="button" onclick="backupShow('trash')">Trash Bin</button></div>
 <div id="backupDataPanel">
+  <div class="card wallet-safety-card" id="walletSafetyCard">
+    <span class="money-overview-kicker">KEEP YOUR WALLET SAFE</span>
+    <h3>Wallet Safety Center</h3>
+    <p class="muted">Check this device's storage, backup history and saved records. Your wallet data stays on this device.</p>
+    <div id="walletSafetySummary" class="grid"><div class="metric"><small>Checking device storage</small><strong>…</strong></div></div>
+    <div id="walletSafetyDetails" class="muted" aria-live="polite">Your financial records stay on this device.</div>
+    <button class="secondary" type="button" onclick="requestWalletPersistence()">Protect local storage (if supported)</button>
+  </div>
 
   <div id="walletDataSafetyCard" class="card" role="note" aria-label="Wallet data safety">
     <h3>Protect your wallet data</h3>
@@ -5787,7 +5787,7 @@ function walletGo(tab){
  document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
  target.classList.remove('hidden');
  if(tab==='reports'){reportsShow('main');requestAnimationFrame(()=>renderReports());}
- if(tab==='backup')backupShow('backup');
+ if(tab==='backup'){backupShow('backup');requestAnimationFrame(()=>renderWalletSafetyCenter());}
  if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
  window.scrollTo({top:0,behavior:'auto'});
 }
