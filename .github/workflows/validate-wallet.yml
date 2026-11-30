@@ -62,7 +62,15 @@ jobs:
                 const before = source.slice(0, pos);
                 return { line: before.split('\\n').length, column: pos - before.lastIndexOf('\\n') - 1, context: source.slice(pos, pos + 100) };
               }));
-              try { acorn.parse(source + '\\n}', { ecmaVersion: 'latest', sourceType: 'script' }); console.error('Appending one closing brace would parse.'); } catch (e) { console.error('One closing brace is not sufficient:', e.message); }
+              const candidates = [';', '}', ')', ']', '};', ');', '});', '})();', '}\n', ')\n', '];'];
+              for (const suffix of candidates) {
+                try { acorn.parse(source + String.fromCharCode(10) + suffix, { ecmaVersion: 'latest', sourceType: 'script' }); console.error('PARSES WITH SUFFIX:', JSON.stringify(suffix)); } catch (e) {}
+              }
+              const tok = acorn.tokenizer(source, { ecmaVersion: 'latest' });
+              const last = [];
+              let t;
+              while ((t = tok.getToken()).type.label !== 'eof') { last.push(t.type.label + ':' + source.slice(t.start, t.end)); if (last.length > 20) last.shift(); }
+              console.error('Last tokens:', last.join(' | '));
             }
           }
           if (failed) process.exit(1);
