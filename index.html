@@ -3681,7 +3681,7 @@ gList.innerHTML=db.goals.map((g,i)=>{
       <button class="race-world-object object-flower ${raceDay.flower?'collected':''}" type="button" ${raceDay.flower?'disabled':''} onclick="pandaRaceCollect(this,'flower')" aria-label="${raceDay.flower?'Flower collected today':'Collect a magic flower'}">🌸</button>
       <button class="race-world-object object-star ${raceDay.star?'collected':''}" type="button" ${raceDay.star?'disabled':''} onclick="pandaRaceCollect(this,'star')" aria-label="${raceDay.star?'Star collected today':'Collect a dream star'}">⭐</button>
       <button class="race-world-object object-chest ${raceDay.chest?'collected':''}" type="button" ${raceDay.chest?'disabled':''} onclick="pandaRaceCollect(this,'chest')" aria-label="${raceDay.chest?'Treasure collected today':'Open the treasure chest'}">🎁</button>
-      <button class="race-panda-button stage-${stage}" type="button" style="left:clamp(8px,calc(${p}% - 48px),calc(100% - 96px))" onclick="pandaRaceReact(this)" aria-label="Tap Penny for a reaction"><span class="race-panda-shadow"></span><img class="race-panda-face" src="./Penny%20for%20mean%20time.gif?v=3" alt="Penny in the ${esc(themeName)} world"></button>
+      <button class="race-panda-button stage-${stage}" type="button" style="left:clamp(8px,calc(${p}% - 48px),calc(100% - 96px))" onclick="pandaRaceReact(this)" aria-label="Tap Penny for a reaction"><span class="race-panda-shadow"></span><img class="race-panda-face" src="./Penny%20for%20mean%20time.gif" alt="Penny in the ${esc(themeName)} world"></button>
       <div class="race-track"><div class="race-track-fill" style="width:${p}%"></div><span class="race-start-flag">START</span><span class="race-finish-flag">FINISH</span><span class="race-runner" style="left:clamp(22px, calc(${p}% - 17px), calc(100% - 22px))">✦</span></div>
       <div class="race-scene-ground"></div>
     </div>
@@ -4213,7 +4213,7 @@ function printTenantStatement(){
 </style>
 <div id="pennyCompanionDialog" role="dialog" aria-modal="true" aria-labelledby="pennyDialogTitle">
  <div class="penny-dialog-card">
-  <div class="penny-dialog-head"><img src="./Penny%20for%20mean%20time.gif?v=3" alt=""><div style="flex:1"><h2 id="pennyDialogTitle">Talk to Penny</h2><small style="color:#92758a">Your offline money buddy</small></div><button type="button" onclick="pennyCloseChat()" aria-label="Close Penny chat">✕</button></div>
+  <div class="penny-dialog-head"><img src="./Penny%20for%20mean%20time.gif" alt=""><div style="flex:1"><h2 id="pennyDialogTitle">Talk to Penny</h2><small style="color:#92758a">Your offline money buddy</small></div><button type="button" onclick="pennyCloseChat()" aria-label="Close Penny chat">✕</button></div>
   <div class="penny-chat-log" id="pennyChatLog" aria-live="polite"><div class="penny-chat-line penny">Hi! Tell me what you're planning, and we'll work through it together.</div></div>
   <label for="pennyChatInput">Ask Penny a money question</label>
   <input id="pennyChatInput" type="text" maxlength="240" placeholder="e.g. How should I divide ₱12,000?">
