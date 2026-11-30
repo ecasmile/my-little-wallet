@@ -2889,6 +2889,7 @@ main{padding-bottom:22px!important}
     <label for="recurringNotes">Notes (optional)</label>
     <input id="recurringNotes" maxlength="180" placeholder="Account or payment details">
     <button class="primary" type="button" onclick="addRecurringReminder()">Save reminder</button>
+    <div id="recurringReminderSummary" class="grid" aria-live="polite"></div>
     <div id="recurringReminderList"></div>
   </div>
 </div>
@@ -5093,6 +5094,22 @@ function recurringDueLabel(day){
   const date=due.getFullYear()+'-'+String(due.getMonth()+1).padStart(2,'0')+'-'+String(due.getDate()).padStart(2,'0');
   return days===0?'Due today':days===1?'Due tomorrow':'Next due '+date+' · '+days+' days';
 }
+function recurringNextDueDate(day){
+  const now=new Date(today+'T00:00:00');
+  let year=now.getFullYear(),month=now.getMonth();
+  let due=new Date(year,month,Math.min(Number(day)||1,new Date(year,month+1,0).getDate()));
+  if(due<now){month++;if(month>11){month=0;year++;}due=new Date(year,month,Math.min(Number(day)||1,new Date(year,month+1,0).getDate()));}
+  return due;
+}
+function renderRecurringReminderSummary(){
+  const host=$('recurringReminderSummary');if(!host)return;
+  const active=(db.recurringReminders||[]).filter(x=>x.active);
+  const total=active.reduce((sum,x)=>sum+(Math.max(0,Number(x.amount)||0)),0);
+  const limit=new Date(today+'T00:00:00');limit.setDate(limit.getDate()+30);
+  const dueSoon=active.filter(x=>recurringNextDueDate(x.day)<=limit);
+  const soonTotal=dueSoon.reduce((sum,x)=>sum+(Math.max(0,Number(x.amount)||0)),0);
+  host.innerHTML='<div class="metric"><small>Active reminders</small><strong>'+active.length+'</strong></div><div class="metric"><small>Usual monthly total</small><strong>'+dreamMoney(total)+'</strong></div><div class="metric"><small>Due in next 30 days</small><strong>'+dueSoon.length+' · '+dreamMoney(soonTotal)+'</strong></div>';
+}
 function renderDreamlandTools(){
   if(!$('dreamHouseSaved'))return;
   const houseGoal=db.goals.find(g=>g.name===dreamHouseGoalName());
@@ -5107,6 +5124,7 @@ function renderDreamlandTools(){
   if($('dreamHouseTargetInput')&&target&&!$('dreamHouseTargetInput').value)$('dreamHouseTargetInput').value=target;
   $('monthlyLetterArchive').innerHTML=(db.monthlyLetters||[]).map(x=>'<div class="dream-entry"><b>'+esc(x.label||x.month)+'</b><div class="dream-muted">Income '+dreamMoney(x.income)+' · Spending '+dreamMoney(x.spending)+' · Savings deposits '+dreamMoney(x.deposits)+'</div></div>').join('')||'No saved letters yet.';
   $('walletMemoryList').innerHTML=(db.walletMemories||[]).map((x,i)=>'<div class="dream-entry"><div><span class="dream-pill">'+esc(x.date||'Memory')+'</span><b>'+esc(x.title)+'</b><p class="dream-muted">'+esc(x.note||'A little step worth remembering.')+'</p><button type="button" onclick="deleteWalletMemory('+i+')">Remove memory</button></div></div>').join('')||'<p class="dream-muted">Your milestone album is waiting for its first memory.</p>';
+  renderRecurringReminderSummary();
   $('recurringReminderList').innerHTML=(db.recurringReminders||[]).map((x,i)=>'<div class="dream-entry"><b>'+esc(x.name)+'</b><div class="dream-muted">'+dreamMoney(x.amount)+' · Due every month on day '+x.day+' · '+(x.active?recurringDueLabel(x.day):'Paused')+'</div><p class="dream-muted">'+esc(x.notes||'Reminder only; no automatic deduction.')+'</p><button type="button" onclick="toggleRecurringReminder('+i+')">'+(x.active?'Pause':'Activate')+'</button><button type="button" onclick="removeRecurringReminder('+i+')">Delete</button></div>').join('')||'<p class="dream-muted">No recurring reminders saved yet.</p>';
   if($('dreamSearchResults'))searchWalletRecords();
 }
