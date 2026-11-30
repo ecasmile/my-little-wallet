@@ -2536,14 +2536,14 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="home-launcher card" id="homeLauncher">
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
   <div class="home-launcher-grid">
-    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon"><img src="./icons/money-hub.png" alt=""></span><b>Money Hub</b><small>Personal, transfers & money lent</small></button>
-    <button type="button" onclick="walletGo('savings')"><span class="menu-icon"><img src="./icons/savings.png" alt=""></span><b>Savings</b><small>Accounts, deposits & goals</small></button>
-    <button type="button" onclick="walletGo('apartment')"><span class="menu-icon"><img src="./icons/apartment.png" alt=""></span><b>Apartment</b><small>Tenants, rent & expenses</small></button>
-    <button type="button" onclick="walletGo('bills')"><span class="menu-icon"><img src="./icons/bills-debts.png" alt=""></span><b>Bills & Debts</b><small>Due dates & payments</small></button>
-    <button type="button" onclick="walletGo('repay')"><span class="menu-icon"><img src="./icons/repayments.png" alt=""></span><b>Repayments</b><small>Track money to repay</small></button>
-    <button type="button" onclick="walletGo('goals')"><span class="menu-icon"><img src="./icons/panda-race.png" alt=""></span><b>Panda Race</b><small>Goals & rewards</small></button>
-    <button type="button" onclick="walletGo('reports')"><span class="menu-icon"><img src="./icons/reports.png" alt=""></span><b>Reports</b><small>See your money progress</small></button>
-    <button type="button" onclick="walletGo('backup')"><span class="menu-icon"><img src="./icons/backup-trash.png" alt=""></span><b>Backup & Trash</b><small>Backup, restore & deleted records</small></button>
+    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon"><img src="./icons/money-hub.png" alt=""></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
+    <button type="button" onclick="walletGo('moneyhub','personal')"><span class="menu-icon"><img src="./icons/personal.png" alt=""></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
+    <button type="button" onclick="walletGo('savings')"><span class="menu-icon"><img src="./icons/savings.png" alt=""></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
+    <button type="button" onclick="walletGo('goals')"><span class="menu-icon"><img src="./icons/panda-race.png" alt=""></span><b>Panda Race</b><small>Goals, progress & rewards</small></button>
+    <button type="button" onclick="walletGo('apartment')"><span class="menu-icon"><img src="./icons/apartment.png" alt=""></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
+    <button type="button" onclick="walletGo('bills')"><span class="menu-icon"><img src="./icons/bills-debts.png" alt=""></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
+    <button type="button" onclick="walletGo('reports')"><span class="menu-icon"><img src="./icons/reports.png" alt=""></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
+    <button type="button" onclick="walletGo('backup')"><span class="menu-icon"><img src="./icons/backup-trash.png" alt=""></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
   </div>
 </div>
 
@@ -5827,12 +5827,16 @@ function walletGoToDashboard() {
   
 </script>
 <script id="dashboard-first-navigation-logic">
-function walletGo(tab){
+function walletGo(tab,subtab){
+ if(tab==='repay'){tab='savings';subtab='repayments';}
+ if(tab==='personal'){tab='moneyhub';subtab='personal';}
  const target=document.getElementById(tab);if(!target)return;
  document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
  target.classList.remove('hidden');
  if(tab==='reports'){reportsShow('main');requestAnimationFrame(()=>renderReports());}
  if(tab==='backup'){backupShow('backup');requestAnimationFrame(()=>renderWalletSafetyCenter());}
+ if(tab==='savings'&&typeof savingsShow==='function')savingsShow(subtab||'accounts');
+ if(tab==='moneyhub'&&typeof hubTab==='function')hubTab(subtab||'salary');
  if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
  window.scrollTo({top:0,behavior:'auto'});
 }
@@ -6564,18 +6568,12 @@ document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
   <input id="pennyChatInput" type="text" maxlength="240" placeholder="e.g. How should I divide ₱12,000?">
   <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button type="button" class="secondary" onclick="pennyAskPreset('Help me divide my salary')">Divide my salary</button><button type="button" class="secondary" onclick="pennyAskPreset('How can I save more?')">Save more</button><button type="button" class="secondary" onclick="pennyAskPreset('What should I pay first?')">Prioritize bills</button></div>
   <button type="button" class="primary" style="width:100%" onclick="pennySendChat()">Ask Penny</button>
-  <div class="divider"></div>
-  <h3 style="color:#a83275">Let Penny plan your payday</h3>
-  <p class="muted">A flexible example plan. Adjust the percentages to match your actual bills and priorities.</p>
-  <label for="pennyPlanIncome">Take-home salary (₱)</label><input id="pennyPlanIncome" type="number" min="0" step="0.01" placeholder="Enter your salary">
-  <div class="penny-plan-grid">
-   <div><label for="pennyPlanBills">Bills & obligations (%)</label><input id="pennyPlanBills" type="number" min="0" max="100" value="30"></div>
-   <div><label for="pennyPlanEssentials">Essentials (%)</label><input id="pennyPlanEssentials" type="number" min="0" max="100" value="30"></div>
-   <div><label for="pennyPlanSavings">Savings (%)</label><input id="pennyPlanSavings" type="number" min="0" max="100" value="25"></div>
-   <div><label for="pennyPlanPersonal">Personal & buffer (%)</label><input id="pennyPlanPersonal" type="number" min="0" max="100" value="15"></div>
+   <div class="divider"></div>
+  <div class="card" style="margin:0;background:linear-gradient(135deg,#fff7fb,#f1eaff)">
+   <h3 style="color:#a83275">Penny's Payday Planner</h3>
+   <p class="muted">Plan your 15th and end-month pay around bills, essentials, savings and personal spending. Your plan stays on this device.</p>
+   <button type="button" class="primary" style="width:100%" onclick="pennyOpenPaydayPlanner()">Open Payday Planner</button>
   </div>
-  <button type="button" class="primary" style="width:100%" onclick="pennyCalculatePlan()">Calculate my plan</button>
-  <div id="pennyPlanResult" class="penny-plan-result" aria-live="polite">Enter your take-home salary to see a suggested breakdown. This is a draft only and won't change wallet records.</div>
  </div>
 </div>
 <script id="penny-companion-orbit-script-v131">(function(){
@@ -6598,21 +6596,57 @@ document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
   const input=document.getElementById('pennyChatInput');if(!input)return;const q=input.value.trim();if(!q)return;input.value='';addLine(q,'user');
   const lower=q.toLowerCase(),match=q.replace(/,/g,'').match(/\d+(?:\.\d{1,2})?/);let answer='';
   if(lower.includes('salary')||lower.includes('payday')||lower.includes('divide')||lower.includes('budget')||lower.includes('allocate')){
-   if(match&&Number(match[0])>0){document.getElementById('pennyPlanIncome').value=Number(match[0]);window.pennyCalculatePlan();answer='I used the amount you mentioned in the payday planner below. Please adjust the suggested percentages to fit your actual bills and needs.'}
-   else{answer='Of course! Enter your take-home pay in the payday planner below. We can divide it between bills, essentials, savings, and personal spending.'}
+   if(match&&Number(match[0])>0){answer='I noted the amount you mentioned. Open the full Payday Planner below and enter ₱'+Number(match[0]).toLocaleString('en-PH')+' as your expected take-home pay. Then we can organize it around your actual bills and priorities.'}
+   else{answer='Of course! Open the full Payday Planner below. It lets you plan your 15th and end-month pay around bills, essentials, savings, and personal spending.'}
   }else if(lower.includes('save')||lower.includes('goal')){answer='Start with an amount you can keep consistently after essentials and bills. A smaller repeatable amount is better than a target that leaves you short.'}
   else if(lower.includes('bill')||lower.includes('debt')||lower.includes('due')){answer='List due dates and required payments first. Cover essentials and minimum payments, then decide what extra amount can go toward a debt.'}
   else if(lower.includes('buy')||lower.includes('purchase')||lower.includes('afford')||lower.includes('shopping')){answer='Check what remains after upcoming bills, essentials, and planned savings. If the purchase would make those short, consider waiting.'}
   else{answer='I can help with salary division, savings goals, bills, debt priorities, and spending decisions. Tell me your take-home pay or the decision you are weighing.'}
   addLine(answer,'penny');
  };
- window.pennyCalculatePlan=function(){
-  const keys=['pennyPlanBills','pennyPlanEssentials','pennyPlanSavings','pennyPlanPersonal'],amount=Number(document.getElementById('pennyPlanIncome').value),values=keys.map(id=>Number(document.getElementById(id).value)),host=document.getElementById('pennyPlanResult');
-  if(!(amount>0)){host.textContent='Please enter a take-home salary greater than zero.';return}
-  if(values.some(x=>!Number.isFinite(x)||x<0||x>100)||Math.abs(values.reduce((a,b)=>a+b,0)-100)>.001){host.textContent='Please make sure the percentages are between 0 and 100 and add up to exactly 100%.';return}
-  const labels=['Bills & obligations','Essentials','Savings','Personal & buffer'];const rows=values.map((v,i)=>({label:labels[i],pct:v,amount:amount*v/100}));
-  host.innerHTML=rows.map(x=>'<div class="penny-plan-row"><span>'+x.label+' ('+x.pct+'%)</span><strong>₱'+x.amount.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></div>').join('')+'<div class="penny-plan-row"><span>Total planned</span><strong>₱'+amount.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})+'</strong></div><p class="muted">Draft suggestion only. Adjust it to match your actual due dates and necessities. Nothing has been saved or transferred.</p>';
- };
  document.addEventListener('DOMContentLoaded',setup);if(document.readyState!=='loading')setup();
 })();</script>
+
+<style id="wallet-eight-section-organization-v136">
+.savings-switcher{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px;padding:6px;border:1px solid #f0dce9;border-radius:17px;background:linear-gradient(120deg,#fff6fa,#f3efff)}
+.savings-switcher button{flex:1;min-width:135px;border:1px solid #ead8e8;border-radius:13px;padding:11px 12px;background:#fff;color:#805d78;font-weight:800}
+.savings-switcher button.active{background:linear-gradient(120deg,#f6dce9,#e9e1fa);color:#684d65;border-color:#e9c8dc;box-shadow:0 3px 9px #9f6d8d18}
+.savings-subpanel{animation:panelIn .25s ease both}
+#paydayPlannerCard{scroll-margin-top:18px}
+@media(max-width:390px){.savings-switcher button{min-width:0;font-size:12px;padding:10px 7px}}
+</style>
+<script id="wallet-eight-section-organization-script-v136">
+(function(){
+ function organizeWalletSections(){
+  const savings=document.getElementById('savings'),repay=document.getElementById('repay');
+  if(savings&&repay&&!document.getElementById('savingsRepayPanel')){
+   const tabs=document.createElement('div');tabs.className='savings-switcher';tabs.setAttribute('role','tablist');
+   tabs.innerHTML='<button type="button" class="active" data-savings-tab="accounts" onclick="savingsShow(\'accounts\')">Savings Accounts</button><button type="button" data-savings-tab="repayments" onclick="savingsShow(\'repayments\')">Savings Used & Repayments</button>';
+   const main=document.createElement('div');main.id='savingsMainPanel';main.className='savings-subpanel';
+   while(savings.firstChild)main.appendChild(savings.firstChild);
+   const repayment=document.createElement('div');repayment.id='savingsRepayPanel';repayment.className='savings-subpanel hidden';
+   while(repay.firstChild)repayment.appendChild(repay.firstChild);
+   repay.remove();savings.appendChild(tabs);savings.appendChild(main);savings.appendChild(repayment);
+  }
+  const payday=document.getElementById('paydayPlannerCard'),moneyhub=document.getElementById('moneyhub'),hubTabs=moneyhub&&moneyhub.querySelector('.hub-tabs');
+  if(payday&&hubTabs&&!moneyhub.contains(payday))hubTabs.parentNode.insertBefore(payday,hubTabs);
+  const insight=document.getElementById('spendingInsightsCard'),reports=document.getElementById('reportsMainPanel');
+  if(insight&&reports&&!reports.contains(insight))reports.insertBefore(insight,reports.firstChild);
+ }
+ window.savingsShow=function(which){
+  const accounts=document.getElementById('savingsMainPanel'),repayments=document.getElementById('savingsRepayPanel');
+  if(accounts)accounts.classList.toggle('hidden',which!=='accounts');
+  if(repayments)repayments.classList.toggle('hidden',which!=='repayments');
+  document.querySelectorAll('.savings-switcher [data-savings-tab]').forEach(button=>button.classList.toggle('active',button.dataset.savingsTab===which));
+ };
+ window.pennyOpenPaydayPlanner=function(){
+  if(typeof window.pennyCloseChat==='function')window.pennyCloseChat();
+  if(typeof window.walletGo==='function')window.walletGo('moneyhub');
+  const card=document.getElementById('paydayPlannerCard');
+  if(card)requestAnimationFrame(()=>card.scrollIntoView({behavior:'smooth',block:'start'}));
+ };
+ document.addEventListener('DOMContentLoaded',organizeWalletSections);
+ if(document.readyState!=='loading')organizeWalletSections();
+})();
+</script>
 </body></html>
