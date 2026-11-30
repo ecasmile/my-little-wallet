@@ -4578,6 +4578,43 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 }
 </style>
 
+
+<style id="transparent-penny-and-launcher-icon-frames-v181">
+/* Remove the large panel behind Penny and keep launcher image frames transparent. */
+#home .penny-orbit-stage,
+#home .penny-hero,
+#home .penny-welcome-picture,
+#home .penny-welcome-message{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#home .penny-hero{
+  padding:8px 0 12px!important;
+  margin:0 auto 6px!important;
+}
+#home .penny-hero:before,
+#home .penny-hero:after,
+#home .penny-orbit-stage:before,
+#home .penny-orbit-stage:after{
+  content:none!important;
+  display:none!important;
+}
+#home .penny-welcome-picture img,
+#home .penny-hero img{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#home .home-launcher-grid>button .menu-icon,
+#home .home-launcher-grid>button .menu-icon img{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+</style>
+
 </body></html>`);w.document.close();
 }
 </script>
