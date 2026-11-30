@@ -5979,9 +5979,13 @@ async function walletLockSubmit() {
       walletUnlock();
     }
   } catch (error) {
-    message.textContent =
-      'Security operation failed. Please try again using HTTPS in Chrome.';
-    console.error(error);
+    const secure = window.isSecureContext ? 'secure context' : 'NOT a secure context';
+    const cryptoStatus = (window.crypto && window.crypto.subtle) ? 'Web Crypto available' : 'Web Crypto unavailable';
+    const detail = error && (error.name || error.message)
+      ? [error.name, error.message].filter(Boolean).join(': ')
+      : String(error || 'Unknown error');
+    message.textContent = 'PIN security check failed (' + secure + '; ' + cryptoStatus + '). Details: ' + detail + '. Your saved PIN and wallet data have not been reset. Please send a screenshot of this message.';
+    console.error('Wallet PIN security diagnostic:', { error, secureContext: window.isSecureContext, cryptoSubtleAvailable: !!(window.crypto && window.crypto.subtle), origin: location.origin });
   }
 }
 
