@@ -1390,6 +1390,8 @@ main{width:min(100%,980px);padding:8px 10px 82px}
 @media(min-width:620px){.dreamland-tools .dream-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 #goals .race-world-object.collected{opacity:.38;filter:grayscale(.8);transform:scale(.88);animation:none;box-shadow:none;cursor:default}#goals .race-milestone.claimed{background:linear-gradient(145deg,#e8f6ec,#d7efdf);border-color:#a8d8b7;color:#477b5b;box-shadow:inset 0 1px #fff}#goals .race-milestone:disabled{opacity:.55;cursor:default}
+
+.money-garden-card{background:linear-gradient(145deg,#fffafd,#fff0f7 55%,#f0eaff);border:1px solid #f0d5e8;border-radius:26px;padding:16px;margin:14px 0;box-shadow:0 8px 24px #a95b8c16}.money-garden-head,.money-garden-numbers{display:flex;align-items:center;justify-content:space-between;gap:12px}.money-garden-head h3{margin:5px 0}.money-garden-head p{color:#916f88}.money-garden-scene{min-height:190px;position:relative;overflow:hidden;border-radius:22px;margin:12px 0;background:linear-gradient(180deg,#e9e4ff,#fff0f8 65%,#d9f0dc);display:flex;align-items:flex-end;justify-content:center;padding:12px}.garden-penny{position:absolute;left:4%;bottom:12px;width:clamp(92px,27%,150px);height:145px;object-fit:contain;z-index:2;filter:drop-shadow(0 7px 8px #74506c30)}.garden-plant-button{z-index:2;border:0;background:#fff;border-radius:25px;padding:12px 20px;min-width:112px;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}.garden-plant-emoji{font-size:64px;transition:transform .35s}.garden-plant-button:active .garden-plant-emoji{transform:scale(1.2) rotate(-7deg)}.garden-speech{position:absolute;right:8px;top:10px;max-width:48%;background:#fff;border-radius:16px;padding:9px 12px;color:#80516f;font-size:12px}.garden-ground{position:absolute;bottom:0;left:0;right:0;height:25px;background:linear-gradient(#a8d8a9,#85c38e);border-radius:50% 50% 0 0}.money-garden-numbers{font-size:13px}.money-garden-numbers strong{font-size:18px;color:#8b5680}.garden-progress-track{height:13px;border-radius:20px;background:#eaddeb;overflow:hidden;margin:9px 0}.garden-progress-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#8bc99b,#d9c0f5,#f3a9ce);transition:width .6s}.garden-growth-labels{display:flex;justify-content:space-between;color:#987c91;font-size:11px}.garden-remaining{font-size:13px;color:#805d77}.garden-milestones{display:flex;justify-content:space-between;gap:5px}.garden-milestones span{font-size:11px;padding:6px 9px;border-radius:20px;background:#f2eaf2;color:#a18b9d}.garden-milestones .earned{background:#e0f3e5;color:#397b50;font-weight:800}
 </style><style>
 .money-overview{margin-top:22px!important;padding:17px!important;border:1px solid #f0c5df!important;background:linear-gradient(145deg,#fff9fc,#f8f2ff)!important;box-shadow:0 8px 24px rgba(164,83,139,.12)!important}
 .money-overview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
@@ -2770,16 +2772,16 @@ html,body{max-width:100%;overflow-x:hidden}
 <div class="card" id="emergencyFundCard"><h3>Emergency Fund Tracker</h3><p class="muted">Tracks savings transactions tagged with the exact goal name. It does not move or reserve money.</p><label for="emergencyGoalName">Savings goal name</label><input id="emergencyGoalName" placeholder="Emergency Fund" maxlength="80"><div class="row"><div><label for="emergencyTargetMonths">Target coverage</label><select id="emergencyTargetMonths"><option value="1">1 month</option><option value="3" selected>3 months</option><option value="6">6 months</option></select></div><div><label for="emergencyEssentialOverride">Monthly essentials (₱, optional)</label><input id="emergencyEssentialOverride" type="number" min="0" step=".01" placeholder="Estimate from records"></div></div><button class="secondary" type="button" onclick="walletSaveEmergencySettings()">Save settings</button><div id="emergencyFundSummary"></div></div></section>
 <section id="goals" class="panel hidden">
 <div class="panda-race-intro">
-  <div class="race-intro-copy"><span class="race-kicker">PENNY'S DREAMLAND ADVENTURE</span><h2>Panda Race</h2><p>Every goal gets its own little race. Save at your own pace — Penny is cheering you on.</p></div>
+  <div class="race-intro-copy"><span class="race-kicker">PENNY'S DREAMLAND ADVENTURE</span><h2>Penny’s Money Garden</h2><p>Every savings goal grows its own plant. Add savings and watch it bloom with Penny.</p><button class="secondary" onclick="pennyOpenChat()">Chat with Penny</button></div>
   <div class="race-intro-panda"><img src="./penny.png" alt="Penny the panda"></div>
 </div>
 <div class="card race-create-card">
-  <h3>Create a new savings adventure</h3>
+  <h3>Plant a new savings goal</h3>
   <label>Goal name</label><input id="gName" placeholder="e.g. Phone fund">
   <div class="row"><div><label>Target (₱)</label><input id="gTarget" type="number" min="1" step=".01" placeholder="20000"></div><div><label>Deadline (optional)</label><input id="gDate" type="date"></div></div>
   <label>Choose Penny's world</label>
   <select id="gTheme"><option value="dreamland">Dreamland Race</option><option value="garden">Flower Garden</option><option value="travel">Travel Adventure</option><option value="gadget">Gadget Shop</option></select>
-  <button class="primary" onclick="addGoal()">Start this Panda Race</button>
+  <button class="primary" onclick="addGoal()">Plant my savings goal</button>
 </div>
 <div id="gList" class="panda-race-list"></div><div class="card"><h3>Penny’s Dreamland Collection</h3><p class="muted">Earn keepsakes as you collect Panda Race stars.</p><div id="dreamlandCollection">Your collection will appear as you earn stars.</div></div>
 </section>
@@ -3825,50 +3827,14 @@ sAccounts.innerHTML=Object.keys(bal).sort((a,b)=>(Number(bal[b])||0)-(Number(bal
 sList.innerHTML=db.savings.map((x,i)=>{const incoming=x.type==='Deposit'||x.type==='Transfer in';const signed=(incoming?1:-1)*(Number(x.amount)||0);const detail=[x.date,x.type,x.goal?'Goal: '+x.goal:'',x.note||''].filter(Boolean).join(' · ');return line(x.account,detail,signed,'savings',i);}).join('')||'<span class="muted">No savings entries yet.</span>';
 renderSinkingFunds();
 gList.innerHTML=db.goals.map((g,i)=>{
-  let a=Math.max(0,goalAmount(g.name)),p=Math.max(0,Math.min(100,a/(+g.target||1)*100)),theme=g.theme||'dreamland';
-  let goalAccounts={};db.savings.filter(x=>x.goal===g.name).forEach(x=>{let account=x.account||'Unspecified';goalAccounts[account]=(goalAccounts[account]||0)+((x.type==='Deposit'||x.type==='Transfer in')?1:-1)*(Number(x.amount)||0);});
-  let goalAccountRows=Object.entries(goalAccounts).filter(([,amount])=>Math.abs(amount)>.005).sort((x,y)=>y[1]-x[1]).map(([account,amount])=>'<span class="goal-account-chip">'+esc(account)+' · '+money(amount)+'</span>').join('');
-  let stage=p>=100?'winner':p>=80?'almost':p>=60?'cheering':p>=40?'running':p>=20?'walking':'starting';
-  let stageText=p>=100?'Goal achieved!':p>=80?'Almost at the finish line!':p>=60?'Look at you go!':p>=40?'Halfway adventure!':p>=20?'Penny is warming up!':'Every journey starts with one step.';
-  let themeName={garden:'Flower Garden',travel:'Travel Adventure',gadget:'Gadget Shop',dreamland:'Dreamland Race'}[theme]||'Dreamland Race';
-  let accounts=Object.keys(hubSavingsBalances());
-  let accountOptions=accounts.map(k=>'<option value="'+esc(k)+'">'+esc(k)+' · '+money(hubSavingsBalances()[k])+'</option>').join('');
-  let raceStateNow=raceState(g,i),raceKey=raceGoalKey(g,i),raceDay=raceStateNow.days[today]||{};
-  let milestones=[20,40,60,80,100].map(m=>'<button type="button" class="race-milestone '+(p>=m?'unlocked':'')+(raceStateNow.milestones.includes(m)?' claimed':'')+'" onclick="pandaRaceMilestone(this,'+m+','+p+')" title="'+(raceStateNow.milestones.includes(m)?'Reward collected':p>=m?'Claim this reward':'Reach '+m+'% to unlock')+'">'+(raceStateNow.milestones.includes(m)?'✓ ':'')+m+'%</button>').join('');
-  let deadlineText='No deadline — save whenever you can.';
-  if(g.deadline){let due=new Date(g.deadline+'T00:00:00'),now=new Date(today+'T00:00:00'),daysLeft=Math.ceil((due-now)/86400000);deadlineText=daysLeft<0?'Target date passed '+Math.abs(daysLeft)+' day'+(Math.abs(daysLeft)===1?'':'s')+' ago':daysLeft===0?'Target date is today!':daysLeft+' day'+(daysLeft===1?'':'s')+' left · Target '+esc(g.deadline);}
-  let paceText='Add a target date to see the daily savings pace.';
-  if(g.deadline){let due=new Date(g.deadline+'T00:00:00'),now=new Date(today+'T00:00:00'),daysLeft=Math.ceil((due-now)/86400000),remaining=Math.max(0,(+g.target||0)-a);paceText=remaining<=0?'Your goal is fully funded. Celebrate this milestone!':daysLeft>0?'Aim for '+money(remaining/daysLeft)+' per day (about '+money(remaining/Math.max(1,daysLeft)*30.4375)+' per month) to reach your goal.':'The target date has arrived or passed. Update the date or target to make a new plan.';}
-  return `<article class="panda-race-card theme-${theme}" data-goal-index="${i}" style="--race-progress:${p}%">
-    <div class="race-card-top"><div><span class="race-kicker">${esc(themeName)}</span><h3>${esc(g.name)}</h3><div class="race-target-line">${money(a)} <span>of ${money(g.target)}</span></div></div><button class="race-edit" onclick="recordMenu('goals',${i})" aria-label="Edit or delete ${esc(g.name)}">•••</button></div>
-    <div class="race-scene">
-      <div class="race-sky-cloud cloud-one"></div><div class="race-sky-cloud cloud-two"></div>
-      <div class="race-scene-sparkle sparkle-a">✦</div><div class="race-scene-sparkle sparkle-b">✧</div>
-      <div class="race-speech">${esc(stageText)}</div>
-      <div class="race-world-decor decor-left">🌳</div><div class="race-world-decor decor-right">🌷</div>
-      <button class="race-world-object object-flower ${raceDay.flower?'collected':''}" type="button" ${raceDay.flower?'disabled':''} onclick="pandaRaceCollect(this,'flower')" aria-label="${raceDay.flower?'Flower collected today':'Collect a magic flower'}">🌸</button>
-      <button class="race-world-object object-star ${raceDay.star?'collected':''}" type="button" ${raceDay.star?'disabled':''} onclick="pandaRaceCollect(this,'star')" aria-label="${raceDay.star?'Star collected today':'Collect a dream star'}">⭐</button>
-      <button class="race-world-object object-chest ${raceDay.chest?'collected':''}" type="button" ${raceDay.chest?'disabled':''} onclick="pandaRaceCollect(this,'chest')" aria-label="${raceDay.chest?'Treasure collected today':'Open the treasure chest'}">🎁</button>
-      <button class="race-panda-button stage-${stage}" type="button" style="left:clamp(8px,calc(${p}% - 48px),calc(100% - 96px))" onclick="pandaRaceReact(this)" aria-label="Tap Penny for a reaction"><span class="race-panda-shadow"></span><img class="race-panda-face" src="./Penny%20for%20mean%20time.gif" alt="Penny in the ${esc(themeName)} world"></button>
-      <div class="race-track"><div class="race-track-fill" style="width:${p}%"></div><span class="race-start-flag">START</span><span class="race-finish-flag">FINISH</span><span class="race-runner" style="left:clamp(22px, calc(${p}% - 17px), calc(100% - 22px))">✦</span></div>
-      <div class="race-scene-ground"></div>
-    </div>
-    <div class="race-game-score">Dreamland treasures collected: <strong>${raceStateNow.stars+(Number(g.gameStars)||0)}</strong></div>
-    <div class="race-progress-row"><strong>${p.toFixed(0)}% complete</strong><span>${money(Math.max(0,(+g.target||0)-a))} to go</span></div>
-    <div class="race-goal-accounts"><small>Saved by account</small><div>${goalAccountRows||'<span class="muted">No account allocation recorded for this goal yet.</span>'}</div></div>
-    <div class="race-milestones">${milestones}</div>
-    <p class="race-stage-note">${p>=100?'Penny earned her Dreamland trophy!':deadlineText}</p>
-    <p class="race-savings-pace">${esc(paceText)}</p>
-    ${p>=100?'<div class="race-victory">🏆 Dreamland champion! You did it!</div>':''}
-    <details class="race-money-controls"><summary>Manage savings for this goal</summary>
-      <label>Savings account</label><select id="raceAccount${i}">${accountOptions||'<option value="">No savings accounts yet — add one in Savings first</option>'}</select>
-      <label>Amount (₱)</label><input id="raceAmount${i}" type="number" min="0.01" step=".01" placeholder="Enter amount">
-      <label>Note ${p>0?'(required for withdrawals)':'(optional)'}</label><input id="raceReason${i}" placeholder="e.g. Monthly savings">
-      <div class="race-money-buttons"><button class="primary" onclick="pandaRaceMoney(${i},'Deposit')">Add savings</button><button class="secondary" onclick="pandaRaceMoney(${i},'Withdrawal')">Withdraw</button></div>
-      <small class="muted">These actions create real entries in Savings and update this race automatically.</small>
-    </details>
-  </article>`;
-}).join('')||'<div class="card race-empty"><img src="./penny.png" alt="Penny"><h3>Your first adventure is waiting!</h3><p>Create a savings goal above and Penny will get ready to race.</p></div>';
+let a=Math.max(0,goalAmount(g.name)),p=Math.max(0,Math.min(100,a/(+g.target||1)*100)),left=Math.max(0,(+g.target||0)-a),plant=p>=100?'🌸':p>=75?'🌺':p>=50?'🌿':p>=25?'🌱':'🪴';
+let accounts=Object.keys(hubSavingsBalances()),opts=accounts.map(k=>'<option value="'+esc(k)+'">'+esc(k)+' · '+money(hubSavingsBalances()[k])+'</option>').join('');
+let message=p>=100?'Your dream has bloomed!':p>=75?'Your plant is nearly in full bloom.':p>=50?'New leaves are growing!':p>=25?'Your little plant is growing.':'Every little deposit helps it grow.';
+return '<article class="money-garden-card"><div class="money-garden-head"><div><span class="race-kicker">PENNY’S MONEY GARDEN</span><h3>'+esc(g.name)+'</h3><p>'+message+'</p></div><button class="race-edit" onclick="recordMenu(\'goals\','+i+')">•••</button></div>'+
+'<div class="money-garden-scene"><img class="garden-penny" src="./Penny%20Waving.gif" alt="Penny"><button class="garden-plant-button" onclick="pennyWaterPlant(this)"><span class="garden-plant-emoji">'+plant+'</span><small>Tap to water</small></button><div class="garden-speech">'+message+'</div><div class="garden-ground"></div></div>'+
+'<div class="money-garden-numbers"><strong>'+p.toFixed(0)+'% grown</strong><span>'+money(a)+' / '+money(g.target)+'</span></div><div class="garden-progress-track"><span style="width:'+p+'%"></span></div><div class="garden-growth-labels"><span>Seed</span><span>Leaves</span><span>Bloom</span></div><p class="garden-remaining">'+(left?money(left)+' left until your plant blooms.':'Goal completed — full bloom!')+'</p>'+
+'<div class="garden-milestones">'+[25,50,75,100].map(m=>'<span class="'+(p>=m?'earned':'')+'">'+m+'% '+(p>=m?'✓':'○')+'</span>').join('')+'</div><details class="race-money-controls"><summary>Manage this savings goal</summary><label>Savings account</label><select id="raceAccount'+i+'">'+(opts||'<option>Add a savings account first</option>')+'</select><label>Amount (₱)</label><input id="raceAmount'+i+'" type="number" min="0.01" step=".01"><label>Note (required for withdrawals)</label><input id="raceReason'+i+'"><div class="race-money-buttons"><button class="primary" onclick="pandaRaceMoney('+i+',\'Deposit\')">Add savings</button><button class="secondary" onclick="pandaRaceMoney('+i+',\'Withdrawal\')">Withdraw</button></div></details></article>';
+}).join('')||'<div class="card"><h3>Your garden is waiting!</h3><p>Create a savings goal and watch its plant grow.</p></div>';
 let used=db.repay.filter(x=>x.type==='Amount used').reduce((s,x)=>s+x.amount,0),paid=db.repay.filter(x=>x.type==='Repayment').reduce((s,x)=>s+x.amount,0);
 rList.innerHTML=`<div class="grid"><div class="metric"><small>Total used</small><strong>${money(used)}</strong></div><div class="metric"><small>Repaid</small><strong>${money(paid)}</strong></div><div class="metric"><small>Still to repay</small><strong>${money(Math.max(0,used-paid))}</strong></div></div>`+db.repay.map((x,i)=>line(x.ref,x.date+' · '+x.type,x.amount,'repay',i)).join('');
 payTenant.innerHTML=db.tenants.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');
