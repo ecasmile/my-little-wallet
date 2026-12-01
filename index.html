@@ -7992,4 +7992,21 @@ input,select,textarea{
 }
 </style>
 
+
+<style id="penny-side-cloud-size-final-v199">
+/* Override the later launcher styles: shrink only the two middle side clouds. */
+#home .home-launcher-grid>button:nth-child(4)::before,
+#home .home-launcher-grid>button:nth-child(5)::before{
+  inset:36px 16px 20px!important;
+  border-radius:48% 48% 43% 43% / 54% 54% 43% 43%!important;
+  box-shadow:0 3px 0 #dfc8dd,0 5px 7px #8b668c1c!important;
+}
+@media(max-width:390px){
+  #home .home-launcher-grid>button:nth-child(4)::before,
+  #home .home-launcher-grid>button:nth-child(5)::before{
+    inset:36px 14px 19px!important;
+  }
+}
+</style>
+<!-- v199: final side-cloud size override -->
 </body></html>
