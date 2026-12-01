@@ -2634,6 +2634,46 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 @keyframes homePngFloat219{0%,100%{translate:0 0}50%{translate:0 -5px}}
 @media(prefers-reduced-motion:reduce){.section-home-button>.section-home-png{animation:none!important}}
 </style>
+
+<style id="all-app-icons-cloud-finish-v224">
+/* Consistent icon treatment across launcher and Money Hub navigation. */
+#home .home-launcher-grid>button:before{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22/%3E%3Cstop offset=%22.58%22 stop-color=%22%23fff0f7%22/%3E%3Cstop offset=%221%22 stop-color=%22%23eee8ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M43 105C21 105 7 90 7 70c0-19 14-34 33-35C45 16 60 5 77 5c18 0 31 13 33 30 8-10 19-15 31-13 17 2 29 16 29 33 17 1 23 14 23 27 0 15-12 25-29 25H43Z%22 fill=%22url(%23g)%22 stroke=%22%23f0d9e9%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E")!important;
+ background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;
+ border:0!important;border-radius:0!important;
+}
+.hub-tabs .hub-tab{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
+ min-width:92px!important;min-height:104px!important;padding:42px 10px 12px!important;gap:3px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ color:#704969!important;font-weight:800!important;
+}
+.hub-tabs .hub-tab:before{
+ content:""!important;position:absolute!important;z-index:-1!important;inset:27px 0 0!important;
+ background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22/%3E%3Cstop offset=%22.58%22 stop-color=%22%23fff0f7%22/%3E%3Cstop offset=%221%22 stop-color=%22%23eee8ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M43 105C21 105 7 90 7 70c0-19 14-34 33-35C45 16 60 5 77 5c18 0 31 13 33 30 8-10 19-15 31-13 17 2 29 16 29 33 17 1 23 14 23 27 0 15-12 25-29 25H43Z%22 fill=%22url(%23g)%22 stroke=%22%23f0d9e9%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;
+ filter:drop-shadow(0 4px 0 #dfc4dc) drop-shadow(0 7px 9px #9b6d9225)!important;
+ pointer-events:none!important;
+}
+.hub-tabs .hub-tab img{
+ position:absolute!important;z-index:2!important;top:-5px!important;left:50%!important;
+ width:52px!important;height:50px!important;margin:0!important;object-fit:contain!important;
+ transform:translateX(-50%)!important;filter:drop-shadow(0 5px 4px #76516f42)!important;
+}
+.hub-tabs .hub-tab.active:before{filter:drop-shadow(0 4px 0 #d8b8d9) drop-shadow(0 8px 11px #9b6d9230)!important}
+.section-home-button:after{
+ border:0!important;border-radius:0!important;
+ background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22/%3E%3Cstop offset=%22.58%22 stop-color=%22%23fff0f7%22/%3E%3Cstop offset=%221%22 stop-color=%22%23eee8ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M43 105C21 105 7 90 7 70c0-19 14-34 33-35C45 16 60 5 77 5c18 0 31 13 33 30 8-10 19-15 31-13 17 2 29 16 29 33 17 1 23 14 23 27 0 15-12 25-29 25H43Z%22 fill=%22url(%23g)%22 stroke=%22%23f0d9e9%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;
+ box-shadow:0 5px 0 #dfc4dc,0 9px 14px #9b6d9225!important;
+}
+.section-home-button>.section-home-png{top:-34px!important;width:78px!important;height:78px!important}
+#home .money-overview-tile .overview-tile-icon,
+#home .metric-icon img{background:transparent!important;border:0!important;box-shadow:none!important;object-fit:contain!important;filter:drop-shadow(0 4px 4px #76516f30)!important}
+@media(max-width:390px){
+ .hub-tabs .hub-tab{min-width:78px!important;min-height:96px!important;padding:39px 6px 10px!important}
+ .hub-tabs .hub-tab img{width:45px!important;height:44px!important;top:-4px!important}
+}
+</style>
 </head>
 <body>
 
@@ -2725,14 +2765,14 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 <div class="home-launcher card" id="homeLauncher">
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
   <div class="home-launcher-grid">
-    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=216" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
-    <button type="button" onclick="walletGo('moneyhub','personal')"><span class="menu-icon" aria-hidden="true"><img src="./icons/personal.png?v=216" alt="" width="160" height="160" decoding="async"></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
-    <button type="button" onclick="walletGo('savings')"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=216" alt="" width="160" height="160" decoding="async"></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
-    <button type="button" onclick="walletGo('goals')"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=216" alt="" width="160" height="160" decoding="async"></span><b>Money Garden</b><small>Growing savings goals & rewards</small></button>
-    <button type="button" onclick="walletGo('apartment')"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=216" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
-    <button type="button" onclick="walletGo('bills')"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=216" alt="" width="160" height="160" decoding="async"></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
-    <button type="button" onclick="walletGo('reports')"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=216" alt="" width="160" height="160" decoding="async"></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
-    <button type="button" onclick="walletGo('backup')"><span class="menu-icon" aria-hidden="true"><img src="./icons/backup-trash.png?v=216" alt="" width="160" height="160" decoding="async"></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
+    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
+    <button type="button" onclick="walletGo('moneyhub','personal')"><span class="menu-icon" aria-hidden="true"><img src="./icons/personal.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
+    <button type="button" onclick="walletGo('savings')"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
+    <button type="button" onclick="walletGo('goals')"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Garden</b><small>Growing savings goals & rewards</small></button>
+    <button type="button" onclick="walletGo('apartment')"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
+    <button type="button" onclick="walletGo('bills')"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
+    <button type="button" onclick="walletGo('reports')"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
+    <button type="button" onclick="walletGo('backup')"><span class="menu-icon" aria-hidden="true"><img src="./icons/backup-trash.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
   </div>
 </div>
 
@@ -2787,10 +2827,10 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <img src="./penny.png" alt="Penny the panda">
   </div>
   <div class="money-overview-grid">
-    <div class="money-overview-tile savings"><img class="overview-tile-icon" src="./icons/savings.png?v=216" alt=""><small>Total savings</small><strong id="moSavings">₱0.00</strong><span>Across tracked accounts</span></div>
-    <div class="money-overview-tile funds"><img class="overview-tile-icon" src="./icons/salary.png?v=171" alt=""><small>Tracked personal funds</small><strong id="moFunds">₱0.00</strong><span>Salary + Extra Money funds</span></div>
-    <div class="money-overview-tile debt"><img class="overview-tile-icon" src="./icons/bills-debts.png?v=216" alt=""><small>Unpaid bills & debts</small><strong id="moDebt">₱0.00</strong><span id="moDebtProgress">No payment records yet</span></div>
-    <div class="money-overview-tile lent"><img class="overview-tile-icon" src="./icons/money-lent.png?v=171" alt=""><small>Money owed to you</small><strong id="moLent">₱0.00</strong><span>Outstanding loans to collect</span></div>
+    <div class="money-overview-tile savings"><img class="overview-tile-icon" src="./icons/savings.png?v=224" alt=""><small>Total savings</small><strong id="moSavings">₱0.00</strong><span>Across tracked accounts</span></div>
+    <div class="money-overview-tile funds"><img class="overview-tile-icon" src="./icons/salary.png?v=224" alt=""><small>Tracked personal funds</small><strong id="moFunds">₱0.00</strong><span>Salary + Extra Money funds</span></div>
+    <div class="money-overview-tile debt"><img class="overview-tile-icon" src="./icons/bills-debts.png?v=224" alt=""><small>Unpaid bills & debts</small><strong id="moDebt">₱0.00</strong><span id="moDebtProgress">No payment records yet</span></div>
+    <div class="money-overview-tile lent"><img class="overview-tile-icon" src="./icons/money-lent.png?v=224" alt=""><small>Money owed to you</small><strong id="moLent">₱0.00</strong><span>Outstanding loans to collect</span></div>
   </div>
   <div class="money-overview-detail">
     <div class="money-overview-detail-row"><span>Safe-to-spend estimate</span><strong id="moSafe">₱0.00</strong></div>
@@ -2828,25 +2868,25 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
   <div class="grid">
 
     <div class="metric">
-      <span class="metric-icon"><img src="./icons/salary.png?v=171" alt=""></span>
+      <span class="metric-icon"><img src="./icons/salary.png?v=224" alt=""></span>
       <small>Personal income</small>
       <strong id="mIncome">₱0.00</strong>
     </div>
 
     <div class="metric">
-      <span class="metric-icon"><img src="./icons/spending.png?v=171" alt=""></span>
+      <span class="metric-icon"><img src="./icons/spending.png?v=224" alt=""></span>
       <small>Personal spending</small>
       <strong id="mSpend">₱0.00</strong>
     </div>
 
     <div class="metric">
-      <span class="metric-icon"><img src="./icons/savings.png?v=216" alt=""></span>
+      <span class="metric-icon"><img src="./icons/savings.png?v=224" alt=""></span>
       <small>Total savings</small>
       <strong id="mSavings">₱0.00</strong>
     </div>
 
     <div class="metric">
-      <span class="metric-icon"><img src="./icons/apartment.png?v=216" alt=""></span>
+      <span class="metric-icon"><img src="./icons/apartment.png?v=224" alt=""></span>
       <small>Apartment collected</small>
       <strong id="mRent">₱0.00</strong>
     </div>
@@ -3324,7 +3364,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 <section id="moneyhub" class="panel hidden">
 <div class="card"><h2>Money Hub</h2><p class="muted">Track salary, spending, transfers, and money lent. Transfers are not income or expenses. Loans are receivables, not spending.</p><div class="grid">
 <div class="metric"><small>Salary available</small><strong id="hubSalaryBalance">₱0.00</strong></div><div class="metric"><small>Extra Money</small><strong id="hubExtraBalance">₱0.00</strong></div><div class="metric"><small>Money lent outstanding</small><strong id="hubLoanBalance">₱0.00</strong></div><div class="metric"><small>Apartment cash available</small><strong id="hubApartmentBalance">₱0.00</strong></div></div></div>
-<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')"><img src="./icons/salary.png" alt="">Salary</button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')"><img src="./icons/personal.png" alt="">Personal</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')"><img src="./icons/spending.png" alt="">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')"><img src="./icons/transfers.png" alt="">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')"><img src="./icons/money-lent.png" alt="">Money Lent</button></div>
+<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')"><img src="./icons/salary.png?v=224" alt="">Salary</button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')"><img src="./icons/personal.png?v=224" alt="">Personal</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')"><img src="./icons/spending.png?v=224" alt="">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')"><img src="./icons/transfers.png?v=224" alt="">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')"><img src="./icons/money-lent.png?v=224" alt="">Money Lent</button></div>
 <div id="hubPersonalPanel" class="hub-subpanel hidden"><div class="card"><h2>Personal money</h2>
 <div class="forms">
 <div><label>Entry type</label><select id="pType"><option>Income</option><option>Expense</option></select></div>
@@ -5076,7 +5116,7 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
  content:""!important;position:absolute!important;z-index:3!important;
  left:50%!important;top:-80px!important;transform:translateX(-50%)!important;
  display:block!important;width:72px!important;height:72px!important;margin:0!important;
- background:url("./icons/home.png?v=218") center/contain no-repeat!important;
+ background:url("./icons/home.png?v=224") center/contain no-repeat!important;
  filter:drop-shadow(0 5px 5px #76506b35)!important;
  animation:homePngFloat218 3.2s ease-in-out infinite!important;
 }
@@ -7067,7 +7107,7 @@ function backupShow(which){
 document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
  if(panel.querySelector('.section-home-button'))return;
  const btn=document.createElement('button');btn.type='button';btn.className='section-home-button';
- btn.innerHTML='<img class="section-home-png" src="./icons/home.png?home-return=219" alt=""><span class="section-home-label">Home</span>';btn.addEventListener('click',()=>walletGo('home'));
+ btn.innerHTML='<img class="section-home-png" src="./icons/home.png?v=224?home-return=219" alt=""><span class="section-home-label">Home</span>';btn.addEventListener('click',()=>walletGo('home'));
  panel.appendChild(btn);
 });
 </script>
