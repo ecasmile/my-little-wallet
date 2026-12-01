@@ -8097,4 +8097,41 @@ input,select,textarea{
 </style>
 <!-- v200: launcher backgrounds sized close to icons -->
 
+
+<style id="penny-row-spacing-and-side-cloud-v205">
+/* Tighten only the icon-to-label gap in the upper and lower launcher rows. */
+#home .home-launcher-grid>button:nth-child(1)>b,
+#home .home-launcher-grid>button:nth-child(2)>b,
+#home .home-launcher-grid>button:nth-child(3)>b,
+#home .home-launcher-grid>button:nth-child(6)>b,
+#home .home-launcher-grid>button:nth-child(7)>b,
+#home .home-launcher-grid>button:nth-child(8)>b{
+  transform:translateY(-17px)!important;
+}
+/* Keep the two shortcuts beside Penny in place; reduce only their colored cloud height,
+   especially the lower portion, without changing their icons or labels. */
+#home .home-launcher-grid>button:nth-child(4)::before,
+#home .home-launcher-grid>button:nth-child(5)::before{
+  top:auto!important;
+  bottom:20px!important;
+  height:34px!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:390px){
+  #home .home-launcher-grid>button:nth-child(1)>b,
+  #home .home-launcher-grid>button:nth-child(2)>b,
+  #home .home-launcher-grid>button:nth-child(3)>b,
+  #home .home-launcher-grid>button:nth-child(6)>b,
+  #home .home-launcher-grid>button:nth-child(7)>b,
+  #home .home-launcher-grid>button:nth-child(8)>b{
+    transform:translateY(-15px)!important;
+  }
+  #home .home-launcher-grid>button:nth-child(4)::before,
+  #home .home-launcher-grid>button:nth-child(5)::before{
+    bottom:18px!important;
+    height:30px!important;
+  }
+}
+</style>
+<!-- v205: compact upper/lower row spacing and shorter side clouds -->
 </body></html>
