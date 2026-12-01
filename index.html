@@ -2765,14 +2765,22 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 
 <section id="home" class="panel">
 <div class="penny-hero penny-home-orbit">
-  <div class="penny-home-orbit-stage">
-    <button type="button" class="penny-orbit-shortcut penny-orbit-savings" onclick="walletGo('savings')" aria-label="Open Savings Center"><img src="./icons/savings.png?v=224" alt=""><b>Savings</b></button>
+  <div class="penny-home-orbit-stage penny-side-cloud-stage">
+    <div class="penny-side-clouds penny-side-clouds-left" aria-label="Wallet shortcuts">
+      <button type="button" class="penny-orbit-shortcut" onclick="walletGo('savings')" aria-label="Open Savings"><img src="./icons/savings.png?v=240" alt=""><b>Savings</b></button>
+      <button type="button" class="penny-orbit-shortcut" onclick="walletGo('moneyhub')" aria-label="Open Money Hub"><img src="./icons/money-hub.png?v=240" alt=""><b>Money Hub</b></button>
+      <button type="button" class="penny-orbit-shortcut" onclick="walletGo('apartment')" aria-label="Open Apartment Manager"><img src="./icons/apartment.png?v=240" alt=""><b>Apartment</b></button>
+      <button type="button" class="penny-orbit-shortcut" onclick="walletGo('bills')" aria-label="Open Bills and Debts"><img src="./icons/bills-debts.png?v=240" alt=""><b>Bills</b></button>
+    </div>
     <div class="penny-welcome-picture">
       <img src="./Penny%20for%20mean%20time.gif" alt="Penny the sunflower panda welcoming you" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
-      <span class="penny-sparkle sparkle-one" aria-hidden="true">✧</span><span class="penny-sparkle sparkle-two" aria-hidden="true">♡</span><span class="penny-sparkle sparkle-three" aria-hidden="true">✦</span><span class="penny-sparkle sparkle-four" aria-hidden="true">✧</span><span class="penny-sparkle sparkle-five" aria-hidden="true">❀</span><span class="penny-sparkle sparkle-six" aria-hidden="true">🐾</span><span class="penny-sparkle sparkle-seven" aria-hidden="true">♡</span>
     </div>
-    <button type="button" class="penny-orbit-shortcut penny-orbit-garden" onclick="walletGo('goals')" aria-label="Open Panda Garden"><img src="./icons/panda-race.png?v=224" alt=""><b>Panda Garden</b></button>
-    <button type="button" class="penny-orbit-shortcut penny-orbit-trash" onclick="walletOpenTrashShortcut()" aria-label="Open Trash Bin"><img src="./icons/backup-trash.png?v=224" alt=""><b>Trash Bin</b></button>
+    <div class="penny-side-clouds penny-side-clouds-right" aria-label="More wallet shortcuts">
+      <button type="button" class="penny-orbit-shortcut" onclick="walletGo('reports')" aria-label="Open Reports and Insights"><img src="./icons/reports.png?v=240" alt=""><b>Reports</b></button>
+      <button type="button" class="penny-orbit-shortcut" onclick="walletGo('goals')" aria-label="Open Panda Garden"><img src="./icons/panda-race.png?v=240" alt=""><b>Panda Garden</b></button>
+      <button type="button" class="penny-orbit-shortcut" onclick="walletGo('backup')" aria-label="Open Backup and Trash"><img src="./icons/backup-trash.png?v=240" alt=""><b>Backup</b></button>
+      <button type="button" class="penny-orbit-shortcut" onclick="walletOpenTrashShortcut()" aria-label="Open Trash Bin"><img src="./icons/backup-trash.png?v=240" alt=""><b>Trash Bin</b></button>
+    </div>
   </div>
   <div class="penny-welcome-message"><h2>Hi! Eca🌻,Let's make your money dreams come true!✨</h2><p>Penny is cheering you on 🐼, one little step at a time.🐾</p></div>
 </div>
@@ -4534,7 +4542,39 @@ function printTenantStatement(){
   ];
   const w=window.open('','_blank');
   if(!w)return alert('Your browser blocked the statement window. Allow pop-ups for this app, then try again.');
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent statement - ${esc(tenant.name)}</title><style>body{font:14px/1.5 Arial,sans-serif;color:#333;margin:28px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}p{color:#666;margin:4px 0 18px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.summary div{border:1px solid #ddd;padding:9px;border-radius:7px}.summary b{display:block;margin-top:4px}.due{font-size:18px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f7f2f5}.amount{text-align:right;white-space:nowrap}.note{font-size:11px;color:#777;margin-top:22px}@media print{body{margin:12mm}button{display:none}}</style></head><body><h1>Rent Statement</h1><p>${esc(tenant.name)} · ${esc(monthLabel)}</p><div class="summary">${rows.map((x,i)=>'<div>'+esc(x[0])+'<b class="'+(i===11?'due':'')+'">'+x[1]+'</b></div>').join('')}</div><h2>Payment activity recorded during ${esc(monthLabel)}</h2><table><thead><tr><th>Date</th><th>Purpose</th><th>Notes</th><th class="amount">Amount</th></tr></thead><tbody>${paymentRows||'<tr><td colspan="4">No cash payments recorded during this month.</td></tr>'}</tbody></table><p class="note">This statement is generated from the records currently saved in My Little Wallet. Cash received is based on payment dates and is separate from rent applied, advance applications, and eligible expense credits. Please verify details before issuing as an official receipt.</p><button onclick="window.print()">Print / Save PDF</button></body></html>`);
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent statement - ${esc(tenant.name)}</title><style>body{font:14px/1.5 Arial,sans-serif;color:#333;margin:28px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}p{color:#666;margin:4px 0 18px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.summary div{border:1px solid #ddd;padding:9px;border-radius:7px}.summary b{display:block;margin-top:4px}.due{font-size:18px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f7f2f5}.amount{text-align:right;white-space:nowrap}.note{font-size:11px;color:#777;margin-top:22px}@media print{body{margin:12mm}button{display:none}}</style></head><body><h1>Rent Statement</h1><p>${esc(tenant.name)} · ${esc(monthLabel)}</p><div class="summary">${rows.map((x,i)=>'<div>'+esc(x[0])+'<b class="'+(i===11?'due':'')+'">'+x[1]+'</b></div>').join('')}</div><h2>Payment activity recorded during ${esc(monthLabel)}</h2><table><thead><tr><th>Date</th><th>Purpose</th><th>Notes</th><th class="amount">Amount</th></tr></thead><tbody>${paymentRows||'<tr><td colspan="4">No cash payments recorded during this month.</td></tr>'}</tbody></table><p class="note">This statement is generated from the records currently saved in My Little Wallet. Cash received is based on payment dates and is separate from rent applied, advance applications, and eligible expense credits. Please verify details before issuing as an official receipt.</p><button onclick="window.print()">Print / Save PDF</button>
+
+<style id="penny-upper-side-cloud-shortcuts-v241">
+/* Home: Penny stays central; the clickable cloud shortcuts sit quietly beside her upper half. */
+#home .penny-home-orbit{display:block!important;overflow:visible!important;padding:10px 4px 14px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#home .penny-side-cloud-stage{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr)!important;align-items:start!important;gap:2px!important;width:100%!important;max-width:660px!important;min-height:255px!important;margin:0 auto!important}
+#home .penny-side-cloud-stage .penny-welcome-picture{grid-column:2!important;grid-row:1!important;align-self:center!important;justify-self:center!important;width:100%!important;min-height:0!important;max-width:250px!important;margin:18px auto 0!important}
+#home .penny-side-cloud-stage .penny-welcome-picture img{display:block!important;width:100%!important;max-width:250px!important;height:auto!important;max-height:250px!important;object-fit:contain!important}
+#home .penny-side-clouds{grid-row:1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(2,76px)!important;align-content:start!important;justify-items:center!important;gap:3px 0!important;width:100%!important;margin:4px 0 0!important;padding:0!important}
+#home .penny-side-clouds-left{grid-column:1!important}
+#home .penny-side-clouds-right{grid-column:3!important}
+#home .penny-side-clouds .penny-orbit-shortcut{position:relative!important;isolation:isolate!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;width:100%!important;max-width:84px!important;height:76px!important;min-height:76px!important;margin:0!important;padding:0 1px 13px!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#704969!important;animation:pennyCloudDrift 4.8s ease-in-out infinite!important}
+#home .penny-side-clouds .penny-orbit-shortcut:nth-child(even){animation-delay:-2.2s!important}
+#home .penny-side-clouds .penny-orbit-shortcut:before{content:""!important;position:absolute!important;z-index:0!important;left:4%!important;right:4%!important;bottom:2px!important;height:42px!important;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 120%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22/%3E%3Cstop offset=%22.58%22 stop-color=%22%23fff0f7%22/%3E%3Cstop offset=%221%22 stop-color=%22%23eee8ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M42 105C22 105 8 91 8 72c0-18 13-33 32-35C43 17 59 6 78 6c18 0 32 12 35 30 8-10 19-15 32-13 17 2 29 16 29 33 13 2 21 12 21 24 0 15-12 25-29 25Z%22 fill=%22url(%23g)%22 stroke=%22%23e8c9df%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M35 57c5-12 16-19 29-19%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") center/100% 100% no-repeat!important;filter:drop-shadow(0 3px 0 #d7b5d0) drop-shadow(0 5px 5px #9b6d9220)!important;pointer-events:none!important}
+#home .penny-side-clouds .penny-orbit-shortcut>img{position:absolute!important;z-index:2!important;left:50%!important;top:0!important;display:block!important;width:43px!important;height:43px!important;margin:0!important;padding:0!important;transform:translateX(-50%)!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 3px 4px #76516f35)!important}
+#home .penny-side-clouds .penny-orbit-shortcut>b{position:relative!important;z-index:3!important;display:block!important;width:100%!important;margin:0!important;padding:0!important;color:#79516f!important;font-size:9px!important;font-weight:800!important;line-height:1.05!important;text-align:center!important;white-space:normal!important}
+#home .penny-side-clouds .penny-orbit-shortcut:active{transform:translateY(1px)!important;filter:none!important}
+#home .penny-side-clouds .penny-orbit-shortcut:active>img{transform:translateX(-50%)!important}
+#home .penny-welcome-message{text-align:center!important;margin:8px auto 0!important;max-width:440px!important}
+#home #homeLauncher{display:none!important}
+@keyframes pennyCloudDrift{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(max-width:390px){
+ #home .penny-side-cloud-stage{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr)!important;min-height:218px!important;gap:0!important}
+ #home .penny-side-cloud-stage .penny-welcome-picture{margin-top:18px!important}
+ #home .penny-side-clouds{grid-template-rows:repeat(2,66px)!important;margin-top:3px!important}
+ #home .penny-side-clouds .penny-orbit-shortcut{height:66px!important;min-height:66px!important;padding-bottom:11px!important}
+ #home .penny-side-clouds .penny-orbit-shortcut:before{height:37px!important}
+ #home .penny-side-clouds .penny-orbit-shortcut>img{width:37px!important;height:37px!important}
+ #home .penny-side-clouds .penny-orbit-shortcut>b{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){#home .penny-side-clouds .penny-orbit-shortcut{animation:none!important}}
+</style>
+</body></html>`);
   w.document.close();
 }
 </script>
