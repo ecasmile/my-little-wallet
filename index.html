@@ -8009,4 +8009,29 @@ input,select,textarea{
 }
 </style>
 <!-- v199: final side-cloud size override -->
+
+<style id="wallet-launcher-icon-close-background-v200">
+/* Keep each launcher background close to the icon size; do not move or resize icons. */
+#home .home-launcher-grid>button::before{
+  top:auto!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:9px!important;
+  width:64px!important;
+  height:55px!important;
+  inset-inline:auto!important;
+  transform:translateX(-50%)!important;
+  border-radius:46% 46% 42% 42% / 54% 54% 44% 44%!important;
+  box-shadow:0 3px 0 #dfc8dd,0 5px 7px #8b668c1c!important;
+}
+@media(max-width:390px){
+  #home .home-launcher-grid>button::before{
+    width:58px!important;
+    height:51px!important;
+    bottom:8px!important;
+  }
+}
+</style>
+<!-- v200: launcher backgrounds sized close to icons -->
+
 </body></html>
