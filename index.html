@@ -2505,16 +2505,18 @@ html,body{max-width:100%;overflow-x:hidden}
     if(sessionStorage.getItem('myLittleWalletSessionUnlockedV1')==='yes' &&
        localStorage.getItem('myLittleWalletPinHashV1')){
       document.documentElement.classList.add('wallet-session-active');
+      document.documentElement.classList.add('wallet-dashboard-preparing');
     }
   }catch(error){}
 })();
 </script>
-<style id="wallet-first-paint-screen-order-v193">
-/* First paint: returning unlocked sessions go straight to the dashboard. */
+<style id="wallet-first-paint-screen-order-v194">
+/* Returning unlocked sessions: keep the dashboard hidden until Penny's final layout is assembled. */
 #walletOpeningWelcome{display:flex}
 html.wallet-session-active #walletOpeningWelcome{display:none!important}
 html.wallet-session-active #walletLockScreen,
 html.wallet-session-active #walletAfterPinWelcome{display:none!important}
+html.wallet-dashboard-preparing #home{visibility:hidden!important}
 #walletLockScreen{display:none}
 #walletAfterPinWelcome{display:none}
 </style>
@@ -7431,12 +7433,14 @@ document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
  function pickWelcome(){const bubble=document.getElementById('pennyOrbitThought');if(!bubble)return;let last=-1;try{last=Number(sessionStorage.getItem('pennyWelcomeMessageIndex')||-1)}catch(e){}let next=Math.floor(Math.random()*messages.length);if(messages.length>1&&next===last)next=(next+1)%messages.length;bubble.textContent='“'+messages[next]+'”';try{sessionStorage.setItem('pennyWelcomeMessageIndex',String(next))}catch(e){}}
  function setup(){
   const home=document.getElementById('home'),hero=home&&home.querySelector('.penny-hero'),grid=home&&home.querySelector('.home-launcher-grid');
-  if(!home||!hero||!grid||home.querySelector('.penny-orbit-stage'))return;
+  if(!home||!hero||!grid){document.documentElement.classList.remove('wallet-dashboard-preparing');return;}
+  if(home.querySelector('.penny-orbit-stage')){document.documentElement.classList.remove('wallet-dashboard-preparing');return;}
   const stage=document.createElement('div');stage.className='penny-orbit-stage';stage.setAttribute('aria-label','Penny in the middle, surrounded by wallet shortcuts');hero.parentNode.insertBefore(stage,hero);stage.appendChild(hero);stage.appendChild(grid);
   const bubble=document.createElement('button');bubble.type='button';bubble.id='pennyOrbitThought';bubble.className='penny-orbit-thought';bubble.addEventListener('click',()=>window.pennyOpenChat());bubble.setAttribute('aria-label','Penny welcome message. Tap to talk to Penny.');
   const talk=document.createElement('button');talk.type='button';talk.className='penny-talk-button';talk.textContent='Talk to Penny';talk.addEventListener('click',()=>window.pennyOpenChat());hero.appendChild(bubble);hero.appendChild(talk);
   const image=hero.querySelector('img');if(image){image.tabIndex=0;image.setAttribute('role','button');image.setAttribute('aria-label','Tap Penny to talk');image.addEventListener('click',()=>window.pennyOpenChat());image.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.pennyOpenChat()}})}
   pickWelcome();const input=document.getElementById('pennyChatInput');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter')window.pennySendChat()});
+  document.documentElement.classList.remove('wallet-dashboard-preparing');
  }
  window.pennyOpenChat=function(){const d=document.getElementById('pennyCompanionDialog');if(d){d.classList.add('open');const input=document.getElementById('pennyChatInput');if(input)input.focus()}};
  window.pennyCloseChat=function(){const d=document.getElementById('pennyCompanionDialog');if(d)d.classList.remove('open')};
