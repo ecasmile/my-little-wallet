@@ -7872,4 +7872,38 @@ input,select,textarea{
   #home .penny-hero .penny-welcome-picture img{width:clamp(82px,24vw,112px)!important;max-height:108px!important}
 }
 </style>
+<style id="penny-side-shortcuts-active-v192">
+/* Active page fix: move both middle-row shortcuts down as complete icon-and-label groups. */
+#home .home-launcher-grid>button:nth-child(4),
+#home .home-launcher-grid>button:nth-child(5){
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  padding:0 3px!important;
+  transform:translateY(18px)!important;
+}
+#home .home-launcher-grid>button:nth-child(4) .menu-icon,
+#home .home-launcher-grid>button:nth-child(5) .menu-icon{
+  position:relative!important;
+  left:auto!important;
+  top:auto!important;
+  transform:none!important;
+  margin:0 auto!important;
+}
+#home .home-launcher-grid>button:nth-child(4)>b,
+#home .home-launcher-grid>button:nth-child(5)>b{
+  margin:0!important;
+  line-height:1.15!important;
+}
+@media(max-width:390px){
+  #home .home-launcher-grid>button:nth-child(4),
+  #home .home-launcher-grid>button:nth-child(5){
+    transform:translateY(14px)!important;
+    gap:2px!important;
+  }
+}
+</style>
+
 </body></html>
