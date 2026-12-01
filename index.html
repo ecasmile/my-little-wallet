@@ -5251,6 +5251,28 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
  #moneyhub>.hub-tabs .hub-tab::before{height:66px!important}
 }
 </style>
+
+<style id="round-dashboard-shortcut-icons-v229">
+/* v229: turn each dashboard shortcut's pastel icon tile into a true circle.
+   Keep the separate puffy cloud platform underneath unchanged. */
+#home .home-launcher-grid>button .menu-icon{
+  width:68px!important;height:68px!important;
+  border-radius:50%!important;overflow:hidden!important;
+  background:linear-gradient(145deg,#fff4fa 0%,#f3eaff 58%,#e5f6f0 100%)!important;
+  border:2px solid rgba(255,255,255,.96)!important;
+  box-shadow:0 4px 11px rgba(150,94,137,.18),inset 0 2px 4px rgba(255,255,255,.95)!important;
+  isolation:isolate!important;
+}
+#home .home-launcher-grid>button .menu-icon img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;border-radius:50%!important;
+  clip-path:circle(49% at 50% 50%)!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+}
+@media(max-width:390px){
+  #home .home-launcher-grid>button .menu-icon{width:64px!important;height:64px!important}
+}
+</style>
 </body></html>`);w.document.close();
 }
 </script>
