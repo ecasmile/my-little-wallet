@@ -4087,7 +4087,7 @@ tList.innerHTML=db.tenants.map((t,i)=>{
       </div>
       <span>✏️</span>
     </div>
-    ${db.payments.map((p,i)=>p.tenant===t.name?line(p.purpose+' '+(p.month||''),p.date+' · '+(p.note||''),p.amount,'payments',i):'').join('')}
+    ${db.payments.map((p,i)=>p.tenant===t.name?line(p.purpose+' '+(p.month||'')+(paymentCounts(p)?'':' · HISTORY ONLY'),p.date+' · '+(p.note||''),p.amount,'payments',i):'').join('')}
   </div>`;
 }).join('')||'<span class="muted">Add your first tenant.</span>';
 eList.innerHTML=db.rentalExpenses.map((x,i)=>
@@ -4427,7 +4427,7 @@ function renderApartmentV3(){
   `;
 
   $('tdPayments').innerHTML=db.payments.map((p,i)=>
-    p.tenant===t.name?line(p.purpose+' '+(p.month||''),(p.date||'')+' · '+(p.note||''),p.amount,'payments',i):''
+    p.tenant===t.name?line(p.purpose+' '+(p.month||'')+(paymentCounts(p)?'':' · HISTORY ONLY'),(p.date||'')+' · '+(p.note||''),p.amount,'payments',i):''
   ).join('')||'<span class="muted">No payments yet.</span>';
 
   $('tdExpenses').innerHTML=db.tenantExpenses.map((x,i)=>
