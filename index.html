@@ -4508,8 +4508,9 @@ function printTenantStatement(){
   const month=$('tdCheckMonth')?.value||today.slice(0,7);
   const figures=tenantRentFigures(tenant,month);
   const monthLabel=new Date(month+'-01T12:00:00').toLocaleDateString('en-PH',{month:'long',year:'numeric'});
-  const payments=db.payments.filter(x=>x.tenant===tenant.name&&(x.date||'').startsWith(month));
-  const paymentRows=payments.map(x=>'<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.purpose||'Payment')+(x.month?' · '+esc(x.month):'')+'</td><td>'+esc(x.note||'')+'</td><td class="amount">'+money(x.amount)+'</td></tr>').join('');
+  const allPayments=db.payments.filter(x=>x.tenant===tenant.name&&(x.date||'').startsWith(month));
+  const payments=allPayments.filter(paymentCounts);
+  const paymentRows=allPayments.map(x=>'<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.purpose||'Payment')+(x.month?' · '+esc(x.month):'')+(paymentCounts(x)?'':' · HISTORY ONLY')+'</td><td>'+esc(x.note||'')+'</td><td class="amount">'+money(x.amount)+'</td></tr>').join('');
   const cashByPurpose={monthly:0,old:0,advance:0,other:0};
   payments.forEach(x=>{
     const amount=Number(x.amount)||0;
@@ -6308,7 +6309,7 @@ function renderReports(){
 
   const tenantCashRanking=(period)=>{
     const grouped={};
-    db.payments.filter(x=>(x.date||'').startsWith(period)).forEach(x=>{
+    db.payments.filter(x=>paymentCounts(x)&&(x.date||'').startsWith(period)).forEach(x=>{
       const name=String(x.tenant||'Unspecified tenant');
       if(!grouped[name])grouped[name]={total:0,count:0,monthly:0,old:0,advance:0,other:0};
       const item=grouped[name],amount=Number(x.amount)||0;
