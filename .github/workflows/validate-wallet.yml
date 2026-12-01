@@ -31,8 +31,8 @@ jobs:
           # inside a JavaScript template literal is not a new HTML script block.
           # Walk from each real opening tag to its matching closing tag instead
           # of using re.findall(), which incorrectly starts at nested template text.
-          opening = re.compile(r"<script\\b[^>]*>", re.I)
-          closing = re.compile(r"</script\\s*>", re.I)
+          opening = re.compile(r"<script\b[^>]*>", re.I)
+          closing = re.compile(r"</script\s*>", re.I)
           count = 0
           position = 0
           index = 0
