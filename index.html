@@ -2764,21 +2764,17 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 
 
 <section id="home" class="panel">
-<div class="penny-hero">
-  <div class="penny-welcome-picture">
-    <img src="./Penny%20for%20mean%20time.gif" alt="Penny the sunflower panda welcoming you" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
-    <span class="penny-sparkle sparkle-one" aria-hidden="true">✧</span>
-    <span class="penny-sparkle sparkle-two" aria-hidden="true">♡</span>
-    <span class="penny-sparkle sparkle-three" aria-hidden="true">✦</span>
-    <span class="penny-sparkle sparkle-four" aria-hidden="true">✧</span>
-    <span class="penny-sparkle sparkle-five" aria-hidden="true">❀</span>
-    <span class="penny-sparkle sparkle-six" aria-hidden="true">🐾</span>
-    <span class="penny-sparkle sparkle-seven" aria-hidden="true">♡</span>
+<div class="penny-hero penny-home-orbit">
+  <div class="penny-home-orbit-stage">
+    <button type="button" class="penny-orbit-shortcut penny-orbit-savings" onclick="walletGo('savings')" aria-label="Open Savings Center"><img src="./icons/savings.png?v=224" alt=""><b>Savings</b></button>
+    <div class="penny-welcome-picture">
+      <img src="./Penny%20for%20mean%20time.gif" alt="Penny the sunflower panda welcoming you" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
+      <span class="penny-sparkle sparkle-one" aria-hidden="true">✧</span><span class="penny-sparkle sparkle-two" aria-hidden="true">♡</span><span class="penny-sparkle sparkle-three" aria-hidden="true">✦</span><span class="penny-sparkle sparkle-four" aria-hidden="true">✧</span><span class="penny-sparkle sparkle-five" aria-hidden="true">❀</span><span class="penny-sparkle sparkle-six" aria-hidden="true">🐾</span><span class="penny-sparkle sparkle-seven" aria-hidden="true">♡</span>
+    </div>
+    <button type="button" class="penny-orbit-shortcut penny-orbit-garden" onclick="walletGo('goals')" aria-label="Open Panda Garden"><img src="./icons/panda-race.png?v=224" alt=""><b>Panda Garden</b></button>
+    <button type="button" class="penny-orbit-shortcut penny-orbit-trash" onclick="walletOpenTrashShortcut()" aria-label="Open Trash Bin"><img src="./icons/backup-trash.png?v=224" alt=""><b>Trash Bin</b></button>
   </div>
-  <div class="penny-welcome-message">
-    <h2>Hi! Eca🌻,Let's make your money dreams come true!✨</h2>
-    <p>Penny is cheering you on 🐼, one little step at a time.🐾</p>
-  </div>
+  <div class="penny-welcome-message"><h2>Hi! Eca🌻,Let's make your money dreams come true!✨</h2><p>Penny is cheering you on 🐼, one little step at a time.🐾</p></div>
 </div>
 <div class="penny-home-cheer">
   <span id="pennyHomeMessage">Little steps still move big dreams forward.</span>
@@ -2790,8 +2786,6 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
   <div class="home-launcher-grid">
     <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
-    <button type="button" onclick="walletGo('savings')"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
-    <button type="button" onclick="walletGo('goals')"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Panda Garden</b><small>Growing savings goals & rewards</small></button>
     <button type="button" onclick="walletGo('apartment')"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
     <button type="button" onclick="walletGo('bills')"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
     <button type="button" onclick="walletGo('reports')"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
@@ -5344,6 +5338,25 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 @media(max-width:390px){#home .home-launcher-grid{gap:12px 4px!important;padding-left:0!important;padding-right:0!important}#home .home-launcher-grid>button{height:132px!important;min-height:132px!important}#home .home-launcher-grid>button .menu-icon{width:68px!important;height:66px!important}#home .home-launcher-grid>button:before{height:65px!important}#home .home-launcher-grid>button>b{font-size:11px!important}#home .home-launcher-grid>button>small{font-size:8px!important}#moneyhub>.hub-tabs .hub-tab{flex-basis:94px!important;width:94px!important;min-width:94px!important;height:124px!important;min-height:124px!important}#moneyhub>.hub-tabs .hub-tab img{width:62px!important;height:62px!important;min-width:62px!important;max-width:62px!important}}
 @media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button .menu-icon,.section-home-button .section-home-png{animation:none!important}}
 </style>
+
+
+<style id="penny-home-orbit-layout-v1">
+#home .penny-home-orbit{display:block!important;position:relative!important;overflow:visible!important;padding:12px 10px 14px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#home .penny-home-orbit:after{display:none!important}
+#home .penny-home-orbit-stage{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-items:center!important;justify-items:center!important;gap:4px!important;min-height:250px!important;max-width:520px!important;margin:0 auto!important}
+#home .penny-home-orbit-stage .penny-welcome-picture{grid-column:2!important;grid-row:1 / span 2!important;position:relative!important;width:100%!important;max-width:240px!important;margin:0 auto!important}
+#home .penny-home-orbit-stage .penny-welcome-picture img{width:100%!important;max-width:240px!important;height:auto!important;max-height:240px!important;clip-path:none!important;border-radius:0!important}
+#home .penny-orbit-shortcut{z-index:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;max-width:112px!important;min-height:88px!important;padding:7px 4px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#80536f!important;font:inherit!important;text-align:center!important;cursor:pointer!important;touch-action:manipulation!important}
+#home .penny-orbit-shortcut img{display:block!important;width:54px!important;height:54px!important;object-fit:contain!important;filter:drop-shadow(0 4px 5px #9b6c8b35)!important}
+#home .penny-orbit-shortcut b{font-size:11px!important;line-height:1.15!important;font-weight:750!important}
+#home .penny-orbit-shortcut:active{transform:none!important;filter:brightness(.97)!important}
+#home .penny-orbit-savings{grid-column:3!important;grid-row:1!important;align-self:start!important;justify-self:end!important}
+#home .penny-orbit-garden{grid-column:2!important;grid-row:2!important;align-self:end!important;margin-top:-4px!important}
+#home .penny-orbit-trash{grid-column:3!important;grid-row:2!important;align-self:end!important;justify-self:end!important}
+#home .penny-welcome-message{text-align:center!important;margin:7px auto 0!important;max-width:440px!important}
+@media(max-width:380px){#home .penny-home-orbit-stage{min-height:220px!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr) minmax(0,.85fr)!important}#home .penny-home-orbit-stage .penny-welcome-picture{max-width:205px!important}#home .penny-home-orbit-stage .penny-welcome-picture img{max-height:205px!important}#home .penny-orbit-shortcut img{width:45px!important;height:45px!important}#home .penny-orbit-shortcut{min-height:76px!important}}
+</style>
+<script id="penny-trash-shortcut-v1">function walletOpenTrashShortcut(){walletGo('backup');backupShow('trash');}</script>
 
 </body></html>`);w.document.close();
 }
