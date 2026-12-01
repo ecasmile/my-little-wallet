@@ -1,31 +1,91 @@
-name: Inspect launcher icon backgrounds
+name: Remove white backgrounds from launcher icons
 on:
   push:
     branches: [money-hub-upgrade]
     paths:
       - 'icons/*.png'
       - '.github/workflows/inspect-launcher-icons.yml'
+permissions:
+  contents: write
 jobs:
-  inspect:
+  process:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install pillow
-      - name: Inspect launcher PNG edges
+      - name: Remove edge-connected white canvas and preserve soft icon edges
         run: |
           python - <<'PY'
           from PIL import Image
+          from collections import deque
           from pathlib import Path
+
           names = ['money-hub.png','personal.png','savings.png','panda-race.png','apartment.png','bills-debts.png','reports.png','backup-trash.png']
           for name in names:
-              p = Path('icons') / name
-              im = Image.open(p).convert('RGBA')
-              w,h = im.size
-              pts = {'TL':(0,0),'TR':(w-1,0),'BL':(0,h-1),'BR':(w-1,h-1),'TC':(w//2,0),'LC':(0,h//2)}
-              samples = {k: im.getpixel(v) for k,v in pts.items()}
-              alpha = im.getchannel('A')
-              print(f'{name}: size={im.size}, alpha_extrema={alpha.getextrema()}, bbox={alpha.getbbox()}, edge_samples={samples}')
+              path = Path('icons') / name
+              im = Image.open(path).convert('RGBA')
+              w, h = im.size
+              px = im.load()
+              seen = bytearray(w*h)
+              q = deque()
+
+              def eligible(x, y):
+                  r,g,b,a = px[x,y]
+                  return a > 0 and min(r,g,b) >= 218 and max(r,g,b) >= 238 and (255-min(r,g,b)) <= 37
+
+              # Flood-fill only the near-white canvas connected to the outer edge.
+              for x in range(w):
+                  for y in (0, h-1):
+                      idx=y*w+x
+                      if not seen[idx] and eligible(x,y):
+                          seen[idx]=1; q.append((x,y))
+              for y in range(h):
+                  for x in (0, w-1):
+                      idx=y*w+x
+                      if not seen[idx] and eligible(x,y):
+                          seen[idx]=1; q.append((x,y))
+
+              count=0
+              while q:
+                  x,y=q.popleft()
+                  r,g,b,a=px[x,y]
+                  # White-matte removal with a soft alpha ramp for antialiased edges.
+                  d=max(255-r,255-g,255-b)
+                  alpha=max(0,min(255,round(d/37*255)))
+                  if alpha < 255:
+                      # Unmatte the original RGB against white to avoid a pale fringe.
+                      if alpha == 0:
+                          px[x,y]=(r,g,b,0)
+                      else:
+                          af=alpha/255
+                          nr=max(0,min(255,round((r-255*(1-af))/af)))
+                          ng=max(0,min(255,round((g-255*(1-af))/af)))
+                          nb=max(0,min(255,round((b-255*(1-af))/af)))
+                          px[x,y]=(nr,ng,nb,alpha)
+                  count += 1
+                  for nx,ny in ((x-1,y),(x+1,y),(x,y-1),(x,y+1),(x-1,y-1),(x+1,y-1),(x-1,y+1),(x+1,y+1)):
+                      if 0 <= nx < w and 0 <= ny < h:
+                          idx=ny*w+nx
+                          if not seen[idx] and eligible(nx,ny):
+                              seen[idx]=1; q.append((nx,ny))
+
+              im.save(path, optimize=True)
+              print(f'{name}: made {count} edge-connected white/near-white pixels transparent; alpha={im.getchannel("A").getextrema()}')
+
           PY
+      - name: Commit transparent launcher icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons/*.png
+          if git diff --cached --quiet; then
+            echo "No icon changes required."
+          else
+            git commit -m "Remove white backgrounds from launcher icons"
+            git push
+          fi
