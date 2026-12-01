@@ -8268,4 +8268,32 @@ input,select,textarea{
 </style>
 <!-- v208: floral and cloud shortcut decorations; launcher icons and layout preserved -->
 
+
+<style id="penny-remove-every-shortcut-tile-v210">
+/* v210: remove the colored tile/platform behind every launcher icon and floral emoji. */
+#home .home-launcher-grid>button,
+#home .home-launcher-grid>button .menu-icon,
+#home .home-launcher-grid>button .menu-icon img {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#home .home-launcher-grid>button::before,
+#home .home-launcher-grid>button::after {
+  background: none !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+/* Keep the flower/cloud emoji decorations and existing icon art visible. */
+#home .home-launcher-grid>button::before,
+#home .home-launcher-grid>button::after {
+  -webkit-text-fill-color: initial !important;
+}
+</style>
+<!-- v210: hard override for all colored shortcut tile backgrounds -->
+
 </body></html>
