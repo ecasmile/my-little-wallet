@@ -87,5 +87,6 @@ jobs:
             echo "No icon changes required."
           else
             git commit -m "Remove white backgrounds from launcher icons"
+            git pull --rebase origin money-hub-upgrade
             git push
           fi
