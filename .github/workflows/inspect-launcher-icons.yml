@@ -1,0 +1,31 @@
+name: Inspect launcher icon backgrounds
+on:
+  push:
+    branches: [money-hub-upgrade]
+    paths:
+      - 'icons/*.png'
+      - '.github/workflows/inspect-launcher-icons.yml'
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pillow
+      - name: Inspect launcher PNG edges
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          names = ['money-hub.png','personal.png','savings.png','panda-race.png','apartment.png','bills-debts.png','reports.png','backup-trash.png']
+          for name in names:
+              p = Path('icons') / name
+              im = Image.open(p).convert('RGBA')
+              w,h = im.size
+              pts = {'TL':(0,0),'TR':(w-1,0),'BL':(0,h-1),'BR':(w-1,h-1),'TC':(w//2,0),'LC':(0,h//2)}
+              samples = {k: im.getpixel(v) for k,v in pts.items()}
+              alpha = im.getchannel('A')
+              print(f'{name}: size={im.size}, alpha_extrema={alpha.getextrema()}, bbox={alpha.getbbox()}, edge_samples={samples}')
+          PY
