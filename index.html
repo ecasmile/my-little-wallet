@@ -6009,8 +6009,8 @@ function editRecord(key,index){
   if(key==='payments'&&changes.countInTotals!==undefined&&changes.countInTotals!==paymentCounts(x)){
     const tenant=db.tenants.find(t=>t.name===x.tenant);
     if(tenant&&x.purpose==='Old balance'){
-      if(paymentCounts(x))tenant.old=Math.max(0,(+tenant.old||0)-(+x.appliedOldAmount||0));
-      else {const restore=Math.min(+x.amount||0,Math.max(0,(+tenant.old||0)));tenant.old+=restore;x.appliedOldAmount=restore;}
+      if(paymentCounts(x))tenant.old=(+tenant.old||0)+(+x.appliedOldAmount||0);
+      else {const applied=Math.min(+x.amount||0,Math.max(0,(+tenant.old||0)));tenant.old=Math.max(0,(+tenant.old||0)-applied);x.appliedOldAmount=applied;}
     }
     if(tenant&&x.purpose==='Advance rent')tenant.advance=Math.max(0,(+tenant.advance||0)+(paymentCounts(x)?-(+x.amount||0):(+x.amount||0)));
   }
