@@ -3827,6 +3827,7 @@ function addPayment(){
   save();
   $('payAmount').value='';
   $('payNote').value='';
+  if($('payCountInTotals'))$('payCountInTotals').value='yes';
 }
 function addRentalExpense(){
   let a=Number(val('eAmount'));
@@ -4520,9 +4521,11 @@ function printTenantStatement(){
     else cashByPurpose.other+=amount;
   });
   const actualCash=payments.reduce((sum,x)=>sum+(Number(x.amount)||0),0);
+  const historyOnlyCount=allPayments.filter(x=>!paymentCounts(x)).length;
   const rows=[
-    ['Actual cash received this month',money(actualCash)],
-    ['Cash payments recorded',String(payments.length)],
+    ['Counted cash received this month',money(actualCash)],
+    ['Counted payments recorded',String(payments.length)],
+    ['History-only entries (excluded)',String(historyOnlyCount)],
     ['Cash received · Monthly rent',money(cashByPurpose.monthly)],
     ['Cash received · Old balance',money(cashByPurpose.old)],
     ['Cash received · Advance rent',money(cashByPurpose.advance)],
@@ -5932,7 +5935,7 @@ function editRecord(key,index){
     bills:['name','type','total','due','note'],
     goals:['name','target','deadline'],
     tenants:['name','rent','old','advance'],
-    payments:['date','amount','purpose','month','note']
+    payments:['date','amount','purpose','month','note','countInTotals']
   }[key];
 
   if(!fields)return;
@@ -5945,6 +5948,15 @@ function editRecord(key,index){
 
   for(let field of fields){
     let original=x[field];
+
+    if(field==='countInTotals'){
+      let value=prompt('Count this rent payment in rental totals and balances? Type Yes or No:',paymentCounts(x)?'Yes':'No');
+      if(value===null)return;
+      value=value.trim().toLowerCase();
+      if(!['yes','no'].includes(value)){alert('Please enter Yes or No.');return;}
+      changes[field]=value==='yes';
+      continue;
+    }
 
     if(field==='deductFromApartmentCash'||field==='eligibleForRentDeduction'){
       let current=original===undefined
@@ -5994,6 +6006,14 @@ function editRecord(key,index){
     changes[field]=value;
   }
 
+  if(key==='payments'&&changes.countInTotals!==undefined&&changes.countInTotals!==paymentCounts(x)){
+    const tenant=db.tenants.find(t=>t.name===x.tenant);
+    if(tenant&&x.purpose==='Old balance'){
+      if(paymentCounts(x))tenant.old=Math.max(0,(+tenant.old||0)-(+x.appliedOldAmount||0));
+      else {const restore=Math.min(+x.amount||0,Math.max(0,(+tenant.old||0)));tenant.old+=restore;x.appliedOldAmount=restore;}
+    }
+    if(tenant&&x.purpose==='Advance rent')tenant.advance=Math.max(0,(+tenant.advance||0)+(paymentCounts(x)?-(+x.amount||0):(+x.amount||0)));
+  }
   if(key==='hubLoanRepayments'){let loan=db.hubLoans.find(l=>l.id===x.loanId);let otherPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.loanId&&r!==x).reduce((n,r)=>n+(+r.amount||0),0);if(!loan||changes.amount>loan.amount-otherPaid){alert('Repayment cannot exceed the linked loan balance.');return;}}
   if(key==='hubLoans'){let alreadyPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.id).reduce((n,r)=>n+(+r.amount||0),0);if(changes.amount<alreadyPaid){alert('Loan principal cannot be lower than repayments already recorded.');return;}}
   if(key==='bills'&&changes.total<x.paid){
