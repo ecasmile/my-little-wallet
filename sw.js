@@ -1,4 +1,4 @@
-const CACHE='my-little-wallet-v230';
+const CACHE='my-little-wallet-v231';
 
 /* Keep the first install small and reliable on mobile connections. */
 const CORE_FILES=[
@@ -78,5 +78,23 @@ self.addEventListener('fetch',event=>{
    }
    return Response.error();
   }
+ })());
+});
+
+
+/* Open the wallet's Bills & Debts page when a reminder notification is tapped. */
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ event.waitUntil((async()=>{
+  const target=new URL('./',self.location).href;
+  const clientsList=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  for(const client of clientsList){
+   if('focus' in client){
+    await client.focus();
+    if('navigate' in client)await client.navigate(target+'#bills');
+    return;
+   }
+  }
+  if(self.clients.openWindow)await self.clients.openWindow(target+'#bills');
  })());
 });
