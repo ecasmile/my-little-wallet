@@ -4854,6 +4854,23 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 }
 </style>
 
+
+<style id="penny-side-cloud-size-final-v198">
+/* Final cascade override: shrink only the two middle-row side cloud platforms. */
+#home .home-launcher-grid>button:nth-child(4)::before,
+#home .home-launcher-grid>button:nth-child(5)::before{
+  inset:38px 25px 34px!important;
+  border-radius:48% 48% 43% 43% / 54% 54% 43% 43%!important;
+  box-shadow:0 3px 0 #dfc8dd,0 5px 7px #8b668c1c!important;
+}
+@media(max-width:390px){
+  #home .home-launcher-grid>button:nth-child(4)::before,
+  #home .home-launcher-grid>button:nth-child(5)::before{
+    inset:37px 22px 32px!important;
+  }
+}
+</style>
+
 </body></html>`);w.document.close();
 }
 </script>
