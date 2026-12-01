@@ -3035,6 +3035,12 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
       </div>
       <div><label>Rent month (for monthly rent)</label><input id="rentMonth" type="month"></div>
     </div>
+    <label>Include this payment in rental calculations?</label>
+    <select id="payCountInTotals">
+      <option value="yes">Count in rental totals and balances</option>
+      <option value="no">History only — do not count</option>
+    </select>
+    <p class="muted">History-only entries stay in the tenant's history and statements but won't change rent totals, balances, credits, or reports.</p>
     <label>Notes</label><input id="payNote">
     <button class="primary" onclick="addPayment()">Save tenant payment</button>
   </div>
@@ -3788,6 +3794,7 @@ function pandaRaceMilestone(button,milestone,progress){
 function pandaRaceMoney(index,type){let goal=db.goals[index];if(!goal)return;let amount=+$('raceAmount'+index).value,account=$('raceAccount'+index).value,reason=$('raceReason'+index).value.trim();if(!Number.isFinite(amount)||amount<=0)return alert('Enter an amount greater than zero.');if(!account)return alert('Please choose a savings account.');let balances=hubSavingsBalances(),available=balances[account]||0,progress=goalAmount(goal.name);if(type==='Withdrawal'&&amount>available+.00001)return alert('That savings account does not have enough available money.');if(type==='Withdrawal'&&amount>progress+.00001)return alert('You cannot withdraw more than the amount saved toward this goal.');if(type==='Withdrawal'&&!reason)return alert('Please add a short note for this withdrawal.');db.savings.unshift({account,type,date:today,amount,goal:goal.name,note:reason||(type==='Deposit'?'Panda Race deposit':'Panda Race withdrawal')});save();}
 function addRepay(){let a=+val('rAmount');if(!a||!val('rRef'))return alert('Enter a reference and amount.');db.repay.unshift({ref:val('rRef'),type:val('rType'),date:val('rDate'),amount:a});save();document.getElementById('rAmount').value=''}
 function addTenant(){let n=val('tName').trim();if(!n)return alert('Enter a tenant name or unit.');const leaseStart=$('tLeaseStart')?.value||'',leaseEnd=$('tLeaseEnd')?.value||'';if(leaseStart&&leaseEnd&&leaseEnd<leaseStart)return alert('Lease end date cannot be earlier than lease start date.');db.tenants.push({name:n,rent:+val('tRent')||0,old:+val('tOld')||0,advance:0,leaseStart,leaseEnd});save();['tName','tRent','tOld','tLeaseStart','tLeaseEnd'].forEach(id=>{if($(id))$(id).value='';});}
+function paymentCounts(record){return record?.countInTotals!==false;}
 function addPayment(){
   let t=db.tenants[+val('payTenant')];
   let a=Number(val('payAmount'));
@@ -3803,15 +3810,16 @@ function addPayment(){
     amount:a,
     purpose,
     month:val('rentMonth'),
-    note:val('payNote')
+    note:val('payNote'),
+    countInTotals:val('payCountInTotals')!=='no'
   };
 
-  if(purpose==='Old balance'){
+  if(paymentCounts(record)&&purpose==='Old balance'){
     record.appliedOldAmount=Math.min(t.old,a);
     t.old=Math.max(0,t.old-a);
   }
 
-  if(purpose==='Advance rent'){
+  if(paymentCounts(record)&&purpose==='Advance rent'){
     t.advance+=a;
   }
 
@@ -4047,7 +4055,7 @@ function renderTrackedNetWorth(){
 function render(){
 let financial=hubMoneyRows(),inc=financial.filter(x=>x.type==='Income').reduce((s,x)=>s+(+x.amount||0),0),sp=financial.filter(x=>x.type==='Expense').reduce((s,x)=>s+(+x.amount||0),0);
 let bal=hubSavingsBalances();
-let sav=Object.values(bal).reduce((s,x)=>s+x,0),rent=db.payments.reduce((s,x)=>s+x.amount,0);
+let sav=Object.values(bal).reduce((s,x)=>s+x,0),rent=db.payments.filter(paymentCounts).reduce((s,x)=>s+(+x.amount||0),0);
 mIncome.textContent=money(inc);mSpend.textContent=money(sp);mSavings.textContent=money(sav);mRent.textContent=money(rent);
 const savingsNames=Object.keys(bal),negativeSavings=savingsNames.filter(name=>bal[name]<-.005),largestSavings=savingsNames.sort((a,b)=>(bal[b]||0)-(bal[a]||0))[0];
 const savingsPut=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
@@ -4147,7 +4155,7 @@ function tenantExpenseCreditAvailable(t){
 
 function tenantRentFigures(t,month){
   let monthly=db.payments
-    .filter(x=>x.tenant===t.name&&x.purpose==='Monthly rent'&&x.month===month)
+    .filter(x=>paymentCounts(x)&&x.tenant===t.name&&x.purpose==='Monthly rent'&&x.month===month)
     .reduce((s,x)=>s+(+x.amount||0),0);
 
   let advance=db.advanceApplications
@@ -4172,7 +4180,7 @@ function tenantRentFigures(t,month){
 }
 
 function apartmentCashFigures(){
-  let collected=db.payments.reduce((s,x)=>s+(+x.amount||0),0);
+  let collected=db.payments.filter(paymentCounts).reduce((s,x)=>s+(+x.amount||0),0);
 
   // Legacy shared expenses are counted as cash outflows.
   let shared=db.rentalExpenses
@@ -4317,7 +4325,7 @@ function renderApartmentV3(){
 
   let expected=db.tenants.reduce((s,t)=>s+(+t.rent||0),0);
   let collected=db.payments
-    .filter(x=>x.purpose==='Monthly rent'&&x.month===month)
+    .filter(x=>paymentCounts(x)&&x.purpose==='Monthly rent'&&x.month===month)
     .reduce((s,x)=>s+(+x.amount||0),0);
 
   let old=db.tenants.reduce((s,t)=>s+(+t.old||0),0);
@@ -4345,7 +4353,7 @@ function renderApartmentV3(){
 
   const tenantMonthFigures=db.tenants.map(t=>{
     const figures=tenantRentFigures(t,reportMonth);
-    const cashPayments=db.payments.filter(p=>p.tenant===t.name&&(p.date||'').startsWith(reportMonth));
+    const cashPayments=db.payments.filter(p=>paymentCounts(p)&&p.tenant===t.name&&(p.date||'').startsWith(reportMonth));
     const cashReceived=cashPayments.reduce((sum,p)=>sum+(Number(p.amount)||0),0);
     const oldReceived=cashPayments.filter(p=>p.purpose==='Old balance').reduce((sum,p)=>sum+(Number(p.amount)||0),0);
     const advanceReceived=cashPayments.filter(p=>p.purpose==='Advance rent').reduce((sum,p)=>sum+(Number(p.amount)||0),0);
@@ -4443,7 +4451,7 @@ function refreshTenantMonth(){
 
   const selectedMonth=val('tdCheckMonth');
   let f=tenantRentFigures(t,selectedMonth);
-  const monthPayments=db.payments.map((p,i)=>({p,i})).filter(x=>x.p.tenant===t.name&&(x.p.date||'').startsWith(selectedMonth));
+  const monthPayments=db.payments.map((p,i)=>({p,i})).filter(x=>paymentCounts(x.p)&&x.p.tenant===t.name&&(x.p.date||'').startsWith(selectedMonth));
   const purposeTotals={monthly:0,old:0,advance:0,other:0};
   monthPayments.forEach(({p})=>{
     const amount=Number(p.amount)||0;
@@ -4454,7 +4462,7 @@ function refreshTenantMonth(){
   });
   const cashTotal=monthPayments.reduce((sum,x)=>sum+(Number(x.p.amount)||0),0);
   const selectedYear=selectedMonth.slice(0,4);
-  const yearPayments=db.payments.filter(p=>p.tenant===t.name&&(p.date||'').startsWith(selectedYear));
+  const yearPayments=db.payments.filter(p=>paymentCounts(p)&&p.tenant===t.name&&(p.date||'').startsWith(selectedYear));
   const yearPurposeTotals={monthly:0,old:0,advance:0,other:0};
   yearPayments.forEach(p=>{
     const amount=Number(p.amount)||0;
@@ -6208,7 +6216,7 @@ function renderReports(){
   $('rmSpend').textContent=money(sp);
   $('rmNet').textContent=money(inc-sp);
 
-  const monthPayments=db.payments.filter(x=>(x.date||'').startsWith(m));
+  const monthPayments=db.payments.filter(x=>paymentCounts(x)&&(x.date||'').startsWith(m));
   let rents=monthPayments.reduce((s,x)=>s+(+x.amount||0),0);
   const rentByPurpose={
     monthly:monthPayments.filter(x=>x.purpose==='Monthly rent').reduce((s,x)=>s+(+x.amount||0),0),
@@ -6279,7 +6287,7 @@ function renderReports(){
   $('ryTop').textContent=Object.entries(yc)
     .sort((a,b)=>b[1]-a[1])[0]?.[0]||'—';
 
-  const yearPayments=db.payments.filter(x=>(x.date||'').startsWith(y));
+  const yearPayments=db.payments.filter(x=>paymentCounts(x)&&(x.date||'').startsWith(y));
   const yearRent=yearPayments.reduce((s,x)=>s+(+x.amount||0),0);
   const yearRentMonthly=yearPayments.filter(x=>x.purpose==='Monthly rent').reduce((s,x)=>s+(+x.amount||0),0);
   const yearRentOld=yearPayments.filter(x=>x.purpose==='Old balance').reduce((s,x)=>s+(+x.amount||0),0);
@@ -6627,7 +6635,7 @@ function monthlyLetterData(month){
   const savings=db.savings.filter(x=>(x.date||'').startsWith(month));
   const deposits=savings.filter(x=>x.type==='Deposit'||x.type==='Transfer in').reduce((s,x)=>s+(+x.amount||0),0);
   const withdrawals=savings.filter(x=>x.type==='Withdrawal'||x.type==='Transfer out').reduce((s,x)=>s+(+x.amount||0),0);
-  const rent=db.payments.filter(x=>(x.date||'').startsWith(month)).reduce((s,x)=>s+(+x.amount||0),0);
+  const rent=db.payments.filter(x=>paymentCounts(x)&&(x.date||'').startsWith(month)).reduce((s,x)=>s+(+x.amount||0),0);
   const net=income-spending;
   const top={};rows.filter(x=>x.type==='Expense').forEach(x=>{const k=x.cat||'Other';top[k]=(top[k]||0)+(+x.amount||0)});
   const topCategory=Object.entries(top).sort((a,b)=>b[1]-a[1])[0]?.[0]||'No spending recorded';
