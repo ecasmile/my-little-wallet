@@ -3160,8 +3160,8 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 </section>
 <section id="bills" class="panel hidden"><div class="card"><h2>🧾 Bills, subscriptions & debts</h2>
 <label>Name</label><input id="bName" placeholder="Netflix, Shopee, loan..."><div class="row"><div><label>Type</label><select id="bType"><option>Bill</option><option>Subscription</option><option>Installment</option><option>Debt</option></select></div><div><label>Total amount (₱)</label><input id="bTotal" type="number" min="0" step=".01"></div></div>
-<div class="row"><div><label>Due date</label><input id="bDue" type="date"></div><div><label>Already paid (₱)</label><input id="bPaid" type="number" min="0" step=".01" value="0"></div></div><label>Notes</label><input id="bNote"><button class="primary" onclick="addBill()">Add bill or debt</button></div>
-<div class="card"><h3>Record partial or full payment</h3><label>Bill / debt</label><select id="bSelect"></select><div class="row"><div><label>Date paid</label><input id="bpDate" type="date"></div><div><label>Amount (₱)</label><input id="bpAmount" type="number" min="0" step=".01"></div></div><label>Deduct payment from</label><select id="bpSource"><option>Salary</option><option>Savings</option><option>Extra Money</option><option>Apartment</option></select><label>Savings account name (required for Savings)</label><input id="bpAccount" placeholder="Enter the exact savings account name"><button class="primary" onclick="payBill()">Review and record payment</button></div><div class="card"><h3>Bills & debts at a glance</h3><div id="bSummary" class="grid"></div><p class="muted">Due-date status is based on the date saved for each bill. Items without a due date are included in outstanding totals but not in overdue or upcoming counts.</p></div><div class="card"><h3>Outstanding balances</h3><div id="bList"></div></div><div class="card"><h3>Recorded payment history</h3><div id="bPaymentSummary" class="grid"></div><div id="bPaymentHistory"></div></div>
+<div class="row"><div><label>Due date</label><input id="bDue" type="date"></div><div><label>Already paid (₱)</label><input id="bPaid" type="number" min="0" step=".01" value="0"></div></div><div class="row"><div><label>Reminder date</label><input id="bReminder" type="date"></div><div><label>Priority</label><select id="bPriority"><option>Medium</option><option>High</option><option>Low</option></select></div></div><label>Payment plan</label><select id="bPayPlan"><option value="later">Pay later</option><option value="now">Pay now</option></select><label>Notes</label><input id="bNote"><button class="primary" onclick="addBill()">Add bill or debt</button></div>
+<div class="card"><h3>Reminder notifications</h3><p class="muted">Enable browser notifications for debt and bill reminders. Reminders are checked while My Little Wallet is open.</p><div id="billNotificationStatus" class="muted" aria-live="polite">Notification permission has not been requested.</div><button class="secondary" type="button" onclick="enableBillNotifications()">Enable notifications</button><button class="secondary" type="button" onclick="checkBillReminders(true)">Check reminders now</button><div id="billReminderInApp" class="muted" aria-live="polite"></div></div><div class="card"><h3>Record partial or full payment</h3><label>Bill / debt</label><select id="bSelect"></select><div class="row"><div><label>Date paid</label><input id="bpDate" type="date"></div><div><label>Amount (₱)</label><input id="bpAmount" type="number" min="0" step=".01"></div></div><label>Deduct payment from</label><select id="bpSource"><option>Salary</option><option>Savings</option><option>Extra Money</option><option>Apartment</option></select><label>Savings account name (required for Savings)</label><input id="bpAccount" placeholder="Enter the exact savings account name"><button class="primary" onclick="payBill()">Review and record payment</button></div><div class="card"><h3>Bills & debts at a glance</h3><div id="bSummary" class="grid"></div><p class="muted">Due-date status is based on the date saved for each bill. Items without a due date are included in outstanding totals but not in overdue or upcoming counts.</p></div><div class="card"><h3>Outstanding balances</h3><div id="bList"></div></div><div class="card"><h3>Recorded payment history</h3><div id="bPaymentSummary" class="grid"></div><div id="bPaymentHistory"></div></div>
 <div class="card"><h3>Debt-Free Countdown</h3><p class="muted">Estimate how long it may take to clear recorded balances with a steady monthly amount. This estimate excludes interest and new charges.</p><label for="debtPlanMonthly">Planned total payment per month (₱)</label><input id="debtPlanMonthly" type="number" min="0.01" step="0.01" placeholder="e.g. 3000"><button class="secondary" type="button" onclick="calculateDebtCountdown()">Estimate my debt-free date</button><div id="debtCountdownResult" class="muted">Enter a monthly payment greater than zero.</div></div><div class="card"><h3>Debt Payoff Strategy Lab</h3><p class="muted">Compare smallest-balance-first (snowball) with highest-recorded-interest-first (avalanche). Principal-only estimate; actual lender interest and fees are not included.</p><label for="debtStrategyMonthly">Monthly amount for all debts (₱)</label><input id="debtStrategyMonthly" type="number" min="0.01" step="0.01" placeholder="e.g. 4000"><button class="primary" type="button" onclick="runDebtStrategy()">Compare strategies</button><div id="debtStrategyResults" class="muted">Enter a monthly amount to compare.</div></div></section>
 <section id="reports" class="panel hidden">
 <div class="reports-switcher"><button type="button" class="active" onclick="reportsShow('main')">Reports</button><button type="button" onclick="reportsShow('dreamland')">Dreamland Journal</button></div>
@@ -5547,16 +5547,67 @@ function renderSavingsCenter(){
   accountsBox.innerHTML='<h4>By savings account</h4>'+(accountRows.length?accountRows.map(x=>'<div class="item"><div><b>'+esc(x.name)+'</b><div class="muted">Current balance '+money(x.balance)+' · This month: '+x.count+' entr'+(x.count===1?'y':'ies')+' · In '+money(x.plus)+' · Out '+money(x.minus)+'</div></div><b>'+money(x.net)+'</b></div>').join(''):'<p class="muted">No savings accounts recorded yet.</p>');
 }
 
+const BILL_NOTIFICATION_SEEN_KEY='myLittleWalletBillReminderSeenV1';
+function billNotificationSeen(){try{return JSON.parse(localStorage.getItem(BILL_NOTIFICATION_SEEN_KEY)||'{}')||{};}catch(e){return {};}}
+function billNotificationStatus(){
+ const el=$('billNotificationStatus');if(!el)return;
+ if(!('Notification' in window)){el.textContent='This browser does not support notifications. In-app reminders will still appear while the app is open.';return;}
+ el.textContent=Notification.permission==='granted'?'Notifications are enabled on this browser. Keep the app open for reminder checks.':Notification.permission==='denied'?'Notifications are blocked. Allow them in your browser site settings.':'Notifications are not enabled yet.';
+}
+async function enableBillNotifications(){
+ if(!('Notification' in window)){billNotificationStatus();return alert('This browser does not support notifications.');}
+ try{
+  const permission=await Notification.requestPermission();
+  billNotificationStatus();
+  if(permission==='granted'){checkBillReminders(true);alert('Notifications enabled. Reminders will be checked while My Little Wallet is open.');}
+  else alert('Notification permission was not granted. You can change it in your browser site settings.');
+ }catch(e){alert('Could not enable notifications in this browser.');}
+}
+async function showBillNotification(title,body,tag){
+ try{
+  if('serviceWorker' in navigator){
+   const reg=await navigator.serviceWorker.ready;
+   if(reg.showNotification){await reg.showNotification(title,{body,tag,icon:'./icon-192.png',badge:'./icon-192.png',data:{url:'./#bills'}});return true;}
+  }
+  new Notification(title,{body,tag});return true;
+ }catch(e){console.warn('Wallet notification could not be shown:',e);return false;}
+}
+async function checkBillReminders(manual){
+ billNotificationStatus();
+ const pending=(db.bills||[]).filter(b=>(Number(b.total)||0)>(Number(b.paid)||0));
+ const seen=billNotificationSeen();let dueItems=[];
+ pending.forEach((b,i)=>{
+  const date=b.reminder||b.due||'';
+  if(!date||date>today)return;
+  const id=String(b.id||('bill-'+b.name+'-'+i)),key=id+'|'+date;
+  if(!seen[key])dueItems.push({b,key,date});
+ });
+ if(manual&&dueItems.length===0){alert('No unpaid bill or debt reminders are due today.');return;}
+ if(!('Notification' in window)||Notification.permission!=='granted'){
+  const box=$('billReminderInApp');if(box)box.innerHTML=dueItems.length?'<b>Reminder:</b> '+dueItems.map(x=>esc(x.b.name)+' · '+(x.date<today?'Reminder date passed':'Reminder due today')).join('<br>'):'';
+  return;
+ }
+ for(const item of dueItems){
+  const ok=await showBillNotification('My Little Wallet reminder',item.b.name+' · '+(item.date<today?'Reminder date passed':'Reminder due today')+' · Remaining '+money(Math.max(0,(Number(item.b.total)||0)-(Number(item.b.paid)||0))),item.key);
+  if(ok)seen[item.key]=today;
+ }
+ try{localStorage.setItem(BILL_NOTIFICATION_SEEN_KEY,JSON.stringify(seen));}catch(e){}
+ const box=$('billReminderInApp');if(box)box.innerHTML=dueItems.length?'<b>Reminder checked:</b> '+dueItems.map(x=>esc(x.b.name)).join(', '):'No reminders due.';
+}
 function addBill(){
   let name=val('bName').trim(),total=Number(val('bTotal')),paid=Number(val('bPaid'))||0;
   if(!name||!Number.isFinite(total)||total<=0)return alert('Enter a bill name and a valid total amount.');
   if(paid<0||paid>total)return alert('Already paid must be between ₱0 and the total amount.');
-  db.bills.push({name,type:val('bType'),total,paid,due:val('bDue'),note:val('bNote')});
-  save();$('bName').value='';$('bTotal').value='';$('bPaid').value='0';
+  db.bills.push({id:'bill-'+Date.now()+'-'+Math.floor(Math.random()*100000),name,type:val('bType'),total,paid,due:val('bDue'),reminder:val('bReminder'),priority:val('bPriority')||'Medium',payPlan:val('bPayPlan')||'later',note:val('bNote')});
+  save();$('bName').value='';$('bTotal').value='';$('bPaid').value='0';if($('bReminder'))$('bReminder').value='';if($('bPriority'))$('bPriority').value='Medium';if($('bPayPlan'))$('bPayPlan').value='later';
 }
 function payBill(){let b=db.bills[+val('bSelect')],a=Number(val('bpAmount')),source=val('bpSource')||'Salary',account=val('bpAccount').trim(),date=val('bpDate')||today;if(!b||!Number.isFinite(a)||a<=0)return alert('Choose a bill and enter a valid positive payment.');let remaining=Math.max(0,(Number(b.total)||0)-(Number(b.paid)||0));if(a>remaining+.001)return alert('Payment is greater than the remaining balance.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(a>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money. Choose another source or update its balance first.');if(!b.id)b.id='bill-'+Date.now()+'-'+Math.floor(Math.random()*100000);const id='billpay-'+Date.now()+'-'+Math.floor(Math.random()*100000);b.paid=(Number(b.paid)||0)+a;db.billPayments.unshift({id,billId:b.id,name:b.name,date,amount:a,source,account:source==='Savings'?account:'',hubLinkId:id});db.hubSpend.unshift({id,personalLinkId:source==='Apartment'?'':id,billPaymentId:id,billId:b.id,date,desc:'Payment: '+b.name,category:'Bills / subscriptions',source,account:source==='Savings'?account:'',amount:a,notes:'Added from Bills & Debts'});if(source!=='Apartment')db.personal.unshift({id,hubLinkId:id,type:'Expense',date,desc:'Payment: '+b.name,cat:'Bills / subscriptions',cut:'Other',moneySource:source,amount:a,method:'',notes:'Added from Bills & Debts'});save();$('bpAmount').value='';$('bpAccount').value='';}
+let billReminderIntervalStarted=false;
+function startBillReminderChecks(){if(billReminderIntervalStarted)return;billReminderIntervalStarted=true;const run=()=>{if(document.visibilityState==='visible')checkBillReminders(false);};window.addEventListener('focus',run);document.addEventListener('visibilitychange',run);setInterval(run,60000);run();}
 function renderV2(){
   if($('bSelect')){
+    billNotificationStatus();
+    startBillReminderChecks();
     const billRows=(db.bills||[]).map((b,i)=>{
       const total=Math.max(0,Number(b.total)||0),paid=Math.max(0,Number(b.paid)||0);
       const remaining=Math.max(0,total-paid);
@@ -5584,7 +5635,7 @@ function renderV2(){
     $('bList').innerHTML=billRows.map(x=>
       line(
         x.b.name,
-        x.b.type+' · '+x.status+' · Due '+(x.b.due||'not set')+' · '+money(x.paid)+' paid of '+money(x.total),
+        x.b.type+' · '+x.status+' · '+(x.b.priority||'Medium')+' priority · '+(x.b.payPlan==='now'?'Pay now':'Pay later')+' · Due '+(x.b.due||'not set')+' · Reminder '+(x.b.reminder||'not set')+' · '+money(x.paid)+' paid of '+money(x.total),
         x.remaining,
         'bills',
         x.i
