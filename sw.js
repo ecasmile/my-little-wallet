@@ -1,4 +1,4 @@
-const CACHE='my-little-wallet-v202';
+const CACHE='my-little-wallet-v203';
 
 /* Keep the first install small and reliable on mobile connections. */
 const CORE_FILES=[
