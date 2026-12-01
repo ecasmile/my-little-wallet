@@ -8795,51 +8795,20 @@ input,select,textarea{
 })();
 </script>
 <style id="cloud-icon-alignment-v228">
-/* Dashboard: place the cloud behind the lower half of the centered artwork. */
+/* Dashboard: cloud platform centered behind the lower half of each icon. */
 #home .home-launcher-grid>button{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important}
-#home .home-launcher-grid>button::before{
- left:50%!important;right:auto!important;top:43px!important;bottom:auto!important;
- width:calc(100% - 8px)!important;max-width:150px!important;height:78px!important;
- transform:translateX(-50%)!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23fff0f7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23eee7ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M38%2091C19%2091%207%2078%207%2061c0-17%2013-30%2030-30C42%2013%2055%205%2070%205c16%200%2029%2010%2033%2025%207-8%2017-12%2028-10%2016%202%2028%2015%2028%2031%2013%203%2021%2012%2021%2023%200%2011-10%2017-25%2017H38Z%22%20fill%3D%22url(%2523c)%22%20stroke%3D%22%2523edcfe2%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat!important;
-}
-#home .home-launcher-grid>button .menu-icon{
- left:50%!important;right:auto!important;top:0!important;
- transform:translateX(-50%)!important;margin:0!important;
-}
-#home .home-launcher-grid>button:active .menu-icon,
-#home .home-launcher-grid>button:focus-visible .menu-icon{transform:translateX(-50%)!important}
-#home .home-launcher-grid>button:active .menu-icon img,
-#home .home-launcher-grid>button:focus-visible .menu-icon img{
- object-fit:contain!important;background:transparent!important
-}
-/* Money Hub: stack each icon and its caption on the center line of its cloud. */
+#home .home-launcher-grid>button::before{left:50%!important;right:auto!important;top:43px!important;bottom:auto!important;width:calc(100% - 8px)!important;max-width:150px!important;height:78px!important;transform:translateX(-50%)!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23fff0f7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23eee7ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M38%2091C19%2091%207%2078%207%2061c0-17%2013-30%2030-30C42%2013%2055%205%2070%205c16%200%2029%2010%2033%2025%207-8%2017-12%2028-10%2016%202%2028%2015%2028%2031%2013%203%2021%2012%2021%2023%200%2011-10%2017-25%2017H38Z%22%20fill%3D%22url(%23c)%22%20stroke%3D%22%23edcfe2%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat!important}
+#home .home-launcher-grid>button .menu-icon{left:50%!important;right:auto!important;top:0!important;transform:translateX(-50%)!important;margin:0!important}
+#home .home-launcher-grid>button:active .menu-icon,#home .home-launcher-grid>button:focus-visible .menu-icon{transform:translateX(-50%)!important}
+#home .home-launcher-grid>button:active .menu-icon img,#home .home-launcher-grid>button:focus-visible .menu-icon img{object-fit:contain!important;background:transparent!important}
+/* Money Hub: center the icon and label vertically as a stack on each cloud. */
 #moneyhub>.hub-tabs{align-items:stretch!important}
-#moneyhub>.hub-tabs .hub-tab{
- display:inline-flex!important;flex-direction:column!important;
- align-items:center!important;justify-content:center!important;
- text-align:center!important;vertical-align:top!important;
- position:relative!important;overflow:visible!important;
- min-height:104px!important;padding:7px 8px 10px!important;
- gap:2px!important;white-space:normal!important;
-}
-#moneyhub>.hub-tabs .hub-tab::before{
- left:0!important;right:0!important;top:4px!important;bottom:4px!important;
- height:auto!important;width:auto!important;
- background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23fff0f7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23eee7ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M38%2091C19%2091%207%2078%207%2061c0-17%2013-30%2030-30C42%2013%2055%205%2070%205c16%200%2029%2010%2033%2025%207-8%2017-12%2028-10%2016%202%2028%2015%2028%2031%2013%203%2021%2012%2021%2023%200%2011-10%2017-25%2017H38Z%22%20fill%3D%22url(%2523c)%22%20stroke%3D%22%2523edcfe2%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat!important;
-}
-#moneyhub>.hub-tabs .hub-tab img{
- display:block!important;position:relative!important;
- width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;
- flex:0 0 48px!important;align-self:center!important;
- margin:0 auto!important;padding:0!important;
- transform:none!important;object-fit:contain!important;
-}
-#moneyhub>.hub-tabs .hub-tab,
-#moneyhub>.hub-tabs .hub-tab.active,
-#moneyhub>.hub-tabs .hub-tab:active{color:#68445f!important}
+#moneyhub>.hub-tabs .hub-tab{display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;vertical-align:top!important;position:relative!important;overflow:visible!important;min-height:104px!important;padding:7px 8px 10px!important;gap:2px!important;white-space:normal!important}
+#moneyhub>.hub-tabs .hub-tab::before{left:0!important;right:0!important;top:4px!important;bottom:4px!important;height:auto!important;width:auto!important;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20180%20100%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22c%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.58%22%20stop-color%3D%22%23fff0f7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23eee7ff%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M38%2091C19%2091%207%2078%207%2061c0-17%2013-30%2030-30C42%2013%2055%205%2070%205c16%200%2029%2010%2033%2025%207-8%2017-12%2028-10%2016%202%2028%2015%2028%2031%2013%203%2021%2012%2021%2023%200%2011-10%2017-25%2017H38Z%22%20fill%3D%22url(%23c)%22%20stroke%3D%22%23edcfe2%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat!important}
+#moneyhub>.hub-tabs .hub-tab img{display:block!important;position:relative!important;width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;flex:0 0 48px!important;align-self:center!important;margin:0 auto!important;padding:0!important;transform:none!important;object-fit:contain!important}
+#moneyhub>.hub-tabs .hub-tab,#moneyhub>.hub-tabs .hub-tab.active,#moneyhub>.hub-tabs .hub-tab:active{color:#68445f!important}
 #moneyhub>.hub-tabs .hub-tab:active{transform:translateY(2px)!important}
-#moneyhub>.hub-tabs .hub-tab:active img,
-#moneyhub>.hub-tabs .hub-tab.active img{transform:none!important;object-fit:contain!important}
+#moneyhub>.hub-tabs .hub-tab:active img,#moneyhub>.hub-tabs .hub-tab.active img{transform:none!important;object-fit:contain!important}
 #moneyhub>.hub-tabs .hub-tab{flex:0 0 104px!important;width:104px!important;min-width:104px!important}
 @media(max-width:390px){
  #home .home-launcher-grid>button::before{top:40px!important;height:74px!important}
