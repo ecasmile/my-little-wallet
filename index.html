@@ -2504,6 +2504,7 @@ html,body{max-width:100%;overflow-x:hidden}
 #walletLockScreen{display:none}
 #walletAfterPinWelcome{display:none}
 </style>
+
 </head>
 <body>
 
@@ -2570,8 +2571,27 @@ html,body{max-width:100%;overflow-x:hidden}
 
 
 <section id="home" class="panel">
-
-
+<div class="penny-hero">
+  <div class="penny-welcome-picture">
+    <img src="./Penny%20for%20mean%20time.gif" alt="Penny the sunflower panda welcoming you" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
+    <span class="penny-sparkle sparkle-one" aria-hidden="true">✧</span>
+    <span class="penny-sparkle sparkle-two" aria-hidden="true">♡</span>
+    <span class="penny-sparkle sparkle-three" aria-hidden="true">✦</span>
+    <span class="penny-sparkle sparkle-four" aria-hidden="true">✧</span>
+    <span class="penny-sparkle sparkle-five" aria-hidden="true">❀</span>
+    <span class="penny-sparkle sparkle-six" aria-hidden="true">🐾</span>
+    <span class="penny-sparkle sparkle-seven" aria-hidden="true">♡</span>
+  </div>
+  <div class="penny-welcome-message">
+    <h2>Hi! Eca🌻,Let's make your money dreams come true!✨</h2>
+    <p>Penny is cheering you on 🐼, one little step at a time.🐾</p>
+  </div>
+</div>
+<div class="penny-home-cheer">
+  <span id="pennyHomeMessage">Little steps still move big dreams forward.</span>
+  <button type="button" onclick="pennyHomeCheer()">A little encouragement</button>
+</div>
+<div class="card" id="homeReceiptShortcut" style="margin:12px 0;text-align:center"><button type="button" class="primary" style="width:100%;font-size:16px;padding:15px" onclick="walletOpenReceiptShortcut()">Scan / Attach Receipt</button><p class="muted" style="margin:7px 0 0">Open your camera or choose a receipt photo, then save it with a purchase.</p></div>
 
 <div class="home-launcher card" id="homeLauncher">
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
@@ -4620,24 +4640,140 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 
 <style id="dashboard-launcher-cleanup-v185">
 /* Single source of truth for the home dashboard launcher.
-   Overrides older launcher treatments without changing app features or data. */
-#home .penny-orbit-stage,#home .penny-hero,#home .penny-welcome-picture,#home .penny-welcome-message,#home .home-launcher,#home .home-launcher.card,#home .home-launcher-grid{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
-#home .penny-orbit-stage{display:block!important;padding:0!important;margin:0!important}
-#home .penny-hero{padding:6px 0 10px!important;margin:0 auto 8px!important}
-#home .home-launcher{padding:0!important;margin:0 0 16px!important}
-#home .home-launcher-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 12px!important;padding:10px 2px!important}
-#home .home-launcher-grid>button,#home .home-launcher-grid>button:hover,#home .home-launcher-grid>button:focus,#home .home-launcher-grid>button:active{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:100%!important;min-width:0!important;min-height:124px!important;padding:7px 5px!important;overflow:visible!important;border:0!important;border-radius:0!important;outline-offset:3px!important;background:transparent!important;box-shadow:none!important;filter:none!important;transform:none!important}
-#home .home-launcher-grid>button:before,#home .home-launcher-grid>button:after,#home .home-launcher-grid>button .menu-icon:before,#home .home-launcher-grid>button .menu-icon:after{content:none!important;display:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#home .home-launcher-grid>button .menu-icon{position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;width:92px!important;height:88px!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important}
-#home .home-launcher-grid>button .menu-icon img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:drop-shadow(0 3px 4px #9b6b8a18)!important}
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{position:relative!important;z-index:1!important;display:block!important;max-width:100%!important;margin:0!important;padding:0!important;text-align:center!important;background:transparent!important;box-shadow:none!important}
-#home .home-launcher-grid>button>b{color:#80476f!important;font-size:13px!important;font-weight:850!important;line-height:1.2!important}
-#home .home-launcher-grid>button>small{color:#997b91!important;font-size:11px!important;font-weight:600!important;line-height:1.3!important}
-#home .home-launcher-grid>button:focus-visible{outline:2px solid #c98bb5!important;outline-offset:2px!important}
-@media(max-width:390px){#home .home-launcher-grid{gap:13px 8px!important;padding:8px 0!important}#home .home-launcher-grid>button{min-height:112px!important;padding:5px 3px!important}#home .home-launcher-grid>button .menu-icon{width:80px!important;height:76px!important}#home .home-launcher-grid>button>b{font-size:12px!important}#home .home-launcher-grid>button>small{font-size:10px!important}}
-@media(prefers-reduced-motion:no-preference){#home .home-launcher-grid>button{transition:filter .18s ease!important}#home .home-launcher-grid>button:active{filter:saturate(1.08)!important}}
+   Overrides the older launcher treatments without changing app features or data. */
+#home .penny-orbit-stage,
+#home .penny-hero,
+#home .penny-welcome-picture,
+#home .penny-welcome-message,
+#home .home-launcher,
+#home .home-launcher.card,
+#home .home-launcher-grid{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#home .penny-orbit-stage{
+  display:block!important;
+  padding:0!important;
+  margin:0!important;
+}
+#home .penny-hero{
+  padding:6px 0 10px!important;
+  margin:0 auto 8px!important;
+}
+#home .home-launcher{
+  padding:0!important;
+  margin:0 0 16px!important;
+}
+#home .home-launcher-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px 12px!important;
+  padding:10px 2px!important;
+}
+#home .home-launcher-grid>button,
+#home .home-launcher-grid>button:hover,
+#home .home-launcher-grid>button:focus,
+#home .home-launcher-grid>button:active{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:7px!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:124px!important;
+  padding:7px 5px!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  outline-offset:3px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+#home .home-launcher-grid>button:before,
+#home .home-launcher-grid>button:after,
+#home .home-launcher-grid>button .menu-icon:before,
+#home .home-launcher-grid>button .menu-icon:after{
+  content:none!important;
+  display:none!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#home .home-launcher-grid>button .menu-icon{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:92px!important;
+  height:88px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+#home .home-launcher-grid>button .menu-icon img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:drop-shadow(0 3px 4px #9b6b8a18)!important;
+}
+#home .home-launcher-grid>button>b,
+#home .home-launcher-grid>button>small{
+  position:relative!important;
+  z-index:1!important;
+  display:block!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  text-align:center!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#home .home-launcher-grid>button>b{
+  color:#80476f!important;
+  font-size:13px!important;
+  font-weight:850!important;
+  line-height:1.2!important;
+}
+#home .home-launcher-grid>button>small{
+  color:#997b91!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  line-height:1.3!important;
+}
+#home .home-launcher-grid>button:focus-visible{
+  outline:2px solid #c98bb5!important;
+  outline-offset:2px!important;
+}
+@media(max-width:390px){
+  #home .home-launcher-grid{gap:13px 8px!important;padding:8px 0!important}
+  #home .home-launcher-grid>button{min-height:112px!important;padding:5px 3px!important}
+  #home .home-launcher-grid>button .menu-icon{width:80px!important;height:76px!important}
+  #home .home-launcher-grid>button>b{font-size:12px!important}
+  #home .home-launcher-grid>button>small{font-size:10px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+  #home .home-launcher-grid>button{transition:filter .18s ease!important}
+  #home .home-launcher-grid>button:active{filter:saturate(1.08)!important}
+}
 </style>
-`);w.document.close();
+</body></html>`);w.document.close();
 }
 </script>
 <style id="wallet-next-improvements-styles">#emergencyFundSummary,#weeklyMoneyReview,#financialHealthScore,#netWorthHistory,#walletDocumentList{margin-top:12px}.wallet-insight-row{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid #f1dce8}.wallet-document{padding:12px 2px;border-bottom:1px solid #f1dce8}.wallet-document-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.wallet-score{font-size:32px;font-weight:850;color:#a83275}.wallet-score-track{height:12px;border-radius:20px;background:#f3e5ef;overflow:hidden;margin:8px 0}.wallet-score-track span{display:block;height:100%;background:linear-gradient(90deg,#ef9abb,#a98bd6)}</style>
@@ -4826,7 +4962,7 @@ button.primary:active,button.secondary:active,.section-home-button:active{transf
 <script>
 (function(){
   const previousRender=render;
-  render=function(){previousRender();try{renderV2();}catch(e){console.error('Wallet V2 render error:',e);}};
+  render=function(){previousRender();renderV2();};
 })();
 function searchWalletHubRecords(query){
   const box=$('walletSearchResults');if(!box)return;
@@ -5017,7 +5153,7 @@ function renderMoneyOverview(){
   put('moCoachTip',tip);
 }
 const _moneyOverviewPreviousRender=render;
-render=function(){_moneyOverviewPreviousRender();try{renderMoneyOverview();}catch(e){console.error('Money overview render error:',e);}};
+render=function(){_moneyOverviewPreviousRender();renderMoneyOverview();};
 
 function renderTrash(){
   let box=$('trashList');
@@ -7182,7 +7318,7 @@ window.renderFinancialHealth=function(){const host=el('financialHealthContent');
 window.renderDreamlandCollection=function(){const host=el('dreamlandCollection');if(!host||typeof raceData==='undefined')return;const states=Object.values(raceData.goals||{}),stars=states.reduce((n,x)=>n+(+x.stars||0)+(+x.gameStars||0),0),claimed=states.reduce((n,x)=>n+(Array.isArray(x.milestones)?x.milestones.length:0),0),items=[{n:1,t:'Penny’s First Star'},{n:5,t:'Blossom Badge'},{n:10,t:'Dream Cloud Cushion'},{n:20,t:'Golden Bamboo Trophy'}];host.innerHTML='<div class="grid"><div class="metric"><small>Dream stars</small><strong>'+stars+'</strong></div><div class="metric"><small>Milestones claimed</small><strong>'+claimed+'</strong></div></div>'+items.map(x=>'<div class="money-watch-row"><div><b>'+x.t+'</b><small>Unlock at '+x.n+' dream stars</small></div><strong>'+(stars>=x.n?'Unlocked':'Locked')+'</strong></div>').join('')+'<p class="muted">Decorative collection rewards; they do not change money balances.</p>';};
 window.previewWalletBackup=async function(){const file=el('importFile')?.files?.[0],host=el('walletBackupPreview');if(!host)return;if(!file){host.textContent='Choose a backup file.';return;}try{const d=JSON.parse(await file.text());if(!d||typeof d!=='object'||Array.isArray(d)||!Array.isArray(d.personal)||!Array.isArray(d.savings)||!Array.isArray(d.tenants))throw Error('This does not look like a complete My Little Wallet backup. Required sections are missing.');if(d.walletBackupMeta!==undefined&&(!d.walletBackupMeta||d.walletBackupMeta.app!=='My Little Wallet'||Number(d.walletBackupMeta.formatVersion)>2))throw Error('This backup format is not supported.');const keys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','tenantExpenses','ownerExpenses','advanceApplications','tenantExpenseApplications','bills','billPayments','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','trash','monthlyLetters','walletMemories'],sections=keys.filter(k=>Array.isArray(d[k])&&d[k].length).map(k=>k+': '+d[k].length),count=keys.reduce((n,k)=>n+(Array.isArray(d[k])?d[k].length:0),0),photos=Array.isArray(d.receiptPhotos)?d.receiptPhotos.length:0,created=d.walletBackupMeta?.createdAt?new Date(d.walletBackupMeta.createdAt).toLocaleString():'Older backup (no creation date saved)';if(keys.some(k=>d[k]!==undefined&&!Array.isArray(d[k])))throw Error('At least one data section is damaged. Do not restore this file.');host.textContent='BACKUP PREVIEW — '+file.name+' · '+(file.size/1048576).toFixed(2)+' MB. Created: '+created+'. '+count+' records across '+sections.length+' populated sections ('+sections.join(' · ')+'). '+photos+' receipt photos. '+(d.walletExtras?'Includes Panda Race progress, savings envelopes and category budgets. ':'No separate wallet extras found. ')+(d.walletBackupMeta?'Format v'+d.walletBackupMeta.formatVersion+'. ':'Older backup format. ')+'Preview only: your current wallet has not been changed. Restoring will replace current records after a separate confirmation.';}catch(e){host.textContent='Could not safely preview this backup: '+e.message+'. Your wallet has not been changed.';}};
 function refresh(){try{window.renderFinancialHealth();window.renderDreamlandCollection();}catch(e){}}
-if(typeof render==='function'){const old=render;window.render=function(){old.apply(this,arguments);try{refresh();}catch(e){console.error('Wallet refresh error:',e);}};}
+if(typeof render==='function'){const old=render;window.render=function(){old.apply(this,arguments);refresh();};}
 if(typeof renderReports==='function'){const oldReports=renderReports;renderReports=function(){oldReports.apply(this,arguments);window.renderFinancialHealth();};}
 if(typeof pandaRaceMilestone==='function'){const oldMilestone=pandaRaceMilestone;pandaRaceMilestone=function(){oldMilestone.apply(this,arguments);window.renderDreamlandCollection();};}
 document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
@@ -7637,2083 +7773,60 @@ input,select,textarea{
 }
 </style>
 
-
-<style id="dashboard-icon-background-final-v182">
-/* Final dashboard launcher override. Keep after every legacy style block. */
-#home .home-launcher,
-#home .home-launcher.card,
-#home .home-launcher-grid,
-#home .home-launcher-grid>button,
-#home .home-launcher-grid>button:hover,
-#home .home-launcher-grid>button:focus,
-#home .home-launcher-grid>button:active,
-#home .home-launcher-grid>button .menu-icon,
-#home .home-launcher-grid>button .menu-icon img{
-  background:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-#home .home-launcher{padding:0!important;margin:0 0 16px!important}
-#home .home-launcher-grid{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:16px 12px!important;padding:10px 2px!important;
-}
-#home .home-launcher-grid>button{
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:flex-start!important;gap:7px!important;min-height:124px!important;
-  padding:7px 5px!important;overflow:visible!important;transform:none!important;
-}
-#home .home-launcher-grid>button:before,
-#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:92px!important;height:88px!important;margin:0 auto!important;padding:0!important;
-}
-#home .home-launcher-grid>button .menu-icon img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:contain!important;filter:none!important;
-}
-@media(max-width:390px){
- #home .home-launcher-grid{gap:13px 8px!important;padding:8px 0!important}
- #home .home-launcher-grid>button{min-height:112px!important;padding:5px 3px!important}
- #home .home-launcher-grid>button .menu-icon{width:80px!important;height:76px!important}
-}
-</style>
-
-<style id="launcher-grid-position-repair-v187">
-/* Keep launcher tiles as direct items in Penny's 3-column stage.
-   The previous two-column override nested the grid and conflicted with
-   the orbit positions, causing the clickable tiles to bunch at the top-left. */
+<style id="penny-dashboard-grid-repair-v190">
+/* Stable 3-by-3 dashboard: Penny occupies the centre and shortcuts occupy the eight surrounding cells. */
 #home .penny-orbit-stage{
   display:grid!important;
+  position:relative!important;
+  box-sizing:border-box!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  grid-template-rows:repeat(3,minmax(108px,auto))!important;
-  align-items:stretch!important;
-  justify-items:stretch!important;
+  grid-template-rows:repeat(3,minmax(116px,auto))!important;
+  grid-template-areas:"a b c" "d penny e" "f g h"!important;
+  gap:6px!important;
   width:100%!important;
   max-width:760px!important;
-  margin:10px auto 18px!important;
-}
-#home .home-launcher{display:contents!important}
-#home .home-launcher-heading{display:none!important}
-#home .home-launcher-grid{display:contents!important}
-#home .penny-hero{grid-column:2!important;grid-row:2!important}
-#home .home-launcher-grid>button{
-  position:relative!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  justify-self:stretch!important;
-  align-self:stretch!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:100px!important;
+  min-height:390px!important;
   height:auto!important;
-  margin:0!important;
-  padding:32px 4px 7px!important;
-  grid-column:auto;
-  grid-row:auto;
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  transform:none!important;
+  margin:12px auto 20px!important;
+  padding:10px 4px!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
   overflow:visible!important;
-}
-#home .home-launcher-grid>button:nth-child(1){grid-column:1!important;grid-row:1!important}
-#home .home-launcher-grid>button:nth-child(2){grid-column:2!important;grid-row:1!important}
-#home .home-launcher-grid>button:nth-child(3){grid-column:3!important;grid-row:1!important}
-#home .home-launcher-grid>button:nth-child(4){grid-column:1!important;grid-row:2!important}
-#home .home-launcher-grid>button:nth-child(5){grid-column:3!important;grid-row:2!important}
-#home .home-launcher-grid>button:nth-child(6){grid-column:1!important;grid-row:3!important}
-#home .home-launcher-grid>button:nth-child(7){grid-column:2!important;grid-row:3!important}
-#home .home-launcher-grid>button:nth-child(8){grid-column:3!important;grid-row:3!important}
-#home .home-launcher-grid>button:before,
-#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
-  position:absolute!important;
-  top:0!important;
-  left:50%!important;
-  transform:translateX(-50%)!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:68px!important;
-  height:64px!important;
-  margin:0!important;
-  padding:0!important;
-  pointer-events:none!important;
   background:transparent!important;
   border:0!important;
   box-shadow:none!important;
 }
-#home .home-launcher-grid>button .menu-icon img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  object-fit:contain!important;
-}
-#home .home-launcher-grid>button>b{
-  position:relative!important;
-  z-index:2!important;
-  display:block!important;
-  text-align:center!important;
-  font-size:11px!important;
-  line-height:1.2!important;
-}
-#home .home-launcher-grid>button>small{display:none!important}
-@media(max-width:390px){
-  #home .penny-orbit-stage{grid-template-rows:repeat(3,minmax(92px,auto))!important;gap:2px!important;padding:8px 2px 12px!important}
-  #home .home-launcher-grid>button{min-height:90px!important;padding-top:30px!important}
-  #home .home-launcher-grid>button .menu-icon{width:58px!important;height:55px!important}
-}
-</style>
-</div>
-
-<div id="walletAfterPinWelcome">
-  <div class="penny-welcome-card">
-    <img src="./Penny%20Waving.gif?v=179" alt="Penny waving hello" onerror="this.onerror=null;this.src='./Penny%20for%20mean%20time.gif'">
-    <h1>Welcome back!</h1>
-    <p>Penny is happy to see you 🐼! Your little money world is ready. 💕</p>
-    <button type="button" onclick="walletGoToDashboard()">Let's go to my dashboard!</button>
-  </div>
-</div>
-  
-<div id="walletLockScreen">
-  <div class="wallet-lock-card">
-    <div style="font-size:75px">🐼</div>
-    <h2 id="walletLockTitle">Welcome Eca 🐼! 🌻</h2>
-    <p id="walletLockDescription">
-      Create your private 4-digit wallet PIN.
-    </p>
-
-    <input
-      id="walletPinInput"
-      type="password"
-      inputmode="numeric"
-      pattern="[0-9]*"
-      maxlength="4"
-      autocomplete="off"
-      placeholder="••••"
-      aria-label="Four digit PIN"
-      enterkeyhint="go"
-      onkeydown="if(event.key==='Enter'||event.key==='Go'){event.preventDefault();walletLockSubmit();}"
-    >
-
-    <p id="walletLockMessage"></p>
-
-    <button type="button" onclick="walletLockSubmit()">
-      Continue
-    </button>
-    <button
-  type="button"
-  id="walletForgotButton"
-  onclick="walletStartRecovery()"
-  style="display:none;margin-top:10px;width:100%;padding:13px;border:0;border-radius:15px;background:#eee5ff;color:#805a91;font-weight:bold"
->
-  Forgot my PIN?
-    </button>
-  </div>
-</div>
-
-<div id="walletWelcomeToast">
-  Welcome back! I missed you!
-</div>
-  
-<main>
-
-
-<section id="home" class="panel">
-
-
-
-<div class="home-launcher card" id="homeLauncher">
-  <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
-  <div class="home-launcher-grid">
-    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=182" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
-    <button type="button" onclick="walletGo('moneyhub','personal')"><span class="menu-icon" aria-hidden="true"><img src="./icons/personal.png?v=182" alt="" width="160" height="160" decoding="async"></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
-    <button type="button" onclick="walletGo('savings')"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=182" alt="" width="160" height="160" decoding="async"></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
-    <button type="button" onclick="walletGo('goals')"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=182" alt="" width="160" height="160" decoding="async"></span><b>Money Garden</b><small>Growing savings goals & rewards</small></button>
-<div class="penny-centerpiece"><div class="penny-hero">
-  <div class="penny-welcome-picture">
-    <img src="./Penny%20for%20mean%20time.gif" alt="Penny the sunflower panda welcoming you" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
-    <span class="penny-sparkle sparkle-one" aria-hidden="true">✧</span>
-    <span class="penny-sparkle sparkle-two" aria-hidden="true">♡</span>
-    <span class="penny-sparkle sparkle-three" aria-hidden="true">✦</span>
-    <span class="penny-sparkle sparkle-four" aria-hidden="true">✧</span>
-    <span class="penny-sparkle sparkle-five" aria-hidden="true">❀</span>
-    <span class="penny-sparkle sparkle-six" aria-hidden="true">🐾</span>
-    <span class="penny-sparkle sparkle-seven" aria-hidden="true">♡</span>
-  </div>
-  <div class="penny-welcome-message">
-    <h2>Hi! Eca🌻,Let's make your money dreams come true!✨</h2>
-    <p>Penny is cheering you on 🐼, one little step at a time.🐾</p>
-  </div>
-</div>
-<div class="penny-home-cheer">
-  <span id="pennyHomeMessage">Little steps still move big dreams forward.</span>
-  <button type="button" onclick="pennyHomeCheer()">A little encouragement</button>
-</div></div>
-        <button type="button" onclick="walletGo('apartment')"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=182" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
-    <button type="button" onclick="walletGo('bills')"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=182" alt="" width="160" height="160" decoding="async"></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
-    <button type="button" onclick="walletGo('reports')"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=182" alt="" width="160" height="160" decoding="async"></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
-    <button type="button" onclick="walletGo('backup')"><span class="menu-icon" aria-hidden="true"><img src="./icons/backup-trash.png?v=182" alt="" width="160" height="160" decoding="async"></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
-  </div>
-</div>
-
-
-<div class="card" id="homeReceiptShortcut" style="margin:12px 0;text-align:center"><button type="button" class="primary" style="width:100%;font-size:16px;padding:15px" onclick="walletOpenReceiptShortcut()">Scan / Attach Receipt</button><p class="muted" style="margin:7px 0 0">Open your camera or choose a receipt photo, then save it with a purchase.</p></div>
-
-<div class="card quick-add-card" id="quickAddCard">
-  <span class="money-overview-kicker">FAST ENTRY</span><h3>Quick Add</h3>
-  <p class="muted">Add a personal income or expense without opening another page.</p>
-  <div class="form-grid">
-    <div><label for="quickType">Entry type</label><select id="quickType"><option>Expense</option><option>Income</option></select></div>
-    <div><label for="quickDate">Date</label><input id="quickDate" type="date"></div>
-    <div><label for="quickDescription">Description</label><input id="quickDescription" maxlength="100" placeholder="e.g. Lunch"></div>
-    <div><label for="quickCategory">Category</label><select id="quickCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option><option>Salary</option><option>Overtime</option><option>Night differential</option><option>Holiday pay</option><option>Other income</option></select></div>
-    <div><label for="quickMoneySource">Money source</label><select id="quickMoneySource"><option>Salary</option><option>Savings</option><option>Extra Money</option><option>Rent Payment</option><option>Other</option></select></div><div><label for="quickAmount">Amount (₱)</label><input id="quickAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
-    <div><label for="quickCutoff">Cutoff</label><select id="quickCutoff"><option>15th</option><option>End-month</option></select></div>
-  </div>
-  <button class="primary" type="button" onclick="quickAddPersonal()">Save entry</button>
-  <button class="secondary" type="button" onclick="quickSaveFavorite()">Save this as a favorite</button>
-  <div id="quickFavoriteList" aria-live="polite"></div>
-</div>
-<div class="card payday-planner-card" id="paydayPlannerCard">
-  <span class="money-overview-kicker">PLAN BEFORE PAYDAY</span><h3>Payday Planner</h3>
-  <p class="muted">Plan each half of the month. These figures are planning notes only and never change your recorded balances.</p>
-  <div class="form-grid">
-    <div><label for="payPlanMonth">Month</label><input id="payPlanMonth" type="month"></div>
-    <div><label for="payPlanCutoff">Payday</label><select id="payPlanCutoff"><option value="15th">15th</option><option value="End-month">End-month</option></select></div>
-    <div><label for="payPlanIncome">Expected take-home pay (₱)</label><input id="payPlanIncome" type="number" min="0" step="0.01"></div>
-    <div><label for="payPlanBills">Bills / debts (₱)</label><input id="payPlanBills" type="number" min="0" step="0.01"></div>
-    <div><label for="payPlanEssentials">Essentials (₱)</label><input id="payPlanEssentials" type="number" min="0" step="0.01"></div>
-    <div><label for="payPlanSavings">Savings target (₱)</label><input id="payPlanSavings" type="number" min="0" step="0.01"></div>
-    <div><label for="payPlanPersonal">Personal spending (₱)</label><input id="payPlanPersonal" type="number" min="0" step="0.01"></div>
-  </div>
-  <button class="primary" type="button" onclick="savePaydayPlan()">Save payday plan</button>
-  <div id="paydayPlanResult" aria-live="polite"></div>
-</div>
-<div class="card spending-insights-card" id="spendingInsightsCard">
-  <span class="money-overview-kicker">SMALL MONEY HABITS, BIG PICTURE</span><h3>Smart Spending Insights</h3>
-  <p class="muted">A read-only comparison of your recorded spending this month and last month.</p>
-  <div id="smartSpendingInsights" aria-live="polite"></div>
-</div>
-
-<div class="card wallet-search-card" id="walletSearchCard">
-  <h3>Search My Little Wallet</h3>
-  <p class="muted">Find saved transactions, savings entries, bills, rent payments and expenses on this device.</p>
-  <label for="walletSearchInput">Search records</label>
-  <input id="walletSearchInput" type="search" placeholder="Try a name, category, note or amount..." oninput="searchWalletHubRecords(this.value)" autocomplete="off">
-  <div id="walletSearchResults" aria-live="polite"><p class="muted">Type at least 2 characters to search your saved records.</p></div>
-</div>
-
-<div class="money-overview card" id="moneyOverview">
-  <div class="money-overview-heading">
-    <div><span class="money-overview-kicker">PENNY'S FINANCIAL CHECKUP</span><h2>Money Overview</h2><p>One clear picture of your money, payments, and goals.</p></div>
-    <img src="./penny.png" alt="Penny the panda">
-  </div>
-  <div class="money-overview-grid">
-    <div class="money-overview-tile savings"><img class="overview-tile-icon" src="./icons/savings.png?v=182" alt=""><small>Total savings</small><strong id="moSavings">₱0.00</strong><span>Across tracked accounts</span></div>
-    <div class="money-overview-tile funds"><img class="overview-tile-icon" src="./icons/salary.png?v=171" alt=""><small>Tracked personal funds</small><strong id="moFunds">₱0.00</strong><span>Salary + Extra Money funds</span></div>
-    <div class="money-overview-tile debt"><img class="overview-tile-icon" src="./icons/bills-debts.png?v=182" alt=""><small>Unpaid bills & debts</small><strong id="moDebt">₱0.00</strong><span id="moDebtProgress">No payment records yet</span></div>
-    <div class="money-overview-tile lent"><img class="overview-tile-icon" src="./icons/money-lent.png?v=171" alt=""><small>Money owed to you</small><strong id="moLent">₱0.00</strong><span>Outstanding loans to collect</span></div>
-  </div>
-  <div class="money-overview-detail">
-    <div class="money-overview-detail-row"><span>Safe-to-spend estimate</span><strong id="moSafe">₱0.00</strong></div>
-    <p class="money-overview-note">Conservative estimate: tracked personal funds minus all unpaid bills and debts. Keep records updated; this is not a bank balance.</p>
-    <div class="money-overview-detail-row"><span>Apartment rent still due this month</span><strong id="moRentDue">₱0.00</strong></div>
-    <div class="money-overview-detail-row"><span>Upcoming / overdue payments</span><strong id="moDueCount">0</strong></div>
-    <div class="money-overview-detail-row"><span>Overdue amount</span><strong id="moOverdueAmount">₱0.00</strong></div>
-    <div class="money-overview-detail-row"><span>Due in next 30 days</span><strong id="moUpcomingAmount">₱0.00</strong></div>
-    <div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div>
-    <div class="money-overview-detail-row"><span>Remaining to reach savings goals</span><strong id="moGoalsLeft">₱0.00</strong></div>
-  </div>
-  <div class="money-overview-progress">
-    <div class="money-overview-detail-row"><span>Debt repayment progress</span><strong id="moDebtPercent">0%</strong></div>
-    <div class="money-overview-track"><span id="moDebtBar"></span></div>
-    <p class="money-overview-note" id="moDebtCaption">Your paid and remaining amounts will appear here.</p>
-  </div>
-  <div class="penny-coach">
-    <div class="penny-coach-title"><span>✦</span><div><h3>Penny's Money Coach</h3><small>Suggestions based on your saved records</small></div></div>
-    <p id="moCoachText">Penny is checking your money picture...</p>
-    <div class="penny-coach-tip" id="moCoachTip">A little planning can make payday feel easier.</div>
-  </div>
-  <div class="money-overview-actions"><button type="button" onclick="moneyOverviewGo('bills')">Review bills & debts</button><button type="button" onclick="moneyOverviewGo('moneyhub')">Open Money Hub</button><button type="button" onclick="moneyOverviewGo('goals')">View savings goals</button></div>
-</div>
-
-<div class="snapshot-heading">
-  <h2>🌻 Your Financial Snapshot</h2>
-  <img src="./Penny%20welcome.gif?v=2" alt="Penny welcoming you to your financial summary">
-</div>
-
-
-
-
-
-
-  <div class="grid">
-
-    <div class="metric">
-      <span class="metric-icon"><img src="./icons/salary.png?v=171" alt=""></span>
-      <small>Personal income</small>
-      <strong id="mIncome">₱0.00</strong>
-    </div>
-
-    <div class="metric">
-      <span class="metric-icon"><img src="./icons/spending.png?v=171" alt=""></span>
-      <small>Personal spending</small>
-      <strong id="mSpend">₱0.00</strong>
-    </div>
-
-    <div class="metric">
-      <span class="metric-icon"><img src="./icons/savings.png?v=182" alt=""></span>
-      <small>Total savings</small>
-      <strong id="mSavings">₱0.00</strong>
-    </div>
-
-    <div class="metric">
-      <span class="metric-icon"><img src="./icons/apartment.png?v=182" alt=""></span>
-      <small>Apartment collected</small>
-      <strong id="mRent">₱0.00</strong>
-    </div>
-
-  </div>
-
-<div class="card tracked-networth-card">
-  <div class="networth-heading"><div><span class="money-overview-kicker">YOUR BIG-PICTURE CHECK-IN</span><h2>Tracked Financial Snapshot</h2><p class="muted">An estimate using balances and obligations entered in this wallet.</p></div><span class="networth-sparkle">✦</span></div>
-  <div id="trackedNetWorth" aria-live="polite"><p class="muted">Your snapshot will appear as you add records.</p></div>
-  <p class="muted networth-footnote">Not a bank-verified net-worth statement. Unrecorded cash, property value and other debts are excluded.</p>
-</div>
-
-<div class="notice">🔒 Your records are stored in this browser on this device. They are not automatically uploaded or synced. Export a backup regularly. Keep this device and browser profile safe, and download backups regularly.</div>
-<div class="card"><h2>Recent activity</h2><div id="recent" class="muted">No entries yet. Add your first record in a section above.</div></div>
-
-
-<div class="chart-card home-yearly-chart">
-  <h3>🐼 My Yearly Money Journey</h3>
-  <p class="chart-note">Your income vs spending for all 12 months.</p>
-  <label for="homeChartYear">Choose year</label>
-  <input id="homeChartYear" type="number" min="2000" max="2100">
-  <canvas id="chartHomeYear" class="report-chart"></canvas>
-</div>
-
-
-  
-
-
-</section>
-
-
-
-
-<section id="savings" class="panel hidden"><div class="card"><h2>Savings accounts & transactions</h2>
-<label>Institution / account name</label><input id="sAccount" placeholder="e.g. Bank, cooperative, cash wallet">
-<div class="row"><div><label>Transaction</label><select id="sType"><option>Deposit</option><option>Withdrawal</option><option>Transfer in</option><option>Transfer out</option></select></div><div><label>Date</label><input id="sDate" type="date"></div></div>
-<div class="row"><div><label>Amount (₱)</label><input id="sAmount" type="number" min="0" step=".01"></div><div><label>Goal (optional)</label><input id="sGoal" placeholder="e.g. Emergency fund"></div></div>
-<label>Reason / where spent / notes</label><input id="sNote" placeholder="Required for withdrawals: what was it used for?">
-<button class="primary" onclick="addSaving()">Save savings transaction</button></div>
-<div class="card savings-snapshot-card"><h3>Your savings snapshot</h3><div class="grid"><div class="metric"><small>Total tracked savings</small><strong id="savingsSnapshotTotal">₱0.00</strong></div><div class="metric"><small>Accounts tracked</small><strong id="savingsSnapshotCount">0</strong></div><div class="metric"><small>Accounts below zero</small><strong id="savingsSnapshotNegative">0</strong></div><div class="metric"><small>Largest account</small><strong id="savingsSnapshotLargest">—</strong></div></div><p class="muted" id="savingsSnapshotNote" aria-live="polite">Your account summary will appear when you add savings transactions.</p></div><div class="card savings-center-card" id="savingsCenterCard">
-  <h3>Savings Center · Monthly activity</h3>
-  <p class="muted">A separate view of recorded savings deposits, withdrawals and transfers. This report does not change account balances.</p>
-  <label for="savingsCenterMonth">Activity month</label>
-  <input id="savingsCenterMonth" type="month" onchange="renderSavingsCenter()">
-  <div id="savingsCenterSummary" class="grid"></div>
-  <div id="savingsCenterAccounts"></div>
-</div>
-<div class="card"><h3>Balances by account</h3><div id="sAccounts"></div></div><div class="card sinking-funds-card">
-  <h3>Sinking Funds · Savings Envelopes</h3>
-  <p class="muted">Set aside part of your existing tracked savings for specific purposes. These are virtual envelopes only — allocating or releasing money does not create a bank transaction or change your actual account balance.</p>
-  <div class="row"><div><label for="sfName">Fund name</label><input id="sfName" placeholder="e.g. Emergency fund"></div><div><label for="sfTarget">Target (₱, optional)</label><input id="sfTarget" type="number" min="0" step=".01" placeholder="e.g. 20000"></div></div>
-  <button class="primary" type="button" onclick="createSinkingFund()">Create savings envelope</button>
-  <div id="sinkingFundSummary" aria-live="polite"></div>
-  <div id="sinkingFundList" aria-live="polite"><p class="muted">No envelopes yet. Create one to start setting money aside.</p></div>
-</div><div class="card"><h3>Savings history</h3><div id="sList"></div></div>
-<div class="card" id="emergencyFundCard"><h3>Emergency Fund Tracker</h3><p class="muted">Tracks savings transactions tagged with the exact goal name. It does not move or reserve money.</p><label for="emergencyGoalName">Savings goal name</label><input id="emergencyGoalName" placeholder="Emergency Fund" maxlength="80"><div class="row"><div><label for="emergencyTargetMonths">Target coverage</label><select id="emergencyTargetMonths"><option value="1">1 month</option><option value="3" selected>3 months</option><option value="6">6 months</option></select></div><div><label for="emergencyEssentialOverride">Monthly essentials (₱, optional)</label><input id="emergencyEssentialOverride" type="number" min="0" step=".01" placeholder="Estimate from records"></div></div><button class="secondary" type="button" onclick="walletSaveEmergencySettings()">Save settings</button><div id="emergencyFundSummary"></div></div></section>
-<section id="goals" class="panel hidden">
-<div class="panda-race-intro">
-  <div class="race-intro-copy"><span class="race-kicker">PENNY'S DREAMLAND ADVENTURE</span><h2>Penny’s Money Garden</h2><p>Every savings goal grows its own plant. Add savings and watch it bloom with Penny.</p><button class="secondary" onclick="pennyOpenChat()">Chat with Penny</button></div>
-  <div class="race-intro-panda"><img src="./penny.png" alt="Penny the panda"></div>
-</div>
-<div class="card race-create-card">
-  <h3>Plant a new savings goal</h3>
-  <label>Goal name</label><input id="gName" placeholder="e.g. Phone fund">
-  <div class="row"><div><label>Target (₱)</label><input id="gTarget" type="number" min="1" step=".01" placeholder="20000"></div><div><label>Deadline (optional)</label><input id="gDate" type="date"></div></div>
-  <label>Choose Penny's world</label>
-  <select id="gTheme"><option value="dreamland">Dreamland Race</option><option value="garden">Flower Garden</option><option value="travel">Travel Adventure</option><option value="gadget">Gadget Shop</option></select>
-  <button class="primary" onclick="addGoal()">Plant my savings goal</button>
-</div>
-<div id="gList" class="panda-race-list"></div><div class="card"><h3>Penny’s Dreamland Collection</h3><p class="muted">Earn keepsakes as your savings plants grow.</p><div id="dreamlandCollection">Your collection will appear as you earn stars.</div></div>
-</section>
-<section id="repay" class="panel hidden"><div class="card"><h2>Savings used & repayments</h2><p class="muted">Track money taken from savings and how much you have returned. If you physically put the money back into an account, also record a deposit in Savings.</p><label>Withdrawal / reason reference</label><input id="rRef" placeholder="e.g. Used ₱2,000 for repair"><div class="row"><div><label>Type</label><select id="rType"><option>Amount used</option><option>Repayment</option></select></div><div><label>Date</label><input id="rDate" type="date"></div></div><label>Amount (₱)</label><input id="rAmount" type="number" min="0" step=".01"><button class="primary" onclick="addRepay()">Save repayment record</button></div><div class="card"><div id="rList"></div></div></section>
-<section id="apartment" class="panel hidden">
-  <div class="card">
-    <h2>🏡 Apartment manager</h2>
-    <div class="notice">Apartment money is tracked separately. Extra payments and credits are never automatically allocated.</div>
-  </div>
-
-  <div class="card">
-    <h3>🏠 Apartment financial summary</h3>
-    <div class="grid">
-      <div class="metric"><small>Monthly rent expected</small><strong id="apExpected">₱0.00</strong></div>
-      <div class="metric"><small>Rent collected</small><strong id="apCollected">₱0.00</strong></div>
-      <div class="metric"><small>Old balances remaining</small><strong id="apOld">₱0.00</strong></div>
-      <div class="metric"><small>Advance credits available</small><strong id="apAdvance">₱0.00</strong></div>
-      <div class="metric"><small>Tenant expense credits</small><strong id="apTenantCredits">₱0.00</strong></div>
-      <div class="metric"><small>Apartment expenses</small><strong id="apExpenses">₱0.00</strong></div>
-      <div class="metric"><small>Owner bills / withdrawals</small><strong id="apOwnerExpenses">₱0.00</strong></div>
-      <div class="metric"><small>Remaining rental cash</small><strong id="apCash">₱0.00</strong></div>
-    </div>
-    <p class="muted">Collected includes all actual tenant payments. Remaining rental cash subtracts expenses marked Yes for deduction from apartment cash.</p>
-  </div>
-
-  <div class="card">
-    <h3>➕ Add tenant</h3>
-    <label>Tenant name / unit</label>
-    <input id="tName" placeholder="e.g. Tenant A - Unit 1">
-    <div class="row">
-      <div><label>Monthly rent (₱)</label><input id="tRent" type="number" min="0" step=".01"></div>
-      <div><label>Previous balance (₱)</label><input id="tOld" type="number" min="0" step=".01">
-      <div><label>Lease start (optional)</label><input id="tLeaseStart" type="date"></div><div><label>Lease end (optional)</label><input id="tLeaseEnd" type="date"></div></div>
-    </div>
-    <button class="primary" onclick="addTenant()">Add tenant</button>
-  </div>
-
-  <div class="card">
-    <h3>💵 Record tenant payment</h3>
-    <label>Tenant</label><select id="payTenant"></select>
-    <div class="row">
-      <div><label>Date</label><input id="payDate" type="date"></div>
-      <div><label>Amount (₱)</label><input id="payAmount" type="number" min="0" step=".01"></div>
-    </div>
-    <div class="row">
-      <div>
-        <label>Purpose</label>
-        <select id="payPurpose">
-          <option>Monthly rent</option>
-          <option>Old balance</option>
-          <option>Advance rent</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div><label>Rent month (for monthly rent)</label><input id="rentMonth" type="month"></div>
-    </div>
-    <label>Notes</label><input id="payNote">
-    <button class="primary" onclick="addPayment()">Save tenant payment</button>
-  </div>
-
-  <div class="card">
-    <h3>👨‍👩‍👧 Tenants</h3>
-    <p class="muted">Tap a tenant to open their individual sheet.</p>
-    <div id="tList"></div>
-  </div>
-
-  <div class="card" id="apTenantCollectionCard">
-    <h3>Tenant rent collection tracker</h3>
-    <p class="muted">Compare each tenant's rent with monthly payments, advance rent, and eligible expense credits already applied. This report does not move or allocate money.</p>
-    <label for="apTenantReportMonth">Rent month</label>
-    <input id="apTenantReportMonth" type="month" onchange="renderApartmentV3()">
-    <div id="apTenantCollectionSummary" class="grid"></div>
-    <div id="apTenantCollectionList" aria-live="polite"></div>
-    <div id="apRentStatusSummary" class="grid" aria-live="polite"></div>
-  </div>
-
-  <div class="card" id="tenantDetail" style="display:none">
-    <h3 id="tdTitle">Tenant details</h3>
-    <div id="tdSummary"></div>
-    <button onclick="closeTenantDetail()">← Back to tenant list</button>
-    <button onclick="editSelectedTenant()">✏️ Edit tenant</button>
-
-    <div class="divider"></div>
-    <h3>Payment history for selected month</h3>
-    <p class="muted">This history and its totals use the payment date, not the rent coverage month.</p>
-    <div id="tdPaymentSummary" class="grid"></div>
-    <h4>Selected year collection</h4>
-    <div id="tdYearPaymentSummary" class="grid"></div>
-    <button type="button" class="secondary" onclick="printTenantStatement()">Print / Save PDF statement</button>
-    <div id="tdPayments"></div>
-
-    <div class="divider"></div>
-    <h3>Apply advance rent</h3>
-    <p class="muted">Choose the future rent month and amount. This uses existing advance credit; it does not create a new cash payment.</p>
-    <label>Rent month</label><input id="advMonth" type="month">
-    <label>Amount to apply (₱)</label><input id="advApplyAmount" type="number" min="0" step=".01">
-    <label>Note</label><input id="advApplyNote">
-    <button class="primary" onclick="applyAdvance()">Apply advance to rent</button>
-    <div id="tdAdvanceApps"></div>
-
-    <div class="divider"></div>
-    <h3>Tenant expenses</h3>
-    <label>Expense description</label><input id="teDesc" placeholder="e.g. Plumbing repair">
-    <div class="row">
-      <div><label>Date</label><input id="teDate" type="date"></div>
-      <div><label>Amount (₱)</label><input id="teAmount" type="number" min="0" step=".01"></div>
-    </div>
-    <label>Category</label>
-    <select id="teCategory">
-      <option>Repair</option><option>Maintenance</option><option>Utilities</option><option>Supplies</option><option>Other</option>
-    </select>
-    <label>Who paid?</label>
-    <select id="tePaidBy"><option>Own money</option><option>Apartment rent</option></select>
-    <label>Deduct this expense from apartment rental cash?</label>
-    <select id="teDeductCash"><option value="yes">Yes</option><option value="no">No</option></select>
-    <label>Eligible for rent deduction?</label>
-    <select id="teEligible"><option value="yes">Yes</option><option value="no">No</option></select>
-    <label>Notes</label><input id="teNote">
-    <button class="primary" onclick="addTenantExpense()">Save tenant expense</button>
-    <div id="tdExpenses"></div>
-
-    <h3>Apply tenant expense credit</h3>
-    <p class="muted">Only eligible, unapplied expenses can be used. This reduces the selected month's rent due when you apply it.</p>
-    <label>Rent month</label><input id="teApplyMonth" type="month">
-    <label>Credit amount (₱)</label><input id="teApplyAmount" type="number" min="0" step=".01">
-    <label>Note</label><input id="teApplyNote">
-    <button class="primary" onclick="applyTenantExpenseCredit()">Apply expense credit to rent</button>
-    <div id="tdExpenseApps"></div>
-  </div>
-
-  <div class="card">
-    <h3>🧾 Shared apartment expenses</h3>
-    <label>Description</label><input id="eDesc" placeholder="Repairs, utilities, cleaning">
-    <div class="row">
-      <div><label>Date</label><input id="eDate" type="date"></div>
-      <div><label>Amount (₱)</label><input id="eAmount" type="number" min="0" step=".01"></div>
-    </div>
-    <label>Who paid?</label>
-    <select id="ePaidBy"><option>Apartment rent</option><option>Own money</option></select>
-    <label>Deduct this from apartment rental cash?</label>
-    <select id="eDeductCash"><option value="yes">Yes</option><option value="no">No</option></select>
-    <button class="primary" onclick="addRentalExpense()">Save shared expense</button>
-    <div id="eList"></div>
-  </div>
-
-  <div class="card">
-    <h3>💗 Owner bills / personal withdrawals</h3>
-    <p class="muted">Keep personal bills separate from tenant expenses. Choose whether each one reduces apartment rental cash.</p>
-    <label>Bill / expense description</label><input id="oeDesc" placeholder="e.g. Owner electricity bill">
-    <div class="row">
-      <div><label>Date</label><input id="oeDate" type="date"></div>
-      <div><label>Amount (₱)</label><input id="oeAmount" type="number" min="0" step=".01"></div>
-    </div>
-    <label>Category</label>
-    <select id="oeCategory"><option>Personal bill</option><option>Owner withdrawal</option><option>Other</option></select>
-    <label>Money source</label>
-    <select id="oePaidBy"><option>Apartment rent</option><option>Own money</option></select>
-    <label>Deduct this from apartment rental cash?</label>
-    <select id="oeDeductCash"><option value="yes">Yes</option><option value="no">No</option></select>
-    <label>Notes</label><input id="oeNote">
-    <button class="primary" onclick="addOwnerExpense()">Save owner bill / withdrawal</button>
-    <div id="oeList"></div>
-  </div>
-
-  <div class="card apartment-plus-card">
-    <span class="money-overview-kicker">PROPERTY CARE</span><h3>Apartment Manager Plus</h3>
-    <p class="muted">Keep maintenance work and lease dates together. These notes do not change rent balances.</p>
-    <div class="form-grid">
-      <div><label for="aptMaintUnit">Tenant / unit</label><input id="aptMaintUnit" maxlength="100" placeholder="e.g. Unit 2"></div>
-      <div><label for="aptMaintDate">Date</label><input id="aptMaintDate" type="date"></div>
-      <div><label for="aptMaintTask">Maintenance / repair</label><input id="aptMaintTask" maxlength="120" placeholder="e.g. Fix leaking faucet"></div>
-      <div><label for="aptMaintCost">Cost (₱, optional)</label><input id="aptMaintCost" type="number" min="0" step="0.01" placeholder="0.00"></div>
-      <div><label for="aptMaintStatus">Status</label><select id="aptMaintStatus"><option>Planned</option><option>In progress</option><option>Completed</option></select></div>
-    </div>
-    <button class="primary" type="button" onclick="addApartmentMaintenance()">Save maintenance record</button>
-    <div id="apartmentMaintenanceList" aria-live="polite"></div>
-  </div>
-
-</section>
-<section id="bills" class="panel hidden"><div class="card"><h2>🧾 Bills, subscriptions & debts</h2>
-<label>Name</label><input id="bName" placeholder="Netflix, Shopee, loan..."><div class="row"><div><label>Type</label><select id="bType"><option>Bill</option><option>Subscription</option><option>Installment</option><option>Debt</option></select></div><div><label>Total amount (₱)</label><input id="bTotal" type="number" min="0" step=".01"></div></div>
-<div class="row"><div><label>Due date</label><input id="bDue" type="date"></div><div><label>Already paid (₱)</label><input id="bPaid" type="number" min="0" step=".01" value="0"></div></div><label>Notes</label><input id="bNote"><button class="primary" onclick="addBill()">Add bill or debt</button></div>
-<div class="card"><h3>Record partial or full payment</h3><label>Bill / debt</label><select id="bSelect"></select><div class="row"><div><label>Date paid</label><input id="bpDate" type="date"></div><div><label>Amount (₱)</label><input id="bpAmount" type="number" min="0" step=".01"></div></div><label>Deduct payment from</label><select id="bpSource"><option>Salary</option><option>Savings</option><option>Extra Money</option><option>Apartment</option></select><label>Savings account name (required for Savings)</label><input id="bpAccount" placeholder="Enter the exact savings account name"><button class="primary" onclick="payBill()">Review and record payment</button></div><div class="card"><h3>Bills & debts at a glance</h3><div id="bSummary" class="grid"></div><p class="muted">Due-date status is based on the date saved for each bill. Items without a due date are included in outstanding totals but not in overdue or upcoming counts.</p></div><div class="card"><h3>Outstanding balances</h3><div id="bList"></div></div><div class="card"><h3>Recorded payment history</h3><div id="bPaymentSummary" class="grid"></div><div id="bPaymentHistory"></div></div>
-<div class="card"><h3>Debt-Free Countdown</h3><p class="muted">Estimate how long it may take to clear recorded balances with a steady monthly amount. This estimate excludes interest and new charges.</p><label for="debtPlanMonthly">Planned total payment per month (₱)</label><input id="debtPlanMonthly" type="number" min="0.01" step="0.01" placeholder="e.g. 3000"><button class="secondary" type="button" onclick="calculateDebtCountdown()">Estimate my debt-free date</button><div id="debtCountdownResult" class="muted">Enter a monthly payment greater than zero.</div></div><div class="card"><h3>Debt Payoff Strategy Lab</h3><p class="muted">Compare smallest-balance-first (snowball) with highest-recorded-interest-first (avalanche). Principal-only estimate; actual lender interest and fees are not included.</p><label for="debtStrategyMonthly">Monthly amount for all debts (₱)</label><input id="debtStrategyMonthly" type="number" min="0.01" step="0.01" placeholder="e.g. 4000"><button class="primary" type="button" onclick="runDebtStrategy()">Compare strategies</button><div id="debtStrategyResults" class="muted">Enter a monthly amount to compare.</div></div></section>
-<section id="reports" class="panel hidden">
-<div class="reports-switcher"><button type="button" class="active" onclick="reportsShow('main')">Reports</button><button type="button" onclick="reportsShow('dreamland')">Dreamland Journal</button></div>
-<div id="reportsMainPanel">
-<div class="card">
-    <h2>📊 Monthly & yearly reports</h2>
-    <div class="row">
-      <div>
-        <label>Month</label>
-        <input id="repMonth" type="month">
-      </div>
-      <div>
-        <label>Year</label>
-        <input id="repYear" type="number" min="2000" max="2100">
-      </div>
-    </div>
-    <button class="primary" onclick="renderReports()">Update reports</button>
-  </div>
-
-  <div class="card money-calendar-card">
-  <input id="moneyCalendarMonth" type="month" class="hidden" aria-hidden="true">
-  <div class="money-calendar-heading"><div><span class="money-calendar-kicker">YOUR MONEY, DAY BY DAY</span><h3>Money Calendar</h3><p class="muted">Tap a date to see the income and spending recorded that day.</p></div></div>
-  <div class="money-calendar-controls">
-    <button type="button" class="secondary" onclick="moveMoneyCalendar(-1)" aria-label="Previous month">‹</button>
-    <strong id="moneyCalendarLabel">Month</strong>
-    <button type="button" class="secondary" onclick="moveMoneyCalendar(1)" aria-label="Next month">›</button>
-  </div>
-  <div class="money-calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-  <div id="moneyCalendarGrid" class="money-calendar-grid"></div>
-  <div class="money-calendar-legend"><span><i class="calendar-income-dot"></i> Income</span><span><i class="calendar-expense-dot"></i> Spending</span></div>
-  <div id="moneyCalendarDay" class="money-calendar-day" aria-live="polite">Choose a date to view its records.</div>
-</div>
-
-<div class="card category-budget-card">
-    <h3>Category Budgets</h3>
-    <p class="muted">Set a monthly spending limit for each category. Spending is calculated from your existing personal and Money Hub expense records.</p>
-    <div class="forms">
-      <div><label for="budgetCategory">Category</label><select id="budgetCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select></div>
-      <div><label for="budgetLimit">Monthly limit (₱)</label><input id="budgetLimit" type="number" min="1" step="0.01" placeholder="e.g. 3000"></div>
-    </div>
-    <button class="primary" type="button" onclick="saveCategoryBudget()">Save category budget</button>
-    <div id="categoryBudgetList" aria-live="polite"><p class="muted">No category budgets yet.</p></div>
-  </div>
-  <div class="card monthly-review-card">
-    <h3>Monthly Money Review</h3>
-    <p class="muted">A simple check-in based on your recorded personal income and spending.</p>
-    <div id="monthlyReviewContent" aria-live="polite"><p class="muted">Choose a report month to prepare your review.</p></div><div class="card"><h3>Financial Health Snapshot</h3><p class="muted">A broader check-in using your recorded information. This is a guide, not a credit score or diagnosis.</p><div id="financialHealthContent">Choose a report month and update reports.</div></div>
-  </div>
-
-<div class="card">
-    <div class="card" id="weeklyMoneyReviewCard"><h3>Weekly Money Review</h3><p class="muted">Last 7 days compared with the 7 days before, using recorded Money Hub income and spending.</p><div id="weeklyMoneyReview">Your weekly check-in will appear here.</div></div>
-<div class="card" id="financialHealthScoreCard"><h3>Financial Health Score</h3><p class="muted">A transparent progress checklist—not a credit score, diagnosis, or judgement.</p><div id="financialHealthScore">Your score will appear here.</div></div>
-<div class="card" id="netWorthHistoryCard"><h3>Net Worth History</h3><p class="muted">Daily snapshots of your tracked net position. Unrecorded assets and debts are excluded.</p><div id="netWorthHistory">History will build as you update your wallet.</div></div>
-    <h3>Selected month</h3>
-    <div class="grid">
-      <div class="metric"><small>Income</small><strong id="rmIncome">₱0</strong></div>
-      <div class="metric"><small>Spending</small><strong id="rmSpend">₱0</strong></div>
-      <div class="metric"><small>Net</small><strong id="rmNet">₱0</strong></div>
-      <div class="metric"><small>Apartment net</small><strong id="rmApartment">₱0</strong></div>
-    </div>
-    <div id="rmCats"></div>
-  </div>
-
-  <div class="card" id="monthlyApartmentBreakdown">
-    <h3>Apartment rental breakdown</h3>
-    <p class="muted">Cash received and expenses recorded during the selected report month. Only expenses marked to deduct from apartment cash are included.</p>
-    <div class="grid">
-      <div class="metric"><small>Total tenant cash received</small><strong id="rmRentCash">₱0.00</strong></div>
-      <div class="metric"><small>Monthly rent payments</small><strong id="rmRentPurposeMonthly">₱0.00</strong></div>
-      <div class="metric"><small>Old balance payments</small><strong id="rmRentPurposeOld">₱0.00</strong></div>
-      <div class="metric"><small>Advance rent payments</small><strong id="rmRentPurposeAdvance">₱0.00</strong></div>
-      <div class="metric"><small>Other / unspecified payments</small><strong id="rmRentPurposeOther">₱0.00</strong></div>
-      <div class="metric"><small>Shared expenses</small><strong id="rmSharedCosts">₱0.00</strong></div>
-      <div class="metric"><small>Tenant expenses</small><strong id="rmTenantCosts">₱0.00</strong></div>
-      <div class="metric"><small>Owner bills / withdrawals</small><strong id="rmOwnerCosts">₱0.00</strong></div>
-      <div class="metric"><small>Money Hub apartment spending</small><strong id="rmHubApartmentCosts">₱0.00</strong></div>
-      <div class="metric"><small>Rental cash after expenses</small><strong id="rmApartmentBreakdownNet">₱0.00</strong></div>
-    </div>
-  </div>
-
-  <div class="chart-card">
-    <h3>💗 Monthly Income vs Spending</h3>
-    <p class="chart-note">Compare your total income and expenses for the selected month.</p>
-    <canvas id="chartMonth" class="report-chart"></canvas>
-  </div>
-
-  <div class="chart-card">
-    <h3>🍰 Where Your Money Goes</h3>
-    <p class="chart-note">Your spending breakdown by category for the selected month.</p>
-    <canvas id="chartCats" class="report-chart"></canvas>
-  </div>
-
-  <div class="card">
-    <h3>Yearly totals</h3>
-    <div class="grid">
-      <div class="metric"><small>Income</small><strong id="ryIncome">₱0</strong></div>
-      <div class="metric"><small>Spending</small><strong id="rySpend">₱0</strong></div>
-      <div class="metric"><small>Average monthly income</small><strong id="ryAvg">₱0</strong></div>
-      <div class="metric"><small>Average monthly spending</small><strong id="ryAvgSpend">₱0</strong></div>
-      <div class="metric"><small>Yearly net</small><strong id="ryNet">₱0</strong></div>
-      <div class="metric"><small>Income remaining after spending</small><strong id="ryRate">—</strong></div>
-      <div class="metric"><small>Average monthly net</small><strong id="ryAvgNet">₱0</strong></div>
-      <div class="metric"><small>Top spending category</small><strong id="ryTop">—</strong></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Apartment Rental Year Summary</h3>
-    <p class="muted">Rental cash collected minus recorded rental expenses for the selected report year. Personal salary and savings are kept separate.</p>
-    <div class="grid">
-      <div class="metric"><small>Total rent cash collected</small><strong id="rentalYearIncome">₱0.00</strong></div>
-      <div class="metric"><small>Monthly rent payments</small><strong id="rentalYearMonthly">₱0.00</strong></div>
-      <div class="metric"><small>Old balance payments</small><strong id="rentalYearOld">₱0.00</strong></div>
-      <div class="metric"><small>Advance rent payments</small><strong id="rentalYearAdvance">₱0.00</strong></div>
-      <div class="metric"><small>Other / unspecified payments</small><strong id="rentalYearOther">₱0.00</strong></div>
-      <div class="metric"><small>Rental expenses</small><strong id="rentalYearCosts">₱0.00</strong></div>
-      <div class="metric"><small>Rental net</small><strong id="rentalYearNet">₱0.00</strong></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Apartment expense breakdown</h3>
-    <p class="muted">See which recorded expense categories reduced apartment rental cash. Shared expenses are grouped by description because they do not have a separate category field.</p>
-    <h4>Selected month</h4>
-    <div id="rentalExpenseMonthGroups"><span class="muted">No deductible rental expenses for this month.</span></div>
-    <div class="divider"></div>
-    <h4>Selected year</h4>
-    <div id="rentalExpenseYearGroups"><span class="muted">No deductible rental expenses for this year.</span></div>
-  </div>
-
-  <div class="card">
-    <h3>Tenant cash collection ranking</h3>
-    <p class="muted">Compare actual payments received from each tenant, using the payment date. This includes monthly rent, old balances, advance rent, and other payment purposes.</p>
-    <h4>Selected month</h4>
-    <div id="tenantCashMonthRanking"><span class="muted">No tenant payments for this month.</span></div>
-    <div class="divider"></div>
-    <h4>Selected year</h4>
-    <div id="tenantCashYearRanking"><span class="muted">No tenant payments for this year.</span></div>
-  </div>
-
-  <div class="chart-card">
-    <h3>📈 Yearly Income vs Spending</h3>
-    <p class="chart-note">Compare your income and expenses month by month for the selected year.</p>
-    <canvas id="chartYear" class="report-chart"></canvas>
-  </div>
-
-</div>
-<div id="reportsDreamlandPanel" class="reports-subpanel hidden">
-  <div class="dreamland-tools">
-    <span class="dream-pill">PENNY'S PRIVATE CORNER</span>
-    <h2>Dreamland Journal</h2>
-    <p class="dream-muted">A quiet place to celebrate progress, remember little wins, and plan your future. Everything stays in this browser.</p>
-  </div>
-
-  <div class="dreamland-tools">
-    <h2>My Dream House & Lot</h2>
-    <p class="dream-muted">A long-term tracker for your future home. Contributions are counted only when you record a Savings deposit and assign it to the exact goal name shown below.</p>
-    <div class="dream-grid grid">
-      <div class="dream-metric"><small>Saved toward home</small><strong id="dreamHouseSaved">₱0.00</strong></div>
-      <div class="dream-metric"><small>Target amount</small><strong id="dreamHouseTarget">Not set</strong></div>
-      <div class="dream-metric"><small>Still needed</small><strong id="dreamHouseLeft">Not set</strong></div>
-    </div>
-    <div class="progress"><span id="dreamHouseBar" style="width:0%"></span></div>
-    <p class="dream-muted" id="dreamHousePercent">Set a target to begin.</p>
-    <label for="dreamHouseTargetInput">House & lot target (₱)</label>
-    <input id="dreamHouseTargetInput" type="number" min="1" step="0.01" placeholder="Enter your dream home target">
-    <button class="primary" type="button" onclick="saveDreamHouseTarget()">Save house goal</button>
-    <p class="dream-muted">Savings goal name to select in Savings: <b>Dream House & Lot</b></p>
-  </div>
-
-  <div class="dreamland-tools">
-    <h2>Penny's Monthly Letter</h2>
-    <p class="dream-muted">A recap of your income, spending, savings, and little wins for the selected month.</p>
-    <label for="monthlyLetterMonth">Choose month</label>
-    <input id="monthlyLetterMonth" type="month">
-    <button class="secondary" type="button" onclick="renderMonthlyLetter()">Prepare Penny's letter</button>
-    <div id="monthlyLetterPreview" class="dream-entry">Choose a month to prepare your letter.</div>
-    <button class="primary" type="button" onclick="saveMonthlyLetter()">Save this month's letter</button>
-    <h3>Saved letters</h3>
-    <div id="monthlyLetterArchive" class="dream-muted">No saved letters yet.</div>
-  </div>
-
-  <div class="dreamland-tools">
-    <h2>Memory Book & Milestone Album</h2>
-    <p class="dream-muted">Keep meaningful financial moments, from your first ₱1,000 saved to a fully paid debt or a big step toward your future home.</p>
-    <label for="memoryTitle">Milestone / memory title</label>
-    <input id="memoryTitle" maxlength="90" placeholder="e.g. My first ₱10,000 saved">
-    <label for="memoryNote">A little note (optional)</label>
-    <textarea id="memoryNote" maxlength="500" placeholder="What made this moment special?"></textarea>
-    <button class="primary" type="button" onclick="addWalletMemory()">Add to my Memory Book</button>
-    <div id="walletMemoryList"></div>
-  </div>
-
-  <div class="dreamland-tools">
-    <h2>Money Calendar & Search</h2>
-    <p class="dream-muted">Search across your saved wallet records or view a date's activity. This is a read-only view; it does not change balances.</p>
-    <label for="walletGlobalSearch">Search description, category, account, tenant, notes, or amount</label>
-    <input id="walletGlobalSearch" type="search" placeholder="Try groceries, ₱500, rent..." oninput="searchWalletRecords()">
-    <label for="walletCalendarDate">View activity on a date</label>
-    <input id="walletCalendarDate" type="date" onchange="searchWalletRecords()">
-    <div id="dreamSearchResults" class="dream-muted">Enter a search term or choose a date.</div>
-  </div>
-
-  <div class="dreamland-tools">
-    <h2>Recurring Payment Reminders</h2>
-    <p class="dream-muted">Save a reminder template for repeated bills. These are reminders only; Penny will never automatically post a payment or deduct money.</p>
-    <label for="recurringName">Payment name</label>
-    <input id="recurringName" maxlength="90" placeholder="e.g. Netflix subscription">
-    <div class="row">
-      <div><label for="recurringAmount">Usual amount (₱)</label><input id="recurringAmount" type="number" min="0" step="0.01" placeholder="0.00"></div>
-      <div><label for="recurringDay">Due day of month</label><input id="recurringDay" type="number" min="1" max="31" placeholder="e.g. 15"></div>
-    </div>
-    <label for="recurringNotes">Notes (optional)</label>
-    <input id="recurringNotes" maxlength="180" placeholder="Account or payment details">
-    <button class="primary" type="button" onclick="addRecurringReminder()">Save reminder</button>
-    <div id="recurringReminderSummary" class="grid" aria-live="polite"></div>
-    <div id="recurringReminderList"></div>
-  </div>
-<div class="dreamland-tools" id="financialDocumentVault"><h2>Financial Document Vault</h2><p class="dream-muted">Store copies of rental agreements, warranties, bills, receipts, and other financial papers on this device. Nothing is uploaded.</p><label for="walletDocumentName">Document name</label><input id="walletDocumentName" maxlength="100" placeholder="e.g. Apartment lease agreement"><div class="row"><div><label for="walletDocumentCategory">Document type</label><select id="walletDocumentCategory"><option>Rental agreement</option><option>Bill / statement</option><option>Warranty</option><option>Receipt</option><option>Loan document</option><option>Insurance</option><option>Other</option></select></div><div><label for="walletDocumentDate">Document date</label><input id="walletDocumentDate" type="date"></div></div><label for="walletDocumentFile">Attach file (optional)</label><input id="walletDocumentFile" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx"><label for="walletDocumentNotes">Notes (optional)</label><textarea id="walletDocumentNotes" maxlength="300" placeholder="Expiry date, reference, or where the original is kept"></textarea><button class="primary" type="button" onclick="walletAddDocument()">Save document</button><div id="walletDocumentList"></div><p class="dream-muted">Attached files are kept separately in this browser and are not included in the wallet JSON backup. Keep a separate copy of important files.</p></div>
-</div>
-</section>
-
-
-<section id="moneyhub" class="panel hidden">
-<div class="card"><h2>Money Hub</h2><p class="muted">Track salary, spending, transfers, and money lent. Transfers are not income or expenses. Loans are receivables, not spending.</p><div class="grid">
-<div class="metric"><small>Salary available</small><strong id="hubSalaryBalance">₱0.00</strong></div><div class="metric"><small>Extra Money</small><strong id="hubExtraBalance">₱0.00</strong></div><div class="metric"><small>Money lent outstanding</small><strong id="hubLoanBalance">₱0.00</strong></div><div class="metric"><small>Apartment cash available</small><strong id="hubApartmentBalance">₱0.00</strong></div></div></div>
-<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')"><img src="./icons/salary.png" alt="">Salary</button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')"><img src="./icons/personal.png" alt="">Personal</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')"><img src="./icons/spending.png" alt="">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')"><img src="./icons/transfers.png" alt="">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')"><img src="./icons/money-lent.png" alt="">Money Lent</button></div>
-<div id="hubPersonalPanel" class="hub-subpanel hidden"><div class="card"><h2>Personal money</h2>
-<div class="forms">
-<div><label>Entry type</label><select id="pType"><option>Income</option><option>Expense</option></select></div>
-<div><label>Date</label><input id="pDate" type="date"></div>
-<div><label>Description</label><input id="pDesc" placeholder="e.g. Salary, groceries"></div>
-<div><label>Category / income source</label><select id="pCat"><option>Salary</option><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select></div>
-<div><label>Cutoff</label><select id="pCut"><option>15th</option><option>End-month</option><option>Other</option></select></div>
-<div><label>Money source / fund used</label><select id="pMoneySource"><option>Salary</option><option>Savings</option><option>Extra Money</option><option>Rent Payment</option><option>Other</option></select></div>
-<div><label>Amount (₱)</label><input id="pAmount" type="number" min="0" step=".01" placeholder="0.00"></div>
-<div><label>Payment method</label><input id="pMethod" placeholder="Cash, bank, e-wallet"></div>
-</div><label>Notes</label><textarea id="pNotes" placeholder="Optional"></textarea><button class="primary" onclick="addPersonal()">Save personal entry</button></div><div class="card"><h3>Personal history</h3><div id="pList"></div></div></div>
-
-<div id="hubSalaryPanel" class="hub-subpanel"><div class="card"><h3>Salary Register</h3><p class="muted">Enter the amount actually received, date, and cutoff only. Coverage is calculated automatically.</p><div class="form-grid"><label>Date received<input id="hubSalaryDate" type="date"></label><label>Cutoff<select id="hubSalaryCutoff"><option value="15th">15th salary · covers 16th–month end</option><option value="end">End-month salary · covers 1st–15th next month</option></select></label><label>Amount received (₱)<input id="hubSalaryAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label></div><button class="primary" onclick="hubAddSalary()">Add salary</button></div><div class="card"><div class="hub-filter-row"><h3>Salary history</h3><label>Month received<input id="hubMonthFilter" type="month" onchange="hubRender()"></label><label>Cutoff<select id="hubSalaryFilter" onchange="hubRender()"><option value="">All cutoffs</option><option value="15th">15th</option><option value="end">End-month</option></select></label></div><div id="hubSalaryTable" class="hub-table-wrap"></div></div></div>
-<div id="hubSpendingPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Spending</h3><p class="muted">Choose the fund used. Apartment spending reduces apartment cash only once.</p><div class="form-grid"><label>Date<input id="hubSpendDate" type="date"></label><label>Description<input id="hubSpendDesc" placeholder="What did you spend on?"></label><label>Category<select id="hubSpendCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select></label><label>Money source<select id="hubSpendSource" onchange="hubRender()"><option>Salary</option><option>Apartment</option><option>Savings</option><option>Extra Money</option></select></label><label id="hubSpendAccountWrap" class="hidden">Savings account<input id="hubSpendAccount" placeholder="Exact savings account name"></label><label>Amount (₱)<input id="hubSpendAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubSpendNotes" placeholder="Optional"></label></div><div class="hub-receipt-attach"><label for="hubSpendReceipt">Receipt photo (stored offline on this device)</label><input id="hubSpendReceipt" type="file" accept="image/*" capture="environment"><div id="hubSpendReceiptPreview" class="muted" aria-live="polite">No receipt attached.</div></div><button class="primary" id="hubSpendSaveButton" onclick="hubAddSpend()">Save spending</button></div><div class="card"><h3>Spending history</h3><div id="hubSpendTable" class="hub-table-wrap"></div></div></div>
-<div id="hubTransfersPanel" class="hub-subpanel hidden"><div class="card"><h3>Transfer / Allocate Money</h3><p class="muted">Move money between Salary, Extra Money, and Savings. Transfers do not count as income or expenses.</p><div class="form-grid"><label>Date<input id="hubTransferDate" type="date"></label><label>From<select id="hubTransferFrom"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label>To<select id="hubTransferTo"><option>Extra Money</option><option>Savings</option><option>Salary</option></select></label><label id="hubTransferAccountWrap" class="hidden">Savings account<input id="hubTransferAccount" placeholder="Exact savings account name"></label><label>Amount (₱)<input id="hubTransferAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubTransferNotes" placeholder="e.g. Savings allocation"></label></div><button class="primary" onclick="hubAddTransfer()">Save transfer</button></div><div class="card"><h3>Transfer history</h3><div id="hubTransferTable" class="hub-table-wrap"></div></div></div>
-<div id="hubLoansPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Money Lent</h3><div class="form-grid"><label>Borrower<input id="hubLoanBorrower" placeholder="Borrower's name"></label><label>Date lent<input id="hubLoanDate" type="date"></label><label>Reason<input id="hubLoanReason" placeholder="Reason / description"></label><label>Amount lent (₱)<input id="hubLoanAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Money source<select id="hubLoanSource"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubLoanAccountWrap" class="hidden">Savings account<input id="hubLoanAccount" placeholder="Exact savings account name"></label><label>Repayment arrangement<select id="hubLoanPlan"><option>One-time</option><option>Installments</option></select></label><label>Expected installments<input id="hubLoanInstallments" type="number" min="1" step="1" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoan()">Save money lent</button></div><div class="card"><h3>Record a Repayment</h3><div class="form-grid"><label>Loan / borrower<select id="hubRepayLoan"></select></label><label>Date received<input id="hubRepayDate" type="date"></label><label>Amount received (₱)<input id="hubRepayAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Put repayment into<select id="hubRepayDestination"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubRepayAccountWrap" class="hidden">Savings account<input id="hubRepayAccount" placeholder="Exact savings account name"></label><label>Notes<input id="hubRepayNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoanRepayment()">Save repayment</button></div><div class="card"><h3>Borrower ledger</h3><label>Filter borrower<input id="hubBorrowerFilter" placeholder="Type a borrower's name" oninput="hubRender()"></label><div id="hubLoansTable" class="hub-table-wrap"></div></div><div class="card"><h3>Repayment history</h3><div id="hubLoanRepaymentsTable" class="hub-table-wrap"></div></div></div>
-
-</section><section id="backup" class="panel hidden">
-<div class="backup-switcher"><button type="button" class="active" onclick="backupShow('backup')">Backup & Restore</button><button type="button" onclick="backupShow('trash')">Trash Bin</button></div>
-<div id="backupDataPanel">
-  <div class="card wallet-safety-card" id="walletSafetyCard">
-    <span class="money-overview-kicker">KEEP YOUR WALLET SAFE</span>
-    <h3>Wallet Safety Center</h3>
-    <p class="muted">Check this device's storage, backup history and saved records. Your wallet data stays on this device.</p>
-    <div id="walletSafetySummary" class="grid"><div class="metric"><small>Checking device storage</small><strong>…</strong></div></div>
-    <div id="walletSafetyDetails" class="muted" aria-live="polite">Your financial records stay on this device.</div>
-    <button class="secondary" type="button" onclick="requestWalletPersistence()">Protect local storage (if supported)</button>
-  </div>
-
-  <div id="walletDataSafetyCard" class="card" role="note" aria-label="Wallet data safety">
-    <h3>Protect your wallet data</h3>
-    <p class="muted">Your money records are saved privately in this browser on this device. Keep a recent JSON backup somewhere safe, especially before changing devices or browsers.</p>
-    <div class="notice">
-      <b>Important about receipt photos</b><br>
-      Spending receipt photos are stored separately in this browser database. New full JSON backups now include available receipt photos linked to your spending records. Older backups made before this upgrade do not include them. If you clear Chrome site data before making a new backup, those photos may be lost.
-    </div>
-    <p class="muted">Your JSON backup includes wallet records and any available linked receipt photos. It does not back up your PIN. Your PIN is an app screen lock, not encryption.</p>
-    <p class="muted"><b>Safe habit:</b> download a fresh JSON backup regularly and keep a copy outside this phone. Do not clear site data to troubleshoot an app update.</p>
-  </div>
-
-  
-
-  <div class="card">
-    <h2>💾 Backup & Restore</h2>
-    <p class="muted">Keep a safe copy of your My Little Wallet records.</p>
-
-    <h3>📥 Export your backup</h3>
-    <p class="muted">Save all your wallet records in one JSON file.</p>
-    <button class="primary" onclick="exportData()" style="width:100%">
-      💗 Download Full Backup
-    </button>
-  </div>
-
-  <div class="card" id="automaticBackupCard">
-    <h3>Automatic midnight backup</h3>
-    <p class="muted">My Little Wallet saves a private backup on this device every day at 12:00 midnight. If the app is closed at midnight, it creates the missed daily backup the next time you open the app.</p>
-    <div id="walletAutoBackupStatus" class="notice" aria-live="polite">Checking automatic backup status…</div>
-    <p class="muted">Keeps the latest 7 daily backups, including receipt photos and supported extra wallet data. These copies stay in this browser on this device.</p>
-    <button class="secondary" type="button" onclick="walletAutoBackupNow()" style="width:100%">Create an automatic backup now</button>
-    <button type="button" onclick="walletDownloadLatestAutoBackup()" style="width:100%;margin-top:8px">Download latest automatic backup</button>
-  </div>
-
-  <div class="card">
-    <h3>📤 Restore a backup</h3>
-    <p class="muted">Choose a previously saved JSON backup file.</p>
-    <input type="file" id="importFile" accept=".json,application/json" onchange="previewWalletBackup()"><div id="walletBackupPreview" class="notice">Choose a backup to preview its contents. Previewing does not change your wallet.</div>
-    <button class="primary" onclick="importData()" style="width:100%;margin-top:12px">
-      ♻️ Restore Backup
-    </button>
-    <p class="muted">Warning: Restoring replaces the records currently on this device.</p>
-  </div>
-
-  <div class="card">
-    <h3>📊 Export individual sections</h3>
-    <p class="muted">Download individual records as CSV files.</p>
-    <button onclick="exportCSV('hubSalary')">Money Hub Salary</button><button onclick="exportCSV('hubSpend')">Money Hub Spending</button><button onclick="exportCSV('hubTransfers')">Money Hub Transfers</button><button onclick="exportCSV('hubLoans')">Money Lent</button><button onclick="exportCSV('hubLoanRepayments')">Loan Repayments</button><button onclick="exportCSV('personal')">Personal</button>
-    <button onclick="exportCSV('savings')">Savings</button>
-    <button onclick="exportCSV('goals')">Money Garden</button>
-    <button onclick="exportCSV('repay')">Repayments</button>
-    <button onclick="exportCSV('bills')">Bills & Debts</button>
-    <button onclick="exportCSV('tenants')">Tenants</button>
-    <button onclick="exportCSV('payments')">Tenant Payments</button>
-    <button onclick="exportCSV('rentalExpenses')">Shared Apartment Expenses</button>
-<button onclick="exportCSV('tenantExpenses')">Tenant Expenses</button>
-<button onclick="exportCSV('ownerExpenses')">Owner Bills / Withdrawals</button>
-<button onclick="exportCSV('advanceApplications')">Advance Applications</button>
-<button onclick="exportCSV('tenantExpenseApplications')">Tenant Expense Credits</button>
-  </div>
-
-</div>
-<div id="backupTrashPanel" class="backup-subpanel hidden">
-  <div class="card">
-    <h2>🗑️ Trash Bin</h2>
-    <p class="muted">Deleted records stay here until you restore or permanently delete them.</p>
-    <div id="trashList">
-      <p class="muted">Your Trash Bin is empty. 💗</p>
-    </div>
-  </div>
-</div>
-</section>
-  
-<section id="security" class="panel hidden">
-
-  <div class="card">
-    <h2>🔐 Security Settings</h2>
-    <p class="muted">Manage your private wallet PIN.</p>
-
-    <h3>Change my PIN</h3>
-
-    <label>Current PIN</label>
-    <input id="changeCurrentPin" type="password"
-      inputmode="numeric" maxlength="4" placeholder="Current PIN">
-
-    <label>New PIN</label>
-    <input id="changeNewPin" type="password"
-      inputmode="numeric" maxlength="4" placeholder="New PIN">
-
-    <label>Confirm new PIN</label>
-    <input id="changeConfirmPin" type="password"
-      inputmode="numeric" maxlength="4" placeholder="Confirm PIN">
-
-    <button class="primary" onclick="walletChangePin()" style="width:100%">
-      Change my PIN
-    </button>
-
-    <p id="changePinMessage" class="muted"></p>
-  </div>
-
-  <div class="card">
-    <h3>🗝️ Forgot-PIN Recovery</h3>
-    <p class="muted">
-      Generate a recovery code in case you forget your PIN.
-      Keep it somewhere private and safe.
-    </p>
-
-    <button class="primary" onclick="walletCreateRecoveryCode()" style="width:100%">
-      Generate recovery code
-    </button>
-
-    <p id="recoveryStatus" class="muted"></p>
-    <p id="recoveryCodeDisplay"
-      style="font-size:18px;overflow-wrap:anywhere;font-weight:bold">
-    </p>
-
-    <p class="muted">
-      Save your code somewhere safe. It will be displayed only when generated.
-      Anyone with this code can reset your PIN.
-    </p>
-  </div>
-
-  <div class="card">
-    <h3>Important reminder</h3>
-    <p class="muted">
-      Your PIN is an app screen lock, not encryption.
-      Keep a separate JSON backup of your wallet records.
-      Erasing browser storage may erase your PIN and recovery code.
-    </p>
-  </div>
-
-</section>
-  
-
-
-<footer>Made with care for your little money goals 🐼🌸</footer>
-</main>
-
-<style id="wallet-next-improvements-styles">#emergencyFundSummary,#weeklyMoneyReview,#financialHealthScore,#netWorthHistory,#walletDocumentList{margin-top:12px}.wallet-insight-row{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid #f1dce8}.wallet-document{padding:12px 2px;border-bottom:1px solid #f1dce8}.wallet-document-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.wallet-score{font-size:32px;font-weight:850;color:#a83275}.wallet-score-track{height:12px;border-radius:20px;background:#f3e5ef;overflow:hidden;margin:8px 0}.wallet-score-track span{display:block;height:100%;background:linear-gradient(90deg,#ef9abb,#a98bd6)}</style>
-
-
-
-
-<style id="pink-panda-dreamland-cute-finish-v155">
-/* Extra cute finish: soft plush surfaces, tiny sparkles and gentle motion */
-:root{
- --panda-pink:#f7c8dc;--panda-lav:#dcccf8;--panda-peach:#ffcdb8;
- --panda-mint:#bfe9d8;--panda-yellow:#ffe69a;--panda-sky:#bfe3f5;
-}
-#home .penny-orbit-stage:before,
-#home .penny-orbit-stage:after{
- content:"✦";position:absolute;z-index:0;pointer-events:none;
- color:#e5a5c9;font-size:19px;text-shadow:0 2px 5px #e5a5c966;
- animation:pandaTwinkle 3.4s ease-in-out infinite;
-}
-#home .penny-orbit-stage:before{top:18px;left:16px}
-#home .penny-orbit-stage:after{right:18px;bottom:22px;color:#bba5e9;animation-delay:1.3s}
-#home .penny-orbit-stage>*{position:relative;z-index:1}
-@keyframes pandaTwinkle{0%,100%{opacity:.45;transform:scale(.82) rotate(-10deg)}50%{opacity:1;transform:scale(1.16) rotate(12deg)}}
-.card,.dream-card,.chart-card{
- position:relative;
- transition:transform .2s ease,box-shadow .2s ease;
-}
-.card:active,.dream-card:active,.chart-card:active{
- transform:translateY(1px);
-}
-.metric{
- background:linear-gradient(145deg,#fffafd 0%,#fff0f7 52%,#f0eaff 100%);
-}
-.metric:nth-child(4n+2){background:linear-gradient(145deg,#fffdf5,#fff3dc)}
-.metric:nth-child(4n+3){background:linear-gradient(145deg,#f8fffb,#eaf8f1)}
-.metric:nth-child(4n+4){background:linear-gradient(145deg,#f8fcff,#eaf4ff)}
-.dream-action,.home-launcher-grid>button{
- -webkit-tap-highlight-color:transparent;
-}
-.dream-action:focus-visible,.home-launcher-grid>button:focus-visible,
-button:focus-visible{
- outline:3px solid #d9b8ee;outline-offset:3px;
-}
-button.primary,button.secondary,.nav button,.dream-action{
- transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
-}
-button.primary:active,button.secondary:active,.nav button:active,.dream-action:active{
- transform:translateY(2px) scale(.985);
- filter:saturate(1.08);
-}
-input,select,textarea{
- border-radius:16px;
-}
-.progress span,.dream-progress span{
- position:relative;overflow:hidden;
-}
-.progress span:after,.dream-progress span:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(110deg,transparent 20%,#ffffff80 48%,transparent 72%);
- transform:translateX(-100%);animation:pandaProgressShimmer 3.8s ease-in-out infinite;
-}
-@keyframes pandaProgressShimmer{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
-footer:before{content:"✿  ";color:#df91b9}
-footer:after{content:"  ✿";color:#b99be8}
-@media(prefers-reduced-motion:reduce){
- #home .penny-orbit-stage:before,#home .penny-orbit-stage:after,
- .progress span:after,.dream-progress span:after{animation:none!important}
-}
-</style>
-
-
-
-<style id="pink-panda-dreamland-polish-v155">
-/* Extra cozy details: glossy cards, plush launcher tiles and gentle motion */
-:root{--panda-shadow:0 9px 22px rgba(173,105,150,.13)}
-.card,.dream-card,.chart-card,.home-launcher,.penny-orbit-stage{
- box-shadow:var(--panda-shadow),inset 0 1px 0 rgba(255,255,255,.92)!important;
-}
-.card,.dream-card,.chart-card{border-radius:25px!important}
-#home .home-launcher-grid>button{
- position:relative;isolation:isolate;align-items:center!important;text-align:center!important;
- min-height:124px!important;padding:14px 10px 13px!important;
- border:1px solid #f0d8e9!important;border-radius:25px!important;
- background:linear-gradient(150deg,#fff 0%,#fff7fb 58%,#f2edff 100%)!important;
- box-shadow:0 8px 17px #a75b8c17,inset 0 2px 0 #fff!important;
-}
-#home .home-launcher-grid>button:before{
- content:"";position:absolute;inset:5px;border-radius:20px;
- background:linear-gradient(145deg,#ffffff8c,transparent 60%);pointer-events:none;z-index:-1;
-}
-#home .home-launcher-grid>button>span{
- display:grid;place-items:center;position:relative;min-width:54px;min-height:51px;
- font-size:31px!important;line-height:1!important;
- filter:drop-shadow(0 4px 3px #93618135);
- transform:translateY(-2px);
-}
-#home .home-launcher-grid>button>b{font-size:13px!important;line-height:1.25}
-#home .home-launcher-grid>button>small{max-width:150px;font-size:10px!important;line-height:1.3}
-#home .home-launcher-grid>button:nth-child(4n+1){background:linear-gradient(145deg,#fff,#fff0f6 75%,#fce8f2)!important}
-#home .home-launcher-grid>button:nth-child(4n+2){background:linear-gradient(145deg,#fff,#f3efff 75%,#e9e2fb)!important}
-#home .home-launcher-grid>button:nth-child(4n+3){background:linear-gradient(145deg,#fff,#effaf5 75%,#e2f5ec)!important}
-#home .home-launcher-grid>button:nth-child(4n){background:linear-gradient(145deg,#fff,#fff7e8 75%,#ffefd7)!important}
-#home .home-launcher-grid>button:focus-visible{outline:3px solid #c9a8e7!important;outline-offset:3px}
-#home .home-launcher-grid>button:active{transform:translateY(2px) scale(.985)!important}
-#home .penny-orbit-thought{border-radius:22px!important}
-#home .penny-home-cheer{border-radius:22px!important}
-.metric{border-radius:21px!important}
-button.primary,button.secondary,.section-home-button{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
-button.primary:active,button.secondary:active,.section-home-button:active{transform:scale(.98)}
-@keyframes pandaSoftBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-#home .home-launcher-grid>button>span{animation:pandaSoftBob 3.8s ease-in-out infinite}
-#home .home-launcher-grid>button:nth-child(even)>span{animation-delay:1.2s}
-@media(max-width:380px){#home .home-launcher-grid>button{min-height:116px!important;padding:11px 7px!important}}
-@media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button>span{animation:none!important}}
-</style>
-
-
-
-
-<style id="dashboard-clean-cloud-repair">
-#home .penny-hero{border-radius:26px!important;overflow:hidden!important;isolation:isolate;background:linear-gradient(120deg,#ffe5f0,#eee8ff 70%,#fff3e4)!important}
-#home .penny-hero img{display:block!important;max-width:34%!important;height:auto!important;object-fit:contain!important;border:0!important;border-radius:18px!important;clip-path:inset(0 round 18px)!important;background:transparent!important;box-shadow:none!important}
-#home .home-launcher{margin:0 0 16px!important}
-#home .home-launcher-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:4px!important}
-#home .home-launcher-grid>button{position:relative!important;min-width:0!important;min-height:108px!important;padding:15px 10px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;border:1px solid #f0cfe2!important;border-radius:30px 30px 25px 25px!important;background:radial-gradient(ellipse at 25% 12%,#fff 0 23%,transparent 24%),radial-gradient(ellipse at 75% 12%,#fff 0 22%,transparent 23%),linear-gradient(145deg,#fffafd,#f4edff)!important;box-shadow:0 4px 12px #a95d8d18!important;color:#76516f!important;text-align:center!important}
-#home .home-launcher-grid>button:before,#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button>span{font-size:25px;line-height:1.2}
-#home .home-launcher-grid>button>b{font-size:13px;line-height:1.25}
-#home .home-launcher-grid>button>small{font-size:10px;line-height:1.3}
-#home .money-overview{margin-top:0!important}
-#home .snapshot-heading{margin-top:8px!important}
-#home .snapshot-heading img{max-width:100%!important;height:auto!important;object-fit:contain!important;border-radius:18px!important}
-.penny-hero,.penny-hero img,.snapshot-heading,.snapshot-heading img{overflow:hidden}
-@media(min-width:620px){#home .home-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
-</style>
-
-<style id="welcome-gif-edge-repair">
-/* Keep Penny's welcome GIF inside a soft pastel frame and crop dark edge pixels */
-#walletOpeningWelcome .penny-welcome-card,
-#walletAfterPinWelcome .penny-welcome-card{overflow:hidden!important}
-#walletOpeningWelcome .penny-welcome-card img,
-#walletAfterPinWelcome .penny-welcome-card img{
- display:block!important;width:min(76%,260px)!important;height:230px!important;
- margin:0 auto 12px!important;object-fit:contain!important;
- border:0!important;border-radius:24px!important;
- clip-path:inset(5px round 22px)!important;
- background:linear-gradient(145deg,#fff0f8,#eee7ff)!important;
- box-shadow:none!important;
-}
-</style>
-
-<style id="penny-cloud-menu-and-hub-tabs-v60">
-/* Money Hub navigation stays directly below its balance header and above every tab view. */
-#moneyhub>.hub-tabs{position:relative;display:flex;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;padding:7px 3px 13px;margin:0 0 12px;scrollbar-width:thin}
-#moneyhub>.hub-tabs .hub-tab{flex:0 0 auto;border:1px solid #e9bfd8;border-radius:16px;background:linear-gradient(180deg,#fff,#fff0f7);color:#80516f;padding:11px 16px;font-weight:800;box-shadow:0 3px 0 #e7c6d9,0 6px 12px #9d5c821c}
-#moneyhub>.hub-tabs .hub-tab.active{background:linear-gradient(145deg,#f7c9df,#e8dcff);border-color:#dba6c8;color:#623b60;box-shadow:inset 0 2px 3px #fff9,0 3px 0 #cba5d5,0 6px 12px #9d5c8222}
-/* True puffy cloud silhouette: two raised cloud lobes, soft bevel and floating shadow. */
-#home .home-launcher-grid{gap:17px 13px!important;padding:13px 5px 16px!important}
-#home .home-launcher-grid>button{isolation:isolate;overflow:visible!important;position:relative!important;z-index:0;min-height:124px!important;padding:25px 9px 13px!important;border:1px solid #fff!important;border-radius:44% 44% 31% 31% / 36% 36% 25% 25%!important;background:linear-gradient(155deg,#fff 0%,var(--cloud-light,#fff2f8) 48%,var(--cloud-deep,#e9dff9) 100%)!important;box-shadow:inset 0 3px 5px #fff, inset 0 -5px 8px #b58aaa22,0 7px 0 var(--cloud-shadow,#d9b9d1),0 11px 17px #8c5b792b!important;color:#694762!important}
-#home .home-launcher-grid>button:before,#home .home-launcher-grid>button:after{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;top:0!important;width:43%!important;height:47%!important;border-radius:50%!important;background:linear-gradient(155deg,#fff 0%,var(--cloud-light,#fff2f8) 60%,var(--cloud-deep,#e9dff9) 100%)!important;border:1px solid #fff!important;box-shadow:inset 0 3px 4px #fff,0 2px 3px #b58aaa18!important}
-#home .home-launcher-grid>button:before{left:8%!important}
-#home .home-launcher-grid>button:after{right:8%!important}
-#home .home-launcher-grid>button .menu-icon{display:grid!important;place-items:center;width:53px;height:48px;margin:-4px auto 3px!important;position:relative;z-index:2;border-radius:17px;background:linear-gradient(145deg,#fff,#ffffffa8);box-shadow:inset 0 2px 4px #fff,0 4px 8px #9e64822b;padding:4px}
-#home .home-launcher-grid>button .menu-icon img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #77516b20)}
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{position:relative;z-index:2}
-#home .home-launcher-grid>button>b{font-size:13px!important;line-height:1.2;color:#68445f}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25;color:#866d83}
-#home .home-launcher-grid>button:nth-child(1){--cloud-light:#ffeaf4;--cloud-deep:#f1d7e9;--cloud-shadow:#d7a9c5}
-#home .home-launcher-grid>button:nth-child(2){--cloud-light:#e9f8f0;--cloud-deep:#d7e9f6;--cloud-shadow:#b6d5d4}
-#home .home-launcher-grid>button:nth-child(3){--cloud-light:#fff1d9;--cloud-deep:#f7dfd5;--cloud-shadow:#e3c4ad}
-#home .home-launcher-grid>button:nth-child(4){--cloud-light:#e9edff;--cloud-deep:#e8dcf7;--cloud-shadow:#c6b9df}
-#home .home-launcher-grid>button:nth-child(5){--cloud-light:#ffe8ee;--cloud-deep:#f7dce8;--cloud-shadow:#ddb4ca}
-#home .home-launcher-grid>button:nth-child(6){--cloud-light:#fff3d6;--cloud-deep:#f5e2b9;--cloud-shadow:#dfc78f}
-#home .home-launcher-grid>button:nth-child(7){--cloud-light:#e4f5f4;--cloud-deep:#dce8fa;--cloud-shadow:#b8d3dc}
-#home .home-launcher-grid>button:nth-child(8){--cloud-light:#f0eaff;--cloud-deep:#f7e3f0;--cloud-shadow:#cbb9dd}
-@media(max-width:390px){#home .home-launcher-grid{gap:15px 10px!important}#home .home-launcher-grid>button{min-height:116px!important;padding:23px 7px 11px!important}#home .home-launcher-grid>button .menu-icon{width:48px;height:44px}}
-@media(prefers-reduced-motion:no-preference){#home .home-launcher-grid>button{transition:transform .18s ease,filter .18s ease}#home .home-launcher-grid>button:active{transform:translateY(3px);filter:saturate(1.08)}}
-</style>
-
-
-<style id="puffy-3d-cloud-buttons-v62">
-/* Restore the dimensional puffy-cloud shortcut design. */
-#home .home-launcher-grid{align-items:center!important;gap:18px 13px!important;padding:12px 5px 17px!important}
-#home .home-launcher-grid>button{
- position:relative!important;isolation:isolate!important;overflow:visible!important;
- min-height:126px!important;padding:27px 9px 13px!important;
- border:1px solid #fff!important;border-radius:48% 48% 34% 34% / 39% 39% 28% 28%!important;
- background:
-  radial-gradient(ellipse 38% 31% at 50% 8%,#fff 0 55%,transparent 100%),
-  linear-gradient(155deg,#fff 0%,var(--cloud-light,#fff2f8) 48%,var(--cloud-deep,#e9dff9) 100%)!important;
- box-shadow:inset 0 3px 5px #fff,inset 0 -5px 8px #b58aaa22,0 6px 0 var(--cloud-shadow,#d9b9d1),0 10px 17px #8c5b792b!important;
- color:#694762!important;filter:none!important
-}
-#home .home-launcher-grid>button:before,#home .home-launcher-grid>button:after{
- content:""!important;display:block!important;position:absolute!important;z-index:-1!important;top:1px!important;
- width:43%!important;height:48%!important;border-radius:50%!important;
- background:linear-gradient(155deg,#fff 0%,var(--cloud-light,#fff2f8) 60%,var(--cloud-deep,#e9dff9) 100%)!important;
- border:1px solid #fff!important;box-shadow:inset 0 3px 4px #fff,0 2px 3px #b58aaa18!important
-}
-#home .home-launcher-grid>button:before{left:7%!important}
-#home .home-launcher-grid>button:after{right:7%!important}
-#home .home-launcher-grid>button .menu-icon{position:relative!important;z-index:2;display:grid!important;place-items:center;width:53px;height:48px;margin:-3px auto 4px!important;border-radius:17px;background:linear-gradient(145deg,#fff,#ffffffa8);box-shadow:inset 0 2px 4px #fff,0 4px 8px #9e64822b;padding:4px}
-#home .home-launcher-grid>button .menu-icon img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #77516b20)}
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{position:relative;z-index:2}
-#home .home-launcher-grid>button>b{font-size:13px!important;line-height:1.2;color:#68445f}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25;color:#866d83}
-#home .home-launcher-grid>button:nth-child(1){--cloud-light:#ffeaf4;--cloud-deep:#f1d7e9;--cloud-shadow:#d7a9c5}
-#home .home-launcher-grid>button:nth-child(2){--cloud-light:#e9f8f0;--cloud-deep:#d7e9f6;--cloud-shadow:#b6d5d4}
-#home .home-launcher-grid>button:nth-child(3){--cloud-light:#fff1d9;--cloud-deep:#f7dfd5;--cloud-shadow:#e3c4ad}
-#home .home-launcher-grid>button:nth-child(4){--cloud-light:#e9edff;--cloud-deep:#e8dcf7;--cloud-shadow:#c6b9df}
-#home .home-launcher-grid>button:nth-child(5){--cloud-light:#ffe8ee;--cloud-deep:#f7dce8;--cloud-shadow:#ddb4ca}
-#home .home-launcher-grid>button:nth-child(6){--cloud-light:#fff3d6;--cloud-deep:#f5e2b9;--cloud-shadow:#dfc78f}
-#home .home-launcher-grid>button:nth-child(7){--cloud-light:#e4f5f4;--cloud-deep:#dce8fa;--cloud-shadow:#b8d3dc}
-#home .home-launcher-grid>button:nth-child(8){--cloud-light:#f0eaff;--cloud-deep:#f7e3f0;--cloud-shadow:#cbb9dd}
-@media(max-width:390px){#home .home-launcher-grid>button{min-height:118px!important;padding:25px 7px 11px!important}#home .home-launcher-grid>button .menu-icon{width:48px;height:44px}}
-@media(prefers-reduced-motion:no-preference){#home .home-launcher-grid>button{transition:transform .18s ease,filter .18s ease}#home .home-launcher-grid>button:active{transform:translateY(3px);filter:saturate(1.08)}}
-</style>
-
-<style id="visible-cloud-outline-v63">
-/* Actual cloud silhouette: three visible top puffs and a rounded cloud base. */
-#home .home-launcher-grid>button{
- position:relative!important;isolation:isolate!important;overflow:visible!important;
- min-height:132px!important;padding:27px 9px 14px!important;
- border:0!important;border-radius:48% 48% 35% 35% / 43% 43% 31% 31%!important;
- background:linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 48%,var(--cloud-deep,#e9dff9) 100%)!important;
- box-shadow:inset 0 3px 5px #fff,inset 0 -7px 9px #a77a9822,0 7px 0 var(--cloud-shadow,#d9b9d1),0 11px 17px #8c5b792b!important;
- color:#694762!important;clip-path:none!important
-}
-#home .home-launcher-grid>button:before,
-#home .home-launcher-grid>button:after{
- content:""!important;display:block!important;position:absolute!important;z-index:0!important;
- top:-7px!important;width:49%!important;height:58%!important;
- border:1px solid #fff!important;border-radius:50%!important;
- background:linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 52%,var(--cloud-deep,#e9dff9) 100%)!important;
- box-shadow:inset 0 3px 5px #fff,0 3px 5px #a77a9820!important;
- pointer-events:none!important
-}
-#home .home-launcher-grid>button:before{left:2%!important}
-#home .home-launcher-grid>button:after{right:2%!important}
-#home .home-launcher-grid>button .menu-icon,
-#home .home-launcher-grid>button>b,
-#home .home-launcher-grid>button>small{position:relative!important;z-index:2!important}
-#home .home-launcher-grid>button .menu-icon{
- display:grid!important;place-items:center!important;width:51px!important;height:47px!important;
- margin:-1px auto 5px!important;padding:3px!important;border-radius:16px!important;
- background:linear-gradient(145deg,#fff,#ffffffb8)!important;
- box-shadow:inset 0 2px 4px #fff,0 4px 8px #9e64822b!important
-}
-#home .home-launcher-grid>button .menu-icon img{width:100%!important;height:100%!important;object-fit:contain!important}
-#home .home-launcher-grid>button>b{font-size:13px!important;line-height:1.2!important;color:#68445f!important}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25!important;color:#866d83!important}
-@media(max-width:390px){#home .home-launcher-grid>button{min-height:122px!important;padding:25px 7px 12px!important}#home .home-launcher-grid>button .menu-icon{width:47px!important;height:43px!important}}
-</style>
-
-<style id="true-pastel-cloud-shortcuts-v64">
-/* One continuous, scalable cloud silhouette. No attached circles or rectangular base. */
-#home .home-launcher-grid{align-items:center!important;gap:20px 13px!important;padding:15px 5px 20px!important}
-#home .home-launcher-grid>button{
- position:relative!important;isolation:isolate!important;overflow:visible!important;
- min-height:140px!important;padding:35px 12px 17px!important;
- border:0!important;border-radius:0!important;
- background:linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 47%,var(--cloud-deep,#e9dff9) 100%)!important;
- -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cpath fill='white' d='M28 112C13 112 4 101 4 86C4 71 14 59 29 56C23 37 37 20 56 20C69 20 78 27 83 39C86 18 103 6 121 11C139 16 147 32 143 49C155 53 160 64 157 78C154 93 143 101 128 101H33C32 106 30 110 28 112Z'/%3E%3C/svg%3E")!important;
- mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cpath fill='white' d='M28 112C13 112 4 101 4 86C4 71 14 59 29 56C23 37 37 20 56 20C69 20 78 27 83 39C86 18 103 6 121 11C139 16 147 32 143 49C155 53 160 64 157 78C154 93 143 101 128 101H33C32 106 30 110 28 112Z'/%3E%3C/svg%3E")!important;
- -webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;
- -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
- box-shadow:none!important;
- filter:drop-shadow(0 5px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 10px 10px #8c5b7930)!important;
- color:#694762!important;text-align:center!important;
-}
-#home .home-launcher-grid>button:before,#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
- position:relative!important;z-index:2!important;display:grid!important;place-items:center!important;
- width:52px!important;height:49px!important;margin:0 auto 5px!important;padding:0!important;
- border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
-}
-#home .home-launcher-grid>button .menu-icon img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 3px 3px #77516b24)!important}
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{position:relative!important;z-index:2!important}
-#home .home-launcher-grid>button>b{font-size:13px!important;line-height:1.2!important;color:#68445f!important}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25!important;color:#866d83!important}
-#home .home-launcher-grid>button:nth-child(1){--cloud-light:#ffeaf4;--cloud-deep:#f1d7e9;--cloud-shadow:#d7a9c5}
-#home .home-launcher-grid>button:nth-child(2){--cloud-light:#e9f8f0;--cloud-deep:#d7e9f6;--cloud-shadow:#b6d5d4}
-#home .home-launcher-grid>button:nth-child(3){--cloud-light:#fff1d9;--cloud-deep:#f7dfd5;--cloud-shadow:#e3c4ad}
-#home .home-launcher-grid>button:nth-child(4){--cloud-light:#e9edff;--cloud-deep:#e8dcf7;--cloud-shadow:#c6b9df}
-#home .home-launcher-grid>button:nth-child(5){--cloud-light:#ffe8ee;--cloud-deep:#f7dce8;--cloud-shadow:#ddb4ca}
-#home .home-launcher-grid>button:nth-child(6){--cloud-light:#fff3d6;--cloud-deep:#f5e2b9;--cloud-shadow:#dfc78f}
-#home .home-launcher-grid>button:nth-child(7){--cloud-light:#e4f5f4;--cloud-deep:#dce8fa;--cloud-shadow:#b8d3dc}
-#home .home-launcher-grid>button:nth-child(8){--cloud-light:#f0eaff;--cloud-deep:#f7e3f0;--cloud-shadow:#cbb9dd}
-@media(max-width:390px){
- #home .home-launcher-grid{gap:18px 9px!important;padding:13px 3px 18px!important}
- #home .home-launcher-grid>button{min-height:130px!important;padding:33px 8px 15px!important}
- #home .home-launcher-grid>button .menu-icon{width:47px!important;height:44px!important}
-}
-@media(min-width:620px){#home .home-launcher-grid>button{min-height:150px!important}}
-@media(prefers-reduced-motion:no-preference){
- #home .home-launcher-grid>button{transition:transform .18s ease,filter .18s ease!important}
- #home .home-launcher-grid>button:active{transform:translateY(3px)!important}
-}
-</style>
-
-<style id="puffy-cloud-controls-and-floating-icons-v65">
-/* Reusable cloud-shaped hit target: clipping limits taps to the cloud silhouette. */
-:root{--wallet-cloud-clip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3Cdefs%3E%3CclipPath id='c' clipPathUnits='objectBoundingBox'%3E%3Cpath d='M.20 .94C.08 .94 .02 .84 .02 .72C.02 .59 .10 .49 .23 .47C.19 .31 .30 .17 .44 .17C.55 .17 .62 .24 .66 .35C.68 .17 .80 .07 .91 .12C1 .16 1 .28 .97 .42C1 .46 1 .56 .99 .68C.97 .83 .90 .91 .78 .91H.23C.22 .93 .21 .94 .20 .94Z'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E#c")}
-#home .home-launcher-grid>button{
- -webkit-clip-path:var(--wallet-cloud-clip)!important;clip-path:var(--wallet-cloud-clip)!important;
- -webkit-mask-image:none!important;mask-image:none!important;
- background:
-  radial-gradient(ellipse 31% 13% at 34% 25%,#fff9 0 35%,transparent 100%),
-  radial-gradient(ellipse 23% 10% at 70% 22%,#fff8 0 35%,transparent 100%),
-  linear-gradient(155deg,#fff 0%,var(--cloud-light,#fff0f7) 45%,var(--cloud-deep,#e9dff9) 100%)!important;
- filter:drop-shadow(0 6px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 12px 13px #8c5b7938)!important;
-}
-#home .home-launcher-grid>button .menu-icon{
- width:60px!important;height:55px!important;margin:0 auto 5px!important;
- background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;
- animation:walletIconFloat 3.4s ease-in-out infinite;
-}
-#home .home-launcher-grid>button .menu-icon img{
- width:100%!important;height:100%!important;object-fit:contain!important;
- filter:drop-shadow(0 5px 4px #76506b38) drop-shadow(0 0 5px #fff9)!important;
-}
-#home .home-launcher-grid>button:nth-child(even) .menu-icon{animation-delay:-1.7s}
-@keyframes walletIconFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
-/* Money Hub tabs become small dimensional clouds instead of pill/rectangle tabs. */
-#moneyhub>.hub-tabs{gap:8px!important;padding:12px 4px 17px!important;align-items:center!important}
-#moneyhub>.hub-tabs .hub-tab{
- flex:0 0 auto!important;min-width:91px!important;min-height:65px!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
- padding:15px 14px 11px!important;border:0!important;border-radius:0!important;
- -webkit-clip-path:var(--wallet-cloud-clip)!important;clip-path:var(--wallet-cloud-clip)!important;
- background:linear-gradient(150deg,#fff 0%,#fff0f7 48%,#eadcf8 100%)!important;
- color:#79516f!important;font-size:12px!important;font-weight:800!important;line-height:1.15!important;
- box-shadow:none!important;filter:drop-shadow(0 4px 0 #d6b4cc) drop-shadow(0 7px 7px #8c5b7926)!important;
-}
-#moneyhub>.hub-tabs .hub-tab:before{content:none!important;display:none!important}
-#moneyhub>.hub-tabs .hub-tab img{display:block!important;visibility:visible!important;width:34px!important;height:34px!important;object-fit:contain!important;flex:0 0 34px!important;filter:drop-shadow(0 4px 3px #76506b35)!important}
-#moneyhub>.hub-tabs .hub-tab.active{
- background:linear-gradient(150deg,#fff 0%,#ffddeb 48%,#e5d5f6 100%)!important;
- color:#623b60!important;filter:drop-shadow(0 5px 0 #cda4c4) drop-shadow(0 8px 9px #8c5b7930)!important;
-}
-#moneyhub>.hub-tabs .hub-tab:active{transform:translateY(3px)!important;filter:drop-shadow(0 2px 0 #d6b4cc)!important}
-/* Other view switchers use the same cloud treatment. */
-.reports-switcher,.backup-switcher{display:flex!important;flex-wrap:wrap!important;gap:9px!important;padding:12px 4px 16px!important}
-.reports-switcher button,.backup-switcher button{
- min-height:58px!important;padding:14px 20px 10px!important;border:0!important;border-radius:0!important;
- -webkit-clip-path:var(--wallet-cloud-clip)!important;clip-path:var(--wallet-cloud-clip)!important;
- background:linear-gradient(150deg,#fff,#fff0f7 52%,#eadcf8)!important;color:#79516f!important;
- font-weight:800!important;box-shadow:none!important;
- filter:drop-shadow(0 4px 0 #d6b4cc) drop-shadow(0 7px 7px #8c5b7926)!important;
-}
-.reports-switcher button.active,.backup-switcher button.active{background:linear-gradient(150deg,#fff,#ffddeb 52%,#e5d5f6)!important;color:#623b60!important}
-@media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button .menu-icon{animation:none!important}}
-</style>
-
-<style id="classic-cloud-silhouette-v66">
-/* Classic cloud outline: rounded upper lobes and one continuous curved base.
-   polygon also restricts pointer hit-testing to the cloud, not its corners. */
-:root{--classic-cloud:polygon(18% 91%,13% 90%,9% 87%,6% 82%,4% 76%,4% 69%,6% 63%,9% 58%,14% 55%,19% 54%,20% 47%,23% 41%,28% 37%,34% 36%,39% 38%,42% 42%,44% 34%,48% 28%,54% 25%,60% 26%,65% 30%,68% 36%,69% 41%,74% 39%,80% 40%,85% 44%,88% 50%,89% 55%,94% 57%,97% 62%,99% 68%,99% 74%,97% 80%,94% 85%,89% 89%,84% 91%)}
-#home .home-launcher-grid>button,
-#moneyhub>.hub-tabs .hub-tab,
-.reports-switcher button,.backup-switcher button{
- -webkit-clip-path:var(--classic-cloud)!important;clip-path:var(--classic-cloud)!important;
- -webkit-mask-image:none!important;mask-image:none!important;
- border:0!important;border-radius:0!important;
-}
-#home .home-launcher-grid>button{
- min-height:142px!important;padding:36px 13px 16px!important;
- background:
-  radial-gradient(ellipse 28% 12% at 34% 27%,#fff9 0 30%,transparent 100%),
-  radial-gradient(ellipse 24% 10% at 70% 25%,#fff8 0 30%,transparent 100%),
-  linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 46%,var(--cloud-deep,#e9dff9) 100%)!important;
- filter:drop-shadow(0 6px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 12px 13px #8c5b7938)!important;
-}
-#home .home-launcher-grid>button:before,#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
- width:61px!important;height:56px!important;margin:0 auto 5px!important;
- background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;
- animation:walletIconFloat 3.4s ease-in-out infinite;
-}
-#home .home-launcher-grid>button .menu-icon img{
- width:100%!important;height:100%!important;object-fit:contain!important;
- filter:drop-shadow(0 5px 4px #76506b42) drop-shadow(0 0 5px #fff9)!important;
-}
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{position:relative!important;z-index:2!important}
-#home .home-launcher-grid>button>b{font-size:13px!important;line-height:1.2!important;color:#68445f!important}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25!important;color:#866d83!important}
-#moneyhub>.hub-tabs{gap:8px!important;padding:12px 4px 18px!important;align-items:center!important}
-#moneyhub>.hub-tabs .hub-tab{
- flex:0 0 auto!important;min-width:94px!important;min-height:68px!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;
- padding:17px 13px 10px!important;
- background:linear-gradient(150deg,#fff 0%,#fff0f7 48%,#e8dafa 100%)!important;
- color:#79516f!important;font-size:12px!important;font-weight:800!important;line-height:1.15!important;
- filter:drop-shadow(0 4px 0 #d6b4cc) drop-shadow(0 8px 8px #8c5b7930)!important;
-}
-#moneyhub>.hub-tabs .hub-tab:before{content:none!important;display:none!important}
-#moneyhub>.hub-tabs .hub-tab img{display:block!important;visibility:visible!important;width:34px!important;height:34px!important;object-fit:contain!important;flex:0 0 34px!important;filter:drop-shadow(0 4px 3px #76506b35)!important}
-#moneyhub>.hub-tabs .hub-tab.active{background:linear-gradient(150deg,#fff 0%,#ffddeb 48%,#e5d5f6 100%)!important;color:#623b60!important;filter:drop-shadow(0 5px 0 #cda4c4) drop-shadow(0 9px 9px #8c5b7938)!important}
-.reports-switcher,.backup-switcher{display:flex!important;flex-wrap:wrap!important;gap:10px!important;padding:13px 4px 18px!important}
-.reports-switcher button,.backup-switcher button{
- min-height:65px!important;padding:18px 21px 12px!important;
- background:linear-gradient(150deg,#fff,#fff0f7 52%,#e8dafa)!important;color:#79516f!important;
- filter:drop-shadow(0 4px 0 #d6b4cc) drop-shadow(0 8px 8px #8c5b7930)!important;
-}
-.reports-switcher button.active,.backup-switcher button.active{background:linear-gradient(150deg,#fff,#ffddeb 52%,#e5d5f6)!important;color:#623b60!important}
-@keyframes walletIconFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
-@media(max-width:390px){#home .home-launcher-grid>button{min-height:132px!important;padding:34px 9px 14px!important}#home .home-launcher-grid>button .menu-icon{width:54px!important;height:50px!important}#moneyhub>.hub-tabs .hub-tab{min-width:87px!important;min-height:64px!important}}
-@media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button .menu-icon{animation:none!important}}
-.category-budget-row{padding:12px 0;border-bottom:1px solid #f0dfeb}.category-budget-row:last-child{border-bottom:0}.category-budget-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.category-budget-top>div{display:flex;flex-direction:column;gap:3px;min-width:0}.category-budget-top small{font-size:11px;color:#927b90}.category-budget-top button{flex:0 0 auto;margin:0}.category-budget-row .progress{height:10px;margin:9px 0 4px}.category-budget-row p{margin:0}.monthly-review-card .metric{min-width:0}
-.sinking-fund-row{padding:13px 0;border-bottom:1px solid #f0dfeb}.sinking-fund-row:last-child{border-bottom:0}.sinking-fund-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.sinking-fund-heading>div{display:flex;flex-direction:column;gap:3px}.sinking-fund-heading small{font-size:11px;color:#927b90}.sinking-fund-actions{display:flex;gap:8px;flex-wrap:wrap}.sinking-fund-actions button{margin:4px 0 0}.sinking-funds-card .metric{min-width:0}
-.spending-alerts{margin:12px 0;padding:12px;border:1px solid #f2d4a4;border-radius:15px;background:linear-gradient(135deg,#fff8e7,#fff3f8);color:#896b55}.spending-alerts p{margin:7px 0 0;font-size:12px}
-
-.penny-home-cheer{position:relative;z-index:2;margin:10px auto 0;max-width:320px;padding:9px 13px;border:1px solid #efd8ee;border-radius:18px;background:rgba(255,255,255,.8);color:#795d82;font-size:12px;text-align:center;box-shadow:0 5px 16px rgba(170,130,180,.1)}.penny-home-cheer button{display:block;margin:7px auto 0;padding:7px 12px;border:0;border-radius:14px;background:#eadcfb;color:#75588c;font-weight:700;font-size:11px}.penny-message-pop{animation:pennyMessagePop .35s ease}@keyframes pennyMessagePop{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:translateY(0)}}.tracked-networth-card{overflow:hidden}.networth-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.networth-heading h2{margin:3px 0}.networth-sparkle{font-size:25px;color:#c28ebd}.networth-total{margin:12px 0;padding:16px;border-radius:18px;background:linear-gradient(125deg,#fce3ef,#e9e0fb 55%,#e1f4ed);display:flex;flex-direction:column;gap:4px}.networth-total small,.networth-total span{color:#806b83;font-size:11px}.networth-total strong{font-size:26px;color:#684e76}.networth-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.networth-columns>div{min-width:0;padding:11px;border-radius:15px;background:#fff9fd;border:1px solid #f0e2ed}.networth-columns>div+div{background:#fffaf0;border-color:#f0e8d7}.networth-columns>div>b{font-size:12px}.networth-columns p{display:flex;justify-content:space-between;gap:7px;font-size:11px;margin:9px 0;color:#806e7d}.networth-columns p strong{white-space:nowrap;color:#59475a}.networth-columns .networth-subtotal{border-top:1px solid #eadde8;padding-top:8px;font-weight:700}.networth-footnote{font-size:10px;line-height:1.5}@media(max-width:380px){.networth-columns{grid-template-columns:1fr}}
-</style>
-
-<style id="pink-panda-dreamland-complete-design-v67">
-:root{
- --panda-ink:#65475f;--panda-muted:#8e788e;--panda-pink:#f8d9e8;
- --panda-lilac:#e9e0fb;--panda-cream:#fffaf4;--panda-line:#f0dce9;
- --panda-shadow:0 12px 28px #9c6f8b1c,0 3px 8px #9c6f8b12;
- --panda-raised:0 5px 0 #e5c8da,0 10px 18px #946d8730;
-}
-html{scroll-behavior:smooth}
-body{
- background:
- radial-gradient(ellipse at 8% 4%,#ffeaf4a8 0,transparent 33%),
- radial-gradient(ellipse at 94% 15%,#eee7ffa0 0,transparent 31%),
- linear-gradient(160deg,#fffafd 0%,#fff8fb 48%,#fbf8ff 100%)!important;
- color:var(--panda-ink)!important;
-}
-main{isolation:isolate}
-.panel{animation:pandaPanelEnter .38s cubic-bezier(.2,.75,.25,1) both}
-@keyframes pandaPanelEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-.panel>.card,.panel>.chart-card,.home-launcher,.money-overview,.dreamland-tools,.panda-race-card{
- background:linear-gradient(145deg,#fff 0%,#fffafd 55%,#fcf8ff 100%)!important;
- border:1px solid #f3e4ee!important;border-radius:25px!important;
- box-shadow:var(--panda-shadow),inset 0 1px 0 #fff!important;
- position:relative;overflow:hidden;
-}
-.panel>.card:before,.panel>.chart-card:before,.money-overview:before{
- content:"";position:absolute;inset:0 0 auto;height:1px;background:#fff;pointer-events:none
-}
-.panel>.card,.panel>.chart-card{transition:transform .22s ease,box-shadow .22s ease}
-.panel>.card:active,.panel>.chart-card:active{transform:translateY(1px)}
-.panel h2,.panel h3,.home-launcher-heading h2,.money-overview-heading h2{color:#68465f!important;letter-spacing:-.025em}
-.panel p,.muted,.chart-note{color:var(--panda-muted)}
-.money-overview,.home-launcher{padding:clamp(17px,4vw,25px)!important}
-.money-overview-heading img{filter:drop-shadow(0 7px 7px #87607a35);animation:walletIconFloat 4s ease-in-out infinite}
-.money-overview-kicker,.race-kicker{
- color:#bb82a7!important;letter-spacing:.13em!important;font-weight:850!important
-}
-.penny-hero{
- position:relative;overflow:hidden;isolation:isolate;
- border:1px solid #f6dfec!important;border-radius:27px!important;
- background:linear-gradient(125deg,#fff 0%,#ffeaf4 48%,#eee7ff 100%)!important;
- box-shadow:0 13px 28px #a7789224,inset 0 2px 0 #fff!important;
- min-height:128px!important;margin:0 0 18px!important;
-}
-.penny-hero:after{
- content:"";position:absolute;inset:-40% -20%;z-index:-1;pointer-events:none;
- background:radial-gradient(ellipse at 22% 28%,#fff9 0 8%,transparent 30%),radial-gradient(ellipse at 82% 76%,#fff8 0 5%,transparent 28%);
-}
-.penny-hero>img{filter:drop-shadow(0 7px 7px #7c526e35)!important}
-.penny-welcome-text h2{color:#704d68!important}
-.penny-welcome-text p{color:#8a7186!important}
-.welcome-sparkles{color:#d79cbe!important;text-shadow:0 0 12px #fff}
-.home-launcher-heading{margin-bottom:13px}
-.home-launcher-grid{gap:15px!important}
-#home .home-launcher-grid>button{
- position:relative;isolation:isolate;overflow:visible;
- transition:transform .2s ease,filter .2s ease!important;
-}
-#home .home-launcher-grid>button:active{transform:scale(.96) translateY(3px)!important;filter:drop-shadow(0 2px 0 #d9b9d1)!important}
-#home .home-launcher-grid>button:focus-visible,.hub-tab:focus-visible,.reports-switcher button:focus-visible,.backup-switcher button:focus-visible{
- outline:3px solid #d79abd!important;outline-offset:4px!important
-}
-button,.primary,.secondary{
- transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
- -webkit-tap-highlight-color:transparent
-}
-button:active,.primary:active,.secondary:active{transform:translateY(2px) scale(.985)}
-button.primary,.primary{
- border:1px solid #f2cfe1!important;border-radius:17px!important;
- background:linear-gradient(145deg,#ffeff7 0%,#f7d5e7 55%,#e9ddfa 100%)!important;
- color:#704b68!important;font-weight:850!important;
- box-shadow:0 4px 0 #dfb9d0,0 8px 15px #a7799025,inset 0 1px 0 #fff!important;
-}
-button.secondary,.secondary{
- border:1px solid #e8ddf3!important;border-radius:16px!important;
- background:linear-gradient(145deg,#fff,#f1eafa)!important;color:#775e83!important;
- box-shadow:0 3px 0 #ded1e9,0 7px 12px #8b71921c!important
-}
-input,select,textarea{
- border:1px solid #eadce7!important;border-radius:14px!important;
- background:linear-gradient(180deg,#fff 0%,#fffcfe 100%)!important;
- color:#624c60!important;box-shadow:inset 0 2px 4px #956b8310,0 1px 0 #fff!important;
- min-height:43px;transition:border-color .2s ease,box-shadow .2s ease
-}
-input:focus,select:focus,textarea:focus{
- outline:none!important;border-color:#dca9c7!important;
- box-shadow:0 0 0 3px #f7ddea8c,inset 0 2px 4px #956b8310!important
-}
-label{color:#80647b!important;font-weight:750!important}
-.metric{
- border:1px solid #f0e0eb!important;border-radius:19px!important;
- background:linear-gradient(145deg,#fff 0%,#fff4f9 58%,#f3efff 100%)!important;
- box-shadow:0 4px 0 #ead6e4,0 8px 14px #9a71851a,inset 0 1px 0 #fff!important;
- padding:15px!important;transition:transform .2s ease
-}
-.metric:active{transform:translateY(2px)}
-.metric small{color:#987d94!important}
-.metric strong{color:#704c69!important}
-.notice{border:1px solid #f0d9e8!important;border-radius:16px!important;background:linear-gradient(120deg,#fff2f8,#f3edff)!important;color:#795c75!important}
-.hub-tabs .hub-tab,.reports-switcher button,.backup-switcher button{transition:transform .2s ease,filter .2s ease!important}
-.hub-tabs .hub-tab:active,.reports-switcher button:active,.backup-switcher button:active{transform:scale(.94) translateY(2px)!important}
-.hub-subpanel,.hub-table-wrap,.hub-record,.hub-empty,.dream-entry,.dream-metric{
- border-color:#f0dfeb!important
-}
-.hub-record,.dream-entry{
- border-radius:17px!important;background:linear-gradient(145deg,#fff,#fff8fc)!important;
- box-shadow:0 4px 12px #9c6f8b12!important
-}
-.panda-race-intro{
- position:relative;overflow:hidden;border:1px solid #e8dcf8!important;border-radius:28px!important;
- background:linear-gradient(125deg,#fff 0%,#ffe8f3 43%,#e8e1ff 100%)!important;
- box-shadow:0 13px 28px #8e70a329,inset 0 2px 0 #fff!important;
-}
-.panda-race-intro:after{
- content:"";position:absolute;inset:0;pointer-events:none;
- background:radial-gradient(circle at 10% 15%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 85% 22%,#fff9 0 3px,transparent 4px),radial-gradient(circle at 74% 78%,#fff8 0 2px,transparent 3px);
-}
-.race-intro-panda img,.race-intro-panda{filter:drop-shadow(0 8px 9px #76527e35)}
-.race-create-card{background:linear-gradient(145deg,#fff,#fff5fb 60%,#f4efff)!important}
-.panda-race-card{
- border:1px solid #eadcf5!important;border-radius:25px!important;
- background:linear-gradient(145deg,#fff 0%,#fff4fa 50%,#f1edff 100%)!important;
- box-shadow:0 6px 0 #dfcbe8,0 14px 24px #86668d24,inset 0 1px 0 #fff!important;
- transition:transform .22s ease,box-shadow .22s ease!important
-}
-.panda-race-card:active{transform:translateY(2px)!important;box-shadow:0 3px 0 #dfcbe8,0 8px 16px #86668d20!important}
-.race-scene{
- border:1px solid #e6dcf5!important;border-radius:23px!important;
- box-shadow:inset 0 2px 5px #fff9,0 8px 18px #78628e20!important;
-}
-.race-panda-button{filter:drop-shadow(0 8px 6px #62466d45)!important;transition:transform .2s ease,filter .2s ease!important}
-.race-panda-button:active{transform:translateY(-5px) scale(1.08)!important;filter:drop-shadow(0 12px 8px #62466d55)!important}
-.race-track{box-shadow:inset 0 3px 5px #76577c24,0 2px 0 #fff!important}
-.race-track-fill{filter:drop-shadow(0 2px 3px #9d6d9b55)!important}
-.race-victory{border:1px solid #f1d3e5!important;border-radius:24px!important;background:linear-gradient(145deg,#fff4f9,#f0e9ff)!important;box-shadow:0 8px 20px #9c6f8b22!important}
-.chart-card canvas{filter:drop-shadow(0 4px 8px #8d6c8615)}
-.reports-subpanel,.backup-subpanel{animation:pandaPanelEnter .3s ease both}
-#trashList .hub-record{border:1px solid #f1dce9!important}
-@media(hover:hover){
- .panel>.card:hover,.panel>.chart-card:hover{box-shadow:0 15px 30px #9c6f8b24,0 4px 10px #9c6f8b13!important}
- #home .home-launcher-grid>button:hover{transform:translateY(-5px)!important}
- .panda-race-card:hover{transform:translateY(-3px)!important}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-</style>
-
-<style id="money-overview-payment-watchlist-v100">
-.money-overview-watchlist{display:grid;gap:7px;margin:9px 0 12px}
-.money-watch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #e8e0ed;border-radius:14px;background:linear-gradient(120deg,#fff,#f8f4fc)}
-.money-watch-row>div{min-width:0;display:grid;gap:2px}
-.money-watch-row b{font-size:12px;color:#674b63;overflow-wrap:anywhere}
-.money-watch-row small{font-size:10px;color:#8c7890}
-.money-watch-row>strong{flex:0 0 auto;font-size:13px;color:#72516c;font-variant-numeric:tabular-nums}
-.money-watch-row.overdue{border-color:#efc3c9;background:linear-gradient(120deg,#fff5f4,#fff0f5)}
-.money-watch-row.overdue small,.money-watch-row.overdue>strong{color:#b45c69}
-</style>
-
-<style id="welcome-screen-and-penny-cloud-home-v68">
-/* Welcome art: hide the square image corners that appeared black on Android,
-   remove the tiny white card, and let Penny's artwork breathe at phone width. */
-#walletOpeningWelcome,#walletAfterPinWelcome{
- padding:clamp(12px,3.5vw,24px)!important;
- overflow-y:auto!important;
- background:
-  radial-gradient(ellipse at 18% 10%,#fff9 0 8%,transparent 38%),
-  radial-gradient(ellipse at 88% 88%,#f3eaff 0 10%,transparent 42%),
-  linear-gradient(155deg,#fff0f7 0%,#ffe8f3 48%,#eee8ff 100%)!important;
-}
-.penny-welcome-card{
- width:100%!important;max-width:470px!important;
- padding:10px 10px 18px!important;
- margin:auto!important;
- background:transparent!important;border:0!important;border-radius:0!important;
- box-shadow:none!important;
-}
-.penny-welcome-card img{
- display:block!important;
- width:min(88vw,410px)!important;
- max-width:100%!important;
- height:auto!important;
- aspect-ratio:1/1!important;
- object-fit:cover!important;
- object-position:center!important;
- margin:0 auto 16px!important;
- border:0!important;
- border-radius:25%!important;
- clip-path:inset(0 round 25%)!important;
- background:linear-gradient(145deg,#ffeaf5,#eee5ff)!important;
- box-shadow:0 14px 30px #a879a52b,0 0 0 5px #fff9!important;
- filter:drop-shadow(0 8px 9px #9a6a8d26)!important;
-}
-.penny-welcome-card h1{margin:12px 0 7px!important;color:#a45e91!important;text-shadow:0 2px 0 #fff!important}
-.penny-welcome-card p{max-width:340px;margin:8px auto 18px!important;color:#846d8c!important}
-.penny-welcome-card button{
- max-width:360px!important;margin:0 auto!important;
- border:1px solid #f6cfe2!important;border-radius:19px!important;
- background:linear-gradient(145deg,#ffeef7,#f5d8eb 55%,#e7dcfa)!important;
- color:#754d70!important;box-shadow:0 5px 0 #ddb9d2,0 10px 18px #966b8a25,inset 0 1px 0 #fff!important;
-}
-@media(max-height:720px){
- .penny-welcome-card img{width:min(70vw,300px)!important;margin-bottom:8px!important}
- .penny-welcome-card{padding:4px 8px 10px!important}
-}
-.section-home-button{
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
- gap:2px!important;min-width:116px!important;min-height:92px!important;
- margin:24px auto 10px!important;padding:29px 22px 12px!important;
- border:0!important;border-radius:0!important;
- -webkit-clip-path:var(--classic-cloud)!important;clip-path:var(--classic-cloud)!important;
- background:
-  radial-gradient(ellipse 28% 12% at 32% 24%,#fff9 0 35%,transparent 100%),
-  linear-gradient(145deg,#fff 0%,#fff0f7 48%,#e7defa 100%)!important;
- color:#76516f!important;font-weight:850!important;
- filter:drop-shadow(0 5px 0 #d9bbd4) drop-shadow(0 10px 13px #8f638b30)!important;
-}
-.section-home-button:before{
- content:"";display:block;width:48px;height:42px;margin:-17px auto 0;
- background:url("./penny.png") center/contain no-repeat;
- filter:drop-shadow(0 4px 4px #76506b40);
-}
-.section-home-button span{display:none!important}
-.section-home-button:after{content:"Home";font-size:13px;line-height:1.1;color:#704969}
-.section-home-button:active{transform:translateY(3px) scale(.97)!important}
-@media(prefers-reduced-motion:reduce){.section-home-button{transition:none!important}}
-
-/* === Pink Panda Dreamland: expanded pastel polish === */
-:root{
-  --blossom:#f7c8dc;
-  --dream-lavender:#dcccf8;
-  --vanilla:#fff2d9;
-  --mint-garden:#bfe9d8;
-  --peach-sorbet:#ffcdb8;
-  --butter-sunshine:#ffe69a;
-  --sky-blue:#bfe3f5;
-  --berry-mauve:#e7b9d9;
-  --soft-taupe:#d8d4cb;
-}
-.home-launcher-grid button:nth-child(8n+1){background:linear-gradient(145deg,#fff,#fce5ef 100%);border-color:#f2c6da}
-.home-launcher-grid button:nth-child(8n+2){background:linear-gradient(145deg,#fff,#e9f7f0 100%);border-color:#c8e8d9}
-.home-launcher-grid button:nth-child(8n+3){background:linear-gradient(145deg,#fff,#e7f4fc 100%);border-color:#c8e4f2}
-.home-launcher-grid button:nth-child(8n+4){background:linear-gradient(145deg,#fff,#fff3d7 100%);border-color:#f1dfaa}
-.home-launcher-grid button:nth-child(8n+5){background:linear-gradient(145deg,#fff,#fce8df 100%);border-color:#f3d0bf}
-.home-launcher-grid button:nth-child(8n+6){background:linear-gradient(145deg,#fff,#eee6ff 100%);border-color:#ded0f4}
-.home-launcher-grid button:nth-child(8n+7){background:linear-gradient(145deg,#fff,#f7e5f2 100%);border-color:#ebcfe2}
-.home-launcher-grid button:nth-child(8n+8){background:linear-gradient(145deg,#fff,#f2f0eb 100%);border-color:#e1ddd4}
-.home-launcher-grid button{box-shadow:0 5px 15px #8c668d14;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
-.home-launcher-grid button:active{transform:translateY(2px) scale(.985);box-shadow:0 2px 7px #8c668d18}
-.home-launcher-grid button .menu-icon{filter:drop-shadow(0 3px 4px #80608024)}
-.card:nth-of-type(6n+1){--section-accent:#e7a9c7;--section-tint:#fff5fa}
-.card:nth-of-type(6n+2){--section-accent:#9bcfb9;--section-tint:#f1faf5}
-.card:nth-of-type(6n+3){--section-accent:#a8cfe5;--section-tint:#f1f9fd}
-.card:nth-of-type(6n+4){--section-accent:#e6c96f;--section-tint:#fffbed}
-.card:nth-of-type(6n+5){--section-accent:#e8b19b;--section-tint:#fff6f1}
-.card:nth-of-type(6n+6){--section-accent:#b9a0df;--section-tint:#f8f4ff}
-.panel>.card{border-top:3px solid var(--section-accent,#e9c4d8);background:linear-gradient(145deg,#fff 0%,var(--section-tint,#fff8fc) 100%)}
-.metric:nth-child(6n+1){background:linear-gradient(145deg,#fff0f6,#fce2ee);border-color:#f1cada}
-.metric:nth-child(6n+2){background:linear-gradient(145deg,#f0faf5,#dff3e9);border-color:#cce8da}
-.metric:nth-child(6n+3){background:linear-gradient(145deg,#f0f8fd,#dfeff9);border-color:#cde4f1}
-.metric:nth-child(6n+4){background:linear-gradient(145deg,#fffbed,#fff0c9);border-color:#f1e2b5}
-.metric:nth-child(6n+5){background:linear-gradient(145deg,#fff5ef,#ffe5d9);border-color:#f1d4c6}
-.metric:nth-child(6n+6){background:linear-gradient(145deg,#f8f3ff,#ece3fb);border-color:#ded2f1}
-.hub-tab{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
-.hub-tab:nth-child(5n+1){--tab-color:#f7c8dc}
-.hub-tab:nth-child(5n+2){--tab-color:#bfe9d8}
-.hub-tab:nth-child(5n+3){--tab-color:#ffcdb8}
-.hub-tab:nth-child(5n+4){--tab-color:#bfe3f5}
-.hub-tab:nth-child(5n+5){--tab-color:#dcccf8}
-.hub-tab.active{background:linear-gradient(135deg,var(--tab-color,#f7c8dc),#fff)!important;border-color:var(--tab-color,#f7c8dc)!important;box-shadow:0 3px 10px #94718b20}
-button.primary,button.secondary,.reports-switcher button,.backup-switcher button{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
-button.primary:active,button.secondary:active,.reports-switcher button:active,.backup-switcher button:active{transform:translateY(2px) scale(.985);filter:saturate(1.08)}
-.card h2,.card h3{ text-wrap:balance }
-@media(prefers-reduced-motion:no-preference){
- .home-launcher-grid button{animation:walletCardArrive .42s ease both}
- .home-launcher-grid button:nth-child(2){animation-delay:.025s}
- .home-launcher-grid button:nth-child(3){animation-delay:.05s}
- .home-launcher-grid button:nth-child(4){animation-delay:.075s}
- .home-launcher-grid button:nth-child(5){animation-delay:.1s}
- .home-launcher-grid button:nth-child(6){animation-delay:.125s}
- .home-launcher-grid button:nth-child(7){animation-delay:.15s}
- .home-launcher-grid button:nth-child(8){animation-delay:.175s}
-}
-@keyframes walletCardArrive{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.home-launcher-grid button{animation:none!important}}
-</style>
-<style id="launcher-popout-final-override-v83">
-/* Final override: later legacy styles had been clipping the icon and cloud together. */
-#home .home-launcher-grid,
-#home .home-launcher-grid>button{overflow:visible!important}
-#home .home-launcher-grid>button{
- position:relative!important;isolation:isolate!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
- min-height:184px!important;padding:94px 9px 17px!important;gap:3px!important;
- -webkit-clip-path:none!important;clip-path:none!important;
- -webkit-mask:none!important;mask:none!important;
- border:0!important;border-radius:0!important;background:transparent!important;
- box-shadow:none!important;filter:none!important;
-}
-#home .home-launcher-grid>button:before{
- content:""!important;display:block!important;position:absolute!important;z-index:0!important;
- inset:43px 0 7px!important;
- -webkit-clip-path:var(--classic-cloud)!important;clip-path:var(--classic-cloud)!important;
- background:
-  radial-gradient(ellipse 27% 12% at 34% 31%,#fff 0 24%,transparent 100%),
-  radial-gradient(ellipse 23% 10% at 70% 28%,#fff9 0 25%,transparent 100%),
-  linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 46%,var(--cloud-deep,#e9dff9) 100%)!important;
- filter:drop-shadow(0 6px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 11px 12px #8c5b7930)!important;
-}
-#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
- position:absolute!important;z-index:5!important;top:0!important;left:50%!important;
- transform:translateX(-50%)!important;display:grid!important;place-items:center!important;
- width:78px!important;height:74px!important;margin:0!important;padding:0!important;
- border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
- animation:walletIconFloat 3.4s ease-in-out infinite!important;pointer-events:none!important;
-}
-#home .home-launcher-grid>button .menu-icon img{
- display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
- filter:drop-shadow(0 7px 5px #76506b48) drop-shadow(0 0 4px #fff9)!important;
-}
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{
- position:relative!important;z-index:2!important;display:block!important;max-width:100%!important;text-align:center!important;
-}
-#home .home-launcher-grid>button>b{margin:0!important;font-size:13px!important;line-height:1.2!important;color:#68445f!important}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25!important;color:#866d83!important}
-@media(max-width:390px){
- #home .home-launcher-grid{overflow:visible!important;row-gap:19px!important;padding:15px 3px 18px!important}
- #home .home-launcher-grid>button{min-height:170px!important;padding:87px 7px 15px!important}
- #home .home-launcher-grid>button:before{inset:40px 0 6px!important}
- #home .home-launcher-grid>button .menu-icon{width:70px!important;height:66px!important}
-}
-@media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button .menu-icon{animation:none!important}}
-</style>
-
-<style id="penny-companion-orbit-style-v131">
-#home .penny-orbit-stage{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(112px,auto));gap:5px;width:100%;max-width:760px;margin:10px auto 18px;padding:12px 5px 16px;border-radius:32px;background:radial-gradient(ellipse at 50% 48%,#fff8 0 18%,transparent 58%),linear-gradient(145deg,#fff4fa,#f2edff 60%,#fff8e9);border:1px solid #f0d8e9;box-shadow:0 8px 22px #a75e9017;isolation:isolate}
-#home .penny-orbit-stage:before,#home .penny-orbit-stage:after{content:"✦";position:absolute;color:#e3a3c7;font-size:18px;pointer-events:none;animation:pennyOrbitTwinkle 2.6s ease-in-out infinite alternate}
-#home .penny-orbit-stage:before{left:7%;top:40%}
-#home .penny-orbit-stage:after{right:7%;top:56%;animation-delay:1s}
-#home .penny-hero{grid-column:2;grid-row:2;z-index:3;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0;margin:0!important;padding:4px 0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important}
-#home .penny-hero:after{display:none!important}
-#home .penny-hero .penny-welcome-picture{min-height:0!important;width:100%;height:auto!important}
-#home .penny-hero .penny-welcome-picture img{width:clamp(104px,29vw,160px)!important;max-width:100%!important;height:auto!important;max-height:160px;object-fit:contain!important;clip-path:none!important;border-radius:0!important;animation:pennyOrbitFloat 3s ease-in-out infinite!important;cursor:pointer}
-#home .penny-hero .penny-welcome-message{display:none!important}
-#home .penny-orbit-thought{position:relative;z-index:5;width:max-content;max-width:min(42vw,190px);margin:0 auto;padding:8px 10px;border:1px solid #edc4dd;border-radius:16px;background:linear-gradient(145deg,#fff,#fff0f7);color:#855675;font-size:10px;line-height:1.35;text-align:center;box-shadow:0 4px 11px #a35b8b1c;cursor:pointer}
-#home .penny-orbit-thought:after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:#fff0f7;border-right:1px solid #edc4dd;border-bottom:1px solid #edc4dd;transform:translateX(-50%) rotate(45deg)}
-#home .penny-talk-button{position:relative;z-index:5;border:1px solid #e9c4dd!important;border-radius:999px!important;padding:6px 10px!important;margin:2px 0 0!important;background:linear-gradient(135deg,#f7d8e9,#e8ddfa)!important;color:#805273!important;font-size:10px!important;font-weight:800}
-#home .home-launcher{display:contents!important}
-#home .home-launcher-heading{display:none!important}
+#home .home-launcher,
 #home .home-launcher-grid{display:contents!important}
-#home .home-launcher-grid>button{z-index:2;min-width:0!important;min-height:102px!important;height:100%;margin:0!important;padding:38px 5px 8px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;position:relative!important;overflow:visible!important}
-#home .home-launcher-grid>button:before{content:""!important;display:block!important;position:absolute!important;inset:24px 0 3px!important;z-index:-1!important;border:1px solid #fff!important;border-radius:48% 48% 43% 43% / 54% 54% 43% 43%!important;background:radial-gradient(ellipse at 35% 19%,#fff 0 19%,transparent 20%),linear-gradient(145deg,#fff,#fff0f7 60%,#eae3fb)!important;box-shadow:0 5px 0 #dfc8dd,0 9px 12px #8b668c24!important}
-#home .home-launcher-grid>button:nth-child(2):before{background:linear-gradient(145deg,#fff,#eaf8f0)!important}
-#home .home-launcher-grid>button:nth-child(3):before{background:linear-gradient(145deg,#fff,#e9f5fc)!important}
-#home .home-launcher-grid>button:nth-child(4):before{background:linear-gradient(145deg,#fff,#fff4d9)!important}
-#home .home-launcher-grid>button:nth-child(5):before{background:linear-gradient(145deg,#fff,#ffede4)!important}
-#home .home-launcher-grid>button:nth-child(6):before{background:linear-gradient(145deg,#fff,#f0eaff)!important}
-#home .home-launcher-grid>button:nth-child(7):before{background:linear-gradient(145deg,#fff,#fbeaf5)!important}
-#home .home-launcher-grid>button:nth-child(8):before{background:linear-gradient(145deg,#fff,#f1f0ed)!important}
-#home .home-launcher-grid>button .menu-icon{position:absolute!important;z-index:4!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;width:56px!important;height:53px!important;display:grid!important;place-items:center!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;animation:pennyCloudBob 3.2s ease-in-out infinite!important;pointer-events:none!important}
-#home .home-launcher-grid>button .menu-icon img{width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 5px 4px #76506b35)!important}
-#home .home-launcher-grid>button>b{z-index:2;font-size:11px!important;line-height:1.15!important;text-align:center!important;color:#70496a!important}
-#home .home-launcher-grid>button>small{z-index:2;display:none!important}
-#home .home-launcher-grid>button:nth-child(1){grid-column:1;grid-row:1}
-#home .home-launcher-grid>button:nth-child(2){grid-column:2;grid-row:1}
-#home .home-launcher-grid>button:nth-child(3){grid-column:3;grid-row:1}
-#home .home-launcher-grid>button:nth-child(4){grid-column:1;grid-row:2}
-#home .home-launcher-grid>button:nth-child(5){grid-column:3;grid-row:2}
-#home .home-launcher-grid>button:nth-child(6){grid-column:1;grid-row:3}
-#home .home-launcher-grid>button:nth-child(7){grid-column:2;grid-row:3}
-#home .home-launcher-grid>button:nth-child(8){grid-column:3;grid-row:3}
-#home .penny-home-cheer{display:none!important}
-@keyframes pennyOrbitFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
-@keyframes pennyCloudBob{0%,100%{margin-top:0}50%{margin-top:-5px}}
-@keyframes pennyOrbitTwinkle{from{opacity:.35;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
-#pennyCompanionDialog{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;padding:14px;background:#49334888;backdrop-filter:blur(5px)}
-#pennyCompanionDialog.open{display:flex}
-#pennyCompanionDialog .penny-dialog-card{width:min(100%,470px);max-height:90dvh;overflow:auto;padding:17px;border:2px solid #fff;border-radius:25px;background:linear-gradient(145deg,#fffafd,#fff0f7 58%,#f0eaff);box-shadow:0 15px 45px #442b4738}
-#pennyCompanionDialog .penny-dialog-head{display:flex;align-items:center;gap:10px}
-#pennyCompanionDialog .penny-dialog-head img{width:64px;height:64px;object-fit:contain}
-#pennyCompanionDialog h2{margin:0;color:#a83275}
-#pennyCompanionDialog .penny-chat-log{display:grid;gap:9px;margin:12px 0;max-height:34dvh;overflow:auto}
-#pennyCompanionDialog .penny-chat-line{padding:10px 12px;border-radius:16px;background:#fff;border:1px solid #f1d6e6;font-size:13px;line-height:1.45}
-#pennyCompanionDialog .penny-chat-line.user{margin-left:12%;background:#f0eaff;border-color:#ded2f4}
-#pennyCompanionDialog .penny-chat-line.penny{margin-right:8%;background:#fff5f9}
-#pennyCompanionDialog .penny-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#pennyCompanionDialog .penny-plan-grid label{font-size:11px}
-#pennyCompanionDialog .penny-plan-result{margin-top:10px;padding:11px;border-radius:15px;background:#fff;border:1px solid #efd8e7;font-size:12px}
-#pennyCompanionDialog .penny-plan-result .penny-plan-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #f3e6ee}
-#pennyCompanionDialog .penny-plan-result .penny-plan-row:last-child{border:0;font-weight:800}
-@media(max-width:390px){#home .penny-orbit-stage{grid-template-rows:repeat(3,minmax(96px,auto));gap:1px;padding:8px 2px 12px}#home .home-launcher-grid>button{min-height:94px!important;padding-top:34px!important}#home .home-launcher-grid>button .menu-icon{width:49px!important;height:47px!important}#home .penny-hero .penny-welcome-picture img{width:clamp(94px,27vw,126px)!important;max-height:126px}#home .penny-orbit-thought{font-size:9px;padding:6px 7px}}
-@media(prefers-reduced-motion:reduce){#home .penny-orbit-stage:before,#home .penny-orbit-stage:after,#home .penny-hero img,#home .home-launcher-grid>button .menu-icon{animation:none!important}}
-</style>
-<div id="pennyCompanionDialog" role="dialog" aria-modal="true" aria-labelledby="pennyDialogTitle">
- <div class="penny-dialog-card">
-  <div class="penny-dialog-head"><img src="./Penny%20for%20mean%20time.gif" alt=""><div style="flex:1"><h2 id="pennyDialogTitle">Talk to Penny</h2><small style="color:#92758a">Your offline money buddy</small></div><button type="button" onclick="pennyCloseChat()" aria-label="Close Penny chat">✕</button></div>
-  <div class="penny-chat-log" id="pennyChatLog" aria-live="polite"><div class="penny-chat-line penny">Hi! Tell me what you're planning, and we'll work through it together.</div></div>
-  <label for="pennyChatInput">Ask Penny a money question</label>
-  <input id="pennyChatInput" type="text" maxlength="240" placeholder="e.g. How should I divide ₱12,000?">
-  <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><button type="button" class="secondary" onclick="pennyAskPreset('Help me divide my salary')">Divide my salary</button><button type="button" class="secondary" onclick="pennyAskPreset('How can I save more?')">Save more</button><button type="button" class="secondary" onclick="pennyAskPreset('What should I pay first?')">Prioritize bills</button></div>
-  <button type="button" class="primary" style="width:100%" onclick="pennySendChat()">Ask Penny</button>
-   <div class="divider"></div>
-  <div class="card" style="margin:0;background:linear-gradient(135deg,#fff7fb,#f1eaff)">
-   <h3 style="color:#a83275">Penny's Payday Planner</h3>
-   <p class="muted">Plan your 15th and end-month pay around bills, essentials, savings and personal spending. Your plan stays on this device.</p>
-   <button type="button" class="primary" style="width:100%" onclick="pennyOpenPaydayPlanner()">Open Payday Planner</button>
-  </div>
- </div>
-</div>
-
-
-<style id="wallet-eight-section-organization-v136">
-.savings-switcher{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 15px;padding:6px;border:1px solid #f0dce9;border-radius:17px;background:linear-gradient(120deg,#fff6fa,#f3efff)}
-.savings-switcher button{flex:1;min-width:135px;border:1px solid #ead8e8;border-radius:13px;padding:11px 12px;background:#fff;color:#805d78;font-weight:800}
-.savings-switcher button.active{background:linear-gradient(120deg,#f6dce9,#e9e1fa);color:#684d65;border-color:#e9c8dc;box-shadow:0 3px 9px #9f6d8d18}
-.savings-subpanel{animation:panelIn .25s ease both}
-#paydayPlannerCard{scroll-margin-top:18px}
-@media(max-width:390px){.savings-switcher button{min-width:0;font-size:12px;padding:10px 7px}}
-</style>
-
-<style id="receipt-scanner-styles">
-.receipt-scan-overlay{position:fixed;inset:0;z-index:10050;background:rgba(52,34,54,.58);display:flex;align-items:center;justify-content:center;padding:14px;overflow-y:auto}
-.receipt-scan-overlay.hidden{display:none!important}
-.receipt-scan-card{width:min(100%,560px);max-height:94vh;overflow-y:auto;background:#fffafd;border:1px solid #f0c9df;border-radius:24px;padding:18px;box-shadow:0 18px 60px #35223c55;color:#59475a}
-.receipt-scan-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.receipt-scan-heading small{color:#a45f88;font-weight:800;letter-spacing:.08em;font-size:10px}
-.receipt-scan-heading h2{margin:4px 0 0;font-size:22px}
-.receipt-scan-preview{margin:12px auto;max-height:220px;text-align:center;background:#fff;border:1px solid #f1d5e5;border-radius:16px;padding:8px}
-.receipt-scan-preview img{max-width:100%;max-height:200px;object-fit:contain}
-.receipt-scan-status{margin:12px 0;padding:11px 13px;border-radius:13px;background:#f6effb;color:#6d5273;font-size:13px}
-.receipt-scan-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.receipt-scan-review{border-top:1px solid #f0d9e7;margin-top:16px;padding-top:14px}
-.receipt-scan-review h3{margin:0 0 6px}
-.receipt-scan-balance{font-size:12px;color:#806184;margin:6px 0 12px}
-.receipt-scan-card input,.receipt-scan-card select,.receipt-scan-card textarea{width:100%;box-sizing:border-box}
-.receipt-scan-card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.receipt-scan-card #receiptScanSaveButton{width:100%;margin-top:12px}
-@media(max-width:420px){.receipt-scan-card{padding:14px;border-radius:20px}.receipt-scan-card .row{grid-template-columns:1fr}}
-</style>
-<div id="receiptScannerModal" class="receipt-scan-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="receiptScanTitle">
-  <div class="receipt-scan-card">
-    <div class="receipt-scan-heading"><div><small>PENNY'S SMART RECEIPT READER</small><h2 id="receiptScanTitle">Scan a receipt</h2></div><button type="button" class="soft" onclick="receiptScannerClose()">Close</button></div>
-    <p class="muted">Your photo is processed on this device. Check every extracted detail before saving.</p>
-    <label for="receiptScanFile">Take a photo or choose from gallery</label>
-    <input id="receiptScanFile" type="file" accept="image/*" capture="environment" onchange="receiptScanFileChanged()">
-    <div id="receiptScanPreviewWrap" class="receipt-scan-preview hidden"><img id="receiptScanPreview" alt="Receipt preview"></div>
-    <div id="receiptScanStatus" class="receipt-scan-status" role="status" aria-live="polite">Choose a clear, well-lit receipt photo to begin.</div>
-    <div class="receipt-scan-actions"><button id="receiptScanRunButton" type="button" class="primary" onclick="receiptScanRun()" disabled>Read receipt</button><button type="button" class="secondary" onclick="receiptScanManual()">Enter details manually</button></div>
-    <div id="receiptScanReview" class="receipt-scan-review hidden">
-      <h3>Review the details</h3>
-      <p class="muted">OCR can misread digits. Please compare the total and date with your receipt.</p>
-      <label for="receiptScanMerchant">Merchant / description</label><input id="receiptScanMerchant" type="text" placeholder="Store or purchase description">
-      <div class="row"><div><label for="receiptScanDate">Receipt date</label><input id="receiptScanDate" type="date"></div><div><label for="receiptScanAmount">Total (₱)</label><input id="receiptScanAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
-      <label for="receiptScanCategory">Spending category</label><select id="receiptScanCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option></select>
-      <label for="receiptScanSource">Deduct this expense from</label><select id="receiptScanSource" onchange="receiptScanSourceChanged()"><option>Salary</option><option>Savings</option><option>Extra Money</option><option>Apartment</option></select>
-      <div id="receiptScanSavingsWrap" class="hidden"><label for="receiptScanAccount">Savings account</label><input id="receiptScanAccount" list="receiptScanAccountOptions" placeholder="Choose or enter exact account name" oninput="receiptScanSourceChanged()"><datalist id="receiptScanAccountOptions"></datalist></div>
-      <div id="receiptScanBalanceHint" class="receipt-scan-balance"></div>
-      <label for="receiptScanRaw">Recognized text (you can correct it)</label><textarea id="receiptScanRaw" rows="5" placeholder="The receipt text will appear here after scanning."></textarea>
-      <button id="receiptScanSaveButton" type="button" class="primary" onclick="receiptScanSave()">Confirm and save expense</button>
-    </div>
-  </div>
-</div>
-
-<style id="pink-panda-cuteness-v154">
-/* A softer, more polished Pink Panda Dreamland finish */
-:root{
- --panda-blush:#f7c8dc;--panda-lilac:#dcccf8;--panda-cream:#fff2d9;
- --panda-mint:#bfe9d8;--panda-peach:#ffcdb8;--panda-sky:#bfe3f5;
-}
-body{
- background:
-  radial-gradient(ellipse at 4% 18%,#ffe0ee99 0,transparent 28rem),
-  radial-gradient(ellipse at 96% 42%,#e6dcff99 0,transparent 27rem),
-  linear-gradient(180deg,#fff5fa 0%,#fffaf4 52%,#f8f3ff 100%);
-}
-.brand-header{
- background:linear-gradient(112deg,#ffd5e7 0%,#e8dcff 54%,#fff0d9 100%);
- border-bottom:3px solid #fff9;
-}
-.brand-inner img{filter:drop-shadow(0 5px 6px #8d527a35)}
-#home .penny-orbit-stage{
- position:relative;
- padding:clamp(12px,3vw,22px);
- border:1px solid #f2d4e5;
- border-radius:30px;
- background:linear-gradient(145deg,#fff9fd 0%,#fff0f7 48%,#f2edff 100%);
- box-shadow:0 9px 25px #b56b9820,inset 0 2px #fff;
-}
+#home .home-launcher-heading{display:none!important}
 #home .penny-hero{
- border:0!important;background:transparent!important;box-shadow:none!important;
- margin:0 auto 6px!important;padding:10px 8px 14px!important;
-}
-#home .penny-welcome-picture img{
- filter:drop-shadow(0 10px 9px #8e557a30);
-}
-#home .penny-welcome-message h2{
- color:#a83275;text-wrap:balance;
- text-shadow:0 1px #fff;
-}
-#home .penny-home-cheer{
- border:1px solid #f0d5e8!important;border-radius:18px!important;
- background:linear-gradient(110deg,#fff 0%,#fff3f8 55%,#f2edff 100%)!important;
- box-shadow:0 4px 12px #a85b8c12!important;
-}
-#home .penny-home-cheer button,
-#home .penny-talk-button{
- border:1px solid #edc8df!important;border-radius:999px!important;
- background:linear-gradient(135deg,#f7d6e7,#e4d9fa)!important;
- color:#87476f!important;font-weight:800!important;
- box-shadow:0 4px 10px #a65a8c20!important;
-}
-#home .penny-orbit-thought{
- border:2px solid #fff!important;
- background:linear-gradient(135deg,#fff,#fff0f7 60%,#f0eaff)!important;
- color:#875273!important;
- box-shadow:0 7px 17px #9b5b8c20!important;
-}
-#home .home-launcher{
- border:1px solid #f1d8e8!important;
- border-radius:27px!important;
- background:linear-gradient(145deg,#fffdfd,#fff4f9 58%,#f4efff)!important;
- box-shadow:0 8px 22px #a75b8c18,inset 0 2px #fff!important;
-}
-#home .home-launcher-heading h2{color:#a83275;letter-spacing:-.35px}
-#home .home-launcher-heading p{color:#98798e}
-#home .home-launcher-grid>button{
- transition:filter .2s ease,transform .2s ease!important;
-}
-#home .home-launcher-grid>button:active{
- transform:translateY(3px) scale(.98)!important;
- filter:saturate(1.08)!important;
-}
-#home .home-launcher-grid>button>b{
- color:#80476f!important;font-weight:850!important;
- text-shadow:0 1px #fff;
-}
-#home .home-launcher-grid>button>small{
- color:#997b91!important;font-weight:600!important;
-}
-.card,.dream-card,.chart-card{
- box-shadow:0 6px 18px #a95b8c16,inset 0 1px #fff;
-}
-.card h2,.card h3,.chart-card h3{letter-spacing:-.2px}
-.metric{
- box-shadow:inset 0 2px #fff,0 4px 9px #a85b8c12;
-}
-.metric strong{letter-spacing:-.35px}
-button.primary{
- background:linear-gradient(120deg,#ec82b2,#b99be8)!important;
- box-shadow:0 5px 13px #c16d9b35,inset 0 1px #ffffff80!important;
-}
-button.secondary{
- background:linear-gradient(120deg,#fff2f8,#f0eaff)!important;
- border-color:#ead7ed!important;
-}
-input,select,textarea{
- background:linear-gradient(180deg,#fff 0%,#fffafd 100%);
- border-color:#efd9e8;
-}
-.progress,.dream-progress{
- background:#f2e6f0;
- box-shadow:inset 0 2px 3px #b68aa31a;
-}
-.progress span,.dream-progress span{
- background:linear-gradient(90deg,#f08bb9 0%,#c5a6ed 62%,#a8dfcc 100%);
-}
-.notice{
- border-color:#efdfbd;
- box-shadow:0 3px 9px #b18b5210;
-}
-#pennyCompanionDialog .penny-dialog-card{
- border:2px solid #fff!important;
- background:linear-gradient(145deg,#fffafd,#fff0f7 58%,#f1eaff)!important;
- box-shadow:0 18px 55px #704c7650!important;
-}
-@media(max-width:420px){
- #home .penny-orbit-stage{padding:10px 8px;border-radius:24px}
- #home .home-launcher{padding:13px!important}
-}
-@media(prefers-reduced-motion:reduce){
- #home .home-launcher-grid>button{transition:none!important}
-}
-</style>
-
-
-<style id="remove-dashboard-orbit-panel-v173">
-/* Keep Penny and the launcher icons, but remove the large tinted panel behind them. */
-#home .penny-orbit-stage{
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-</style>
-
-
-<style id="dashboard-icon-background-final-v182">
-/* Final dashboard launcher override. Keep after every legacy style block. */
-#home .home-launcher,
-#home .home-launcher.card,
-#home .home-launcher-grid,
-#home .home-launcher-grid>button,
-#home .home-launcher-grid>button:hover,
-#home .home-launcher-grid>button:focus,
-#home .home-launcher-grid>button:active,
-#home .home-launcher-grid>button .menu-icon,
-#home .home-launcher-grid>button .menu-icon img{
-  background:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-#home .home-launcher{padding:0!important;margin:0 0 16px!important}
-#home .home-launcher-grid{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:16px 12px!important;padding:10px 2px!important;
-}
-#home .home-launcher-grid>button{
-  display:flex!important;flex-direction:column!important;align-items:center!important;
-  justify-content:flex-start!important;gap:7px!important;min-height:124px!important;
-  padding:7px 5px!important;overflow:visible!important;transform:none!important;
-}
-#home .home-launcher-grid>button:before,
-#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
+  grid-column:2!important;grid-row:2!important;
+  position:relative!important;z-index:5!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
-  width:92px!important;height:88px!important;margin:0 auto!important;padding:0!important;
+  flex-direction:column!important;min-width:0!important;width:100%!important;height:auto!important;
+  margin:0!important;padding:0!important;visibility:visible!important;opacity:1!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
 }
-#home .home-launcher-grid>button .menu-icon img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:contain!important;filter:none!important;
+#home .penny-hero .penny-welcome-picture{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:auto!important;min-height:0!important;
 }
-@media(max-width:390px){
- #home .home-launcher-grid{gap:13px 8px!important;padding:8px 0!important}
- #home .home-launcher-grid>button{min-height:112px!important;padding:5px 3px!important}
- #home .home-launcher-grid>button .menu-icon{width:80px!important;height:76px!important}
+#home .penny-hero .penny-welcome-picture img{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:clamp(88px,27vw,142px)!important;max-width:100%!important;
+  height:auto!important;max-height:132px!important;object-fit:contain!important;
 }
-</style>
-
-<style id="launcher-grid-position-repair-v187">
-/* Keep launcher tiles as direct items in Penny's 3-column stage.
-   The previous two-column override nested the grid and conflicted with
-   the orbit positions, causing the clickable tiles to bunch at the top-left. */
-#home .penny-orbit-stage{
-  display:grid!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  grid-template-rows:repeat(3,minmax(108px,auto))!important;
-  align-items:stretch!important;
-  justify-items:stretch!important;
-  width:100%!important;
-  max-width:760px!important;
-  margin:10px auto 18px!important;
-}
-#home .home-launcher{display:contents!important}
-#home .home-launcher-heading{display:none!important}
-#home .home-launcher-grid{display:contents!important}
-#home .penny-hero{grid-column:2!important;grid-row:2!important}
+#home .penny-hero .penny-welcome-message,
+#home .penny-orbit-thought,
+#home .penny-talk-button{display:none!important}
 #home .home-launcher-grid>button{
-  position:relative!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  justify-self:stretch!important;
-  align-self:stretch!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:100px!important;
-  height:auto!important;
-  margin:0!important;
-  padding:32px 4px 7px!important;
-  grid-column:auto;
-  grid-row:auto;
-  background:transparent!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  transform:none!important;
-  overflow:visible!important;
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-end!important;
+  box-sizing:border-box!important;min-width:0!important;width:100%!important;
+  min-height:112px!important;height:100%!important;margin:0!important;
+  padding:49px 3px 9px!important;overflow:visible!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  text-align:center!important;
 }
 #home .home-launcher-grid>button:nth-child(1){grid-column:1!important;grid-row:1!important}
 #home .home-launcher-grid>button:nth-child(2){grid-column:2!important;grid-row:1!important}
@@ -9723,71 +7836,26 @@ input,select,textarea{
 #home .home-launcher-grid>button:nth-child(6){grid-column:1!important;grid-row:3!important}
 #home .home-launcher-grid>button:nth-child(7){grid-column:2!important;grid-row:3!important}
 #home .home-launcher-grid>button:nth-child(8){grid-column:3!important;grid-row:3!important}
-#home .home-launcher-grid>button:before,
-#home .home-launcher-grid>button:after{content:none!important;display:none!important}
 #home .home-launcher-grid>button .menu-icon{
-  position:absolute!important;
-  top:0!important;
-  left:50%!important;
-  transform:translateX(-50%)!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  width:68px!important;
-  height:64px!important;
-  margin:0!important;
-  padding:0!important;
-  pointer-events:none!important;
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
+  position:absolute!important;left:50%!important;top:0!important;
+  transform:translateX(-50%)!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+  width:58px!important;height:55px!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
 }
 #home .home-launcher-grid>button .menu-icon img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  object-fit:contain!important;
+  display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
 }
 #home .home-launcher-grid>button>b{
-  position:relative!important;
-  z-index:2!important;
-  display:block!important;
-  text-align:center!important;
-  font-size:11px!important;
-  line-height:1.2!important;
+  display:block!important;position:relative!important;z-index:2!important;
+  max-width:100%!important;text-align:center!important;font-size:11px!important;line-height:1.2!important;
 }
 #home .home-launcher-grid>button>small{display:none!important}
 @media(max-width:390px){
-  #home .penny-orbit-stage{grid-template-rows:repeat(3,minmax(92px,auto))!important;gap:2px!important;padding:8px 2px 12px!important}
-  #home .home-launcher-grid>button{min-height:90px!important;padding-top:30px!important}
-  #home .home-launcher-grid>button .menu-icon{width:58px!important;height:55px!important}
+  #home .penny-orbit-stage{grid-template-rows:repeat(3,minmax(104px,auto))!important;gap:2px!important;padding:8px 1px!important}
+  #home .home-launcher-grid>button{min-height:100px!important;padding-top:43px!important}
+  #home .home-launcher-grid>button .menu-icon{width:50px!important;height:48px!important}
+  #home .penny-hero .penny-welcome-picture img{width:clamp(82px,24vw,112px)!important;max-height:108px!important}
 }
 </style>
-<style id="dashboard-design-correction-v188">
-#home .penny-centerpiece{grid-column:2!important;grid-row:2!important;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:3px 1px;text-align:center}
-#home .home-launcher{margin:8px 0 18px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#home .home-launcher-heading{display:none!important}
-#home .home-launcher-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(112px,auto))!important;gap:5px 3px!important;padding:4px 0!important;background:transparent!important;border:0!important;box-shadow:none!important;align-items:stretch!important}
-#home .home-launcher-grid>button{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0!important;min-height:108px!important;width:100%!important;margin:0!important;padding:7px 3px!important;overflow:visible!important;border:0!important;border-radius:18px!important;background:transparent!important;background-image:none!important;box-shadow:none!important;text-align:center!important;transform:none!important}
-#home .home-launcher-grid>button:nth-child(1){grid-column:1!important;grid-row:1!important}#home .home-launcher-grid>button:nth-child(2){grid-column:2!important;grid-row:1!important}#home .home-launcher-grid>button:nth-child(3){grid-column:3!important;grid-row:1!important}#home .home-launcher-grid>button:nth-child(4){grid-column:1!important;grid-row:2!important}#home .home-launcher-grid>button:nth-child(6){grid-column:3!important;grid-row:2!important}#home .home-launcher-grid>button:nth-child(7){grid-column:1!important;grid-row:3!important}#home .home-launcher-grid>button:nth-child(8){grid-column:2!important;grid-row:3!important}#home .home-launcher-grid>button:nth-child(9){grid-column:3!important;grid-row:3!important}
-#home .home-launcher-grid>button:before,#home .home-launcher-grid>button:after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
-#home .home-launcher-grid>button .menu-icon{position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;width:78px!important;height:76px!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;pointer-events:none!important}
-#home .home-launcher-grid>button .menu-icon img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;mix-blend-mode:multiply;filter:drop-shadow(0 3px 4px #9b6b8a16)!important}
-#home .home-launcher-grid>button>b{display:block!important;max-width:100%!important;margin:0!important;padding:0!important;color:#79546f!important;font-size:11px!important;font-weight:750!important;line-height:1.2!important;text-align:center!important;text-wrap:balance}
-#home .home-launcher-grid>button>small{display:none!important}#home .home-launcher-grid>button:active{transform:scale(.97)!important}
-#home .penny-centerpiece .penny-hero{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important}
-#home .penny-centerpiece .penny-welcome-picture{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:0!important;height:auto!important}
-#home .penny-centerpiece .penny-welcome-picture img{width:clamp(76px,23vw,104px)!important;height:clamp(76px,23vw,104px)!important;max-width:100%!important;object-fit:contain!important;margin:0 auto!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#home .penny-centerpiece .penny-sparkle{display:none!important}
-#home .penny-centerpiece .penny-welcome-message h2{margin:1px 0!important;color:#9a5a82!important;font-size:10px!important;line-height:1.2!important;font-weight:800!important}
-#home .penny-centerpiece .penny-welcome-message p{display:none!important}
-#home .penny-centerpiece .penny-home-cheer{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;width:100%!important;margin:2px 0 0!important;padding:5px 3px!important;border:1px solid #f0dbe8!important;border-radius:13px!important;background:linear-gradient(135deg,#fffafd,#fff1f7 60%,#f1edff)!important;box-shadow:0 3px 9px #a85b8c12!important;color:#88677f!important;font-size:9px!important;line-height:1.25!important}
-#home .penny-centerpiece .penny-home-cheer button{margin:0!important;padding:5px 8px!important;font-size:9px!important;border:1px solid #ebd2e3!important;border-radius:999px!important;background:linear-gradient(135deg,#f8dce9,#e9e1fa)!important;color:#805875!important}
-#home #homeReceiptShortcut{margin:10px 0 14px!important;padding:17px!important;text-align:center!important;border:1px solid #f0dce9!important;border-radius:24px!important;background:linear-gradient(145deg,#fff,#fff8fc 60%,#f6f1ff)!important;box-shadow:0 7px 20px #a85b8c12!important}
-#home #homeReceiptShortcut button{width:100%!important;border-radius:17px!important}
-#home .quick-add-card{border:1px solid #f0dce9!important;border-radius:24px!important}
-@media(min-width:600px){#home .home-launcher-grid{grid-template-rows:repeat(3,minmax(140px,auto))!important;gap:12px 10px!important}#home .home-launcher-grid>button .menu-icon{width:100px!important;height:96px!important}#home .penny-centerpiece .penny-welcome-picture img{width:124px!important;height:124px!important}#home .penny-centerpiece .penny-welcome-message h2{font-size:13px!important}}
-@media(max-width:390px){#home .home-launcher-grid{grid-template-rows:repeat(3,minmax(100px,auto))!important;gap:3px 1px!important}#home .home-launcher-grid>button{min-height:98px!important;padding:5px 1px!important}#home .home-launcher-grid>button .menu-icon{width:66px!important;height:64px!important}#home .home-launcher-grid>button>b{font-size:10px!important}#home .penny-centerpiece .penny-welcome-picture img{width:76px!important;height:76px!important}#home .penny-centerpiece .penny-home-cheer{font-size:8px!important}}
-</style>
-</body>
-</html>
+</body></html>
