@@ -8783,8 +8783,11 @@ input,select,textarea{
  }
  document.addEventListener('DOMContentLoaded',function(){
   let unlocked=false,last='home',sub='salary';
-  try{unlocked=sessionStorage.getItem('walletSessionUnlocked')==='yes'||sessionStorage.getItem('WALLET_SESSION_UNLOCK')==='yes';last=sessionStorage.getItem(SECTION_KEY)||'home';sub=sessionStorage.getItem(HUB_KEY)||'salary'}catch(e){}
-  if(!unlocked){try{unlocked=sessionStorage.getItem(SECTION_KEY)!==null&&!!localStorage.getItem('walletPinHash')}catch(e){}}
+  try{
+   unlocked=sessionStorage.getItem('myLittleWalletSessionUnlockedV1')==='yes'&&!!localStorage.getItem('myLittleWalletPinHashV1');
+   last=sessionStorage.getItem(SECTION_KEY)||'home';
+   sub=sessionStorage.getItem(HUB_KEY)||'salary';
+  }catch(e){}
   if(unlocked&&last!=='home'&&document.getElementById(last)&&typeof window.walletGo==='function'){
    window.walletGo(last,last==='moneyhub'?sub:undefined);
   }
