@@ -2498,9 +2498,23 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:390px){#home .metric-icon{width:46px;height:46px}#home .money-overview-tile .overview-tile-icon{width:38px;height:38px}}
 </style>
 
-<style id="wallet-first-paint-screen-order-v186">
-/* Apply before the first paint: show Penny's opening GIF, never the PIN panel. */
+<script id="wallet-first-paint-session-check-v193">
+/* Prevent the opening welcome from flashing on refresh after this tab is unlocked. */
+(function(){
+  try{
+    if(sessionStorage.getItem('myLittleWalletSessionUnlockedV1')==='yes' &&
+       localStorage.getItem('myLittleWalletPinHashV1')){
+      document.documentElement.classList.add('wallet-session-active');
+    }
+  }catch(error){}
+})();
+</script>
+<style id="wallet-first-paint-screen-order-v193">
+/* First paint: returning unlocked sessions go straight to the dashboard. */
 #walletOpeningWelcome{display:flex}
+html.wallet-session-active #walletOpeningWelcome{display:none!important}
+html.wallet-session-active #walletLockScreen,
+html.wallet-session-active #walletAfterPinWelcome{display:none!important}
 #walletLockScreen{display:none}
 #walletAfterPinWelcome{display:none}
 </style>
