@@ -27,12 +27,28 @@ jobs:
           from pathlib import Path
           import re
           html = Path("index.html").read_text()
-          scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", html, flags=re.I | re.S)
+          # HTML script contents are raw text: an opening <script> written
+          # inside a JavaScript template literal is not a new HTML script block.
+          # Walk from each real opening tag to its matching closing tag instead
+          # of using re.findall(), which incorrectly starts at nested template text.
+          opening = re.compile(r"<script\\b[^>]*>", re.I)
+          closing = re.compile(r"</script\\s*>", re.I)
           count = 0
-          for i, script in enumerate(scripts):
+          position = 0
+          index = 0
+          while True:
+              start = opening.search(html, position)
+              if not start:
+                  break
+              end = closing.search(html, start.end())
+              if not end:
+                  raise SystemExit(f"Unclosed script element beginning near character {start.start()}.")
+              script = html[start.end():end.start()]
               if script.strip():
-                  Path(f"/tmp/wallet-inline-{i}.js").write_text(script)
+                  Path(f"/tmp/wallet-inline-{index}.js").write_text(script)
                   count += 1
+                  index += 1
+              position = end.end()
           if not count:
               raise SystemExit("No inline JavaScript blocks were found.")
           print(f"Extracted {count} inline JavaScript blocks.")
