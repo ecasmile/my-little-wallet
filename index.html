@@ -4896,6 +4896,49 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
   }
 }
 </style>
+
+
+<style id="penny-clean-bigger-floral-shortcuts-v209">
+/* v209: remove every colored tile/platform behind the launcher artwork and gently enlarge the decoration. */
+#home .home-launcher-grid>button,
+#home .home-launcher-grid>button .menu-icon,
+#home .home-launcher-grid>button .menu-icon img{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#home .home-launcher-grid>button::before,
+#home .home-launcher-grid>button::after{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#home .home-launcher-grid>button::before{
+  font-size:31px!important;
+  opacity:1!important;
+}
+#home .home-launcher-grid>button::after{
+  font-size:29px!important;
+  opacity:1!important;
+}
+#home .home-launcher-grid>button .menu-icon{
+  width:62px!important;
+  height:59px!important;
+}
+#home .home-launcher-grid>button .menu-icon img{
+  object-fit:contain!important;
+}
+@media(max-width:390px){
+  #home .home-launcher-grid>button::before{font-size:27px!important}
+  #home .home-launcher-grid>button::after{font-size:25px!important}
+  #home .home-launcher-grid>button .menu-icon{
+    width:54px!important;
+    height:52px!important;
+  }
+}
+</style>
+<!-- v209: transparent launcher backgrounds and slightly larger flowers, clouds, and icons -->
+
 </body></html>`);w.document.close();
 }
 </script>
