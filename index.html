@@ -2536,6 +2536,29 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 }
 </style>
 
+<style id="penny-compact-clouds-side-icons-v196">
+/* Slightly tighter icon platforms; gently scale down only the two middle side shortcuts. */
+#home .home-launcher-grid>button:before{
+  inset:44px 17px 14px!important;
+}
+@media(max-width:390px){
+  #home .home-launcher-grid>button:before{
+    inset:41px 13px 12px!important;
+  }
+}
+#home .home-launcher-grid>button:nth-child(4) .menu-icon,
+#home .home-launcher-grid>button:nth-child(5) .menu-icon{
+  width:52px!important;
+  height:49px!important;
+}
+@media(max-width:390px){
+  #home .home-launcher-grid>button:nth-child(4) .menu-icon,
+  #home .home-launcher-grid>button:nth-child(5) .menu-icon{
+    width:46px!important;
+    height:44px!important;
+  }
+}
+</style>
 </head>
 <body>
 
