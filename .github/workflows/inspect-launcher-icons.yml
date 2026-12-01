@@ -25,7 +25,7 @@ jobs:
           from collections import deque
           from pathlib import Path
 
-          names = ['money-hub.png','personal.png','savings.png','panda-race.png','apartment.png','bills-debts.png','reports.png','backup-trash.png']
+          names = ['money-hub.png','personal.png','savings.png','panda-race.png','apartment.png','bills-debts.png','reports.png','backup-trash.png','salary.png','spending.png','transfers.png','money-lent.png']
           for name in names:
               path = Path('icons') / name
               im = Image.open(path).convert('RGBA')
