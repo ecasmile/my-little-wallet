@@ -8135,3 +8135,29 @@ input,select,textarea{
 </style>
 <!-- v205: compact upper/lower row spacing and shorter side clouds -->
 </body></html>
+<style id="penny-side-cloud-true-height-v206">
+/* v206: visibly compress the colored side platforms vertically, anchored at their bottom. */
+.penny-orbit-stage .home-launcher-grid>button:nth-child(4)::before,
+.penny-orbit-stage .home-launcher-grid>button:nth-child(5)::before,
+#home .home-launcher-grid>button:nth-child(4)::before,
+#home .home-launcher-grid>button:nth-child(5)::before{
+  top:auto!important;
+  bottom:18px!important;
+  height:38px!important;
+  transform:translateX(-50%) scaleY(.62)!important;
+  transform-origin:center bottom!important;
+}
+@media(max-width:390px){
+  .penny-orbit-stage .home-launcher-grid>button:nth-child(4)::before,
+  .penny-orbit-stage .home-launcher-grid>button:nth-child(5)::before,
+  #home .home-launcher-grid>button:nth-child(4)::before,
+  #home .home-launcher-grid>button:nth-child(5)::before{
+    bottom:16px!important;
+    height:34px!important;
+    transform:translateX(-50%) scaleY(.58)!important;
+    transform-origin:center bottom!important;
+  }
+}
+</style>
+<!-- v206: stronger vertical compression of Penny's two side shortcut backgrounds -->
+</body></html>
