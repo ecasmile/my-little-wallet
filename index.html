@@ -2572,6 +2572,32 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
   }
 }
 </style>
+
+<style id="launcher-icon-circle-background-v213">
+/* Replace the cloud platform behind each launcher artwork with a fitted pastel circle. */
+#home .home-launcher-grid>button:before{
+ content:""!important;display:block!important;position:absolute!important;
+ z-index:1!important;top:-16px!important;left:50%!important;
+ right:auto!important;bottom:auto!important;inset:auto!important;
+ width:100px!important;height:100px!important;
+ transform:translateX(-50%)!important;border-radius:50%!important;
+ clip-path:none!important;-webkit-clip-path:none!important;
+ background:linear-gradient(145deg,#fffafd 0%,#f8ddeb 58%,#eddef8 100%)!important;
+ box-shadow:inset 0 3px 8px #fff9,0 6px 14px #a77a9c35!important;
+ filter:none!important;pointer-events:none!important;
+}
+#home .home-launcher-grid>button:nth-child(2n):before{
+ background:linear-gradient(145deg,#fffdf7 0%,#fce8d9 58%,#f4dce9 100%)!important;
+}
+#home .home-launcher-grid>button:nth-child(3n):before{
+ background:linear-gradient(145deg,#fbfffd 0%,#dff3eb 58%,#dce8f8 100%)!important;
+}
+#home .home-launcher-grid>button:nth-child(4n):before{
+ background:linear-gradient(145deg,#fffefa 0%,#f9efc9 58%,#f5dfeb 100%)!important;
+}
+#home .home-launcher-grid>button .menu-icon{z-index:2!important}
+</style>
+
 </head>
 <body>
 
@@ -2663,14 +2689,14 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 <div class="home-launcher card" id="homeLauncher">
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
   <div class="home-launcher-grid">
-    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=212" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
-    <button type="button" onclick="walletGo('moneyhub','personal')"><span class="menu-icon" aria-hidden="true"><img src="./icons/personal.png?v=212" alt="" width="160" height="160" decoding="async"></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
-    <button type="button" onclick="walletGo('savings')"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=212" alt="" width="160" height="160" decoding="async"></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
-    <button type="button" onclick="walletGo('goals')"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=212" alt="" width="160" height="160" decoding="async"></span><b>Money Garden</b><small>Growing savings goals & rewards</small></button>
-    <button type="button" onclick="walletGo('apartment')"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=212" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
-    <button type="button" onclick="walletGo('bills')"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=212" alt="" width="160" height="160" decoding="async"></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
-    <button type="button" onclick="walletGo('reports')"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=212" alt="" width="160" height="160" decoding="async"></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
-    <button type="button" onclick="walletGo('backup')"><span class="menu-icon" aria-hidden="true"><img src="./icons/backup-trash.png?v=212" alt="" width="160" height="160" decoding="async"></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
+    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=213" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
+    <button type="button" onclick="walletGo('moneyhub','personal')"><span class="menu-icon" aria-hidden="true"><img src="./icons/personal.png?v=213" alt="" width="160" height="160" decoding="async"></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
+    <button type="button" onclick="walletGo('savings')"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=213" alt="" width="160" height="160" decoding="async"></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
+    <button type="button" onclick="walletGo('goals')"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=213" alt="" width="160" height="160" decoding="async"></span><b>Money Garden</b><small>Growing savings goals & rewards</small></button>
+    <button type="button" onclick="walletGo('apartment')"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=213" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
+    <button type="button" onclick="walletGo('bills')"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=213" alt="" width="160" height="160" decoding="async"></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
+    <button type="button" onclick="walletGo('reports')"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=213" alt="" width="160" height="160" decoding="async"></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
+    <button type="button" onclick="walletGo('backup')"><span class="menu-icon" aria-hidden="true"><img src="./icons/backup-trash.png?v=213" alt="" width="160" height="160" decoding="async"></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
   </div>
 </div>
 
@@ -2725,9 +2751,9 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <img src="./penny.png" alt="Penny the panda">
   </div>
   <div class="money-overview-grid">
-    <div class="money-overview-tile savings"><img class="overview-tile-icon" src="./icons/savings.png?v=212" alt=""><small>Total savings</small><strong id="moSavings">₱0.00</strong><span>Across tracked accounts</span></div>
+    <div class="money-overview-tile savings"><img class="overview-tile-icon" src="./icons/savings.png?v=213" alt=""><small>Total savings</small><strong id="moSavings">₱0.00</strong><span>Across tracked accounts</span></div>
     <div class="money-overview-tile funds"><img class="overview-tile-icon" src="./icons/salary.png?v=171" alt=""><small>Tracked personal funds</small><strong id="moFunds">₱0.00</strong><span>Salary + Extra Money funds</span></div>
-    <div class="money-overview-tile debt"><img class="overview-tile-icon" src="./icons/bills-debts.png?v=212" alt=""><small>Unpaid bills & debts</small><strong id="moDebt">₱0.00</strong><span id="moDebtProgress">No payment records yet</span></div>
+    <div class="money-overview-tile debt"><img class="overview-tile-icon" src="./icons/bills-debts.png?v=213" alt=""><small>Unpaid bills & debts</small><strong id="moDebt">₱0.00</strong><span id="moDebtProgress">No payment records yet</span></div>
     <div class="money-overview-tile lent"><img class="overview-tile-icon" src="./icons/money-lent.png?v=171" alt=""><small>Money owed to you</small><strong id="moLent">₱0.00</strong><span>Outstanding loans to collect</span></div>
   </div>
   <div class="money-overview-detail">
@@ -2778,13 +2804,13 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     </div>
 
     <div class="metric">
-      <span class="metric-icon"><img src="./icons/savings.png?v=212" alt=""></span>
+      <span class="metric-icon"><img src="./icons/savings.png?v=213" alt=""></span>
       <small>Total savings</small>
       <strong id="mSavings">₱0.00</strong>
     </div>
 
     <div class="metric">
-      <span class="metric-icon"><img src="./icons/apartment.png?v=212" alt=""></span>
+      <span class="metric-icon"><img src="./icons/apartment.png?v=213" alt=""></span>
       <small>Apartment collected</small>
       <strong id="mRent">₱0.00</strong>
     </div>
