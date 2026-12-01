@@ -8455,4 +8455,50 @@ input,select,textarea{
 </style>
 <!-- v210: hard override for all colored shortcut tile backgrounds -->
 
+
+<style id="home-cloud-size-and-png-fix-v220">
+/* Final override: keep the full-size cloud platform below the separate Home PNG. */
+.section-home-button{
+ position:relative!important;display:block!important;box-sizing:border-box!important;
+ width:150px!important;min-width:150px!important;max-width:150px!important;
+ height:152px!important;min-height:152px!important;
+ margin:24px auto 14px!important;padding:0!important;
+ overflow:visible!important;clip-path:none!important;-webkit-clip-path:none!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;filter:none!important;
+}
+.section-home-button:before{content:none!important;display:none!important;background:none!important}
+.section-home-button:after{
+ content:""!important;position:absolute!important;z-index:0!important;
+ left:0!important;right:0!important;bottom:23px!important;height:64px!important;inset:auto 0 23px!important;
+ border:1px solid #f0d9e9!important;
+ border-radius:46% 46% 36% 36% / 58% 58% 42% 42%!important;
+ background:
+  radial-gradient(ellipse 28% 40% at 17% 30%,#fff 0 96%,transparent 100%),
+  radial-gradient(ellipse 28% 40% at 83% 30%,#fff 0 96%,transparent 100%),
+  radial-gradient(ellipse 25% 35% at 50% 12%,#fffafd 0 96%,transparent 100%),
+  linear-gradient(145deg,#fffafd 0%,#fff0f7 56%,#eee8ff 100%)!important;
+ box-shadow:0 5px 0 #dfc4dc,0 9px 14px #9b6d9225,inset 0 2px 0 #fff!important;
+}
+.section-home-button .section-home-png{
+ display:block!important;position:absolute!important;z-index:3!important;
+ width:68px!important;height:68px!important;max-width:none!important;
+ top:0!important;left:50%!important;right:auto!important;bottom:auto!important;
+ transform:translateX(-50%)!important;object-fit:contain!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ filter:drop-shadow(0 5px 5px #76506b35)!important;
+ animation:homePngFloat220 3.2s ease-in-out infinite!important;
+}
+.section-home-button .section-home-label{
+ display:block!important;position:absolute!important;z-index:4!important;
+ left:0!important;right:0!important;bottom:3px!important;
+ margin:0!important;padding:0!important;text-align:center!important;
+ font-size:13px!important;line-height:1.1!important;font-weight:800!important;
+ color:#704969!important;
+}
+@keyframes homePngFloat220{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){.section-home-button .section-home-png{animation:none!important}}
+</style>
+
 </body></html>
