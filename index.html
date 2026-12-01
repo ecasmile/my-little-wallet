@@ -5939,7 +5939,7 @@ function editRecord(key,index){
   }[key];
 
   if(!fields)return;
-  if(key==='personal'&&linkedSpend&&fields.includes('moneySource')){
+  if(key==='personal'&&linkedBillSpend&&fields.includes('moneySource')){
     fields=fields.filter(field=>field!=='moneySource');
     alert('This expense is linked to a Money Hub deduction. To change its funding source or savings account, edit it from Money Hub so the correct balance can be checked.');
   }
