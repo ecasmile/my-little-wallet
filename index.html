@@ -2210,14 +2210,6 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 </head>
 <body>
 
-<div id="walletOpeningWelcome" aria-hidden="true">
-  <div class="penny-welcome-card">
-    <img src="./Penny%20welcome.gif?v=262" alt="Penny welcoming you">
-    <h1>Welcome!</h1>
-    <p>I'm Penny. Let's take care of your little money dreams together.</p>
-  </div>
-</div>
-
 <div id="walletAfterPinWelcome" role="dialog" aria-modal="true" aria-label="Penny's welcome">
   <div class="penny-welcome-card">
     <img src="./Penny%20welcome.gif?v=262" alt="Penny welcoming you after PIN unlock">
@@ -6836,11 +6828,9 @@ const WALLET_SESSION_UNLOCK = 'myLittleWalletSessionUnlockedV1';
 
 function walletUnlock() {
   try { sessionStorage.setItem(WALLET_SESSION_UNLOCK, 'yes'); } catch (error) {}
-  const opening = document.getElementById('walletOpeningWelcome');
   const lock = document.getElementById('walletLockScreen');
   const toast = document.getElementById('walletWelcomeToast');
   const afterPin = document.getElementById('walletAfterPinWelcome');
-  if (opening) opening.style.display = 'none';
   if (lock) lock.style.display = 'none';
   if (toast) toast.style.display = 'none';
   if (afterPin) afterPin.style.display = 'flex';
@@ -6852,17 +6842,6 @@ function walletContinueAfterPinWelcome() {
   walletGoToDashboard();
 }
 
-function walletShowOpeningWelcome() {
-  const opening = document.getElementById('walletOpeningWelcome');
-  const lock = document.getElementById('walletLockScreen');
-  if (opening) opening.style.display = 'flex';
-  if (lock) lock.style.display = 'none';
-}
-
-function walletContinueToPin() {
-  document.getElementById('walletOpeningWelcome').style.display = 'none';
-  document.getElementById('walletLockScreen').style.display = 'flex';
-}
 
 function walletGoToDashboard() {
   const lock = document.getElementById('walletLockScreen');
@@ -6887,7 +6866,6 @@ function walletGoToDashboard() {
       !!localStorage.getItem(WALLET_PIN_HASH);
 
     if (walletAlreadyUnlockedThisTab) {
-      document.getElementById('walletOpeningWelcome').style.display = 'none';
       document.getElementById('walletLockScreen').style.display = 'none';
       document.querySelectorAll('.panel').forEach(panel => panel.classList.add('hidden'));
       document.getElementById('home').classList.remove('hidden');
