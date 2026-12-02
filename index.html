@@ -2271,12 +2271,20 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 </head>
 <body>
 
-<div id="walletOpeningWelcome">
+<div id="walletOpeningWelcome" aria-hidden="true">
   <div class="penny-welcome-card">
-    <img src="./Penny%20welcome.gif?v=256" alt="Penny welcoming you" onerror="this.onerror=null;this.src='./Penny%20Waving.gif?v=256'">
-    <h1>Welcome Eca 🐼!🌻</h1>
-    <p>I'm Penny! Let's take care of your little money dreams together.✨✨</p>
-    <button type="button" onclick="walletContinueToPin()">Continue to PIN</button>
+    <img src="./Penny%20welcome.gif?v=262" alt="Penny welcoming you">
+    <h1>Welcome!</h1>
+    <p>I'm Penny. Let's take care of your little money dreams together.</p>
+  </div>
+</div>
+
+<div id="walletAfterPinWelcome" role="dialog" aria-modal="true" aria-label="Penny's welcome">
+  <div class="penny-welcome-card">
+    <img src="./Penny%20welcome.gif?v=262" alt="Penny welcoming you after PIN unlock">
+    <h1>Welcome to your little wallet!</h1>
+    <p>Your money dreams start with one little step.</p>
+    <button type="button" onclick="walletContinueAfterPinWelcome()">Open my wallet</button>
   </div>
 </div>
 
@@ -2329,7 +2337,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 <section id="home" class="panel">
 <div class="penny-hero">
   <div class="penny-welcome-picture">
-    <img src="./Penny%20for%20mean%20time.gif" alt="Penny the sunflower panda welcoming you" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
+    <img src="./Penny%20Waving.gif?v=262" alt="Penny the sunflower panda waving on your dashboard" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
     <span class="penny-sparkle sparkle-one" aria-hidden="true">✧</span>
     <span class="penny-sparkle sparkle-two" aria-hidden="true">♡</span>
     <span class="penny-sparkle sparkle-three" aria-hidden="true">✦</span>
@@ -6892,9 +6900,16 @@ function walletUnlock() {
   const opening = document.getElementById('walletOpeningWelcome');
   const lock = document.getElementById('walletLockScreen');
   const toast = document.getElementById('walletWelcomeToast');
+  const afterPin = document.getElementById('walletAfterPinWelcome');
   if (opening) opening.style.display = 'none';
   if (lock) lock.style.display = 'none';
   if (toast) toast.style.display = 'none';
+  if (afterPin) afterPin.style.display = 'flex';
+}
+
+function walletContinueAfterPinWelcome() {
+  const afterPin = document.getElementById('walletAfterPinWelcome');
+  if (afterPin) afterPin.style.display = 'none';
   walletGoToDashboard();
 }
 
@@ -6941,8 +6956,9 @@ function walletGoToDashboard() {
       const homeButton = document.querySelector('.nav button[data-tab="home"]');
       if (homeButton) homeButton.classList.add('active');
     } else {
+      const opening = document.getElementById('walletOpeningWelcome');
+      if (opening) opening.style.display = 'none';
       walletLock();
-      walletShowOpeningWelcome();
     }
   });
   
@@ -8100,43 +8116,33 @@ input, select, textarea{
 }
 </style>
 
-<style id="pink-panda-one-source-visual-system-v254">
-/* v255: brighter Pink Panda Dreamland palette. App logic and stored wallet data unchanged. */
+<style id="pink-panda-one-source-visual-system-v262">
+/* Pink Panda Dreamland: one scoped visual system. Keep normal controls normal. */
 :root{
- --pp-blossom:#f4a9cc;--pp-pink:#ffd2e5;--pp-pink-line:#e98ab8;
- --pp-lavender:#d7c3ff;--pp-lav-line:#b79be9;--pp-cream:#fff1d9;
- --pp-mint:#c9f0dc;--pp-peach:#ffd8c5;--pp-butter:#ffe9a8;--pp-sky:#c9e5ff;
- --pp-ink:#603b59;--pp-muted:#80647b;--pp-border:#edc9dd;
- --pp-shadow:0 8px 22px rgba(142,105,137,.11);
+ --pp-blossom:#f4a9cc;--pp-pink:#ffd2e5;--pp-lavender:#d7c3ff;
+ --pp-cream:#fff1d9;--pp-mint:#c9f0dc;--pp-peach:#ffd8c5;
+ --pp-butter:#ffe9a8;--pp-sky:#c9e5ff;--pp-ink:#603b59;
+ --pp-muted:#80647b;--pp-shadow:0 8px 22px rgba(142,105,137,.11);
  color-scheme:light;
 }
-html, body{background-color:#fff9f7!important;color:var(--pp-ink)!important}
+html,body{min-height:100%;background:#fff9f7!important;color:var(--pp-ink)!important}
 body{
- background:
- radial-gradient(ellipse at 7% 8%,#ffd3e7 0,transparent 36%),
+ background:radial-gradient(ellipse at 7% 8%,#ffd3e7 0,transparent 36%),
  radial-gradient(ellipse at 94% 20%,#dfd0ff 0,transparent 35%),
  linear-gradient(180deg,#fff5f8 0%,#fffaf2 52%,#f1eaff 100%)!important;
 }
-header, .brand-header{
- background:linear-gradient(112deg,#ffc6df 0%,#d9c5ff 52%,#ffe6ad 100%)!important;
- color:#754d6c!important;border-color:#f5e4ed!important;
-}
-header h1, .brand-inner h1{color:#9b5e80!important}
-header p, .brand-inner p{color:#846e82!important}
-.card, .dream-card, .chart-card{
+header,.brand-header{background:linear-gradient(112deg,#ffc6df 0%,#d9c5ff 52%,#ffe6ad 100%)!important;color:#754d6c!important}
+header h1,.brand-inner h1{color:#9b5e80!important}
+header p,.brand-inner p{color:#846e82!important}
+.card,.dream-card,.chart-card{
  background:linear-gradient(145deg,#fff 0%,#fffafd 100%)!important;
  border:1px solid #eee2ea!important;border-radius:22px!important;
  box-shadow:var(--pp-shadow)!important;
 }
-.card h2, .card h3, .chart-card h3, h2, h3{color:#9e6487}
-p, .muted{color:var(--pp-muted)}
-input, select, textarea{
- background:#fffefd!important;color:var(--pp-ink)!important;
- border:1px solid #e9dfe7!important;border-radius:14px!important;
-}
-input:focus, select:focus, textarea:focus{
- border-color:#c9b3df!important;box-shadow:0 0 0 3px #eee7f8!important;
-}
+.card h2,.card h3,.chart-card h3,h2,h3{color:#9e6487}
+p,.muted{color:var(--pp-muted)}
+input,select,textarea{background:#fffefd!important;color:var(--pp-ink)!important;border:1px solid #e9dfe7!important;border-radius:14px!important}
+input:focus,select:focus,textarea:focus{border-color:#c9b3df!important;box-shadow:0 0 0 3px #eee7f8!important}
 .metric{border:1px solid #f0e5ed!important}
 .metric:nth-child(4n+1){background:linear-gradient(145deg,#fff1f7,#fffafd)!important}
 .metric:nth-child(4n+2){background:linear-gradient(145deg,#f2edff,#fffafd)!important}
@@ -8144,114 +8150,109 @@ input:focus, select:focus, textarea:focus{
 .metric:nth-child(4n){background:linear-gradient(145deg,#fff2e9,#fffafd)!important}
 .metric strong{color:#9c6285!important}
 
-/* Universal cloud surface for actual clickable controls. */
-button, .section-home-button, .dream-action, .nav button, #moneyhub>.hub-tabs>.hub-tab{
+/* Keep the main navigation as compact, readable pill controls. */
+.nav{display:flex!important;gap:8px!important;overflow-x:auto!important;background:rgba(255,250,247,.94)!important}
+.nav button{
+ flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:5px!important;min-height:40px!important;padding:9px 14px!important;
+ border:1px solid #efcfe0!important;border-radius:999px!important;
+ background:linear-gradient(145deg,#fff,#fff3f8)!important;color:#795b73!important;
+ box-shadow:0 3px 9px rgba(185,95,140,.12)!important;
+}
+.nav button.active{background:linear-gradient(135deg,#ed78ad,#a984df)!important;color:#fff!important;border-color:transparent!important}
+
+/* Dashboard: one centered illustration floating above each individual cloud. */
+#home #homeLauncher{width:100%;max-width:760px;margin:12px auto 18px;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#home #homeLauncher .home-launcher-heading{text-align:center;margin:0 auto 10px}
+#home #homeLauncher .home-launcher-heading h2{margin:4px 0;color:#9b5e80;font-size:clamp(18px,4vw,21px)}
+#home #homeLauncher .home-launcher-heading p{margin:0;color:#896f84;font-size:12px}
+#home #homeLauncher .home-launcher-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:15px 9px!important;width:100%;max-width:700px;margin:0 auto;padding:8px 2px 14px;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button{
+ --cloud-a:#fffafd;--cloud-b:#f9ddeb;--cloud-edge:#dfbed4;
  position:relative!important;isolation:isolate!important;
- box-sizing:border-box!important;
- border:0!important;border-radius:0!important;
- background:transparent!important;
- box-shadow:none!important;color:#754564!important;
- text-shadow:none!important;overflow:visible!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
+ gap:3px!important;width:100%!important;min-width:0!important;height:150px!important;min-height:150px!important;
+ margin:0!important;padding:72px 7px 11px!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ color:#754564!important;text-align:center!important;font:inherit!important;
 }
-button::before, .section-home-button::before, .dream-action::before, .nav button::before, #moneyhub>.hub-tabs>.hub-tab::before{
- content:""!important;display:block!important;position:absolute!important;
- z-index:-1!important;inset:0!important;pointer-events:none!important;
- clip-path:polygon(18% 89%,11% 86%,5% 77%,3% 65%,6% 53%,13% 46%,22% 45%,25% 32%,34% 24%,45% 26%,50% 11%,60% 8%,70% 14%,77% 27%,86% 26%,94% 35%,98% 48%,96% 61%,91% 70%,86% 82%,77% 89%,65% 92%,34% 92%)!important;
- background:linear-gradient(145deg,#fff 0%,#ffc5df 52%,#d7c3ff 100%)!important;
- filter:drop-shadow(0 3px 0 #d8b6d1) drop-shadow(0 6px 8px rgba(139,91,132,.13))!important;
+#home #homeLauncher .home-launcher-grid>button:nth-child(4n+2){--cloud-a:#fffaff;--cloud-b:#e9e0fb;--cloud-edge:#cdbce8}
+#home #homeLauncher .home-launcher-grid>button:nth-child(4n+3){--cloud-a:#fbfffd;--cloud-b:#dff2e8;--cloud-edge:#b9dfcf}
+#home #homeLauncher .home-launcher-grid>button:nth-child(4n){--cloud-a:#fffefa;--cloud-b:#fff0d4;--cloud-edge:#e8d5ad}
+#home #homeLauncher .home-launcher-grid>button::before{
+ content:""!important;position:absolute!important;z-index:0!important;left:50%!important;right:auto!important;top:auto!important;bottom:5px!important;
+ width:min(98%,164px)!important;height:82px!important;transform:translateX(-50%)!important;pointer-events:none!important;
+ background:linear-gradient(145deg,var(--cloud-a),var(--cloud-b))!important;
+ border:1px solid var(--cloud-edge)!important;border-radius:42% 48% 39% 44% / 55% 58% 42% 45%!important;
+ box-shadow:inset 0 3px 5px #fff,0 5px 0 var(--cloud-edge),0 9px 13px rgba(139,91,132,.13)!important;
 }
-button.primary::before, .nav button.active::before{
- background:linear-gradient(145deg,#fff 0%,#ffb8d5 52%,#d4bcff 100%)!important;
-}
-button.secondary::before, .nav button:nth-child(even)::before{
- background:linear-gradient(145deg,#fff 0%,#d4bcff 55%,#bfe1ff 100%)!important;
-}
-button:active, .section-home-button:active, .dream-action:active{
- transform:translateY(2px)!important;
-}
-button:focus-visible, .section-home-button:focus-visible, .dream-action:focus-visible{
- outline:2px solid #b58acb!important;outline-offset:3px!important;
-}
-/* Flower details sit on the cloud edge, #moneyhub>.hub-tabs>.hub-tab::after, .section-home-button::after, .dream-action::after{
- content:"✿"!important;display:block!important;position:absolute!important;
- z-index:4!important;top:2px!important;right:calc(50% - 43px)!important;
- width:22px!important;height:22px!important;
- color:#e59abd!important;font-size:21px!important;line-height:22px!important;
- text-shadow:0 1px #fff!important;pointer-events:none!important;
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+ position:absolute!important;z-index:2!important;left:50%!important;top:0!important;transform:translateX(-50%)!important;
+ display:grid!important;place-items:center!important;width:76px!important;height:76px!important;margin:0!important;padding:0!important;
  background:transparent!important;border:0!important;box-shadow:none!important;
 }
-#moneyhub>.hub-tabs>.hub-tab:nth-child(3n+2)::after, .section-home-button:nth-child(even)::after{content:"✿"!important;color:#b8a0df!important}
-#moneyhub>.hub-tabs>.hub-tab:nth-child(3n)::after{color:#e6b77c!important}
+#home #homeLauncher .home-launcher-grid>button .menu-icon img{
+ display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ filter:drop-shadow(0 5px 7px rgba(91,57,88,.22))!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b,
+#home #homeLauncher .home-launcher-grid>button>small{position:relative!important;z-index:3!important;display:block!important;width:100%!important;text-align:center!important}
+#home #homeLauncher .home-launcher-grid>button>b{color:#754564!important;font-size:12px!important;font-weight:850!important;line-height:1.2!important}
+#home #homeLauncher .home-launcher-grid>button>small{color:#927b8d!important;font-size:10px!important;line-height:1.2!important}
+#home #homeLauncher .home-launcher-grid>button:active{transform:translateY(2px)!important}
+#home #homeLauncher .home-launcher-grid>button:focus-visible{outline:2px solid #b58acb!important;outline-offset:3px!important}
 
-/* Dashboard launcher: cloud base below{background:transparent!important;border:0!important;box-shadow:none!important}
-#home .penny-orbit-stage{
- background:transparent!important;border:0!important;box-shadow:none!important;
-}
-#home .penny-hero:after{content:none!important}
-#home .penny-hero{background:transparent!important;border:0!important;box-shadow:none!important}
-
-/* Money Hub tabs and all section shortcuts use the same cloud platform. */
-#moneyhub>.hub-tabs{gap:8px!important;align-items:stretch!important}
-#moneyhub>.hub-tabs>.hub-tab{
- flex:0 0 94px!important;width:94px!important;min-width:94px!important;max-width:94px!important;
- min-height:108px!important;padding:8px 5px 13px!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;
- justify-content:flex-end!important;gap:3px!important;text-align:center!important;
- color:#754564!important;font-size:11px!important;line-height:1.15!important;
-}
-#moneyhub>.hub-tabs>.hub-tab::before{inset:27px 0 3px!important}
-#moneyhub>.hub-tabs>.hub-tab>img{
- display:block!important;position:relative!important;z-index:3!important;
- width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;
- margin:0 auto!important;object-fit:contain!important;background:transparent!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;
- filter:drop-shadow(0 5px 6px rgba(91,57,88,.22))!important;
-}
-.section-home-button, .dream-action{
- min-height:100px!important;padding:32px 12px 12px!important;
-}
-.nav{background:rgba(255,250,247,.94)!important;border-color:#f1e6ec!important}
-.nav button{flex:0 0 auto!important;padding:11px 16px!important;color:#795b73!important}
-.nav button.active{color:#754564!important;background:transparent!important}
-.nav button::before{inset:2px 0!important}
-.dream-action{background:transparent!important;color:#754564!important}
-.dream-action span{background:transparent!important;border:0!important;box-shadow:none!important}
-.dream-action img, .section-home-png, .metric-icon img{
- background:transparent!important;border:0!important;border-radius:0!important;
- box-shadow:none!important;clip-path:none!important;-webkit-clip-path:none!important;
- filter:drop-shadow(0 5px 7px rgba(91,57,88,.2))!important;
-}
-.metric-icon, .moneyhub-penny-icon{
- background:transparent!important;border:0!important;border-radius:0!important;
- box-shadow:none!important;clip-path:none!important;
-}
-
-/* Welcome screen: use clean Penny artwork without a rounded badge or stray decorative overlay. */
-#walletOpeningWelcome{
+/* Penny's two separate moments: welcome after PIN, waving GIF on the Home dashboard. */
+#walletOpeningWelcome{display:none!important}
+#walletAfterPinWelcome{
+ position:fixed!important;inset:0!important;z-index:1000002!important;
+ display:none;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;width:100vw!important;min-height:100vh!important;
+ padding:18px!important;overflow:auto!important;text-align:center!important;
  background:linear-gradient(145deg,#fff0f7 0%,#ffe8f2 48%,#eee8ff 100%)!important;
 }
-#walletOpeningWelcome .penny-welcome-card{
- background:transparent!important;border:0!important;border-radius:0!important;
- box-shadow:none!important;overflow:visible!important;
+#walletAfterPinWelcome .penny-welcome-card{
+ width:min(100%,430px)!important;max-width:430px!important;margin:auto!important;
+ padding:14px 12px 18px!important;background:transparent!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;overflow:visible!important;
 }
-#walletOpeningWelcome .penny-welcome-card::before, #walletOpeningWelcome .penny-welcome-card::after{content:none!important;display:none!important}
-#walletOpeningWelcome .penny-welcome-card img{
- width:min(76vw,300px)!important;height:auto!important;max-height:40vh!important;
+#walletAfterPinWelcome .penny-welcome-card img{
+ display:block!important;width:min(76vw,300px)!important;height:auto!important;max-height:40vh!important;
  aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;
- border:0!important;border-radius:0!important;clip-path:none!important;
- background:transparent!important;box-shadow:none!important;filter:none!important;
+ margin:0 auto 12px!important;padding:0!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ filter:drop-shadow(0 8px 10px rgba(154,106,141,.16))!important;
 }
-#walletOpeningWelcome .penny-welcome-card h1{color:#9b5e80!important}
-#walletOpeningWelcome .penny-welcome-card p{color:#846e82!important}
+#walletAfterPinWelcome .penny-welcome-card h1{color:#9b5e80!important}
+#walletAfterPinWelcome .penny-welcome-card p{color:#846e82!important}
+#walletAfterPinWelcome .penny-welcome-card button{
+ display:block!important;width:min(100%,300px)!important;margin:12px auto 0!important;
+ border:1px solid #efcfe0!important;border-radius:18px!important;
+ background:linear-gradient(135deg,#f4a9cc,#d7c3ff)!important;color:#754564!important;
+ box-shadow:0 5px 12px rgba(142,105,137,.15)!important;
+}
 
-/* Remove decorative overlays that looked like extra dots/badges on Penny's welcome. */
-#home .penny-sparkle{pointer-events:none!important}
-#home .penny-orbit-thought{border-radius:20px!important}
-@media(max-width:430px){
- #moneyhub>.hub-tabs>.hub-tab{flex-basis:86px!important;width:86px!important;min-width:86px!important;max-width:86px!important;min-height:102px!important}
- #moneyhub>.hub-tabs>.hub-tab>img{width:46px!important;height:46px!important;min-width:46px!important;max-width:46px!important}
+/* Leave every finance form, action button, report and tenant control in its normal layout. */
+button.primary{border-radius:15px!important}
+@media(min-width:620px){
+ #home #homeLauncher .home-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px 12px!important}
 }
-@media(prefers-reduced-motion:reduce){button, .section-home-button, .dream-action{transition:none!important;animation:none!important}}
+@media(max-width:390px){
+ #home #homeLauncher .home-launcher-grid{gap:13px 6px!important}
+ #home #homeLauncher .home-launcher-grid>button{height:140px!important;min-height:140px!important;padding-top:68px!important}
+ #home #homeLauncher .home-launcher-grid>button .menu-icon{width:70px!important;height:70px!important}
+ #home #homeLauncher .home-launcher-grid>button::before{height:76px!important;width:min(98%,150px)!important}
+ #home #homeLauncher .home-launcher-grid>button>b{font-size:11px!important}
+ #home #homeLauncher .home-launcher-grid>button>small{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home #homeLauncher .home-launcher-grid>button{animation:none!important;transition:none!important}
+}
 </style>
 
 
