@@ -3930,18 +3930,52 @@ body :is(button,.btn,.action-btn,.nav-btn,.tab-btn,.menu-btn,[role="button"],.cl
 
 
 <div class="home-launcher card" id="homeLauncher">
-  <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
+  <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S DREAMLAND VILLAGE</span><h2>Explore the Village</h2><p>Every little building opens a part of your wallet.</p></div></div>
   <div class="home-launcher-grid">
     <button type="button" onclick="walletGo('moneyhub')" aria-label="Money Hub"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
-    <button type="button" onclick="walletGo('savings')" aria-label="Savings Center"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
-    <button type="button" onclick="walletGo('goals')" aria-label="Money Garden"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Garden</b><small>Growing savings goals & rewards</small></button>
-    <button type="button" onclick="walletGo('apartment')" aria-label="Apartment Manager"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
-    <button type="button" onclick="walletGo('bills')" aria-label="Bills & Debts"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
-    <button type="button" onclick="walletGo('reports')" aria-label="Reports & Insights"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
-    <button type="button" onclick="walletGo('backup')" aria-label="Backup & Trash"><span class="menu-icon" aria-hidden="true"><img src="./icons/backup-trash.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
+    <button type="button" onclick="walletGo('savings')" aria-label="Savings Cottage"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Savings Cottage</b><small>Accounts, activity & repayments</small></button>
+    <button type="button" onclick="walletGo('goals')" aria-label="Panda Garden"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Panda Garden</b><small>Goals, Panda Race & rewards</small></button>
+    <button type="button" onclick="walletGo('apartment')" aria-label="Apartment House"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Apartment House</b><small>Tenants, rent & property costs</small></button>
+    <button type="button" onclick="walletGo('bills')" aria-label="Bills Post Office"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Bills Post Office</b><small>Due dates, balances & payments</small></button>
+    <button type="button" onclick="walletGo('reports')" aria-label="Reports Tower"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Reports Tower</b><small>Trends, reviews & financial health</small></button>
+    <button type="button" onclick="walletGo('backup')" aria-label="Village Archive"><span class="menu-icon" aria-hidden="true"><img src="./icons/backup-trash.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Village Archive</b><small>Backup, restore & recover records</small></button>
   </div>
 </div>
 </div>
+<div class="money-overview card" id="moneyOverview">
+  <div class="money-overview-heading">
+    <div><span class="money-overview-kicker">YOUR VILLAGE MONEY CHECKUP</span><h2>Your Money at a Glance</h2><p>One clear picture of your money, payments, and goals.</p></div>
+    <img src="./penny.png" alt="Penny the panda">
+  </div>
+  <div class="money-overview-grid">
+    <div class="money-overview-tile savings"><img class="overview-tile-icon" src="./icons/savings.png?v=224" alt=""><small>Total savings</small><strong id="moSavings">₱0.00</strong><span>Across tracked accounts</span></div>
+    <div class="money-overview-tile funds"><img class="overview-tile-icon" src="./icons/salary.png?v=224" alt=""><small>Tracked personal funds</small><strong id="moFunds">₱0.00</strong><span>Salary + Extra Money funds</span></div>
+    <div class="money-overview-tile debt"><img class="overview-tile-icon" src="./icons/bills-debts.png?v=224" alt=""><small>Unpaid bills & debts</small><strong id="moDebt">₱0.00</strong><span id="moDebtProgress">No payment records yet</span></div>
+    <div class="money-overview-tile lent"><img class="overview-tile-icon" src="./icons/money-lent.png?v=224" alt=""><small>Money owed to you</small><strong id="moLent">₱0.00</strong><span>Outstanding loans to collect</span></div>
+  </div>
+  <div class="money-overview-detail">
+    <div class="money-overview-detail-row"><span>Safe-to-spend estimate</span><strong id="moSafe">₱0.00</strong></div>
+    <p class="money-overview-note">Conservative estimate: tracked personal funds minus all unpaid bills and debts. Keep records updated; this is not a bank balance.</p>
+    <div class="money-overview-detail-row"><span>Apartment rent still due this month</span><strong id="moRentDue">₱0.00</strong></div>
+    <div class="money-overview-detail-row"><span>Upcoming / overdue payments</span><strong id="moDueCount">0</strong></div>
+    <div class="money-overview-detail-row"><span>Overdue amount</span><strong id="moOverdueAmount">₱0.00</strong></div>
+    <div class="money-overview-detail-row"><span>Due in next 30 days</span><strong id="moUpcomingAmount">₱0.00</strong></div>
+    <div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div>
+    <div class="money-overview-detail-row"><span>Remaining to reach savings goals</span><strong id="moGoalsLeft">₱0.00</strong></div>
+  </div>
+  <div class="money-overview-progress">
+    <div class="money-overview-detail-row"><span>Debt repayment progress</span><strong id="moDebtPercent">0%</strong></div>
+    <div class="money-overview-track"><span id="moDebtBar"></span></div>
+    <p class="money-overview-note" id="moDebtCaption">Your paid and remaining amounts will appear here.</p>
+  </div>
+  <div class="penny-coach">
+    <div class="penny-coach-title"><span>✦</span><div><h3>Penny's Money Coach</h3><small>Suggestions based on your saved records</small></div></div>
+    <p id="moCoachText">Penny is checking your money picture...</p>
+    <div class="penny-coach-tip" id="moCoachTip">A little planning can make payday feel easier.</div>
+  </div>
+  <div class="money-overview-actions"><button type="button" onclick="moneyOverviewGo('bills')">Review bills & debts</button><button type="button" onclick="moneyOverviewGo('moneyhub')">Open Money Hub</button><button type="button" onclick="moneyOverviewGo('goals')">View savings goals</button></div>
+</div>
+
 <div class="penny-home-cheer">
   <span id="pennyHomeMessage">Little steps still move big dreams forward.</span>
   <button type="button" onclick="pennyHomeCheer()">A little encouragement</button>
@@ -3992,39 +4026,7 @@ body :is(button,.btn,.action-btn,.nav-btn,.tab-btn,.menu-btn,[role="button"],.cl
   <div id="walletSearchResults" aria-live="polite"><p class="muted">Type at least 2 characters to search your saved records.</p></div>
 </div>
 
-<div class="money-overview card" id="moneyOverview">
-  <div class="money-overview-heading">
-    <div><span class="money-overview-kicker">PENNY'S FINANCIAL CHECKUP</span><h2>Money Overview</h2><p>One clear picture of your money, payments, and goals.</p></div>
-    <img src="./penny.png" alt="Penny the panda">
-  </div>
-  <div class="money-overview-grid">
-    <div class="money-overview-tile savings"><img class="overview-tile-icon" src="./icons/savings.png?v=224" alt=""><small>Total savings</small><strong id="moSavings">₱0.00</strong><span>Across tracked accounts</span></div>
-    <div class="money-overview-tile funds"><img class="overview-tile-icon" src="./icons/salary.png?v=224" alt=""><small>Tracked personal funds</small><strong id="moFunds">₱0.00</strong><span>Salary + Extra Money funds</span></div>
-    <div class="money-overview-tile debt"><img class="overview-tile-icon" src="./icons/bills-debts.png?v=224" alt=""><small>Unpaid bills & debts</small><strong id="moDebt">₱0.00</strong><span id="moDebtProgress">No payment records yet</span></div>
-    <div class="money-overview-tile lent"><img class="overview-tile-icon" src="./icons/money-lent.png?v=224" alt=""><small>Money owed to you</small><strong id="moLent">₱0.00</strong><span>Outstanding loans to collect</span></div>
-  </div>
-  <div class="money-overview-detail">
-    <div class="money-overview-detail-row"><span>Safe-to-spend estimate</span><strong id="moSafe">₱0.00</strong></div>
-    <p class="money-overview-note">Conservative estimate: tracked personal funds minus all unpaid bills and debts. Keep records updated; this is not a bank balance.</p>
-    <div class="money-overview-detail-row"><span>Apartment rent still due this month</span><strong id="moRentDue">₱0.00</strong></div>
-    <div class="money-overview-detail-row"><span>Upcoming / overdue payments</span><strong id="moDueCount">0</strong></div>
-    <div class="money-overview-detail-row"><span>Overdue amount</span><strong id="moOverdueAmount">₱0.00</strong></div>
-    <div class="money-overview-detail-row"><span>Due in next 30 days</span><strong id="moUpcomingAmount">₱0.00</strong></div>
-    <div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div>
-    <div class="money-overview-detail-row"><span>Remaining to reach savings goals</span><strong id="moGoalsLeft">₱0.00</strong></div>
-  </div>
-  <div class="money-overview-progress">
-    <div class="money-overview-detail-row"><span>Debt repayment progress</span><strong id="moDebtPercent">0%</strong></div>
-    <div class="money-overview-track"><span id="moDebtBar"></span></div>
-    <p class="money-overview-note" id="moDebtCaption">Your paid and remaining amounts will appear here.</p>
-  </div>
-  <div class="penny-coach">
-    <div class="penny-coach-title"><span>✦</span><div><h3>Penny's Money Coach</h3><small>Suggestions based on your saved records</small></div></div>
-    <p id="moCoachText">Penny is checking your money picture...</p>
-    <div class="penny-coach-tip" id="moCoachTip">A little planning can make payday feel easier.</div>
-  </div>
-  <div class="money-overview-actions"><button type="button" onclick="moneyOverviewGo('bills')">Review bills & debts</button><button type="button" onclick="moneyOverviewGo('moneyhub')">Open Money Hub</button><button type="button" onclick="moneyOverviewGo('goals')">View savings goals</button></div>
-</div>
+
 
 <div class="snapshot-heading">
   <h2>🌻 Your Financial Snapshot</h2>
@@ -9414,6 +9416,202 @@ function receiptScanSourceChanged(){
  #home #homeLauncher .home-launcher-grid>button:after{width:60px!important;height:48px!important}
  #home #homeLauncher .home-launcher-grid>button .menu-icon,
  #home #homeLauncher .home-launcher-grid>button .menu-icon img{width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;max-width:31px!important;max-height:31px!important}
+}
+
+
+
+/* ===== PENNY'S DREAMLAND VILLAGE — dashboard redesign v278 ===== */
+#home .penny-orbit-stage{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;gap:10px!important;width:100%!important;height:auto!important;
+ min-height:0!important;max-width:760px!important;margin:8px auto 14px!important;
+ padding:0 0 16px!important;overflow:visible!important;isolation:isolate!important;
+ background:
+  radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.96) 0,rgba(255,245,251,.78) 42%,transparent 75%),
+  linear-gradient(180deg,#fff5fb 0%,#f5efff 58%,#f2f8f5 100%)!important;
+ border:1px solid #f0d9eb!important;border-radius:30px!important;
+ box-shadow:0 12px 28px rgba(157,105,151,.13),inset 0 2px 0 #fff!important;
+}
+#home .penny-orbit-stage:before,
+#home .penny-orbit-stage:after{
+ content:"✦"!important;display:block!important;position:absolute!important;z-index:0!important;
+ color:#d9a4cb!important;font-size:18px!important;pointer-events:none!important;
+ animation:vlTwinkle 3.6s ease-in-out infinite!important;
+}
+#home .penny-orbit-stage:before{top:16px!important;left:18px!important}
+#home .penny-orbit-stage:after{top:42px!important;right:22px!important;bottom:auto!important;color:#b7a3df!important;animation-delay:-1.7s!important}
+#home .penny-orbit-stage>.penny-hero{
+ position:relative!important;inset:auto!important;z-index:2!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:12px!important;width:100%!important;max-width:none!important;
+ margin:0!important;padding:18px 14px 8px!important;transform:none!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-picture{
+ position:relative!important;flex:0 0 116px!important;width:116px!important;height:116px!important;
+ margin:0!important;padding:0!important;overflow:visible!important;background:transparent!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-picture img{
+ display:block!important;width:116px!important;height:116px!important;max-width:116px!important;
+ max-height:116px!important;object-fit:contain!important;margin:0!important;
+ filter:drop-shadow(0 8px 7px rgba(103,67,102,.2))!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-sparkle{z-index:3!important}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-message{
+ display:block!important;flex:1 1 auto!important;min-width:0!important;text-align:left!important;
+ padding:13px 14px!important;border:1px solid #f0d8e9!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#fff 0%,#fff2f8 58%,#f0eaff 100%)!important;
+ box-shadow:0 5px 0 #e7d1e4,0 9px 15px rgba(126,82,124,.10),inset 0 2px 0 #fff!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-message h2{
+ margin:0 0 5px!important;color:#99577f!important;font-size:clamp(15px,4vw,20px)!important;
+ line-height:1.25!important;font-weight:850!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-message p{
+ margin:0!important;color:#967b91!important;font-size:11px!important;line-height:1.45!important;
+}
+#home #homeLauncher,
+#home #homeLauncher.card{
+ position:relative!important;z-index:1!important;display:block!important;visibility:visible!important;
+ width:100%!important;max-width:none!important;margin:0!important;padding:8px 12px 12px!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#home #homeLauncher .home-launcher-heading{
+ display:block!important;text-align:center!important;margin:0 auto 12px!important;
+}
+#home #homeLauncher .home-launcher-heading .money-overview-kicker{
+ display:inline-block!important;padding:5px 11px!important;border-radius:999px!important;
+ background:linear-gradient(135deg,#fbe2ef,#e9e0fb)!important;color:#946687!important;
+ font-size:9px!important;letter-spacing:1.5px!important;font-weight:900!important;
+}
+#home #homeLauncher .home-launcher-heading h2{
+ margin:7px 0 3px!important;color:#865b83!important;font-size:19px!important;font-weight:900!important;
+}
+#home #homeLauncher .home-launcher-heading p{margin:0!important;color:#9a8297!important;font-size:11px!important}
+#home #homeLauncher .home-launcher-grid{
+ position:relative!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:15px 12px!important;width:100%!important;max-width:680px!important;margin:0 auto!important;
+ padding:8px 2px 12px!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+ --village-roof:#f6cfe1;--village-wall:#fff0f7;--village-edge:#e3bfd6;
+ position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:82px auto auto!important;justify-items:center!important;align-items:center!important;
+ align-content:end!important;width:100%!important;min-width:0!important;height:145px!important;
+ min-height:145px!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0 5px 11px!important;overflow:visible!important;
+ appearance:none!important;-webkit-appearance:none!important;
+ color:#76506f!important;text-align:center!important;font:inherit!important;
+ background:linear-gradient(180deg,var(--village-wall) 0%,#fff 100%)!important;
+ border:1px solid var(--village-edge)!important;border-radius:19px 19px 23px 23px!important;
+ box-shadow:0 6px 0 var(--village-edge),0 10px 15px rgba(107,75,111,.13),inset 0 2px 0 #fff!important;
+ transform:translateY(0)!important;animation:villageBob 4.2s ease-in-out infinite!important;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;
+}
+#home #homeLauncher .home-launcher-grid>button:nth-child(2){--village-roof:#cbb8ec;--village-wall:#f1ebff;--village-edge:#d4c5e9;animation-delay:-.7s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(3){--village-roof:#e7c39e;--village-wall:#fff3e4;--village-edge:#ead6bb;animation-delay:-1.2s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(4){--village-roof:#e7aeb3;--village-wall:#fff0ef;--village-edge:#e8c6c9;animation-delay:-1.8s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(5){--village-roof:#a9d7c1;--village-wall:#edfaf2;--village-edge:#c4e3d2;animation-delay:-.4s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(6){--village-roof:#b4d0ee;--village-wall:#eff7ff;--village-edge:#c8dced;animation-delay:-1.5s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(7){--village-roof:#d5b9df;--village-wall:#f8effb;--village-edge:#dfcce6;animation-delay:-2.1s!important}
+#home #homeLauncher .home-launcher-grid>button:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ top:-2px!important;left:-1px!important;right:-1px!important;bottom:auto!important;
+ width:auto!important;height:48px!important;transform:none!important;
+ clip-path:polygon(50% 0,100% 58%,100% 100%,0 100%,0 58%)!important;
+ background:linear-gradient(180deg,#fff 0%,var(--village-roof) 42%,var(--village-edge) 100%)!important;
+ border:0!important;border-radius:0!important;box-shadow:0 4px 0 rgba(120,82,116,.12)!important;
+ filter:drop-shadow(0 3px 2px rgba(105,70,102,.12))!important;pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:after{
+ content:""!important;display:block!important;position:absolute!important;z-index:1!important;
+ left:50%!important;top:50px!important;right:auto!important;bottom:auto!important;
+ width:25px!important;height:25px!important;transform:translateX(-50%)!important;
+ border:3px solid rgba(255,255,255,.92)!important;border-radius:8px 8px 3px 3px!important;
+ background:linear-gradient(145deg,#e9d7f3,#c8b3df)!important;
+ box-shadow:inset 0 2px 3px rgba(255,255,255,.8),0 2px 3px rgba(111,77,110,.12)!important;
+ pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:nth-child(3):after,
+#home #homeLauncher .home-launcher-grid>button:nth-child(4):after{background:linear-gradient(145deg,#ffe5bb,#e8bca0)!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(5):after{background:linear-gradient(145deg,#d7f2df,#a9d4b8)!important}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+ position:relative!important;z-index:3!important;grid-column:1!important;grid-row:1!important;
+ display:grid!important;place-items:center!important;width:78px!important;height:78px!important;
+ min-width:78px!important;min-height:78px!important;margin:0 auto -5px!important;padding:0!important;
+ overflow:visible!important;background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;transform:translateY(-5px)!important;pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon img{
+ display:block!important;width:100%!important;height:100%!important;max-width:100%!important;
+ max-height:100%!important;object-fit:contain!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ filter:drop-shadow(0 7px 5px rgba(83,54,91,.25))!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b,
+#home #homeLauncher .home-launcher-grid>button>small{
+ position:relative!important;z-index:4!important;display:block!important;grid-column:1!important;
+ width:100%!important;max-width:100%!important;padding:0 2px!important;text-align:center!important;
+ overflow-wrap:anywhere!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b{
+ grid-row:2!important;margin:0!important;color:#79516f!important;font-size:12px!important;
+ font-weight:900!important;line-height:1.2!important;
+}
+#home #homeLauncher .home-launcher-grid>button>small{
+ grid-row:3!important;margin:3px 0 0!important;color:#987e92!important;font-size:9px!important;line-height:1.2!important;
+}
+#home #homeLauncher .home-launcher-grid>button:active{
+ transform:translateY(4px)!important;box-shadow:0 2px 0 var(--village-edge),0 4px 8px rgba(107,75,111,.12)!important;
+}
+#home #homeLauncher .home-launcher-grid>button:focus-visible{outline:3px solid #b58acb!important;outline-offset:4px!important}
+#home #moneyOverview{
+ position:relative!important;margin:15px auto 12px!important;padding:17px!important;max-width:760px!important;
+ border:1px solid #edd4e7!important;border-radius:25px!important;
+ background:linear-gradient(145deg,#fff 0%,#fff4fa 58%,#f2edff 100%)!important;
+ box-shadow:0 8px 0 #ead8e9,0 13px 23px rgba(139,91,132,.12),inset 0 2px 0 #fff!important;
+}
+#home #moneyOverview .money-overview-heading img{filter:drop-shadow(0 5px 5px rgba(91,57,88,.2))!important}
+#home #moneyOverview .money-overview-tile{
+ border-radius:17px!important;border:1px solid rgba(225,199,222,.9)!important;
+ box-shadow:0 4px 0 rgba(221,199,222,.85),0 7px 12px rgba(111,78,112,.08),inset 0 2px 0 #fff!important;
+}
+#home .penny-home-cheer{
+ max-width:760px!important;margin:12px auto!important;padding:12px 14px!important;
+ border:1px solid #ead7ed!important;border-radius:18px!important;
+ background:linear-gradient(110deg,#fff2f8,#f0eaff)!important;
+ box-shadow:0 4px 0 #e3d3e8,0 7px 13px rgba(120,83,120,.09)!important;
+}
+@keyframes villageBob{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes vlTwinkle{0%,100%{opacity:.38;transform:scale(.85) rotate(-8deg)}50%{opacity:1;transform:scale(1.15) rotate(10deg)}}
+@media(min-width:620px){
+ #home .penny-orbit-stage{padding:0 12px 18px!important}
+ #home #homeLauncher .home-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px 14px!important}
+ #home #homeLauncher .home-launcher-grid>button{height:154px!important;min-height:154px!important}
+}
+@media(max-width:390px){
+ #home .penny-orbit-stage>.penny-hero{gap:7px!important;padding:16px 9px 7px!important}
+ #home .penny-orbit-stage>.penny-hero .penny-welcome-picture,
+ #home .penny-orbit-stage>.penny-hero .penny-welcome-picture img{flex-basis:94px!important;width:94px!important;height:94px!important;max-width:94px!important;max-height:94px!important}
+ #home .penny-orbit-stage>.penny-hero .penny-welcome-message{padding:10px!important}
+ #home .penny-orbit-stage>.penny-hero .penny-welcome-message h2{font-size:14px!important}
+ #home .penny-orbit-stage>.penny-hero .penny-welcome-message p{font-size:10px!important}
+ #home #homeLauncher{padding:7px 8px 10px!important}
+ #home #homeLauncher .home-launcher-grid{gap:13px 9px!important}
+ #home #homeLauncher .home-launcher-grid>button{height:139px!important;min-height:139px!important;grid-template-rows:77px auto auto!important;padding:0 3px 9px!important}
+ #home #homeLauncher .home-launcher-grid>button:before{height:44px!important}
+ #home #homeLauncher .home-launcher-grid>button:after{top:47px!important;width:22px!important;height:22px!important}
+ #home #homeLauncher .home-launcher-grid>button .menu-icon{width:70px!important;height:70px!important;min-width:70px!important;min-height:70px!important}
+ #home #homeLauncher .home-launcher-grid>button>b{font-size:11px!important}
+ #home #homeLauncher .home-launcher-grid>button>small{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .penny-orbit-stage:before,#home .penny-orbit-stage:after,
+ #home #homeLauncher .home-launcher-grid>button{animation:none!important;transition:none!important}
 }
 
 </style>
