@@ -3555,6 +3555,92 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
  #home #homeLauncher .home-launcher-grid>button:after{font-size:12px!important;top:0!important;right:0!important}
 }
 
+
+
+/* FINAL FIX: override the older two-ID launcher rules with equal specificity.
+   Keep the icon itself clickable; remove the large cloud and flower backplates. */
+#home #homeLauncher,
+#home #homeLauncher.card,
+#home #homeLauncher.home-launcher,
+#home #homeLauncher .home-launcher-grid{
+ background:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#home #homeLauncher{display:contents!important}
+#home #homeLauncher .home-launcher-heading{display:none!important}
+#home #homeLauncher .home-launcher-grid{display:contents!important}
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+ position:absolute!important;top:var(--orbit-y)!important;
+ left:4%!important;right:auto!important;
+ display:grid!important;place-items:center!important;
+ width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+ max-width:46px!important;max-height:46px!important;
+ margin:0!important;padding:0!important;gap:0!important;overflow:visible!important;
+ appearance:none!important;-webkit-appearance:none!important;
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ outline-offset:3px!important;color:transparent!important;font-size:0!important;line-height:0!important;
+ float:none!important;transform:none!important;
+ animation:pennyOrbitFloat 2.8s ease-in-out infinite!important;
+}
+#home #homeLauncher .home-launcher-grid>button:nth-child(1){--orbit-y:8%;left:4%!important;right:auto!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(2){--orbit-y:8%;left:auto!important;right:4%!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(3){--orbit-y:32%;left:4%!important;right:auto!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(4){--orbit-y:32%;left:auto!important;right:4%!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(5){--orbit-y:56%;left:4%!important;right:auto!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(6){--orbit-y:56%;left:auto!important;right:4%!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(7){--orbit-y:80%;left:4%!important;right:auto!important}
+#home #homeLauncher .home-launcher-grid>button:before{
+ content:none!important;display:none!important;background:none!important;
+ background-image:none!important;box-shadow:none!important;filter:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:after{
+ content:"🌼"!important;display:block!important;position:absolute!important;z-index:8!important;
+ top:0!important;right:0!important;left:auto!important;bottom:auto!important;
+ width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;
+ padding:0!important;margin:0!important;transform:none!important;
+ background:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ color:initial!important;font-size:12px!important;line-height:1!important;
+ filter:drop-shadow(0 1px 2px #76546a55)!important;pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon,
+#home #homeLauncher .home-launcher-grid>button .menu-icon img{
+ position:relative!important;z-index:6!important;display:block!important;
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+ max-width:36px!important;max-height:36px!important;
+ margin:0!important;padding:0!important;overflow:visible!important;
+ object-fit:contain!important;object-position:center!important;
+ background:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{display:grid!important;place-items:center!important}
+#home #homeLauncher .home-launcher-grid>button>b,
+#home #homeLauncher .home-launcher-grid>button>small,
+#home #homeLauncher .home-launcher-grid>button>span:not(.menu-icon){
+ display:none!important;visibility:hidden!important;
+}
+@keyframes pennyOrbitFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(max-width:390px){
+ #home .penny-orbit-stage{height:252px!important;min-height:252px!important}
+ #home #homeLauncher .home-launcher-grid>button,
+ #home #homeLauncher .home-launcher-grid>button:hover,
+ #home #homeLauncher .home-launcher-grid>button:focus,
+ #home #homeLauncher .home-launcher-grid>button:active{
+  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+  max-width:40px!important;max-height:40px!important;
+ }
+ #home #homeLauncher .home-launcher-grid>button .menu-icon,
+ #home #homeLauncher .home-launcher-grid>button .menu-icon img{
+  width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+  max-width:32px!important;max-height:32px!important;
+ }
+ #home #homeLauncher .home-launcher-grid>button:after{font-size:10px!important}
+}
+
 </style>
 
 
