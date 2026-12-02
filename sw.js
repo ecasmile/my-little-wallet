@@ -1,4 +1,4 @@
-const CACHE='my-little-wallet-v289';
+const CACHE='my-little-wallet-v290';
 
 /* Keep the first install small and reliable on mobile connections. */
 const CORE_FILES=[
@@ -10,6 +10,7 @@ const CORE_FILES=[
 /* Penny's welcome art and app icons are small enough to cache early.
    Large launcher artwork is cached naturally when first requested. */
 const OPTIONAL_ASSETS=[
+ './icons/panda-garden.svg',
  './icon-192.png',
  './icon-512.png',
  './app-icon.svg',
