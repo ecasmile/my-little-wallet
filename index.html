@@ -3628,6 +3628,35 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
  #home #homeLauncher .home-launcher-grid>button .menu-icon img{width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;max-width:31px!important;max-height:31px!important}
 }
 
+
+
+/* FINAL LAUNCHER CORRECTION: keep icons, remove cloud shapes, restore soft glow. */
+#home #homeLauncher .home-launcher-grid>button:after{
+ content:""!important;display:block!important;position:absolute!important;
+ z-index:4!important;left:50%!important;top:50%!important;
+ width:78px!important;height:78px!important;
+ transform:translate(-50%,-50%)!important;
+ border:0!important;border-radius:50%!important;
+ background:radial-gradient(circle,
+   rgba(255,255,255,.98) 0%,
+   rgba(255,226,243,.82) 27%,
+   rgba(231,210,255,.55) 49%,
+   rgba(255,218,239,.22) 66%,
+   transparent 76%)!important;
+ box-shadow:0 0 18px 7px rgba(231,176,218,.38),
+            0 0 34px 12px rgba(213,192,255,.22)!important;
+ filter:blur(1px)!important;pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon,
+#home #homeLauncher .home-launcher-grid>button .menu-icon img{
+ position:relative!important;z-index:6!important;
+}
+@media(max-width:390px){
+ #home #homeLauncher .home-launcher-grid>button:after{
+  width:68px!important;height:68px!important;
+ }
+}
+
 </style>
 
 
