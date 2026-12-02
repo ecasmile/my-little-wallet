@@ -9362,4 +9362,110 @@ input,select,textarea{
  .section-home-button>.section-home-png{width:50px!important;height:50px!important;max-width:50px!important;max-height:50px!important}
 }
 </style>
+
+<style id="home-moneyhub-clean-rebuild-v243">
+/* Rebuild the Home surface instead of showing the retired dashboard underneath it. */
+#home > :not(.penny-hero):not(.penny-home-cheer){display:none!important}
+#home .penny-hero{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0 auto!important;padding:12px 8px 8px!important;overflow:visible!important}
+#home .penny-side-cloud-stage{
+ display:grid!important;grid-template-columns:minmax(66px,1fr) minmax(0,2.5fr) minmax(66px,1fr)!important;
+ grid-template-rows:auto!important;align-items:center!important;justify-items:center!important;
+ width:100%!important;max-width:620px!important;min-height:0!important;gap:4px!important;margin:0 auto!important;
+}
+#home .penny-side-cloud-stage .penny-welcome-picture{
+ grid-column:2!important;grid-row:1!important;width:100%!important;max-width:250px!important;
+ min-width:0!important;min-height:0!important;margin:0 auto!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;
+}
+#home .penny-side-cloud-stage .penny-welcome-picture img{
+ display:block!important;width:100%!important;height:auto!important;max-width:250px!important;max-height:250px!important;
+ object-fit:contain!important;margin:0 auto!important;flex:none!important;
+}
+#home .penny-side-clouds{
+ display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:center!important;gap:7px!important;
+ width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+#home .penny-side-clouds-left{grid-column:1!important;grid-row:1!important}
+#home .penny-side-clouds-right{grid-column:3!important;grid-row:1!important}
+#home .penny-side-clouds .penny-orbit-shortcut{
+ position:relative!important;display:flex!important;flex:0 0 62px!important;
+ flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
+ width:100%!important;max-width:84px!important;height:62px!important;min-height:62px!important;
+ box-sizing:border-box!important;margin:0!important;padding:0 1px 8px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+#home .penny-side-clouds .penny-orbit-shortcut:before{
+ content:""!important;position:absolute!important;z-index:0!important;left:2px!important;right:2px!important;
+ bottom:0!important;width:auto!important;height:34px!important;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Cpath d='M42 105C22 105 8 91 8 72c0-18 13-33 32-35C43 17 59 6 78 6c18 0 32 12 35 30 8-10 19-15 32-13 17 2 29 16 29 33 13 2 21 12 21 24 0 15-12 25-29 25Z' fill='%23fff5fb' stroke='%23e8c9df' stroke-width='3'/%3E%3C/svg%3E") center/100% 100% no-repeat!important;
+ filter:drop-shadow(0 3px 0 #d7b5d0)!important;pointer-events:none!important;
+}
+#home .penny-side-clouds .penny-orbit-shortcut>img{
+ position:relative!important;z-index:2!important;inset:auto!important;display:block!important;
+ width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important;
+ min-height:38px!important;max-height:38px!important;margin:0 auto -2px!important;
+ transform:none!important;object-fit:contain!important;flex:none!important;
+}
+#home .penny-side-clouds .penny-orbit-shortcut>b{
+ position:relative!important;z-index:3!important;display:block!important;width:100%!important;
+ margin:0!important;padding:0!important;font-size:8px!important;line-height:1.05!important;
+ font-weight:800!important;text-align:center!important;white-space:normal!important;color:#704969!important;
+}
+#home .penny-welcome-message{max-width:500px!important;margin:8px auto 0!important;text-align:center!important}
+#home .penny-welcome-message h2{font-size:clamp(17px,4.5vw,23px)!important;line-height:1.2!important}
+#home .penny-home-cheer{max-width:500px!important;margin:8px auto 12px!important}
+@media(max-width:380px){
+ #home .penny-side-cloud-stage{grid-template-columns:minmax(62px,.85fr) minmax(0,2.3fr) minmax(62px,.85fr)!important;gap:2px!important}
+ #home .penny-side-cloud-stage .penny-welcome-picture{max-width:205px!important}
+ #home .penny-side-cloud-stage .penny-welcome-picture img{max-width:205px!important;max-height:205px!important}
+ #home .penny-side-clouds{gap:5px!important}
+ #home .penny-side-clouds .penny-orbit-shortcut{flex-basis:58px!important;height:58px!important;min-height:58px!important}
+ #home .penny-side-clouds .penny-orbit-shortcut>img{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important}
+ #home .penny-side-clouds .penny-orbit-shortcut:before{height:31px!important}
+ #home .penny-side-clouds .penny-orbit-shortcut>b{font-size:7px!important}
+}
+/* Money Hub navigation: five evenly sized, uncluttered icon tiles. */
+#moneyhub .hub-tabs{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:start!important;justify-items:center!important;justify-content:stretch!important;
+ gap:14px 8px!important;width:100%!important;box-sizing:border-box!important;
+ margin:10px auto 18px!important;padding:8px 4px 16px!important;overflow:visible!important;
+}
+#moneyhub .hub-tabs>.hub-tab{
+ position:relative!important;isolation:isolate!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
+ box-sizing:border-box!important;flex:none!important;width:100%!important;max-width:104px!important;
+ min-width:0!important;height:104px!important;min-height:104px!important;margin:0!important;
+ padding:0 3px 13px!important;gap:2px!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#704969!important;font-size:11px!important;
+ font-weight:800!important;line-height:1.1!important;text-align:center!important;white-space:normal!important;
+}
+#moneyhub .hub-tabs>.hub-tab:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ left:2px!important;right:2px!important;top:auto!important;bottom:2px!important;width:auto!important;height:58px!important;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'%3E%3Cpath d='M42 105C22 105 8 91 8 72c0-18 13-33 32-35C43 17 59 6 78 6c18 0 32 12 35 30 8-10 19-15 32-13 17 2 29 16 29 33 13 2 21 12 21 24 0 15-12 25-29 25Z' fill='%23fff5fb' stroke='%23e8c9df' stroke-width='3'/%3E%3C/svg%3E") center/100% 100% no-repeat!important;
+ filter:drop-shadow(0 3px 0 #d7b5d0)!important;pointer-events:none!important;
+}
+#moneyhub .hub-tabs>.hub-tab>img{
+ position:relative!important;z-index:2!important;inset:auto!important;display:block!important;
+ width:54px!important;height:54px!important;min-width:54px!important;max-width:54px!important;
+ min-height:54px!important;max-height:54px!important;flex:none!important;object-fit:contain!important;
+ margin:0 auto -1px!important;padding:0!important;transform:none!important;background:transparent!important;
+ border:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 4px #76516f35)!important;
+}
+#moneyhub .hub-tabs>.hub-tab.active:before{filter:drop-shadow(0 3px 0 #cda4c4)!important}
+#moneyhub .hub-tabs>.hub-tab:after{display:none!important;content:none!important}
+#moneyhub .hub-subpanel{width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin:12px 0!important}
+#moneyhub .hub-subpanel .card{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#moneyhub .hub-table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important}
+@media(max-width:390px){
+ #moneyhub .hub-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 5px!important;padding-left:0!important;padding-right:0!important}
+ #moneyhub .hub-tabs>.hub-tab{height:94px!important;min-height:94px!important;padding-bottom:11px!important;font-size:10px!important}
+ #moneyhub .hub-tabs>.hub-tab>img{width:46px!important;height:46px!important;min-width:46px!important;max-width:46px!important;min-height:46px!important;max-height:46px!important}
+ #moneyhub .hub-tabs>.hub-tab:before{height:53px!important}
+}
+</style>
+
 </body></html>
