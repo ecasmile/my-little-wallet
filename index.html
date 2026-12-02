@@ -3310,6 +3310,136 @@ function printTenantStatement(){
   w.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent statement - ${esc(tenant.name)}</title><style>body{font:14px/1.5 Arial,sans-serif;color:#333;margin:28px}h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 8px}p{color:#666;margin:4px 0 18px}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}.summary div{border:1px solid #ddd;padding:9px;border-radius:7px}.summary b{display:block;margin-top:4px}.due{font-size:18px;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}th{background:#f7f2f5}.amount{text-align:right;white-space:nowrap}.note{font-size:11px;color:#777;margin-top:22px}@media print{body{margin:12mm}button{display:none}}</style></head><body><h1>Rent Statement</h1><p>${esc(tenant.name)} · ${esc(monthLabel)}</p><div class="summary">${rows.map((x,i)=>'<div>'+esc(x[0])+'<b class="'+(i===11?'due':'')+'">'+x[1]+'</b></div>').join('')}</div><h2>Payment activity recorded during ${esc(monthLabel)}</h2><table><thead><tr><th>Date</th><th>Purpose</th><th>Notes</th><th class="amount">Amount</th></tr></thead><tbody>${paymentRows||'<tr><td colspan="4">No cash payments recorded during this month.</td></tr>'}</tbody></table><p class="note">This statement is generated from the records currently saved in My Little Wallet. Cash received is based on payment dates and is separate from rent applied, advance applications, and eligible expense credits. Please verify details before issuing as an official receipt.</p><button onclick="window.print()">Print / Save PDF</button>
 
 
+
+<style id="pink-panda-cloud-clickables-v250">
+/* V250 — real cloud-shaped clickable surfaces; icons float separately. */
+:root{
+ --cloud-pink:#fff0f7;--cloud-pink-edge:#e9b8d2;
+ --cloud-lav:#f1eaff;--cloud-lav-edge:#cdb9eb;
+ --cloud-cream:#fff7e9;--cloud-cream-edge:#ead5a9;
+ --cloud-mint:#eaf8f0;--cloud-mint-edge:#b9dfcd;
+ --cloud-peach:#fff0e8;--cloud-peach-edge:#edc4ad;
+ --cloud-blue:#edf6ff;--cloud-blue-edge:#bfd6ef;
+}
+:root{
+ --cloud-shape:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 140'%3E%3Cpath d='M48 119C22 119 8 102 8 82c0-19 14-35 34-37 3-23 22-38 45-38 22 0 39 13 45 32 9-12 23-19 39-17 21 2 35 18 35 38 18 4 28 17 28 33 0 17-14 26-33 26H48Z'/%3E%3C/svg%3E");
+}
+/* Cloud shape is the actual hit target, not a rectangular card. */
+#home .penny-side-clouds .penny-orbit-shortcut,
+#moneyhub .hub-tabs>.hub-tab,
+.section-home-button,
+.dream-action,
+.nav button,
+button.primary,button.secondary,
+button:not(.primary):not(.secondary),
+[role="button"],.clickable{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:visible!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+#home .penny-side-clouds .penny-orbit-shortcut{
+ clip-path:polygon(20% 86%,13% 83%,7% 76%,4% 65%,6% 54%,12% 47%,21% 45%,24% 34%,32% 26%,43% 27%,49% 14%,59% 9%,70% 13%,77% 25%,86% 26%,94% 34%,98% 46%,96% 57%,91% 65%,88% 76%,80% 85%,68% 89%,34% 89%);
+}
+#home .penny-side-clouds .penny-orbit-shortcut:before,
+#moneyhub .hub-tabs>.hub-tab:before,
+.section-home-button:before,
+.dream-action:before,
+.nav button:before,
+button.primary:before,button.secondary:before,
+button:not(.primary):not(.secondary):before,
+[role="button"]:before,.clickable:before{
+ content:""!important;
+ position:absolute!important;
+ z-index:-1!important;
+ inset:0!important;
+ display:block!important;
+ pointer-events:none!important;
+ clip-path:polygon(20% 86%,13% 83%,7% 76%,4% 65%,6% 54%,12% 47%,21% 45%,24% 34%,32% 26%,43% 27%,49% 14%,59% 9%,70% 13%,77% 25%,86% 26%,94% 34%,98% 46%,96% 57%,91% 65%,88% 76%,80% 85%,68% 89%,34% 89%);
+ background:linear-gradient(145deg,#fff 0%,var(--cloud-pink) 55%,var(--cloud-lav) 100%)!important;
+ border:1px solid var(--cloud-pink-edge)!important;
+ filter:drop-shadow(0 4px 0 #d8b7d0) drop-shadow(0 7px 9px rgba(147,91,135,.14))!important;
+}
+#home .penny-side-clouds .penny-orbit-shortcut:before{
+ inset:0!important;
+ background:linear-gradient(145deg,#fff 0%,#fff0f7 55%,#f0e8ff 100%)!important;
+}
+#home .penny-side-clouds .penny-orbit-shortcut>img{
+ position:relative!important;z-index:2!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:drop-shadow(0 5px 6px rgba(91,57,88,.23))!important;
+}
+#moneyhub .hub-tabs>.hub-tab{
+ flex:0 0 78px!important;width:78px!important;min-width:78px!important;
+ max-width:78px!important;height:88px!important;min-height:88px!important;
+ padding:0 3px 12px!important;justify-content:flex-end!important;
+}
+#moneyhub .hub-tabs>.hub-tab:before{background:linear-gradient(145deg,#fff,#f3eaff 55%,#ffeaf4)!important}
+#moneyhub .hub-tabs>.hub-tab:nth-child(3n+2):before{background:linear-gradient(145deg,#fff,#eaf8f0 55%,#f2eaff)!important}
+#moneyhub .hub-tabs>.hub-tab:nth-child(3n):before{background:linear-gradient(145deg,#fff,#fff2e8 55%,#fff0f7)!important}
+#moneyhub .hub-tabs>.hub-tab>img{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:drop-shadow(0 4px 5px rgba(91,57,88,.2))!important;
+}
+.section-home-button{width:120px!important;height:100px!important}
+.section-home-button:before{background:linear-gradient(145deg,#fff,#fff0f7 55%,#f0e8ff)!important}
+.dream-action{
+ min-height:108px!important;padding:12px 9px 14px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ color:#87436f!important;
+}
+.dream-action:before{background:linear-gradient(145deg,#fff,#fff0f7 55%,#eee6ff)!important}
+.dream-action:nth-child(4n+2):before{background:linear-gradient(145deg,#fff,#eaf8f0 55%,#f2eaff)!important}
+.dream-action:nth-child(4n+3):before{background:linear-gradient(145deg,#fff,#fff2e8 55%,#ffeaf4)!important}
+.dream-action:nth-child(4n):before{background:linear-gradient(145deg,#fff,#edf6ff 55%,#f1eaff)!important}
+.dream-action span,.dream-action img{
+ position:relative!important;z-index:2!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:drop-shadow(0 4px 5px rgba(91,57,88,.2))!important;
+}
+.nav button{padding:10px 17px!important;color:#87506f!important}
+.nav button:before{background:linear-gradient(145deg,#fff,#fff0f7 55%,#f0e8ff)!important}
+.nav button.active:before{background:linear-gradient(145deg,#f9e7ff,#edc9e8 55%,#e4d7ff)!important}
+button.primary,button.secondary,button:not(.primary):not(.secondary),
+[role="button"],.clickable{
+ min-height:46px!important;padding:11px 18px!important;
+ color:#87436f!important;font-weight:700!important;
+}
+button.primary:before{background:linear-gradient(145deg,#fff0f7,#f4d9ec 55%,#e9dcff)!important}
+button.secondary:before{background:linear-gradient(145deg,#fff,#f0eaff 55%,#e5f4ec)!important}
+button:not(.primary):not(.secondary):before{background:linear-gradient(145deg,#fff,#fff0f7 55%,#f0eaff)!important}
+[role="button"]:before,.clickable:before{background:linear-gradient(145deg,#fff,#fff0f7 55%,#f0eaff)!important}
+button.primary:active,button.secondary:active,button:active,
+.dream-action:active,.nav button:active,.section-home-button:active,
+#moneyhub .hub-tabs>.hub-tab:active{
+ transform:translateY(2px) scale(.97)!important;
+}
+#home .penny-side-clouds .penny-orbit-shortcut:active:before,
+#moneyhub .hub-tabs>.hub-tab:active:before,
+.section-home-button:active:before,.dream-action:active:before,
+.nav button:active:before,button:active:before{
+ filter:brightness(.98) saturate(1.12) drop-shadow(0 2px 0 #d2b0cb)!important;
+}
+#home .penny-side-clouds .penny-orbit-shortcut:focus-visible,
+#moneyhub .hub-tabs>.hub-tab:focus-visible,
+.section-home-button:focus-visible,.dream-action:focus-visible,
+.nav button:focus-visible,button:focus-visible{
+ outline:2px solid #b98bd2!important;outline-offset:4px!important;
+}
+@media(max-width:430px){
+ #moneyhub .hub-tabs>.hub-tab{flex-basis:72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;height:83px!important;min-height:83px!important}
+ .dream-action{min-height:96px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .penny-side-clouds .penny-orbit-shortcut,
+ #moneyhub .hub-tabs>.hub-tab,.section-home-button,.dream-action,
+ .nav button,button{transition:none!important;animation:none!important}
+}
+</style>
+
 </body></html>`);
   w.document.close();
 }
