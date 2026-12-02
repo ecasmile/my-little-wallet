@@ -9727,6 +9727,129 @@ function receiptScanSourceChanged(){
 
 /* ===== DASHBOARD STYLE AUTHORITY v280 ===== */
 /* Legacy dashboard layers above are retired; this is the only final Home layout authority. */
+
+/* ===== DREAMLAND VILLAGE REBUILD v282 ===== */
+/* One final Home-only style authority. Finance screens and wallet data are not touched. */
+#home .penny-orbit-stage{
+ position:relative!important;height:auto!important;min-height:0!important;max-width:760px!important;
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ overflow:visible!important;padding:0 0 12px!important;gap:8px!important;
+ background:linear-gradient(180deg,#eaf5ff 0%,#f6f0ff 55%,#edf7e9 100%)!important;
+ border:1px solid #d9e9df!important;border-radius:28px!important;
+ box-shadow:0 10px 24px rgba(99,139,111,.14),inset 0 2px 0 #fff!important;
+}
+#home .penny-orbit-stage:before,#home .penny-orbit-stage:after{content:none!important;display:none!important}
+#home .penny-orbit-stage>.penny-hero{
+ position:relative!important;inset:auto!important;top:auto!important;left:auto!important;
+ width:100%!important;max-width:none!important;height:auto!important;transform:none!important;
+ display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;
+ margin:0!important;padding:14px 14px 4px!important;gap:12px!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-picture{flex:0 0 104px!important;width:104px!important;height:104px!important}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-picture img{width:104px!important;height:104px!important;object-fit:contain!important}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-message{
+ flex:1 1 auto!important;min-width:0!important;padding:12px 14px!important;text-align:left!important;
+ background:linear-gradient(145deg,#fff,#fff5f9 65%,#f2edff)!important;
+ border:1px solid #ead8e9!important;border-radius:19px!important;
+ box-shadow:0 4px 0 #e3d5e5,inset 0 2px 0 #fff!important;
+}
+#home #homeLauncher{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:calc(100% - 14px)!important;max-width:740px!important;margin:0 auto!important;
+ padding:13px 12px 18px!important;border:1px solid #d3e6d2!important;border-radius:24px!important;
+ background-color:#dff0dc!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20620%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23eaf5ff%22%2F%3E%3Cstop%20offset%3D%22.62%22%20stop-color%3D%22%23f7f0ff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23eff8e9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c6e7c7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a9d8b4%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22roof%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f8c7dc%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d98eaf%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22wall%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fffdf5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f5e7d9%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22900%22%20height%3D%22620%22%20fill%3D%22url(%23sky)%22%2F%3E%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3E%3Cellipse%20cx%3D%22135%22%20cy%3D%22105%22%20rx%3D%2272%22%20ry%3D%2225%22%2F%3E%3Cellipse%20cx%3D%22185%22%20cy%3D%2294%22%20rx%3D%2246%22%20ry%3D%2232%22%2F%3E%3Cellipse%20cx%3D%22228%22%20cy%3D%22108%22%20rx%3D%2252%22%20ry%3D%2223%22%2F%3E%3Cellipse%20cx%3D%22700%22%20cy%3D%2290%22%20rx%3D%2272%22%20ry%3D%2224%22%2F%3E%3Cellipse%20cx%3D%22748%22%20cy%3D%2277%22%20rx%3D%2248%22%20ry%3D%2232%22%2F%3E%3Cellipse%20cx%3D%22793%22%20cy%3D%2294%22%20rx%3D%2250%22%20ry%3D%2222%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20300Q160%20205%20330%20290T650%20270T900%20285V620H0Z%22%20fill%3D%22%23d7edcf%22%2F%3E%3Cpath%20d%3D%22M0%20365Q160%20255%20350%20355T700%20335T900%20350V620H0Z%22%20fill%3D%22url(%23hill)%22%2F%3E%3Cpath%20d%3D%22M0%20475Q180%20390%20350%20455T680%20440T900%20460V620H0Z%22%20fill%3D%22%23b9dfb8%22%2F%3E%3Cpath%20d%3D%22M435%20620C410%20530%20480%20480%20460%20420S390%20340%20470%20280%22%20fill%3D%22none%22%20stroke%3D%22%23f1dcb8%22%20stroke-width%3D%2278%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M435%20620C410%20530%20480%20480%20460%20420S390%20340%20470%20280%22%20fill%3D%22none%22%20stroke%3D%22%23fff0d4%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%2213%2017%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20transform%3D%22translate(90%20270)%22%3E%3Crect%20x%3D%220%22%20y%3D%2260%22%20width%3D%22150%22%20height%3D%22125%22%20rx%3D%2212%22%20fill%3D%22url(%23wall)%22%20stroke%3D%22%23d8b6c6%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M-14%2067L75%200l90%2067Z%22%20fill%3D%22url(%23roof)%22%20stroke%3D%22%23c987a8%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2260%22%20y%3D%22112%22%20width%3D%2235%22%20height%3D%2273%22%20rx%3D%228%22%20fill%3D%22%23c69bbd%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%2291%22%20width%3D%2234%22%20height%3D%2234%22%20rx%3D%226%22%20fill%3D%22%23bde5ee%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22105%22%20y%3D%2291%22%20width%3D%2228%22%20height%3D%2234%22%20rx%3D%226%22%20fill%3D%22%23bde5ee%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(650%20235)%20scale(.92)%22%3E%3Crect%20x%3D%220%22%20y%3D%2260%22%20width%3D%22160%22%20height%3D%22130%22%20rx%3D%2212%22%20fill%3D%22url(%23wall)%22%20stroke%3D%22%23c8b7df%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M-15%2067L80%200l95%2067Z%22%20fill%3D%22%23c9b7eb%22%20stroke%3D%22%23a997d1%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%2265%22%20y%3D%22115%22%20width%3D%2236%22%20height%3D%2275%22%20rx%3D%228%22%20fill%3D%22%23b39acb%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2292%22%20width%3D%2234%22%20height%3D%2234%22%20rx%3D%226%22%20fill%3D%22%23bde5ee%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22112%22%20y%3D%2292%22%20width%3D%2228%22%20height%3D%2234%22%20rx%3D%226%22%20fill%3D%22%23bde5ee%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2375b88a%22%20stroke%3D%22%236aa77e%22%20stroke-width%3D%224%22%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%22430%22%20r%3D%2234%22%2F%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%22412%22%20r%3D%2239%22%2F%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22430%22%20r%3D%2240%22%2F%3E%3Ccircle%20cx%3D%22795%22%20cy%3D%22408%22%20r%3D%2234%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22520%22%20r%3D%2225%22%2F%3E%3Ccircle%20cx%3D%22590%22%20cy%3D%22520%22%20r%3D%2228%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f6bfd8%22%3E%3Ccircle%20cx%3D%2265%22%20cy%3D%22430%22%20r%3D%226%22%2F%3E%3Ccircle%20cx%3D%2295%22%20cy%3D%22412%22%20r%3D%226%22%2F%3E%3Ccircle%20cx%3D%22830%22%20cy%3D%22430%22%20r%3D%226%22%2F%3E%3Ccircle%20cx%3D%22795%22%20cy%3D%22408%22%20r%3D%226%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.95%22%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%22180%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22575%22%20cy%3D%22145%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22235%22%20r%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important;
+ background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
+ box-shadow:0 6px 0 #c9dfc8,0 12px 20px rgba(84,125,92,.13),inset 0 2px 0 #fff!important;
+}
+#home #homeLauncher:before,#home #homeLauncher:after{content:none!important;display:none!important}
+#home #homeLauncher .home-launcher-heading,
+#home #homeLauncher .home-launcher-grid{position:relative!important;z-index:2!important}
+#home #homeLauncher .home-launcher-heading{text-align:center!important;margin:0 auto 9px!important}
+#home #homeLauncher .home-launcher-heading .money-overview-kicker{
+ display:inline-block!important;padding:5px 12px!important;border-radius:999px!important;
+ background:linear-gradient(135deg,#fff0d8,#f8dff0)!important;color:#8e6d79!important;
+ box-shadow:0 2px 0 #ead7d8!important;font-size:9px!important;letter-spacing:1.2px!important;
+}
+#home #homeLauncher .home-launcher-heading h2{color:#557b5d!important;text-shadow:0 1px 0 #fff!important;font-size:20px!important}
+#home #homeLauncher .home-launcher-heading p{color:#66836a!important;text-shadow:0 1px 0 #fff!important}
+#home #homeLauncher .home-launcher-grid{
+ display:grid!important;position:relative!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:9px 10px!important;width:100%!important;max-width:590px!important;margin:0 auto!important;
+ padding:7px 2px 8px!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+ position:relative!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;
+ display:grid!important;grid-template-columns:1fr!important;grid-template-rows:68px auto auto!important;
+ justify-items:center!important;align-items:center!important;align-content:center!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:112px!important;min-height:112px!important;max-height:112px!important;
+ margin:0!important;padding:3px 3px 5px!important;overflow:visible!important;
+ appearance:none!important;-webkit-appearance:none!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ color:#66516e!important;text-align:center!important;transform:none!important;
+ animation:none!important;touch-action:manipulation!important;
+}
+#home #homeLauncher .home-launcher-grid>button:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ left:50%!important;top:3px!important;right:auto!important;bottom:auto!important;
+ width:86px!important;height:63px!important;transform:translateX(-50%)!important;
+ clip-path:none!important;border:1px solid #e4cfe8!important;border-radius:0!important;
+ background:
+  radial-gradient(ellipse 19px 18px at 23% 52%,#fff 0 96%,transparent 100%),
+  radial-gradient(ellipse 23px 23px at 43% 34%,#fffafd 0 96%,transparent 100%),
+  radial-gradient(ellipse 21px 20px at 68% 39%,#fffafd 0 96%,transparent 100%),
+  radial-gradient(ellipse 17px 16px at 83% 55%,#faf4ff 0 96%,transparent 100%),
+  radial-gradient(ellipse 38px 17px at 51% 68%,#f1e4f6 0 96%,transparent 100%)!important;
+ filter:drop-shadow(0 5px 2px rgba(88,111,87,.2))!important;
+ box-shadow:inset 0 2px 0 #fff!important;pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:after{content:none!important;display:none!important}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+ position:relative!important;z-index:2!important;grid-column:1!important;grid-row:1!important;
+ display:grid!important;place-items:center!important;width:48px!important;height:48px!important;
+ min-width:48px!important;min-height:48px!important;margin:0 auto!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ transform:translateY(-1px)!important;pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon img{
+ display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;background:transparent!important;border:0!important;box-shadow:none!important;
+ filter:drop-shadow(0 4px 3px rgba(73,83,69,.25))!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b,
+#home #homeLauncher .home-launcher-grid>button>small{
+ position:relative!important;z-index:3!important;display:block!important;visibility:visible!important;
+ grid-column:1!important;width:100%!important;max-width:100%!important;text-align:center!important;
+ overflow-wrap:anywhere!important;text-shadow:0 1px 0 #fff!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b{grid-row:2!important;margin:0!important;color:#536c57!important;font-size:11px!important;font-weight:900!important;line-height:1.2!important}
+#home #homeLauncher .home-launcher-grid>button>small{grid-row:3!important;margin:2px 0 0!important;color:#6d826d!important;font-size:8px!important;line-height:1.15!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(7){grid-column:1/-1!important;justify-self:center!important;width:calc(50% - 5px)!important}
+#home #homeLauncher .home-launcher-grid>button:active .menu-icon{transform:translateY(2px) scale(.96)!important}
+#home #homeLauncher .home-launcher-grid>button:focus-visible{outline:3px solid #a77db8!important;outline-offset:2px!important}
+#home #moneyOverview{position:relative!important;z-index:1!important}
+@media(min-width:620px){
+ #home #homeLauncher .home-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px 10px!important}
+ #home #homeLauncher .home-launcher-grid>button:nth-child(7){grid-column:auto!important;width:100%!important}
+}
+@media(max-width:390px){
+ #home .penny-orbit-stage>.penny-hero{gap:7px!important;padding:11px 9px 3px!important}
+ #home .penny-orbit-stage>.penny-hero .penny-welcome-picture,
+ #home .penny-orbit-stage>.penny-hero .penny-welcome-picture img{flex-basis:88px!important;width:88px!important;height:88px!important}
+ #home #homeLauncher{width:calc(100% - 8px)!important;padding:11px 7px 15px!important}
+ #home #homeLauncher .home-launcher-grid{gap:7px 6px!important}
+ #home #homeLauncher .home-launcher-grid>button{height:108px!important;min-height:108px!important;max-height:108px!important}
+ #home #homeLauncher .home-launcher-grid>button:before{width:78px!important;height:59px!important}
+ #home #homeLauncher .home-launcher-grid>button .menu-icon{width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home #homeLauncher .home-launcher-grid>button{animation:none!important;transition:none!important}
+}
+/* ===== END DREAMLAND VILLAGE REBUILD v282 ===== */
+
 </style>
 
 </body></html>
