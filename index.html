@@ -9205,6 +9205,71 @@ function receiptScanSourceChanged(){
  }
  #home #homeLauncher .home-launcher-grid>button:after{width:48px!important;height:48px!important}
 }
+
+/* DASHBOARD ORBIT REFINED: all seven launchers visible, each on a soft cloud. */
+#home .penny-orbit-stage{
+ height:410px!important;min-height:410px!important;max-width:560px!important;
+ overflow:visible!important;
+}
+#home .penny-orbit-stage>.penny-hero{
+ top:54%!important;width:clamp(116px,36vw,158px)!important;max-width:42%!important;
+}
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+ width:66px!important;height:60px!important;min-width:66px!important;min-height:60px!important;
+ max-width:66px!important;max-height:60px!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:nth-child(1){--orbit-x:calc(50% - 33px);--orbit-y:2%;animation-delay:-.4s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(2){--orbit-x:3%;--orbit-y:27%;animation-delay:-.7s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(3){--orbit-x:12%;--orbit-y:49%;animation-delay:-1.3s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(4){--orbit-x:3%;--orbit-y:72%;animation-delay:-.4s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(5){--orbit-x:calc(97% - 66px);--orbit-y:27%;animation-delay:-1s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(6){--orbit-x:calc(88% - 0px);--orbit-y:49%;animation-delay:-1.6s!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(7){--orbit-x:calc(97% - 66px);--orbit-y:72%;animation-delay:-.9s!important}
+#home #homeLauncher .home-launcher-grid>button:before{content:none!important;display:none!important}
+#home #homeLauncher .home-launcher-grid>button:after{
+ content:""!important;display:block!important;position:absolute!important;z-index:4!important;
+ left:50%!important;top:50%!important;width:68px!important;height:52px!important;
+ transform:translate(-50%,-50%)!important;border:1px solid #e6c9e2!important;
+ border-radius:48% 48% 44% 44%!important;
+ background:
+ radial-gradient(ellipse at 25% 48%,#fff 0 22%,transparent 23%),
+ radial-gradient(ellipse at 48% 31%,#fff 0 29%,transparent 30%),
+ radial-gradient(ellipse at 73% 47%,#fff 0 24%,transparent 25%),
+ linear-gradient(180deg,#fffafd 0%,#f9e6f5 62%,#ecdff8 100%)!important;
+ box-shadow:0 4px 0 #dfc5dc,0 7px 11px #8b5b8426,inset 0 2px 0 #fff!important;
+ pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon,
+#home #homeLauncher .home-launcher-grid>button .menu-icon img{
+ width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+ max-width:34px!important;max-height:34px!important;position:relative!important;z-index:6!important;
+}
+@media(max-width:390px){
+ #home .penny-orbit-stage{height:390px!important;min-height:390px!important}
+ #home .penny-orbit-stage>.penny-hero{width:clamp(108px,34vw,132px)!important;top:54%!important}
+ #home #homeLauncher .home-launcher-grid>button,
+ #home #homeLauncher .home-launcher-grid>button:hover,
+ #home #homeLauncher .home-launcher-grid>button:focus,
+ #home #homeLauncher .home-launcher-grid>button:active{
+  width:58px!important;height:54px!important;min-width:58px!important;min-height:54px!important;
+  max-width:58px!important;max-height:54px!important;
+ }
+ #home #homeLauncher .home-launcher-grid>button:nth-child(1){--orbit-x:calc(50% - 29px);--orbit-y:2%}
+ #home #homeLauncher .home-launcher-grid>button:nth-child(2){--orbit-x:1%;--orbit-y:27%}
+ #home #homeLauncher .home-launcher-grid>button:nth-child(3){--orbit-x:10%;--orbit-y:49%}
+ #home #homeLauncher .home-launcher-grid>button:nth-child(4){--orbit-x:1%;--orbit-y:72%}
+ #home #homeLauncher .home-launcher-grid>button:nth-child(5){--orbit-x:calc(99% - 58px);--orbit-y:27%}
+ #home #homeLauncher .home-launcher-grid>button:nth-child(6){--orbit-x:90%;--orbit-y:49%}
+ #home #homeLauncher .home-launcher-grid>button:nth-child(7){--orbit-x:calc(99% - 58px);--orbit-y:72%}
+ #home #homeLauncher .home-launcher-grid>button:after{width:60px!important;height:48px!important}
+ #home #homeLauncher .home-launcher-grid>button .menu-icon,
+ #home #homeLauncher .home-launcher-grid>button .menu-icon img{width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;max-width:31px!important;max-height:31px!important}
+}
+
 </style>
 
 </body></html>
