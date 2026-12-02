@@ -3657,6 +3657,45 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
  }
 }
 
+
+
+/* DREAMLAND CLOUD CLICKABLES: app controls become puffy 3D clouds.
+   Dashboard orbit shortcuts are deliberately excluded; their glow stays intact. */
+:root{
+ --dream-cloud-top:#fffaff;
+ --dream-cloud-mid:#f8e8f7;
+ --dream-cloud-low:#e9dcf7;
+ --dream-cloud-edge:#dfc6e8;
+}
+body :is(button,.btn,.action-btn,.nav-btn,.tab-btn,.menu-btn,[role="button"],.clickable,.clickable-card,.action-card,.feature-card,.quick-action,.tile-button):not(#homeLauncher button):not(#homeLauncher .home-launcher-grid button):not(input):not(select):not(textarea):not([type="submit"]){
+ border:1px solid var(--dream-cloud-edge)!important;
+ border-radius:46% 48% 43% 45% / 52% 48% 48% 46%!important;
+ background:
+  radial-gradient(ellipse at 19% 48%,var(--dream-cloud-top) 0 19%,transparent 20%),
+  radial-gradient(ellipse at 39% 27%,var(--dream-cloud-top) 0 26%,transparent 27%),
+  radial-gradient(ellipse at 66% 31%,#fff 0 25%,transparent 26%),
+  radial-gradient(ellipse at 84% 53%,#fffafd 0 17%,transparent 18%),
+  linear-gradient(180deg,var(--dream-cloud-top) 0%,var(--dream-cloud-mid) 58%,var(--dream-cloud-low) 100%)!important;
+ box-shadow:0 5px 0 #d9c0e2,0 8px 15px #9d75a51f,inset 0 3px 0 #fff,inset 0 -3px 5px #d8c0e755!important;
+ text-shadow:0 1px 0 #fff9;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+}
+body :is(button,.btn,.action-btn,.nav-btn,.tab-btn,.menu-btn,[role="button"],.clickable,.clickable-card,.action-card,.feature-card,.quick-action,.tile-button):not(#homeLauncher button):not(#homeLauncher .home-launcher-grid button):not(input):not(select):not(textarea):not([type="submit"]):active{
+ transform:translateY(3px) scale(.98)!important;
+ box-shadow:0 2px 0 #d9c0e2,0 4px 8px #9d75a51c,inset 0 2px 0 #fff!important;
+}
+body :is(button,.btn,.action-btn,.nav-btn,.tab-btn,.menu-btn,[role="button"],.clickable,.clickable-card,.action-card,.feature-card,.quick-action,.tile-button):not(#homeLauncher button):not(#homeLauncher .home-launcher-grid button):focus-visible{
+ outline:3px solid #e7bce5!important;outline-offset:3px!important;
+}
+/* Keep form fields and dashboard icon glow untouched. */
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;text-shadow:none!important;
+}
+
 </style>
 
 
