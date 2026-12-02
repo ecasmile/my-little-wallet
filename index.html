@@ -3582,6 +3582,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 
 
 <section id="home" class="panel">
+<div class="penny-orbit-stage">
 <div class="penny-hero">
   <div class="penny-welcome-picture">
     <img src="./Penny%20for%20mean%20time.gif?v=265" alt="Penny the sunflower panda waving on your dashboard" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
@@ -3598,26 +3599,28 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <p>Penny is cheering you on 🐼, one little step at a time.🐾</p>
   </div>
 </div>
+
+
+
+<div class="home-launcher card" id="homeLauncher">
+  <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
+  <div class="home-launcher-grid">
+    <button type="button" onclick="walletGo('moneyhub')" aria-label="Money Hub"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
+    <button type="button" onclick="walletGo('moneyhub','personal')" aria-label="Personal Finance"><span class="menu-icon" aria-hidden="true"><img src="./icons/personal.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
+    <button type="button" onclick="walletGo('savings')" aria-label="Savings Center"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
+    <button type="button" onclick="walletGo('goals')" aria-label="Money Garden"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Garden</b><small>Growing savings goals & rewards</small></button>
+    <button type="button" onclick="walletGo('apartment')" aria-label="Apartment Manager"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
+    <button type="button" onclick="walletGo('bills')" aria-label="Bills & Debts"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
+    <button type="button" onclick="walletGo('reports')" aria-label="Reports & Insights"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
+    <button type="button" onclick="walletGo('backup')" aria-label="Backup & Trash"><span class="menu-icon" aria-hidden="true"><img src="./icons/backup-trash.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
+  </div>
+</div>
+</div>
 <div class="penny-home-cheer">
   <span id="pennyHomeMessage">Little steps still move big dreams forward.</span>
   <button type="button" onclick="pennyHomeCheer()">A little encouragement</button>
 </div>
 <div class="card" id="homeReceiptShortcut" style="margin:12px 0;text-align:center"><button type="button" class="primary" style="width:100%;font-size:16px;padding:15px" onclick="walletOpenReceiptShortcut()">Scan / Attach Receipt</button><p class="muted" style="margin:7px 0 0">Open your camera or choose a receipt photo, then save it with a purchase.</p></div>
-
-<div class="home-launcher card" id="homeLauncher">
-  <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
-  <div class="home-launcher-grid">
-    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
-    <button type="button" onclick="walletGo('moneyhub','personal')"><span class="menu-icon" aria-hidden="true"><img src="./icons/personal.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
-    <button type="button" onclick="walletGo('savings')"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
-    <button type="button" onclick="walletGo('goals')"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Garden</b><small>Growing savings goals & rewards</small></button>
-    <button type="button" onclick="walletGo('apartment')"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
-    <button type="button" onclick="walletGo('bills')"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
-    <button type="button" onclick="walletGo('reports')"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
-    <button type="button" onclick="walletGo('backup')"><span class="menu-icon" aria-hidden="true"><img src="./icons/backup-trash.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
-  </div>
-</div>
-
 
 <div class="card quick-add-card" id="quickAddCard">
   <span class="money-overview-kicker">FAST ENTRY</span><h3>Quick Add</h3>
@@ -8507,3 +8510,102 @@ function receiptScanSourceChanged(){
 
 
 </body></html>
+
+/* PENNY ORBIT — icons float around Penny on individual soft cloud puffs */
+#home .penny-orbit-stage{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  grid-template-rows:repeat(3,clamp(88px,25vw,116px))!important;
+  gap:2px!important;
+  align-items:center!important;
+  justify-items:center!important;
+  width:100%!important;
+  max-width:470px!important;
+  margin:8px auto 18px!important;
+  padding:8px 2px!important;
+  box-sizing:border-box!important;
+  position:relative!important;
+  background:radial-gradient(ellipse at center,#fff8fc 0%,#f8f1ff 58%,#fffaf1 100%)!important;
+  border:1px solid #f0dfed!important;
+  border-radius:34px!important;
+  box-shadow:inset 0 2px 10px #fff,0 8px 20px #b78eae18!important;
+}
+#home .penny-orbit-stage>.penny-hero{
+  grid-column:2!important;grid-row:2!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:100%!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  z-index:4!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-picture{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;min-height:0!important;margin:0!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-picture>img{
+  display:block!important;width:clamp(96px,28vw,138px)!important;
+  height:auto!important;max-height:138px!important;object-fit:contain!important;
+  margin:0 auto!important;background:transparent!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-message,
+#home .penny-orbit-stage .penny-sparkle,
+#home .penny-orbit-stage .penny-home-cheer,
+#home .penny-orbit-stage .home-launcher-heading{display:none!important}
+#home .penny-orbit-stage>.home-launcher,
+#home .penny-orbit-stage .home-launcher-grid{display:contents!important}
+#home .penny-orbit-stage .home-launcher-grid>button{
+  position:relative!important;isolation:isolate!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:clamp(76px,22vw,104px)!important;
+  height:clamp(76px,22vw,104px)!important;
+  min-height:0!important;min-width:0!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  overflow:visible!important;font-size:0!important;
+}
+#home .penny-orbit-stage .home-launcher-grid>button:before{
+  content:""!important;position:absolute!important;z-index:-1!important;
+  inset:7px!important;border:1px solid #e7cde2!important;
+  border-radius:48% 52% 43% 57% / 55% 43% 57% 45%!important;
+  background:radial-gradient(circle at 35% 24%,#fff 0 9%,transparent 35%),linear-gradient(145deg,#fffafd,#f8e5f2 58%,#eae3fb)!important;
+  box-shadow:inset 0 3px 6px #fff,0 5px 0 #e5d0e3,0 8px 12px #9e78951c!important;
+}
+#home .penny-orbit-stage .home-launcher-grid>button:nth-child(3n+2):before{background:linear-gradient(145deg,#fff,#eee8ff 70%,#e7eaff)!important}
+#home .penny-orbit-stage .home-launcher-grid>button:nth-child(3n):before{background:linear-gradient(145deg,#fff,#e9f7f0 70%,#e0f0e8)!important}
+#home .penny-orbit-stage .home-launcher-grid>button .menu-icon{
+  position:relative!important;inset:auto!important;z-index:2!important;
+  display:grid!important;place-items:center!important;
+  width:clamp(48px,15vw,68px)!important;height:clamp(48px,15vw,68px)!important;
+  margin:0!important;padding:0!important;transform:none!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;
+}
+#home .penny-orbit-stage .home-launcher-grid>button .menu-icon img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;mix-blend-mode:multiply!important;
+  filter:drop-shadow(0 3px 5px #70536d35)!important;
+}
+#home .penny-orbit-stage .home-launcher-grid>button>b,
+#home .penny-orbit-stage .home-launcher-grid>button>small{display:none!important}
+#home .penny-orbit-stage .home-launcher-grid>button:nth-child(1){grid-column:1;grid-row:1}
+#home .penny-orbit-stage .home-launcher-grid>button:nth-child(2){grid-column:2;grid-row:1}
+#home .penny-orbit-stage .home-launcher-grid>button:nth-child(3){grid-column:3;grid-row:1}
+#home .penny-orbit-stage .home-launcher-grid>button:nth-child(4){grid-column:1;grid-row:2}
+#home .penny-orbit-stage .home-launcher-grid>button:nth-child(5){grid-column:3;grid-row:2}
+#home .penny-orbit-stage .home-launcher-grid>button:nth-child(6){grid-column:1;grid-row:3}
+#home .penny-orbit-stage .home-launcher-grid>button:nth-child(7){grid-column:2;grid-row:3}
+#home .penny-orbit-stage .home-launcher-grid>button:nth-child(8){grid-column:3;grid-row:3}
+#home .penny-orbit-stage .home-launcher-grid>button:active{transform:scale(.94)!important}
+@media(max-width:360px){
+ #home .penny-orbit-stage{grid-template-rows:repeat(3,88px)!important;gap:0!important;padding:5px 0!important}
+ #home .penny-orbit-stage .home-launcher-grid>button{width:76px!important;height:76px!important}
+ #home .penny-orbit-stage .home-launcher-grid>button .menu-icon{width:48px!important;height:48px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .penny-orbit-stage .home-launcher-grid>button{animation:none!important;transition:none!important}
+}
