@@ -3641,6 +3641,32 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
  #home #homeLauncher .home-launcher-grid>button:after{font-size:10px!important}
 }
 
+
+
+/* FINAL MOBILE-SAFE HORIZONTAL WAVE OVERRIDE — seven icons across, alternating up/down. */
+#home .penny-orbit-stage{position:relative!important;display:block!important;min-height:300px!important;height:300px!important;overflow:visible!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button,
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:hover,
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:focus,
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:active{
+ position:absolute!important;top:var(--wave-y)!important;left:var(--wave-x)!important;right:auto!important;bottom:auto!important;
+ transform:translateX(-50%)!important;z-index:10!important;
+}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:nth-child(1){--wave-x:7%;--wave-y:5%;animation-delay:-.2s!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:nth-child(2){--wave-x:21%;--wave-y:31%;animation-delay:-.7s!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:nth-child(3){--wave-x:35%;--wave-y:5%;animation-delay:-1.2s!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:nth-child(4){--wave-x:50%;--wave-y:31%;animation-delay:-1.7s!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:nth-child(5){--wave-x:65%;--wave-y:5%;animation-delay:-.9s!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:nth-child(6){--wave-x:79%;--wave-y:31%;animation-delay:-1.4s!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:nth-child(7){--wave-x:93%;--wave-y:5%;animation-delay:-.4s!important}
+@media(max-width:390px){
+ #home .penny-orbit-stage{height:300px!important;min-height:300px!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:before{width:54px!important;height:54px!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button .menu-icon,
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button .menu-icon img{width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;max-width:31px!important;max-height:31px!important}
+}
+
 </style>
 
 
