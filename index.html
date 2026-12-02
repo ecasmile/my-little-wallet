@@ -7854,17 +7854,9 @@ function walletGoToDashboard() {
   function walletContinueToPin() {
     const opening = document.getElementById('walletOpeningWelcome');
     if (opening) opening.style.display = 'none';
-    let alreadyUnlocked = false;
-    try {
-      alreadyUnlocked = sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
-        !!localStorage.getItem(WALLET_PIN_HASH);
-    } catch (error) {}
-    if (alreadyUnlocked) {
-      const afterPin = document.getElementById('walletAfterPinWelcome');
-      if (afterPin) afterPin.style.display = 'flex';
-    } else {
-      walletLock();
-    }
+    document.documentElement.classList.remove('wallet-session-active');
+    document.documentElement.classList.remove('wallet-dashboard-preparing');
+    walletLock();
   }
 
   document.addEventListener('DOMContentLoaded', function () {
