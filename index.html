@@ -5297,6 +5297,155 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
   #home .home-launcher-grid>button .menu-icon{width:64px!important;height:64px!important}
 }
 </style>
+
+<style id="authoritative-pink-panda-cloud-ui-v250">
+/* V250 — authoritative UI layer. Supersedes the conflicting legacy shortcut/button layouts above. */
+:root{
+ --pp-pink:#ffe8f2;--pp-pink-line:#e9b6d1;
+ --pp-lav:#eee6ff;--pp-lav-line:#cbb7e8;
+ --pp-cream:#fff5df;--pp-cream-line:#e8d5a7;
+ --pp-mint:#e8f6ed;--pp-mint-line:#b9dfca;
+ --pp-peach:#ffede4;--pp-peach-line:#e9c1ac;
+ --pp-blue:#eaf4ff;--pp-blue-line:#bdd3ee;
+}
+#home .home-launcher{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ padding:10px 2px!important;margin:10px 0 18px!important;
+}
+#home .home-launcher-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;align-items:stretch!important;
+}
+#home .home-launcher-grid>button{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:flex-end!important;text-align:center!important;
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ min-height:142px!important;padding:76px 8px 15px!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#754564!important;font:inherit!important;
+ cursor:pointer!important;touch-action:manipulation!important;
+}
+#home .home-launcher-grid>button:before{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ left:2%!important;right:2%!important;bottom:3px!important;top:48px!important;
+ display:block!important;pointer-events:none!important;
+ clip-path:polygon(18% 89%,11% 86%,5% 77%,3% 65%,6% 53%,13% 46%,22% 45%,25% 32%,34% 24%,45% 26%,50% 11%,60% 8%,70% 14%,77% 27%,86% 26%,94% 35%,98% 48%,96% 61%,91% 70%,86% 82%,77% 89%,65% 92%,34% 92%);
+ background:linear-gradient(145deg,#fff 0%,var(--pp-pink) 58%,var(--pp-lav) 100%)!important;
+ border:1px solid var(--pp-pink-line)!important;
+ filter:drop-shadow(0 4px 0 #d8b6d1) drop-shadow(0 7px 9px rgba(139,91,132,.15))!important;
+}
+#home .home-launcher-grid>button:nth-child(6n+2):before{background:linear-gradient(145deg,#fff,var(--pp-lav) 58%,var(--pp-pink))!important;border-color:var(--pp-lav-line)!important}
+#home .home-launcher-grid>button:nth-child(6n+3):before{background:linear-gradient(145deg,#fff,var(--pp-mint) 58%,var(--pp-lav))!important;border-color:var(--pp-mint-line)!important}
+#home .home-launcher-grid>button:nth-child(6n+4):before{background:linear-gradient(145deg,#fff,var(--pp-cream) 58%,var(--pp-peach))!important;border-color:var(--pp-cream-line)!important}
+#home .home-launcher-grid>button:nth-child(6n+5):before{background:linear-gradient(145deg,#fff,var(--pp-peach) 58%,var(--pp-pink))!important;border-color:var(--pp-peach-line)!important}
+#home .home-launcher-grid>button:nth-child(6n):before{background:linear-gradient(145deg,#fff,var(--pp-blue) 58%,var(--pp-lav))!important;border-color:var(--pp-blue-line)!important}
+#home .home-launcher-grid>button .menu-icon{
+ position:absolute!important;z-index:2!important;top:0!important;left:50%!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:78px!important;height:78px!important;margin:0!important;padding:0!important;
+ transform:translateX(-50%)!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:none!important;
+}
+#home .home-launcher-grid>button .menu-icon img{
+ display:block!important;width:76px!important;height:76px!important;
+ max-width:76px!important;max-height:76px!important;object-fit:contain!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:drop-shadow(0 5px 6px rgba(91,57,88,.24))!important;
+}
+#home .home-launcher-grid>button>b{position:relative!important;z-index:2!important;font-size:13px!important;line-height:1.2!important;color:#754564!important}
+#home .home-launcher-grid>button>small{position:relative!important;z-index:2!important;margin-top:4px!important;font-size:10px!important;line-height:1.25!important;color:#98748d!important}
+#home .home-launcher-grid>button:active{transform:translateY(2px) scale(.98)!important}
+#home .home-launcher-grid>button:focus-visible{outline:2px solid #b58acb!important;outline-offset:4px!important}
+
+/* Money Hub tabs: each tab is a distinct cloud, with the PNG icon floating above it. */
+#moneyhub>.hub-tabs{
+ display:flex!important;align-items:stretch!important;gap:7px!important;
+ overflow-x:auto!important;padding:10px 4px 16px!important;
+}
+#moneyhub>.hub-tabs>.hub-tab{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ flex:0 0 92px!important;width:92px!important;min-width:92px!important;max-width:92px!important;
+ min-height:112px!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:flex-end!important;gap:3px!important;
+ padding:0 5px 15px!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#754564!important;font-size:11px!important;
+ font-weight:750!important;line-height:1.15!important;white-space:normal!important;
+}
+#moneyhub>.hub-tabs>.hub-tab:before{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ left:0!important;right:0!important;bottom:3px!important;height:76px!important;
+ clip-path:polygon(18% 89%,11% 86%,5% 77%,3% 65%,6% 53%,13% 46%,22% 45%,25% 32%,34% 24%,45% 26%,50% 11%,60% 8%,70% 14%,77% 27%,86% 26%,94% 35%,98% 48%,96% 61%,91% 70%,86% 82%,77% 89%,65% 92%,34% 92%);
+ background:linear-gradient(145deg,#fff,var(--pp-pink) 58%,var(--pp-lav))!important;
+ filter:drop-shadow(0 4px 0 #d8b6d1) drop-shadow(0 6px 8px rgba(139,91,132,.13))!important;
+ pointer-events:none!important;
+}
+#moneyhub>.hub-tabs>.hub-tab:nth-child(3n+2):before{background:linear-gradient(145deg,#fff,var(--pp-mint),var(--pp-lav))!important}
+#moneyhub>.hub-tabs>.hub-tab:nth-child(3n):before{background:linear-gradient(145deg,#fff,var(--pp-cream),var(--pp-peach))!important}
+#moneyhub>.hub-tabs>.hub-tab>img{
+ position:relative!important;z-index:2!important;display:block!important;
+ width:54px!important;height:54px!important;min-width:54px!important;max-width:54px!important;
+ margin:0 auto -1px!important;object-fit:contain!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;filter:drop-shadow(0 5px 6px rgba(91,57,88,.22))!important;
+}
+#moneyhub>.hub-tabs>.hub-tab.active{color:#8b3972!important}
+#moneyhub>.hub-tabs>.hub-tab:active{transform:translateY(2px) scale(.98)!important}
+#moneyhub>.hub-tabs>.hub-tab:focus-visible{outline:2px solid #b58acb!important;outline-offset:3px!important}
+
+/* Every other action button in every section uses the same palette and cloud silhouette. */
+button:not(#home .home-launcher-grid>button):not(#moneyhub .hub-tabs>.hub-tab),
+.section-home-button,.hub-personal-link button,
+.reports-switcher button,.backup-switcher button,
+#recordActionMenu button,#pennyConfirmBox button,
+#trashList button{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ color:#754564!important;font-weight:700!important;
+}
+button:not(#home .home-launcher-grid>button):not(#moneyhub .hub-tabs>.hub-tab):before,
+.section-home-button:before,.hub-personal-link button:before,
+.reports-switcher button:before,.backup-switcher button:before,
+#recordActionMenu button:before,#pennyConfirmBox button:before,
+#trashList button:before{
+ content:""!important;position:absolute!important;z-index:-1!important;
+ inset:0!important;pointer-events:none!important;
+ clip-path:polygon(18% 89%,11% 86%,5% 77%,3% 65%,6% 53%,13% 46%,22% 45%,25% 32%,34% 24%,45% 26%,50% 11%,60% 8%,70% 14%,77% 27%,86% 26%,94% 35%,98% 48%,96% 61%,91% 70%,86% 82%,77% 89%,65% 92%,34% 92%);
+ background:linear-gradient(145deg,#fff,var(--pp-pink) 58%,var(--pp-lav))!important;
+ filter:drop-shadow(0 3px 0 #d8b6d1) drop-shadow(0 5px 7px rgba(139,91,132,.12))!important;
+}
+button.secondary:before,.reports-switcher button:nth-child(even):before,.backup-switcher button:nth-child(even):before{background:linear-gradient(145deg,#fff,var(--pp-lav),var(--pp-blue))!important}
+button.primary:before{background:linear-gradient(145deg,#fff,var(--pp-pink),var(--pp-peach))!important}
+button:active,.section-home-button:active{transform:translateY(2px) scale(.98)!important}
+button:focus-visible,.section-home-button:focus-visible{outline:2px solid #b58acb!important;outline-offset:3px!important}
+
+/* Remove the little rounded/bubble backplates around shortcut icons throughout the app. */
+.menu-icon,.menu-icon img,.metric-icon,.metric-icon img,
+.moneyhub-penny-icon,.hub-tab img,.section-home-png,
+.nav-emoji,.nav-emoji img,.dream-action span,.dream-action img{
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;
+}
+.menu-icon,.metric-icon,.moneyhub-penny-icon{filter:none!important}
+.menu-icon img,.hub-tab img,.section-home-png,.dream-action img{
+ filter:drop-shadow(0 4px 6px rgba(91,57,88,.22))!important;
+}
+@media(max-width:430px){
+ #home .home-launcher-grid{gap:8px!important}
+ #home .home-launcher-grid>button{min-height:132px!important;padding:72px 6px 13px!important}
+ #home .home-launcher-grid>button .menu-icon{width:70px!important;height:70px!important}
+ #home .home-launcher-grid>button .menu-icon img{width:68px!important;height:68px!important}
+ #moneyhub>.hub-tabs>.hub-tab{flex-basis:84px!important;width:84px!important;min-width:84px!important;max-width:84px!important;min-height:106px!important}
+ #moneyhub>.hub-tabs>.hub-tab>img{width:49px!important;height:49px!important;min-width:49px!important;max-width:49px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .home-launcher-grid>button,#moneyhub>.hub-tabs>.hub-tab,button{transition:none!important;animation:none!important}
+}
+</style>
+
 </body></html>`);w.document.close();
 }
 </script>
