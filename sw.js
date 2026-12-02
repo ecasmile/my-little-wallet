@@ -1,4 +1,4 @@
-const CACHE='my-little-wallet-v269';
+const CACHE='my-little-wallet-v270';
 
 /* Keep the first install small and reliable on mobile connections. */
 const CORE_FILES=[
@@ -56,9 +56,31 @@ self.addEventListener('fetch',event=>{
  if(url.origin!==self.location.origin)return;
 
  event.respondWith((async()=>{
+  const isAppDocument=request.mode==='navigate'||
+   url.pathname.endsWith('/index.html')||url.pathname==='/index.html';
+  // Network-first for the app document: show published updates when online.
+  // Keep the cached shell as a fallback so the wallet remains usable offline.
+  if(isAppDocument){
+   try{
+    const response=await fetch(request,{cache:'no-cache'});
+    if(response&&response.ok){
+     try{
+      const cache=await caches.open(CACHE);
+      await cache.put(request,response.clone());
+      await cache.put('./index.html',response.clone());
+     }catch(cacheError){}
+    }
+    return response;
+   }catch(error){
+    const cached=await caches.match(request);
+    if(cached)return cached;
+    const shell=await caches.match('./index.html');
+    if(shell)return shell;
+    return Response.error();
+   }
+  }
   const cached=await caches.match(request);
   if(cached)return cached;
-
   try{
    const response=await fetch(request);
    if(response&&response.ok){
@@ -69,11 +91,6 @@ self.addEventListener('fetch',event=>{
    }
    return response;
   }catch(error){
-   // Only page navigations may fall back to the cached app shell.
-   if(request.mode==='navigate'){
-    const shell=await caches.match('./index.html');
-    if(shell)return shell;
-   }
    return Response.error();
   }
  })());
