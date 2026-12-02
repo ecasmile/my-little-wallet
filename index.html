@@ -1799,117 +1799,7 @@ main{padding-bottom:22px!important}
  #home .home-launcher-grid>button .menu-icon{animation:none!important;transform:translateX(-50%)!important}
 }
 </style>
-<style id="launcher-single-icon-popping-above-cloud-v82">
-/* One centered 3D icon visibly rising above each separate puffy cloud platform. */
-#home .home-launcher-grid{
-  align-items:stretch!important;
-  column-gap:13px!important;
-  row-gap:23px!important;
-  padding:18px 5px 20px!important;
-}
-#home .home-launcher-grid>button{
-  position:relative!important;
-  isolation:isolate!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:3px!important;
-  min-width:0!important;
-  min-height:180px!important;
-  padding:91px 9px 17px!important;
-  overflow:visible!important;
-  -webkit-clip-path:none!important;
-  clip-path:none!important;
-  -webkit-mask-image:none!important;
-  mask-image:none!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  filter:none!important;
-  color:#68445f!important;
-  text-align:center!important;
-}
-#home .home-launcher-grid>button:before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  z-index:0!important;
-  inset:37px 0 7px!important;
-  border:1px solid #ffffff!important;
-  -webkit-clip-path:var(--classic-cloud)!important;
-  clip-path:var(--classic-cloud)!important;
-  background:
-    radial-gradient(ellipse 27% 12% at 34% 31%,#fff 0 24%,transparent 100%),
-    radial-gradient(ellipse 23% 10% at 70% 28%,#fff9 0 25%,transparent 100%),
-    linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 46%,var(--cloud-deep,#e9dff9) 100%)!important;
-  filter:drop-shadow(0 6px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 11px 12px #8c5b7930)!important;
-}
-#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
-  position:absolute!important;
-  z-index:3!important;
-  top:0!important;
-  left:50%!important;
-  transform:translateX(-50%)!important;
-  display:grid!important;
-  place-items:center!important;
-  width:76px!important;
-  height:72px!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  animation:walletIconFloat 3.4s ease-in-out infinite!important;
-  pointer-events:none!important;
-}
-#home .home-launcher-grid>button .menu-icon img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  object-fit:contain!important;
-  filter:drop-shadow(0 7px 5px #76506b48) drop-shadow(0 0 4px #fff9)!important;
-}
-#home .home-launcher-grid>button>b,
-#home .home-launcher-grid>button>small{
-  position:relative!important;
-  z-index:2!important;
-  display:block!important;
-  max-width:100%!important;
-  text-align:center!important;
-}
-#home .home-launcher-grid>button>b{
-  margin:0!important;
-  font-size:13px!important;
-  line-height:1.2!important;
-  color:#68445f!important;
-}
-#home .home-launcher-grid>button>small{
-  font-size:10px!important;
-  line-height:1.25!important;
-  color:#866d83!important;
-}
-#home .home-launcher-grid>button:nth-child(1){--cloud-light:#ffeaf4;--cloud-deep:#f1d7e9;--cloud-shadow:#d7a9c5}
-#home .home-launcher-grid>button:nth-child(2){--cloud-light:#e9f8f0;--cloud-deep:#d7e9f6;--cloud-shadow:#b6d5d4}
-#home .home-launcher-grid>button:nth-child(3){--cloud-light:#fff1d9;--cloud-deep:#f7dfd5;--cloud-shadow:#e3c4ad}
-#home .home-launcher-grid>button:nth-child(4){--cloud-light:#e9edff;--cloud-deep:#e8dcf7;--cloud-shadow:#c6b9df}
-#home .home-launcher-grid>button:nth-child(5){--cloud-light:#ffe8ee;--cloud-deep:#f7dce8;--cloud-shadow:#ddb4ca}
-#home .home-launcher-grid>button:nth-child(6){--cloud-light:#fff3d6;--cloud-deep:#f5e2b9;--cloud-shadow:#dfc78f}
-#home .home-launcher-grid>button:nth-child(7){--cloud-light:#e4f5f4;--cloud-deep:#dce8fa;--cloud-shadow:#b8d3dc}
-#home .home-launcher-grid>button:nth-child(8){--cloud-light:#f0eaff;--cloud-deep:#f7e3f0;--cloud-shadow:#cbb9dd}
-@media(max-width:390px){
-  #home .home-launcher-grid{column-gap:9px!important;row-gap:19px!important;padding:15px 3px 18px!important}
-  #home .home-launcher-grid>button{min-height:166px!important;padding:83px 7px 15px!important}
-  #home .home-launcher-grid>button:before{inset:35px 0 6px!important}
-  #home .home-launcher-grid>button .menu-icon{width:68px!important;height:64px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  #home .home-launcher-grid>button .menu-icon{animation:none!important}
-}
-</style>
+
 
 <style id="penny-uploaded-icons-v84">
 /* Use the uploaded illustrated panda icons as the actual launcher and Money Hub art. */
@@ -2043,118 +1933,7 @@ main{padding-bottom:22px!important}
 }
 @media(prefers-reduced-motion:reduce){#home .penny-sparkle{animation:none!important}}
 </style>
-<style id="penny-launcher-icon-cleanup-v92">
-/* Consolidated launcher finish: preserve the original PNG artwork and give every
-   shortcut the same clear spacing, size and floating position. */
-#home .home-launcher-grid{
-  display:grid!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  align-items:stretch!important;
-  gap:20px 12px!important;
-  padding:20px 5px 22px!important;
-  overflow:visible!important;
-}
-#home .home-launcher-grid>button{
-  position:relative!important;
-  isolation:isolate!important;
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  box-sizing:border-box!important;
-  min-width:0!important;
-  min-height:178px!important;
-  padding:94px 8px 16px!important;
-  gap:4px!important;
-  overflow:visible!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  filter:none!important;
-  -webkit-clip-path:none!important;
-  clip-path:none!important;
-  -webkit-mask:none!important;
-  mask:none!important;
-}
-#home .home-launcher-grid>button:before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  z-index:0!important;
-  inset:49px 0 7px!important;
-  -webkit-clip-path:var(--classic-cloud)!important;
-  clip-path:var(--classic-cloud)!important;
-  background:
-    radial-gradient(ellipse 28% 13% at 33% 30%,#fff 0 24%,transparent 100%),
-    linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 47%,var(--cloud-deep,#e9dff9) 100%)!important;
-  filter:drop-shadow(0 5px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 9px 10px #8c5b7925)!important;
-}
-#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
-  position:absolute!important;
-  z-index:3!important;
-  top:-2px!important;
-  left:50%!important;
-  transform:translateX(-50%)!important;
-  display:grid!important;
-  place-items:center!important;
-  width:74px!important;
-  height:70px!important;
-  margin:0!important;
-  padding:0!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  box-shadow:none!important;
-  animation:walletIconFloatClean 3.8s ease-in-out infinite!important;
-  pointer-events:none!important;
-}
-#home .home-launcher-grid>button .menu-icon img{
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  object-fit:contain!important;
-  filter:drop-shadow(0 5px 4px #76506b35)!important;
-}
-#home .home-launcher-grid>button>b,
-#home .home-launcher-grid>button>small{
-  position:relative!important;
-  z-index:2!important;
-  display:block!important;
-  max-width:100%!important;
-  text-align:center!important;
-}
-#home .home-launcher-grid>button>b{
-  margin:0!important;
-  font-size:13px!important;
-  line-height:1.2!important;
-  color:#68445f!important;
-}
-#home .home-launcher-grid>button>small{
-  font-size:10px!important;
-  line-height:1.3!important;
-  color:#866d83!important;
-}
-#home .home-launcher-grid>button:nth-child(even) .menu-icon{animation-delay:-1.9s!important}
-@keyframes walletIconFloatClean{
-  0%,100%{transform:translate(-50%,0)}
-  50%{transform:translate(-50%,-4px)}
-}
-@media(min-width:620px){
-  #home .home-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px 16px!important}
-  #home .home-launcher-grid>button{min-height:184px!important}
-}
-@media(max-width:390px){
-  #home .home-launcher-grid{gap:18px 9px!important;padding:18px 2px 20px!important}
-  #home .home-launcher-grid>button{min-height:166px!important;padding:87px 6px 14px!important}
-  #home .home-launcher-grid>button:before{inset:45px 0 6px!important}
-  #home .home-launcher-grid>button .menu-icon{width:68px!important;height:64px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  #home .home-launcher-grid>button .menu-icon{animation:none!important}
-}
-</style>
+
 
 
 <style id="penny-original-banner-restored-v93">
@@ -2449,44 +2228,9 @@ html,body{max-width:100%;overflow-x:hidden}
 }
 </style>
 
-<style id="launcher-artwork-upgrade-v160">
-/* Standalone glossy dimensional illustrations, floating above the cloud platforms. */
-#home .home-launcher-grid>button .menu-icon{
- width:76px!important;height:72px!important;top:-5px!important;
- background:transparent!important;border:0!important;border-radius:0!important;
- box-shadow:none!important;padding:0!important;overflow:visible!important;
-}
-#home .home-launcher-grid>button .menu-icon .launcher-art{
- display:block!important;width:100%!important;height:100%!important;overflow:visible;
- filter:drop-shadow(0 7px 5px #74506b38);
-}
-#home .home-launcher-grid>button .menu-icon img{display:none!important}
-@media(max-width:390px){
- #home .home-launcher-grid>button .menu-icon{width:66px!important;height:63px!important;top:-3px!important}
-}
-@media(prefers-reduced-motion:reduce){
- #home .home-launcher-grid>button .menu-icon{animation:none!important}
-}
-</style>
 
-<style id="dashboard-uploaded-3d-icons-v167">
-/* Use the user's uploaded, rendered 3D icon artwork on the eight home launchers. */
-#home .home-launcher-grid>button .menu-icon{
- width:88px!important;height:84px!important;top:-1px!important;
- background:transparent!important;border:0!important;border-radius:0!important;
- box-shadow:none!important;overflow:visible!important;
-}
-#home .home-launcher-grid>button .menu-icon img{
- display:block!important;width:100%!important;height:100%!important;
- max-width:none!important;max-height:none!important;object-fit:contain!important;
- object-position:center bottom!important;background:transparent!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;
- filter:drop-shadow(0 8px 7px #76506b40)!important;
-}
-@media(max-width:390px){
- #home .home-launcher-grid>button .menu-icon{width:76px!important;height:72px!important;top:0!important}
-}
-</style>
+
+
 
 <style id="dashboard-png-icon-refresh-v171">
 /* Use the supplied 3D PNG artwork consistently across dashboard summaries. */
@@ -2522,56 +2266,10 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 </style>
 
 
-<style id="penny-compact-icon-clouds-v195">
-/* Compact each pastel cloud so it hugs the launcher icon instead of filling the tile. */
-#home .home-launcher-grid>button:before{
-  inset:40px 13px 12px!important;
-  border-radius:48% 48% 43% 43% / 54% 54% 43% 43%!important;
-  filter:drop-shadow(0 3px 0 #dfc8dd) drop-shadow(0 6px 8px #8b668c20)!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button:before{
-    inset:37px 9px 10px!important;
-  }
-}
-</style>
 
-<style id="penny-compact-clouds-side-icons-v196">
-/* Slightly tighter icon platforms; gently scale down only the two middle side shortcuts. */
-#home .home-launcher-grid>button:before{
-  inset:44px 17px 14px!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button:before{
-    inset:41px 13px 12px!important;
-  }
-}
-#home .home-launcher-grid>button:nth-child(4) .menu-icon,
-#home .home-launcher-grid>button:nth-child(5) .menu-icon{
-  width:52px!important;
-  height:49px!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button:nth-child(4) .menu-icon,
-  #home .home-launcher-grid>button:nth-child(5) .menu-icon{
-    width:46px!important;
-    height:44px!important;
-  }
-}
-</style>
-<style id="penny-side-clouds-extra-compact-v197">
-/* The two side shortcuts get noticeably smaller cloud platforms than the other tiles. */
-#home .home-launcher-grid>button:nth-child(4):before,
-#home .home-launcher-grid>button:nth-child(5):before{
-  inset:56px 28px 20px!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button:nth-child(4):before,
-  #home .home-launcher-grid>button:nth-child(5):before{
-    inset:53px 23px 18px!important;
-  }
-}
-</style>
+
+
+
 
 <style id="launcher-icon-circle-background-v213">
 /* Replace the cloud platform behind each launcher artwork with a fitted pastel circle. */
@@ -2790,16 +2488,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 </div>
 <div class="card" id="homeReceiptShortcut" style="margin:12px 0;text-align:center"><button type="button" class="primary" style="width:100%;font-size:16px;padding:15px" onclick="walletOpenReceiptShortcut()">Scan / Attach Receipt</button><p class="muted" style="margin:7px 0 0">Open your camera or choose a receipt photo, then save it with a purchase.</p></div>
 
-<div class="home-launcher card" id="homeLauncher">
-  <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
-  <div class="home-launcher-grid">
-    <button type="button" onclick="walletGo('moneyhub')"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
-    <button type="button" onclick="walletGo('apartment')"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
-    <button type="button" onclick="walletGo('bills')"><span class="menu-icon" aria-hidden="true"><img src="./icons/bills-debts.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Bills & Debts</b><small>Due dates, balances & payments</small></button>
-    <button type="button" onclick="walletGo('reports')"><span class="menu-icon" aria-hidden="true"><img src="./icons/reports.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Reports & Insights</b><small>Trends, reviews & financial health</small></button>
-    <button type="button" onclick="walletGo('backup')"><span class="menu-icon" aria-hidden="true"><img src="./icons/backup-trash.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Backup & Trash</b><small>Protect, restore & recover records</small></button>
-  </div>
-</div>
+
 
 
 <div class="card quick-add-card" id="quickAddCard">
@@ -4559,141 +4248,10 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 <style>
 .penny-offline-dialog{border:0;border-radius:25px;padding:0;width:min(92vw,440px);max-height:85vh;background:transparent;box-shadow:0 20px 70px #49334d55}.penny-offline-dialog::backdrop{background:#38263c80;backdrop-filter:blur(4px)}.penny-offline-card{position:relative;padding:20px;background:linear-gradient(145deg,#fffafd,#fff0f7 58%,#f0eaff);border:2px solid white;border-radius:25px;color:#69415f}.penny-chat-avatar{display:block;width:105px;height:105px;object-fit:contain;margin:auto}.penny-offline-card h2{text-align:center;margin:5px}.penny-offline-card>p{text-align:center}.penny-close{position:absolute;right:12px;top:10px;border:0;background:#f5dfef;border-radius:50%;width:32px;height:32px;font-size:22px}.penny-chat-messages{max-height:210px;overflow:auto;padding:10px;background:#fff9fd;border-radius:16px}.penny-chat-bubble{padding:10px 13px;border-radius:15px;margin:7px 0;max-width:90%;font-size:13px}.penny-chat-penny{background:#f4eafa;color:#704d7c}.penny-chat-user{background:#fce2ef;color:#77445f;margin-left:auto}.penny-chat-quick{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.penny-chat-quick button{border:1px solid #ebd5e7;background:#fff;border-radius:18px;padding:8px 10px;font-size:12px}.penny-chat-compose{display:flex;gap:7px;margin:10px 0}.penny-chat-compose input{min-width:0;flex:1}.penny-chat-compose button{border:0;border-radius:16px;padding:10px 14px;background:#e98bb8;color:white}.penny-offline-card>small{display:block;color:#967c92;font-size:11px}
 </style>
-<style id="launcher-remove-per-icon-rectangles-v176">
-/* Final override: launcher tiles stay fully transparent; only the cloud pseudo-element is visible. */
-#home .home-launcher-grid,
-#home .home-launcher-grid > button,
-#home .home-launcher-grid > button:hover,
-#home .home-launcher-grid > button:focus,
-#home .home-launcher-grid > button:active,
-#home .home-launcher-grid > button .menu-icon,
-#home .home-launcher-grid > button .menu-icon img{
-  background:transparent!important;
-  background-color:transparent!important;
-  border:0!important;
-  border-color:transparent!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  outline-color:transparent!important;
-}
-#home .home-launcher-grid > button{
-  appearance:none!important;
-  -webkit-appearance:none!important;
-  overflow:visible!important;
-}
-#home .home-launcher-grid > button:before{
-  /* Keep each separate puffy cloud; this is not a rectangular tile. */
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-}
-#home .home-launcher-grid > button:after,
-#home .home-launcher-grid > button .menu-icon:before,
-#home .home-launcher-grid > button .menu-icon:after{
-  content:none!important;
-  display:none!important;
-}
-#home .home-launcher-grid > button .menu-icon img{
-  object-fit:contain!important;
-  filter:drop-shadow(0 5px 4px #76506b35)!important;
-}
-</style>
 
 
-<style id="launcher-cloud-clean-rebuild-v178">
-/* One clean launcher system: transparent shortcuts, one separate cloud, artwork floating above. */
-#home #homeLauncher,
-#home #homeLauncher.card,
-#home #homeLauncher.home-launcher{
-  background:transparent!important;background-color:transparent!important;background-image:none!important;
-  border:0!important;border-color:transparent!important;border-radius:0!important;
-  box-shadow:none!important;outline:0!important;padding:0!important;
-}
-#home #homeLauncher:before,#home #homeLauncher:after,
-#home #homeLauncher .home-launcher-heading:before,
-#home #homeLauncher .home-launcher-heading:after{content:none!important;display:none!important}
-#home #homeLauncher .home-launcher-heading,
-#home #homeLauncher .home-launcher-grid{
-  background:transparent!important;background-color:transparent!important;background-image:none!important;
-  border:0!important;box-shadow:none!important;
-}
-#home #homeLauncher .home-launcher-grid{
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:9px 7px!important;padding:12px 2px 15px!important;
-  background:transparent!important;
-}
-#home #homeLauncher .home-launcher-grid>button,
-#home #homeLauncher .home-launcher-grid>button:hover,
-#home #homeLauncher .home-launcher-grid>button:focus,
-#home #homeLauncher .home-launcher-grid>button:active{
-  appearance:none!important;-webkit-appearance:none!important;
-  position:relative!important;isolation:isolate!important;overflow:visible!important;
-  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
-  gap:3px!important;min-width:0!important;min-height:122px!important;
-  padding:58px 4px 12px!important;margin:0!important;
-  color:#70496a!important;text-align:center!important;
-  background:transparent!important;background-color:transparent!important;background-image:none!important;
-  border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;
-}
-#home #homeLauncher .home-launcher-grid>button:before{
-  content:""!important;display:block!important;position:absolute!important;
-  z-index:-1!important;pointer-events:none!important;
-  left:2px!important;right:2px!important;top:43px!important;bottom:3px!important;
-  border:1px solid #f5e5ef!important;
-  border-radius:43% 43% 36% 36% / 48% 48% 34% 34%!important;
-  background:linear-gradient(155deg,#fff 0%,var(--cloud-light,#fff0f7) 55%,var(--cloud-deep,#eadff7) 100%)!important;
-  box-shadow:inset 0 3px 5px #fff, inset 0 -4px 7px #b58aaa18,
-    0 4px 0 var(--cloud-shadow,#dec5d8),0 8px 12px #8c5b791c!important;
-}
-#home #homeLauncher .home-launcher-grid>button:after,
-#home #homeLauncher .home-launcher-grid>button .menu-icon:before,
-#home #homeLauncher .home-launcher-grid>button .menu-icon:after{
-  content:none!important;display:none!important;
-}
-#home #homeLauncher .home-launcher-grid>button .menu-icon{
-  display:grid!important;place-items:center!important;
-  position:absolute!important;z-index:2!important;top:-1px!important;left:50%!important;
-  transform:translateX(-50%)!important;
-  width:66px!important;height:62px!important;margin:0!important;padding:0!important;
-  background:transparent!important;background-color:transparent!important;background-image:none!important;
-  border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important;
-}
-#home #homeLauncher .home-launcher-grid>button .menu-icon img{
-  display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
-  background:transparent!important;background-color:transparent!important;background-image:none!important;
-  border:0!important;border-radius:0!important;box-shadow:none!important;
-  filter:drop-shadow(0 6px 5px #76516f38)!important;mix-blend-mode:normal!important;
-}
-#home #homeLauncher .home-launcher-grid>button>b,
-#home #homeLauncher .home-launcher-grid>button>small{
-  position:relative!important;z-index:2!important;display:block!important;
-  max-width:100%!important;text-align:center!important;background:transparent!important;
-  border:0!important;box-shadow:none!important;
-}
-#home #homeLauncher .home-launcher-grid>button>b{
-  color:#70476a!important;font-size:11px!important;line-height:1.15!important;font-weight:850!important;
-}
-#home #homeLauncher .home-launcher-grid>button>small{
-  color:#967b91!important;font-size:9px!important;line-height:1.2!important;font-weight:550!important;
-}
-#home #homeLauncher .home-launcher-grid>button:nth-child(1){--cloud-light:#ffeaf4;--cloud-deep:#f1d7e9;--cloud-shadow:#d7a9c5}
-#home #homeLauncher .home-launcher-grid>button:nth-child(2){--cloud-light:#e9f8f0;--cloud-deep:#d7e9f6;--cloud-shadow:#b6d5d4}
-#home #homeLauncher .home-launcher-grid>button:nth-child(3){--cloud-light:#fff1d9;--cloud-deep:#f7dfd5;--cloud-shadow:#e3c4ad}
-#home #homeLauncher .home-launcher-grid>button:nth-child(4){--cloud-light:#e9edff;--cloud-deep:#e8dcf7;--cloud-shadow:#c6b9df}
-#home #homeLauncher .home-launcher-grid>button:nth-child(5){--cloud-light:#ffe8ee;--cloud-deep:#f7dce8;--cloud-shadow:#ddb4ca}
-#home #homeLauncher .home-launcher-grid>button:nth-child(6){--cloud-light:#fff3d6;--cloud-deep:#f5e2b9;--cloud-shadow:#dfc78f}
-#home #homeLauncher .home-launcher-grid>button:nth-child(7){--cloud-light:#e4f5f4;--cloud-deep:#dce8fa;--cloud-shadow:#b8d3dc}
-#home #homeLauncher .home-launcher-grid>button:nth-child(8){--cloud-light:#f0eaff;--cloud-deep:#f7e3f0;--cloud-shadow:#cbb9dd}
-#home #homeLauncher .home-launcher-grid>button:active{transform:translateY(2px)!important}
-@media(max-width:390px){
- #home #homeLauncher .home-launcher-grid{gap:5px 3px!important;padding:8px 0 12px!important}
- #home #homeLauncher .home-launcher-grid>button{min-height:111px!important;padding:53px 2px 10px!important}
- #home #homeLauncher .home-launcher-grid>button:before{top:40px!important;left:1px!important;right:1px!important}
- #home #homeLauncher .home-launcher-grid>button .menu-icon{width:58px!important;height:54px!important}
- #home #homeLauncher .home-launcher-grid>button>b{font-size:10px!important}
- #home #homeLauncher .home-launcher-grid>button>small{font-size:8px!important}
-}
-</style>
+
+
 
 
 <style id="penny-waving-gif-display-fix-v179">
@@ -5002,141 +4560,20 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 }
 </style>
 
-<style id="penny-side-shortcuts-lower-v191">
-/* Lower only the two shortcuts beside Penny and keep their labels close below. */
-#home .home-launcher-grid>button:nth-child(4),
-#home .home-launcher-grid>button:nth-child(5){
-  justify-content:flex-end!important;
-  padding:82px 3px 5px!important;
-}
-#home .home-launcher-grid>button:nth-child(4) .menu-icon,
-#home .home-launcher-grid>button:nth-child(5) .menu-icon{
-  top:20px!important;
-}
-</style>
 
 
-<style id="penny-side-cloud-size-final-v198">
-/* Final cascade override: shrink only the two middle-row side cloud platforms. */
-#home .home-launcher-grid>button:nth-child(4)::before,
-#home .home-launcher-grid>button:nth-child(5)::before{
-  inset:38px 25px 34px!important;
-  border-radius:48% 48% 43% 43% / 54% 54% 43% 43%!important;
-  box-shadow:0 3px 0 #dfc8dd,0 5px 7px #8b668c1c!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button:nth-child(4)::before,
-  #home .home-launcher-grid>button:nth-child(5)::before{
-    inset:37px 22px 32px!important;
-  }
-}
-</style>
 
 
-<style id="penny-side-icon-background-compact-v203">
-/* Rebuild the side shortcut platform explicitly: earlier cleanup rules made its background transparent. */
-#home .home-launcher-grid>button:nth-child(4)::before,
-#home .home-launcher-grid>button:nth-child(5)::before{
-  content:""!important;display:block!important;position:absolute!important;
-  top:calc(50% - 27px)!important;left:50%!important;right:auto!important;bottom:auto!important;
-  width:44px!important;height:30px!important;inset-inline:auto!important;
-  transform:translateX(-50%)!important;border-radius:13px!important;z-index:0!important;
-  background:linear-gradient(145deg,#fffafd 0%,#f6e8f3 100%)!important;
-  border:1px solid #f0d9e9!important;box-shadow:0 2px 5px #8b668c18!important;
-}
-#home .home-launcher-grid>button:nth-child(4) .menu-icon,
-#home .home-launcher-grid>button:nth-child(5) .menu-icon,
-#home .home-launcher-grid>button:nth-child(4)>b,
-#home .home-launcher-grid>button:nth-child(5)>b{position:relative!important;z-index:2!important}
-@media(max-width:390px){
-  #home .home-launcher-grid>button:nth-child(4)::before,
-  #home .home-launcher-grid>button:nth-child(5)::before{
-    width:42px!important;height:28px!important;top:calc(50% - 25px)!important;
-  }
-}
-</style>
 
 
-<style id="penny-clean-bigger-floral-shortcuts-v209">
-/* v209: remove every colored tile/platform behind the launcher artwork and gently enlarge the decoration. */
-#home .home-launcher-grid>button,
-#home .home-launcher-grid>button .menu-icon,
-#home .home-launcher-grid>button .menu-icon img{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-#home .home-launcher-grid>button::before,
-#home .home-launcher-grid>button::after{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-#home .home-launcher-grid>button::before{
-  font-size:31px!important;
-  opacity:1!important;
-}
-#home .home-launcher-grid>button::after{
-  font-size:29px!important;
-  opacity:1!important;
-}
-#home .home-launcher-grid>button .menu-icon{
-  width:62px!important;
-  height:59px!important;
-}
-#home .home-launcher-grid>button .menu-icon img{
-  object-fit:contain!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button::before{font-size:27px!important}
-  #home .home-launcher-grid>button::after{font-size:25px!important}
-  #home .home-launcher-grid>button .menu-icon{
-    width:54px!important;
-    height:52px!important;
-  }
-}
-</style>
+
+
+
+
 <!-- v209: transparent launcher backgrounds and slightly larger flowers, clouds, and icons -->
 
 
-<style id="launcher-icon-circle-background-v214">
-/* v214: put the pastel color directly on a true circular icon holder, not on the button. */
-#home .home-launcher-grid>button .menu-icon{
-  box-sizing:border-box!important;
-  width:66px!important;
-  height:66px!important;
-  min-width:66px!important;
-  min-height:66px!important;
-  padding:5px!important;
-  border-radius:50%!important;
-  background:linear-gradient(145deg,#fff0f7 0%,#eadfff 55%,#fff4dc 100%)!important;
-  border:1px solid #f0d2e5!important;
-  box-shadow:inset 0 2px 4px #ffffffd9,0 4px 10px #a85b8c22!important;
-  overflow:visible!important;
-}
-#home .home-launcher-grid>button:nth-child(2) .menu-icon,
-#home .home-launcher-grid>button:nth-child(5) .menu-icon,
-#home .home-launcher-grid>button:nth-child(8) .menu-icon{
-  background:linear-gradient(145deg,#fff0e8 0%,#ffe0ec 100%)!important;
-}
-#home .home-launcher-grid>button:nth-child(3) .menu-icon,
-#home .home-launcher-grid>button:nth-child(6) .menu-icon{
-  background:linear-gradient(145deg,#e5f7ef 0%,#dff1ff 100%)!important;
-}
-#home .home-launcher-grid>button:nth-child(4) .menu-icon,
-#home .home-launcher-grid>button:nth-child(7) .menu-icon{
-  background:linear-gradient(145deg,#fff5d9 0%,#ffe8ef 100%)!important;
-}
-#home .home-launcher-grid>button .menu-icon img{
-  width:100%!important;height:100%!important;object-fit:contain!important;
-  background:transparent!important;border:0!important;box-shadow:none!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button .menu-icon{
-    width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;
-  }
-}
-</style>
+
 <!-- v214: true circular pastel launcher icon backgrounds -->
 
 
@@ -5296,27 +4733,7 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 }
 </style>
 
-<style id="round-dashboard-shortcut-icons-v229">
-/* v229: turn each dashboard shortcut's pastel icon tile into a true circle.
-   Keep the separate puffy cloud platform underneath unchanged. */
-#home .home-launcher-grid>button .menu-icon{
-  width:68px!important;height:68px!important;
-  border-radius:50%!important;overflow:hidden!important;
-  background:linear-gradient(145deg,#fff4fa 0%,#f3eaff 58%,#e5f6f0 100%)!important;
-  border:2px solid rgba(255,255,255,.96)!important;
-  box-shadow:0 4px 11px rgba(150,94,137,.18),inset 0 2px 4px rgba(255,255,255,.95)!important;
-  isolation:isolate!important;
-}
-#home .home-launcher-grid>button .menu-icon img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:contain!important;border-radius:50%!important;
-  clip-path:circle(49% at 50% 50%)!important;
-  background:transparent!important;border:0!important;box-shadow:none!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button .menu-icon{width:64px!important;height:64px!important}
-}
-</style>
+
 
 <style id="shortcut-layout-final-v235">
 /* Clean, repeatable icon-above-cloud system. */
@@ -7408,125 +6825,11 @@ document.querySelectorAll('.panel:not(#home)').forEach(panel=>{
 </style>
 
 
-<style id="puffy-3d-cloud-buttons-v62">
-/* Restore the dimensional puffy-cloud shortcut design. */
-#home .home-launcher-grid{align-items:center!important;gap:18px 13px!important;padding:12px 5px 17px!important}
-#home .home-launcher-grid>button{
- position:relative!important;isolation:isolate!important;overflow:visible!important;
- min-height:126px!important;padding:27px 9px 13px!important;
- border:1px solid #fff!important;border-radius:48% 48% 34% 34% / 39% 39% 28% 28%!important;
- background:
-  radial-gradient(ellipse 38% 31% at 50% 8%,#fff 0 55%,transparent 100%),
-  linear-gradient(155deg,#fff 0%,var(--cloud-light,#fff2f8) 48%,var(--cloud-deep,#e9dff9) 100%)!important;
- box-shadow:inset 0 3px 5px #fff,inset 0 -5px 8px #b58aaa22,0 6px 0 var(--cloud-shadow,#d9b9d1),0 10px 17px #8c5b792b!important;
- color:#694762!important;filter:none!important
-}
-#home .home-launcher-grid>button:before,#home .home-launcher-grid>button:after{
- content:""!important;display:block!important;position:absolute!important;z-index:-1!important;top:1px!important;
- width:43%!important;height:48%!important;border-radius:50%!important;
- background:linear-gradient(155deg,#fff 0%,var(--cloud-light,#fff2f8) 60%,var(--cloud-deep,#e9dff9) 100%)!important;
- border:1px solid #fff!important;box-shadow:inset 0 3px 4px #fff,0 2px 3px #b58aaa18!important
-}
-#home .home-launcher-grid>button:before{left:7%!important}
-#home .home-launcher-grid>button:after{right:7%!important}
-#home .home-launcher-grid>button .menu-icon{position:relative!important;z-index:2;display:grid!important;place-items:center;width:53px;height:48px;margin:-3px auto 4px!important;border-radius:17px;background:linear-gradient(145deg,#fff,#ffffffa8);box-shadow:inset 0 2px 4px #fff,0 4px 8px #9e64822b;padding:4px}
-#home .home-launcher-grid>button .menu-icon img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #77516b20)}
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{position:relative;z-index:2}
-#home .home-launcher-grid>button>b{font-size:13px!important;line-height:1.2;color:#68445f}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25;color:#866d83}
-#home .home-launcher-grid>button:nth-child(1){--cloud-light:#ffeaf4;--cloud-deep:#f1d7e9;--cloud-shadow:#d7a9c5}
-#home .home-launcher-grid>button:nth-child(2){--cloud-light:#e9f8f0;--cloud-deep:#d7e9f6;--cloud-shadow:#b6d5d4}
-#home .home-launcher-grid>button:nth-child(3){--cloud-light:#fff1d9;--cloud-deep:#f7dfd5;--cloud-shadow:#e3c4ad}
-#home .home-launcher-grid>button:nth-child(4){--cloud-light:#e9edff;--cloud-deep:#e8dcf7;--cloud-shadow:#c6b9df}
-#home .home-launcher-grid>button:nth-child(5){--cloud-light:#ffe8ee;--cloud-deep:#f7dce8;--cloud-shadow:#ddb4ca}
-#home .home-launcher-grid>button:nth-child(6){--cloud-light:#fff3d6;--cloud-deep:#f5e2b9;--cloud-shadow:#dfc78f}
-#home .home-launcher-grid>button:nth-child(7){--cloud-light:#e4f5f4;--cloud-deep:#dce8fa;--cloud-shadow:#b8d3dc}
-#home .home-launcher-grid>button:nth-child(8){--cloud-light:#f0eaff;--cloud-deep:#f7e3f0;--cloud-shadow:#cbb9dd}
-@media(max-width:390px){#home .home-launcher-grid>button{min-height:118px!important;padding:25px 7px 11px!important}#home .home-launcher-grid>button .menu-icon{width:48px;height:44px}}
-@media(prefers-reduced-motion:no-preference){#home .home-launcher-grid>button{transition:transform .18s ease,filter .18s ease}#home .home-launcher-grid>button:active{transform:translateY(3px);filter:saturate(1.08)}}
-</style>
 
-<style id="visible-cloud-outline-v63">
-/* Actual cloud silhouette: three visible top puffs and a rounded cloud base. */
-#home .home-launcher-grid>button{
- position:relative!important;isolation:isolate!important;overflow:visible!important;
- min-height:132px!important;padding:27px 9px 14px!important;
- border:0!important;border-radius:48% 48% 35% 35% / 43% 43% 31% 31%!important;
- background:linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 48%,var(--cloud-deep,#e9dff9) 100%)!important;
- box-shadow:inset 0 3px 5px #fff,inset 0 -7px 9px #a77a9822,0 7px 0 var(--cloud-shadow,#d9b9d1),0 11px 17px #8c5b792b!important;
- color:#694762!important;clip-path:none!important
-}
-#home .home-launcher-grid>button:before,
-#home .home-launcher-grid>button:after{
- content:""!important;display:block!important;position:absolute!important;z-index:0!important;
- top:-7px!important;width:49%!important;height:58%!important;
- border:1px solid #fff!important;border-radius:50%!important;
- background:linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 52%,var(--cloud-deep,#e9dff9) 100%)!important;
- box-shadow:inset 0 3px 5px #fff,0 3px 5px #a77a9820!important;
- pointer-events:none!important
-}
-#home .home-launcher-grid>button:before{left:2%!important}
-#home .home-launcher-grid>button:after{right:2%!important}
-#home .home-launcher-grid>button .menu-icon,
-#home .home-launcher-grid>button>b,
-#home .home-launcher-grid>button>small{position:relative!important;z-index:2!important}
-#home .home-launcher-grid>button .menu-icon{
- display:grid!important;place-items:center!important;width:51px!important;height:47px!important;
- margin:-1px auto 5px!important;padding:3px!important;border-radius:16px!important;
- background:linear-gradient(145deg,#fff,#ffffffb8)!important;
- box-shadow:inset 0 2px 4px #fff,0 4px 8px #9e64822b!important
-}
-#home .home-launcher-grid>button .menu-icon img{width:100%!important;height:100%!important;object-fit:contain!important}
-#home .home-launcher-grid>button>b{font-size:13px!important;line-height:1.2!important;color:#68445f!important}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25!important;color:#866d83!important}
-@media(max-width:390px){#home .home-launcher-grid>button{min-height:122px!important;padding:25px 7px 12px!important}#home .home-launcher-grid>button .menu-icon{width:47px!important;height:43px!important}}
-</style>
 
-<style id="true-pastel-cloud-shortcuts-v64">
-/* One continuous, scalable cloud silhouette. No attached circles or rectangular base. */
-#home .home-launcher-grid{align-items:center!important;gap:20px 13px!important;padding:15px 5px 20px!important}
-#home .home-launcher-grid>button{
- position:relative!important;isolation:isolate!important;overflow:visible!important;
- min-height:140px!important;padding:35px 12px 17px!important;
- border:0!important;border-radius:0!important;
- background:linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 47%,var(--cloud-deep,#e9dff9) 100%)!important;
- -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cpath fill='white' d='M28 112C13 112 4 101 4 86C4 71 14 59 29 56C23 37 37 20 56 20C69 20 78 27 83 39C86 18 103 6 121 11C139 16 147 32 143 49C155 53 160 64 157 78C154 93 143 101 128 101H33C32 106 30 110 28 112Z'/%3E%3C/svg%3E")!important;
- mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 120'%3E%3Cpath fill='white' d='M28 112C13 112 4 101 4 86C4 71 14 59 29 56C23 37 37 20 56 20C69 20 78 27 83 39C86 18 103 6 121 11C139 16 147 32 143 49C155 53 160 64 157 78C154 93 143 101 128 101H33C32 106 30 110 28 112Z'/%3E%3C/svg%3E")!important;
- -webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;
- -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
- box-shadow:none!important;
- filter:drop-shadow(0 5px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 10px 10px #8c5b7930)!important;
- color:#694762!important;text-align:center!important;
-}
-#home .home-launcher-grid>button:before,#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
- position:relative!important;z-index:2!important;display:grid!important;place-items:center!important;
- width:52px!important;height:49px!important;margin:0 auto 5px!important;padding:0!important;
- border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
-}
-#home .home-launcher-grid>button .menu-icon img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;filter:drop-shadow(0 3px 3px #77516b24)!important}
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{position:relative!important;z-index:2!important}
-#home .home-launcher-grid>button>b{font-size:13px!important;line-height:1.2!important;color:#68445f!important}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25!important;color:#866d83!important}
-#home .home-launcher-grid>button:nth-child(1){--cloud-light:#ffeaf4;--cloud-deep:#f1d7e9;--cloud-shadow:#d7a9c5}
-#home .home-launcher-grid>button:nth-child(2){--cloud-light:#e9f8f0;--cloud-deep:#d7e9f6;--cloud-shadow:#b6d5d4}
-#home .home-launcher-grid>button:nth-child(3){--cloud-light:#fff1d9;--cloud-deep:#f7dfd5;--cloud-shadow:#e3c4ad}
-#home .home-launcher-grid>button:nth-child(4){--cloud-light:#e9edff;--cloud-deep:#e8dcf7;--cloud-shadow:#c6b9df}
-#home .home-launcher-grid>button:nth-child(5){--cloud-light:#ffe8ee;--cloud-deep:#f7dce8;--cloud-shadow:#ddb4ca}
-#home .home-launcher-grid>button:nth-child(6){--cloud-light:#fff3d6;--cloud-deep:#f5e2b9;--cloud-shadow:#dfc78f}
-#home .home-launcher-grid>button:nth-child(7){--cloud-light:#e4f5f4;--cloud-deep:#dce8fa;--cloud-shadow:#b8d3dc}
-#home .home-launcher-grid>button:nth-child(8){--cloud-light:#f0eaff;--cloud-deep:#f7e3f0;--cloud-shadow:#cbb9dd}
-@media(max-width:390px){
- #home .home-launcher-grid{gap:18px 9px!important;padding:13px 3px 18px!important}
- #home .home-launcher-grid>button{min-height:130px!important;padding:33px 8px 15px!important}
- #home .home-launcher-grid>button .menu-icon{width:47px!important;height:44px!important}
-}
-@media(min-width:620px){#home .home-launcher-grid>button{min-height:150px!important}}
-@media(prefers-reduced-motion:no-preference){
- #home .home-launcher-grid>button{transition:transform .18s ease,filter .18s ease!important}
- #home .home-launcher-grid>button:active{transform:translateY(3px)!important}
-}
-</style>
+
+
+
 
 <style id="puffy-cloud-controls-and-floating-icons-v65">
 /* Reusable cloud-shaped hit target: clipping limits taps to the cloud silhouette. */
@@ -7928,54 +7231,7 @@ button.primary:active,button.secondary:active,.reports-switcher button:active,.b
 @keyframes walletCardArrive{from{opacity:.65;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.home-launcher-grid button{animation:none!important}}
 </style>
-<style id="launcher-popout-final-override-v83">
-/* Final override: later legacy styles had been clipping the icon and cloud together. */
-#home .home-launcher-grid,
-#home .home-launcher-grid>button{overflow:visible!important}
-#home .home-launcher-grid>button{
- position:relative!important;isolation:isolate!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;
- min-height:184px!important;padding:94px 9px 17px!important;gap:3px!important;
- -webkit-clip-path:none!important;clip-path:none!important;
- -webkit-mask:none!important;mask:none!important;
- border:0!important;border-radius:0!important;background:transparent!important;
- box-shadow:none!important;filter:none!important;
-}
-#home .home-launcher-grid>button:before{
- content:""!important;display:block!important;position:absolute!important;z-index:0!important;
- inset:43px 0 7px!important;
- -webkit-clip-path:var(--classic-cloud)!important;clip-path:var(--classic-cloud)!important;
- background:
-  radial-gradient(ellipse 27% 12% at 34% 31%,#fff 0 24%,transparent 100%),
-  radial-gradient(ellipse 23% 10% at 70% 28%,#fff9 0 25%,transparent 100%),
-  linear-gradient(150deg,#fff 0%,var(--cloud-light,#fff0f7) 46%,var(--cloud-deep,#e9dff9) 100%)!important;
- filter:drop-shadow(0 6px 0 var(--cloud-shadow,#d9b9d1)) drop-shadow(0 11px 12px #8c5b7930)!important;
-}
-#home .home-launcher-grid>button:after{content:none!important;display:none!important}
-#home .home-launcher-grid>button .menu-icon{
- position:absolute!important;z-index:5!important;top:0!important;left:50%!important;
- transform:translateX(-50%)!important;display:grid!important;place-items:center!important;
- width:78px!important;height:74px!important;margin:0!important;padding:0!important;
- border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
- animation:walletIconFloat 3.4s ease-in-out infinite!important;pointer-events:none!important;
-}
-#home .home-launcher-grid>button .menu-icon img{
- display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
- filter:drop-shadow(0 7px 5px #76506b48) drop-shadow(0 0 4px #fff9)!important;
-}
-#home .home-launcher-grid>button>b,#home .home-launcher-grid>button>small{
- position:relative!important;z-index:2!important;display:block!important;max-width:100%!important;text-align:center!important;
-}
-#home .home-launcher-grid>button>b{margin:0!important;font-size:13px!important;line-height:1.2!important;color:#68445f!important}
-#home .home-launcher-grid>button>small{font-size:10px!important;line-height:1.25!important;color:#866d83!important}
-@media(max-width:390px){
- #home .home-launcher-grid{overflow:visible!important;row-gap:19px!important;padding:15px 3px 18px!important}
- #home .home-launcher-grid>button{min-height:170px!important;padding:87px 7px 15px!important}
- #home .home-launcher-grid>button:before{inset:40px 0 6px!important}
- #home .home-launcher-grid>button .menu-icon{width:70px!important;height:66px!important}
-}
-@media(prefers-reduced-motion:reduce){#home .home-launcher-grid>button .menu-icon{animation:none!important}}
-</style>
+
 <script id="wallet-smart-upgrades-v128">(function(){
 const el=id=>document.getElementById(id),fmt=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
 function debts(){return (typeof db!=='undefined'?db.bills:[]).map((x,i)=>({name:String(x.name||x.title||('Debt '+(i+1))),left:Math.max(0,(+x.total||0)-(+x.paid||0)),rate:Number(x.interestRate??x.rate??x.apr)})).filter(x=>x.left>0);}
@@ -8565,236 +7821,26 @@ input,select,textarea{
   #home .penny-hero .penny-welcome-picture img{width:clamp(82px,24vw,112px)!important;max-height:108px!important}
 }
 </style>
-<style id="penny-side-shortcuts-active-v192">
-/* Active page fix: move both middle-row shortcuts down as complete icon-and-label groups. */
-#home .home-launcher-grid>button:nth-child(4),
-#home .home-launcher-grid>button:nth-child(5){
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:3px!important;
-  padding:0 3px!important;
-  transform:translateY(18px)!important;
-}
-#home .home-launcher-grid>button:nth-child(4) .menu-icon,
-#home .home-launcher-grid>button:nth-child(5) .menu-icon{
-  position:relative!important;
-  left:auto!important;
-  top:auto!important;
-  transform:none!important;
-  margin:0 auto!important;
-}
-#home .home-launcher-grid>button:nth-child(4)>b,
-#home .home-launcher-grid>button:nth-child(5)>b{
-  margin:0!important;
-  line-height:1.15!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button:nth-child(4),
-  #home .home-launcher-grid>button:nth-child(5){
-    transform:translateY(14px)!important;
-    gap:2px!important;
-  }
-}
-</style>
 
 
-<style id="penny-side-cloud-size-final-v199">
-/* Override the later launcher styles: shrink only the two middle side clouds. */
-#home .home-launcher-grid>button:nth-child(4)::before,
-#home .home-launcher-grid>button:nth-child(5)::before{
-  inset:36px 16px 20px!important;
-  border-radius:48% 48% 43% 43% / 54% 54% 43% 43%!important;
-  box-shadow:0 3px 0 #dfc8dd,0 5px 7px #8b668c1c!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button:nth-child(4)::before,
-  #home .home-launcher-grid>button:nth-child(5)::before{
-    inset:36px 14px 19px!important;
-  }
-}
-</style>
+
+
 <!-- v199: final side-cloud size override -->
 
-<style id="wallet-launcher-icon-close-background-v200">
-/* Keep each launcher background close to the icon size; do not move or resize icons. */
-#home .home-launcher-grid>button::before{
-  top:auto!important;
-  left:50%!important;
-  right:auto!important;
-  bottom:9px!important;
-  width:64px!important;
-  height:55px!important;
-  inset-inline:auto!important;
-  transform:translateX(-50%)!important;
-  border-radius:46% 46% 42% 42% / 54% 54% 44% 44%!important;
-  box-shadow:0 3px 0 #dfc8dd,0 5px 7px #8b668c1c!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button::before{
-    width:58px!important;
-    height:51px!important;
-    bottom:8px!important;
-  }
-}
-</style>
+
 <!-- v200: launcher backgrounds sized close to icons -->
 
 
-<style id="penny-row-spacing-and-side-cloud-v205">
-/* Tighten only the icon-to-label gap in the upper and lower launcher rows. */
-#home .home-launcher-grid>button:nth-child(1)>b,
-#home .home-launcher-grid>button:nth-child(2)>b,
-#home .home-launcher-grid>button:nth-child(3)>b,
-#home .home-launcher-grid>button:nth-child(6)>b,
-#home .home-launcher-grid>button:nth-child(7)>b,
-#home .home-launcher-grid>button:nth-child(8)>b{
-  transform:translateY(-17px)!important;
-}
-/* Keep the two shortcuts beside Penny in place; reduce only their colored cloud height,
-   especially the lower portion, without changing their icons or labels. */
-#home .home-launcher-grid>button:nth-child(4)::before,
-#home .home-launcher-grid>button:nth-child(5)::before{
-  top:auto!important;
-  bottom:20px!important;
-  height:34px!important;
-  box-sizing:border-box!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button:nth-child(1)>b,
-  #home .home-launcher-grid>button:nth-child(2)>b,
-  #home .home-launcher-grid>button:nth-child(3)>b,
-  #home .home-launcher-grid>button:nth-child(6)>b,
-  #home .home-launcher-grid>button:nth-child(7)>b,
-  #home .home-launcher-grid>button:nth-child(8)>b{
-    transform:translateY(-15px)!important;
-  }
-  #home .home-launcher-grid>button:nth-child(4)::before,
-  #home .home-launcher-grid>button:nth-child(5)::before{
-    bottom:18px!important;
-    height:30px!important;
-  }
-}
-</style>
+
 <!-- v205: compact upper/lower row spacing and shorter side clouds -->
-<style id="penny-side-cloud-direct-size-v207">
-/* v207: directly set the two middle platform dimensions inside the real document. */
-#home .home-launcher-grid>button:nth-child(4)::before,
-#home .home-launcher-grid>button:nth-child(5)::before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  top:auto!important;
-  left:50%!important;
-  right:auto!important;
-  bottom:18px!important;
-  width:44px!important;
-  height:18px!important;
-  inset-inline:auto!important;
-  transform:translateX(-50%)!important;
-  transform-origin:center bottom!important;
-  border-radius:12px!important;
-  z-index:0!important;
-  background:linear-gradient(145deg,#fffafd 0%,#f6e8f3 100%)!important;
-  border:1px solid #f0d9e9!important;
-  box-shadow:0 2px 5px #8b668c18!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button:nth-child(4)::before,
-  #home .home-launcher-grid>button:nth-child(5)::before{
-    bottom:16px!important;
-    width:42px!important;
-    height:16px!important;
-  }
-}
-</style>
+
 <!-- v207: direct side-platform sizing, placed before the real document close -->
 
-<style id="penny-flower-cloud-shortcuts-v208">
-/* v208: replace colored shortcut tiles with light floral and cloud decorations. */
-#home .home-launcher-grid>button{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  border-radius:0!important;
-}
-#home .home-launcher-grid>button::before,
-#home .home-launcher-grid>button::after{
-  display:block!important;
-  position:absolute!important;
-  z-index:1!important;
-  width:auto!important;
-  height:auto!important;
-  inset:auto!important;
-  border:0!important;
-  border-radius:0!important;
-  background:none!important;
-  box-shadow:none!important;
-  line-height:1!important;
-  pointer-events:none!important;
-  transform:none!important;
-  opacity:.9!important;
-}
-#home .home-launcher-grid>button::before{
-  content:"🌸"!important;
-  top:9px!important;
-  left:calc(50% - 39px)!important;
-  font-size:27px!important;
-}
-#home .home-launcher-grid>button::after{
-  content:"☁️"!important;
-  top:19px!important;
-  right:calc(50% - 42px)!important;
-  font-size:25px!important;
-}
-#home .home-launcher-grid>button:nth-child(2)::before,
-#home .home-launcher-grid>button:nth-child(5)::before,
-#home .home-launcher-grid>button:nth-child(8)::before{
-  content:"🌼"!important;
-}
-#home .home-launcher-grid>button:nth-child(3)::after,
-#home .home-launcher-grid>button:nth-child(6)::after{
-  content:"🌸"!important;
-}
-#home .home-launcher-grid>button .menu-icon{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-}
-@media(max-width:390px){
-  #home .home-launcher-grid>button::before{top:8px!important;left:calc(50% - 34px)!important;font-size:23px!important}
-  #home .home-launcher-grid>button::after{top:17px!important;right:calc(50% - 36px)!important;font-size:21px!important}
-}
-</style>
+
 <!-- v208: floral and cloud shortcut decorations; launcher icons and layout preserved -->
 
 
-<style id="penny-remove-every-shortcut-tile-v210">
-/* v210: remove the colored tile/platform behind every launcher icon and floral emoji. */
-#home .home-launcher-grid>button,
-#home .home-launcher-grid>button .menu-icon,
-#home .home-launcher-grid>button .menu-icon img {
-  background: transparent !important;
-  background-color: transparent !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-#home .home-launcher-grid>button::before,
-#home .home-launcher-grid>button::after {
-  background: none !important;
-  background-color: transparent !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
-/* Keep the flower/cloud emoji decorations and existing icon art visible. */
-#home .home-launcher-grid>button::before,
-#home .home-launcher-grid>button::after {
-  -webkit-text-fill-color: initial !important;
-}
-</style>
+
 <!-- v210: hard override for all colored shortcut tile backgrounds -->
 
 
@@ -9365,7 +8411,7 @@ input,select,textarea{
 
 <style id="home-moneyhub-clean-rebuild-v243">
 /* Rebuild the Home surface instead of showing the retired dashboard underneath it. */
-#home > :not(.penny-hero):not(.penny-home-cheer){display:none!important}
+#home #homeLauncher{display:none!important}
 #home .penny-hero{display:block!important;width:100%!important;max-width:none!important;box-sizing:border-box!important;margin:0 auto!important;padding:12px 8px 8px!important;overflow:visible!important}
 #home .penny-side-cloud-stage{
  display:grid!important;grid-template-columns:minmax(66px,1fr) minmax(0,2.5fr) minmax(66px,1fr)!important;
