@@ -1,4 +1,4 @@
-const CACHE='my-little-wallet-v283';
+const CACHE='my-little-wallet-v284';
 
 /* Keep the first install small and reliable on mobile connections. */
 const CORE_FILES=[
@@ -22,6 +22,18 @@ const OPTIONAL_ASSETS=[
  './Penny%20welcome.gif',
  './Penny%20Waving.gif',
  './Penny%20home.webp',
+ './penny_01_happy.png',
+ './penny_02_winking.png',
+ './penny_03_confused.png',
+ './penny_04_crying.png',
+ './penny_05_sleepy.png',
+ './penny_06_star_celebration.png',
+ './penny_07_love.png',
+ './penny_08_worried.png',
+ './penny_09_waving.png',
+ './penny_10_winner.png',
+ './penny_11_comforting.png',
+ './penny_12_studying.png',
  // OCR is optional: a missing large OCR file must not prevent installation.
  './ocr/tesseract.min.js',
  './ocr/worker.min.js',
