@@ -34,6 +34,8 @@ const OPTIONAL_ASSETS=[
  './penny_10_winner.png',
  './penny_11_comforting.png',
  './penny_12_studying.png',
+ './penny_happy_standalone_1.png',
+ './penny_happy_standalone_2.png',
  // OCR is optional: a missing large OCR file must not prevent installation.
  './ocr/tesseract.min.js',
  './ocr/worker.min.js',
