@@ -7853,7 +7853,22 @@ function walletGoToDashboard() {
 
   function walletContinueToPin() {
     const opening = document.getElementById('walletOpeningWelcome');
+    const afterPin = document.getElementById('walletAfterPinWelcome');
     if (opening) opening.style.display = 'none';
+
+    // Do not ask for the PIN again when this tab has already been unlocked.
+    let alreadyUnlocked = false;
+    try {
+      alreadyUnlocked =
+        sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
+        !!localStorage.getItem(WALLET_PIN_HASH);
+    } catch (error) {}
+
+    if (alreadyUnlocked) {
+      if (afterPin) afterPin.style.display = 'flex';
+      return;
+    }
+
     document.documentElement.classList.remove('wallet-session-active');
     document.documentElement.classList.remove('wallet-dashboard-preparing');
     walletLock();
@@ -7865,9 +7880,21 @@ function walletGoToDashboard() {
     const opening = document.getElementById('walletOpeningWelcome');
     const afterPin = document.getElementById('walletAfterPinWelcome');
     const lock = document.getElementById('walletLockScreen');
-    if (afterPin) afterPin.style.display = 'none';
+
+    let alreadyUnlocked = false;
+    try {
+      alreadyUnlocked =
+        sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
+        !!localStorage.getItem(WALLET_PIN_HASH);
+    } catch (error) {}
+
     if (lock) lock.style.display = 'none';
-    if (opening) opening.style.display = 'flex';
+    if (opening) opening.style.display = alreadyUnlocked ? 'none' : 'flex';
+    if (afterPin) afterPin.style.display = 'none';
+
+    if (alreadyUnlocked && typeof walletGoToDashboard === 'function') {
+      walletGoToDashboard();
+    }
     if (typeof walletEnsureHomeButtons === 'function') walletEnsureHomeButtons();
   });
   
