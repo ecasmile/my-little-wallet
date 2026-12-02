@@ -777,19 +777,7 @@ main{width:min(100%,980px);padding:8px 10px 82px}
   
  
 /* Penny welcome screens */
-#walletOpeningWelcome{
-  position: fixed;
-  inset: 0;
-  z-index: 1000001;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-  text-align: center;
-  background:
-    radial-gradient(circle at 15% 15%,#fff 0,transparent 28%),
-    linear-gradient(145deg,#ffd9eb,#e8dcff,#fff2dc);
-}
+
 
 .penny-welcome-card{
   width: 100%;
@@ -1696,10 +1684,10 @@ main{padding-bottom:22px!important}
  #home .penny-welcome-text p{font-size:11px!important}
 }
 /* The opening and post-PIN welcome screens stay still; no floating/sparkle motion. */
-#walletOpeningWelcome{animation:none!important;transform:none!important}
-#walletOpeningWelcome .penny-welcome-card{animation:none!important;transform:none!important}
-#walletOpeningWelcome .penny-welcome-card img{animation:none!important;transform:none!important}
-#walletOpeningWelcome .penny-welcome-card *{animation:none!important;transition:none!important}
+
+
+
+
 @media(prefers-reduced-motion:reduce){
  #home .penny-hero *, #home .penny-home-cheer *{animation:none!important;transition:none!important}
 }
@@ -1707,8 +1695,8 @@ main{padding-bottom:22px!important}
 
 /* ===== stylesheet section 9: welcome-gif-and-cloud-icon-float-v81 ===== */
 
-#walletOpeningWelcome .penny-welcome-card *{animation:none!important;transition:none!important}
-#walletOpeningWelcome .penny-welcome-card img{animation:initial!important;transition:none!important}
+
+
 /* Let the launcher artwork float ABOVE each cloud{row-gap:25px!important;padding-top:20px!important}
 
 
@@ -2074,26 +2062,10 @@ html, body{max-width:100%;overflow-x:hidden}
  width:min(100%,220px)!important;max-width:220px!important;
  margin:10px auto 0!important;
 }
-#walletOpeningWelcome{
- box-sizing:border-box!important;width:100vw!important;max-width:100vw!important;
- padding:14px!important;overflow-x:hidden!important;overflow-y:auto!important;
-}
-#walletOpeningWelcome .penny-welcome-card{
- box-sizing:border-box!important;width:min(100%,430px)!important;
- max-width:430px!important;min-width:0!important;margin:auto!important;
- padding:8px 10px 16px!important;
-}
-#walletOpeningWelcome .penny-welcome-card img{
- display:block!important;visibility:visible!important;opacity:1!important;
- box-sizing:border-box!important;width:min(76vw,260px)!important;
- max-width:100%!important;height:auto!important;max-height:38vh!important;
- aspect-ratio:1/1!important;object-fit:contain!important;object-position:center!important;
- margin:0 auto 12px!important;
-}
-#walletOpeningWelcome .penny-welcome-card button{
- display:block!important;box-sizing:border-box!important;
- width:min(100%,300px)!important;max-width:300px!important;margin:12px auto 0!important;
-}
+
+
+
+
 
 
 /* ===== stylesheet section 21: dashboard-png-icon-refresh-v171 ===== */
@@ -2109,8 +2081,8 @@ html, body{max-width:100%;overflow-x:hidden}
 /* ===== stylesheet section 22: wallet-first-paint-screen-order-v194 ===== */
 
 /* Returning unlocked sessions: keep the dashboard hidden until Penny's final layout is assembled. */
-#walletOpeningWelcome{display:flex}
-html.wallet-session-active #walletOpeningWelcome{display:none!important}
+
+
 html.wallet-session-active #walletLockScreen{display:none!important}
 html.wallet-dashboard-preparing #home{visibility:hidden!important}
 #walletLockScreen{display:none}
@@ -2394,14 +2366,7 @@ button.primary:active, button.secondary:active, .section-home-button:active{tran
 
 /* ===== stylesheet section 31: welcome-gif-edge-repair ===== */
 
-#walletOpeningWelcome .penny-welcome-card img{
- display:block!important;width:min(76%,260px)!important;height:230px!important;
- margin:0 auto 12px!important;object-fit:contain!important;
- border:0!important;border-radius:24px!important;
- clip-path:inset(5px round 22px)!important;
- background:linear-gradient(145deg,#fff0f8,#eee7ff)!important;
- box-shadow:none!important;
-}
+
 
 
 /* ===== stylesheet section 32: penny-cloud-menu-and-hub-tabs-v60 ===== */
@@ -3218,7 +3183,7 @@ input:focus,select:focus,textarea:focus{border-color:#c9b3df!important;box-shado
 #home #homeLauncher .home-launcher-grid>button:focus-visible{outline:2px solid #b58acb!important;outline-offset:3px!important}
 
 /* Penny's two separate moments: welcome after PIN, waving GIF on the Home dashboard. */
-#walletOpeningWelcome{display:none!important}
+
 #walletAfterPinWelcome{
  position:fixed!important;inset:0!important;z-index:1000002!important;
  display:none;align-items:center!important;justify-content:center!important;
