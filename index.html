@@ -10071,6 +10071,69 @@ function receiptScanSourceChanged(){
  #home #homeLauncher .home-launcher-grid>button .menu-icon img{width:70px!important;height:70px!important;min-width:70px!important;min-height:70px!important;max-width:70px!important;max-height:70px!important}
 }
 
+
+/* v292: launcher icon sits above a compact, visibly scalloped cloud platform */
+#home #homeLauncher .home-launcher-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-auto-rows:132px!important;
+ align-items:start!important;
+ gap:10px 8px!important;
+}
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+ position:relative!important;display:grid!important;
+ grid-template-columns:1fr!important;grid-template-rows:82px auto auto!important;
+ justify-items:center!important;align-content:start!important;
+ width:100%!important;height:132px!important;min-height:132px!important;max-height:132px!important;
+ margin:0!important;padding:0 3px 4px!important;overflow:visible!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:1!important;
+ left:50%!important;top:27px!important;right:auto!important;bottom:auto!important;
+ width:102px!important;height:76px!important;transform:translateX(-50%)!important;
+ border:0!important;border-radius:0!important;
+ background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
+ pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+ position:relative!important;z-index:3!important;grid-column:1!important;grid-row:1!important;
+ display:grid!important;place-items:center!important;
+ width:76px!important;height:76px!important;min-width:76px!important;min-height:76px!important;
+ margin:0 auto!important;padding:0!important;background:transparent!important;border:0!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon img{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;background:transparent!important;border:0!important;box-shadow:none!important;
+ filter:drop-shadow(0 5px 4px rgba(60,55,70,.22))!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b,
+#home #homeLauncher .home-launcher-grid>button>small{
+ position:relative!important;z-index:4!important;grid-column:1!important;
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;text-align:center!important;overflow-wrap:anywhere!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b{
+ grid-row:2!important;margin:0!important;color:#4f6857!important;
+ font-size:11px!important;line-height:1.2!important;text-shadow:0 1px 3px #fff!important;
+}
+#home #homeLauncher .home-launcher-grid>button>small{
+ grid-row:3!important;margin:3px 0 0!important;color:#526b5b!important;
+ font-size:8px!important;line-height:1.2!important;text-shadow:0 1px 3px #fff!important;
+}
+@media(min-width:620px){
+ #home #homeLauncher .home-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 12px!important}
+}
+@media(max-width:390px){
+ #home #homeLauncher .home-launcher-grid{gap:8px 4px!important;grid-auto-rows:126px!important}
+ #home #homeLauncher .home-launcher-grid>button{height:126px!important;min-height:126px!important;max-height:126px!important;grid-template-rows:78px auto auto!important}
+ #home #homeLauncher .home-launcher-grid>button:before{width:96px!important;height:72px!important;top:27px!important}
+ #home #homeLauncher .home-launcher-grid>button .menu-icon{width:72px!important;height:72px!important;min-width:72px!important;min-height:72px!important}
+}
+
 </style>
 
 <script id="penny-reactions-v284">
