@@ -3606,7 +3606,6 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">PENNY'S LITTLE MENU</span><h2>Where would you like to go?</h2><p>Tap any little card to open that part of your wallet.</p></div></div>
   <div class="home-launcher-grid">
     <button type="button" onclick="walletGo('moneyhub')" aria-label="Money Hub"><span class="menu-icon" aria-hidden="true"><img src="./icons/money-hub.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Hub</b><small>Salary, funds, transfers & lending</small></button>
-    <button type="button" onclick="walletGo('moneyhub','personal')" aria-label="Personal Finance"><span class="menu-icon" aria-hidden="true"><img src="./icons/personal.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Personal Finance</b><small>Personal income & spending records</small></button>
     <button type="button" onclick="walletGo('savings')" aria-label="Savings Center"><span class="menu-icon" aria-hidden="true"><img src="./icons/savings.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Savings Center</b><small>Accounts, activity & repayments</small></button>
     <button type="button" onclick="walletGo('goals')" aria-label="Money Garden"><span class="menu-icon" aria-hidden="true"><img src="./icons/panda-race.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Money Garden</b><small>Growing savings goals & rewards</small></button>
     <button type="button" onclick="walletGo('apartment')" aria-label="Apartment Manager"><span class="menu-icon" aria-hidden="true"><img src="./icons/apartment.png?v=224" alt="" width="160" height="160" decoding="async"></span><b>Apartment Manager</b><small>Tenants, rent & property costs</small></button>
@@ -8840,6 +8839,92 @@ function receiptScanSourceChanged(){
  #home #homeLauncher .home-launcher-grid>button .menu-icon img{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important}
 }
 @media(prefers-reduced-motion:reduce){#home #homeLauncher .home-launcher-grid>button{animation:none!important}}
+
+/* V-next: true dimensional flower-and-cloud launcher; Personal lives only in Money Hub. */
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+ position:absolute!important;top:var(--float-y)!important;
+ left:3%!important;right:auto!important;
+ width:72px!important;height:72px!important;min-width:72px!important;min-height:72px!important;
+ max-width:72px!important;max-height:72px!important;
+ display:grid!important;place-items:center!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;padding:0!important;margin:0!important;
+ color:transparent!important;font-size:0!important;line-height:0!important;
+ overflow:visible!important;transform:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:nth-child(even){left:auto!important;right:3%!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(1),
+#home #homeLauncher .home-launcher-grid>button:nth-child(2){--float-y:10%}
+#home #homeLauncher .home-launcher-grid>button:nth-child(3),
+#home #homeLauncher .home-launcher-grid>button:nth-child(4){--float-y:34%}
+#home #homeLauncher .home-launcher-grid>button:nth-child(5),
+#home #homeLauncher .home-launcher-grid>button:nth-child(6){--float-y:58%}
+#home #homeLauncher .home-launcher-grid>button:nth-child(7){--float-y:80%;left:3%!important;right:auto!important}
+/* Soft puffy cloud behind each flower. */
+#home #homeLauncher .home-launcher-grid>button:after{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ left:50%!important;top:54%!important;width:86px!important;height:48px!important;
+ transform:translate(-50%,-50%)!important;border:0!important;border-radius:48%!important;
+ background:
+ radial-gradient(ellipse at 50% 82%,#d9c7e8 0 3%,transparent 4%),
+ radial-gradient(ellipse at 50% 70%,#fff 0 43%,transparent 45%),
+ radial-gradient(circle at 27% 48%,#fff 0 22%,transparent 24%),
+ radial-gradient(circle at 48% 32%,#fff 0 29%,transparent 31%),
+ radial-gradient(circle at 70% 48%,#fff 0 23%,transparent 25%),
+ linear-gradient(180deg,#fff 0%,#fffafd 58%,#e9def4 100%)!important;
+ filter:drop-shadow(0 7px 7px #9275a52e)!important;pointer-events:none!important;
+}
+/* Larger, glossy flower petals surrounding the small finance symbol. */
+#home #homeLauncher .home-launcher-grid>button:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:1!important;
+ left:50%!important;top:43%!important;width:70px!important;height:70px!important;
+ transform:translate(-50%,-50%)!important;border:0!important;border-radius:50%!important;
+ background:
+ radial-gradient(circle at 50% 50%,#fff1a8 0 10%,#eebd59 11% 14%,transparent 15%),
+ radial-gradient(ellipse 20% 36% at 50% 7%,#fff4fb 0 13%,var(--petal-hi,#ffd6e8) 24%,var(--petal-lo,#ed91bd) 72%,#c96c9b 86%,transparent 89%),
+ radial-gradient(ellipse 20% 36% at 50% 93%,#fff4fb 0 13%,var(--petal-hi,#ffd6e8) 24%,var(--petal-lo,#ed91bd) 72%,#c96c9b 86%,transparent 89%),
+ radial-gradient(ellipse 36% 20% at 7% 50%,#fff4fb 0 13%,var(--petal-hi,#ffd6e8) 24%,var(--petal-lo,#ed91bd) 72%,#c96c9b 86%,transparent 89%),
+ radial-gradient(ellipse 36% 20% at 93% 50%,#fff4fb 0 13%,var(--petal-hi,#ffd6e8) 24%,var(--petal-lo,#ed91bd) 72%,#c96c9b 86%,transparent 89%),
+ radial-gradient(ellipse 25% 34% at 19% 19%,#fff4fb 0 12%,var(--petal-hi,#ffd6e8) 25%,var(--petal-lo,#ed91bd) 73%,#c96c9b 87%,transparent 90%),
+ radial-gradient(ellipse 25% 34% at 81% 19%,#fff4fb 0 12%,var(--petal-hi,#ffd6e8) 25%,var(--petal-lo,#ed91bd) 73%,#c96c9b 87%,transparent 90%),
+ radial-gradient(ellipse 25% 34% at 19% 81%,#fff4fb 0 12%,var(--petal-hi,#ffd6e8) 25%,var(--petal-lo,#ed91bd) 73%,#c96c9b 87%,transparent 90%),
+ radial-gradient(ellipse 25% 34% at 81% 81%,#fff4fb 0 12%,var(--petal-hi,#ffd6e8) 25%,var(--petal-lo,#ed91bd) 73%,#c96c9b 87%,transparent 90%)!important;
+ filter:drop-shadow(0 5px 4px #85516f55)!important;pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:nth-child(4n+2){--petal-hi:#e8e0ff;--petal-lo:#a88be4}
+#home #homeLauncher .home-launcher-grid>button:nth-child(4n+3){--petal-hi:#ffe3d5;--petal-lo:#ed9b83}
+#home #homeLauncher .home-launcher-grid>button:nth-child(4n){--petal-hi:#dcf8e9;--petal-lo:#79cba9}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+ position:relative!important;z-index:2!important;display:grid!important;place-items:center!important;
+ width:31px!important;height:31px!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon img{
+ width:31px!important;height:31px!important;max-width:31px!important;max-height:31px!important;
+ object-fit:contain!important;mix-blend-mode:normal!important;
+ filter:drop-shadow(0 2px 2px #65465c45)!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b,
+#home #homeLauncher .home-launcher-grid>button>small{display:none!important}
+@media(max-width:390px){
+ #home #homeLauncher .home-launcher-grid>button,
+ #home #homeLauncher .home-launcher-grid>button:hover,
+ #home #homeLauncher .home-launcher-grid>button:focus,
+ #home #homeLauncher .home-launcher-grid>button:active{
+  width:64px!important;height:64px!important;min-width:64px!important;min-height:64px!important;
+  max-width:64px!important;max-height:64px!important;
+ }
+ #home #homeLauncher .home-launcher-grid>button:before{width:62px!important;height:62px!important}
+ #home #homeLauncher .home-launcher-grid>button:after{width:76px!important;height:42px!important}
+ #home #homeLauncher .home-launcher-grid>button .menu-icon,
+ #home #homeLauncher .home-launcher-grid>button .menu-icon img{
+  width:28px!important;height:28px!important;max-width:28px!important;max-height:28px!important;
+ }
+}
+
 </style>
 
 </body></html>
