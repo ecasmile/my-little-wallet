@@ -9868,6 +9868,85 @@ function receiptScanSourceChanged(){
 }
 /* ===== END CLOUD SILHOUETTE FIX v283 ===== */
 
+
+<script id="penny-reactions-v284">
+(function(){
+  const moods={
+    happy:{file:'penny_01_happy.png',alt:'Penny smiling happily'},
+    wink:{file:'penny_02_winking.png',alt:'Penny winking playfully'},
+    confused:{file:'penny_03_confused.png',alt:'Penny looking confused'},
+    crying:{file:'penny_04_crying.png',alt:'Penny looking sad'},
+    sleepy:{file:'penny_05_sleepy.png',alt:'Penny looking sleepy'},
+    celebrate:{file:'penny_06_star_celebration.png',alt:'Penny celebrating with stars'},
+    love:{file:'penny_07_love.png',alt:'Penny showing love'},
+    worried:{file:'penny_08_worried.png',alt:'Penny looking concerned'},
+    waving:{file:'penny_09_waving.png',alt:'Penny waving hello'},
+    winner:{file:'penny_10_winner.png',alt:'Penny celebrating a goal win'},
+    comfort:{file:'penny_11_comforting.png',alt:'Penny offering comfort'},
+    study:{file:'penny_12_studying.png',alt:'Penny studying your money details'}
+  };
+  const storageKey='myLittleWalletPennyMoodV1';
+  let idleTimer=null;
+  function image(){return document.querySelector('#home .penny-hero .penny-welcome-picture img')}
+  function setMood(name){
+    const mood=moods[name]||moods.waving;
+    try{localStorage.setItem(storageKey,name)}catch(e){}
+    const img=image();
+    if(img){
+      img.src='./'+mood.file+'?v=284';
+      img.alt=mood.alt;
+      img.dataset.pennyMood=name;
+    }
+    if(idleTimer) clearTimeout(idleTimer);
+    idleTimer=setTimeout(()=>setMood('sleepy'),120000);
+  }
+  function currentMood(){
+    try{return localStorage.getItem(storageKey)||'waving'}catch(e){return 'waving'}
+  }
+  function chooseMood(text,section){
+    const t=(text+' '+section).toLowerCase();
+    if(/goal.*(complete|achiev|finish|claim)|complete.*goal|goal reward/.test(t)) return 'winner';
+    if(/repay|repayment|paid back|return.*sav/.test(t)) return 'comfort';
+    if(/report|summary|annual|yearly|chart|analytics/.test(t)) return 'study';
+    if(/bill|debt|due date|installment/.test(t)) return 'confused';
+    if(/expense|spend|shopping|withdraw/.test(t)) return 'worried';
+    if(/gift|date money|love/.test(t)) return 'love';
+    if(/goal|panda race|panda garden/.test(t)) return 'celebrate';
+    if(/salary|income|deposit|saving|savings/.test(t)) return 'happy';
+    if(/delete|remove|trash|permanent/.test(t)) return 'crying';
+    if(/help|why|how|error|invalid/.test(t)) return 'confused';
+    if(/home|welcome|hello|village/.test(t)) return 'waving';
+    return 'wink';
+  }
+  function init(){
+    const img=image();
+    if(img) setMood(currentMood());
+    document.addEventListener('click',function(event){
+      const control=event.target.closest('button,[role="button"],a');
+      if(!control) return;
+      const section=control.closest('section.panel');
+      const sectionName=section?section.id:'home';
+      const label=(control.innerText||control.getAttribute('aria-label')||control.title||'');
+      setMood(chooseMood(label,sectionName));
+    },true);
+    document.addEventListener('submit',function(event){
+      const form=event.target;
+      const section=form.closest('section.panel');
+      const sectionName=section?section.id:'home';
+      const fields=Array.from(form.querySelectorAll('label,button,[name]')).map(el=>el.innerText||el.getAttribute('aria-label')||el.name||'').join(' ');
+      setMood(chooseMood((form.id||'')+' '+fields,sectionName));
+    },true);
+    const home=document.querySelector('#home');
+    if(home&&window.MutationObserver){
+      new MutationObserver(()=>{const pic=image();if(pic&&pic.dataset.pennyMood!==currentMood())setMood(currentMood())})
+        .observe(home,{subtree:true,attributes:true,attributeFilter:['class','style']});
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
+
 </style>
 
 </body></html>
