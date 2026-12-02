@@ -9900,6 +9900,103 @@ function receiptScanSourceChanged(){
 /* ===== END CLOUD SILHOUETTE FIX v283 ===== */
 
 
+
+
+/* ===== FINAL DREAMLAND CASCADE REPAIR v287 ===== */
+/* Re-enable the actual village container; earlier orbit experiments had
+   changed it to display:contents and hidden its background completely. */
+#home .penny-orbit-stage #homeLauncher,
+#home #homeLauncher{
+ display:block!important;position:relative!important;isolation:isolate!important;
+ width:100%!important;max-width:760px!important;min-height:480px!important;
+ margin:14px auto 20px!important;padding:18px 12px 22px!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+ background-color:#eaf4e5!important;
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20900%20620%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23e9f5ff%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23f7efff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f5f7e8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22hill%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23c9e8c8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%239fcea9%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22pink%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f9c5df%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d98bb5%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22lav%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23d8cafa%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23aa94d5%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22wall%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fffdf7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f1e5d9%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22shadow%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22170%25%22%3E%3CfeGaussianBlur%20in%3D%22SourceAlpha%22%20stdDeviation%3D%227%22%2F%3E%3CfeOffset%20dy%3D%228%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%22.18%22%2F%3E%3C%2FfeComponentTransfer%3E%3CfeMerge%3E%3CfeMergeNode%2F%3E%3CfeMergeNode%20in%3D%22SourceGraphic%22%2F%3E%3C%2FfeMerge%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22900%22%20height%3D%22620%22%20fill%3D%22url(%23sky)%22%2F%3E%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.85%22%3E%3Cellipse%20cx%3D%22150%22%20cy%3D%22105%22%20rx%3D%2275%22%20ry%3D%2222%22%2F%3E%3Cellipse%20cx%3D%22195%22%20cy%3D%2293%22%20rx%3D%2247%22%20ry%3D%2231%22%2F%3E%3Cellipse%20cx%3D%22235%22%20cy%3D%22108%22%20rx%3D%2248%22%20ry%3D%2221%22%2F%3E%3Cellipse%20cx%3D%22700%22%20cy%3D%2293%22%20rx%3D%2270%22%20ry%3D%2222%22%2F%3E%3Cellipse%20cx%3D%22750%22%20cy%3D%2282%22%20rx%3D%2244%22%20ry%3D%2230%22%2F%3E%3Cellipse%20cx%3D%22790%22%20cy%3D%2298%22%20rx%3D%2248%22%20ry%3D%2220%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20325Q160%20220%20330%20310T650%20292T900%20305V620H0Z%22%20fill%3D%22%23dcefd7%22%2F%3E%3Cpath%20d%3D%22M0%20390Q160%20275%20350%20375T700%20352T900%20370V620H0Z%22%20fill%3D%22url(%23hill)%22%2F%3E%3Cpath%20d%3D%22M0%20490Q175%20395%20360%20475T690%20458T900%20480V620H0Z%22%20fill%3D%22%23b6ddb6%22%2F%3E%3Cpath%20d%3D%22M430%20620C410%20540%20480%20500%20455%20440S390%20350%20470%20292%22%20fill%3D%22none%22%20stroke%3D%22%23f2dfbd%22%20stroke-width%3D%2286%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M430%20620C410%20540%20480%20500%20455%20440S390%20350%20470%20292%22%20fill%3D%22none%22%20stroke%3D%22%23fff2d9%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%2212%2018%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20filter%3D%22url(%23shadow)%22%3E%3C!--%20left%20cottage%20--%3E%3Cpath%20d%3D%22M92%20360V294Q92%20274%20112%20274H238Q258%20274%20258%20294V360Z%22%20fill%3D%22url(%23wall)%22%20stroke%3D%22%23d8bdc9%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M76%20286Q92%20222%20174%20210Q254%20222%20274%20286Q276%20297%20264%20297H86Q73%20297%2076%20286Z%22%20fill%3D%22url(%23pink)%22%20stroke%3D%22%23c77da5%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M107%20280Q119%20239%20174%20231Q229%20239%20244%20280%22%20fill%3D%22none%22%20stroke%3D%22%23ffe8f3%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M149%20360V314Q149%20296%20174%20296Q199%20296%20199%20314V360%22%20fill%3D%22%23c49bb8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22108%22%20y%3D%22305%22%20width%3D%2229%22%20height%3D%2234%22%20rx%3D%2213%22%20fill%3D%22%23bce4ed%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22213%22%20y%3D%22305%22%20width%3D%2229%22%20height%3D%2234%22%20rx%3D%2213%22%20fill%3D%22%23bce4ed%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%2F%3E%3C!--%20right%20cottage%20--%3E%20%3Cpath%20d%3D%22M638%20346V278Q638%20258%20660%20258H792Q814%20258%20814%20278V346Z%22%20fill%3D%22url(%23wall)%22%20stroke%3D%22%23c9b9dc%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M620%20273Q640%20205%20724%20195Q805%20205%20832%20273Q834%20284%20820%20284H632Q617%20284%20620%20273Z%22%20fill%3D%22url(%23lav)%22%20stroke%3D%22%23a48bc9%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M652%20266Q670%20222%20724%20216Q780%20222%20800%20266%22%20fill%3D%22none%22%20stroke%3D%22%23f3edff%22%20stroke-width%3D%228%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M700%20346V300Q700%20282%20726%20282Q752%20282%20752%20300V346%22%20fill%3D%22%23ad96c8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22654%22%20y%3D%22291%22%20width%3D%2229%22%20height%3D%2233%22%20rx%3D%2213%22%20fill%3D%22%23bce4ed%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%2F%3E%3Crect%20x%3D%22768%22%20y%3D%22291%22%20width%3D%2229%22%20height%3D%2233%22%20rx%3D%2213%22%20fill%3D%22%23bce4ed%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%2F%3E%3C%2Fg%3E%3C!--%20tiny%20central%20turret%20--%3E%3Cg%20filter%3D%22url(%23shadow)%22%3E%3Cpath%20d%3D%22M402%20327V245Q402%20226%20421%20226H476Q495%20226%20495%20245V327Z%22%20fill%3D%22url(%23wall)%22%20stroke%3D%22%23d1bddb%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M390%20245Q410%20197%20449%20174Q488%20197%20507%20245Z%22%20fill%3D%22%23e9b5d1%22%20stroke%3D%22%23c98db5%22%20stroke-width%3D%225%22%2F%3E%3Cpath%20d%3D%22M437%20327V282Q437%20265%20449%20265Q461%20265%20461%20282V327%22%20fill%3D%22%23b9a0c9%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3Crect%20x%3D%22418%22%20y%3D%22250%22%20width%3D%2219%22%20height%3D%2226%22%20rx%3D%229%22%20fill%3D%22%23bce4ed%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3Crect%20x%3D%22462%22%20y%3D%22250%22%20width%3D%2219%22%20height%3D%2226%22%20rx%3D%229%22%20fill%3D%22%23bce4ed%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%2377b88a%22%20stroke%3D%22%236aa77e%22%20stroke-width%3D%224%22%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22435%22%20r%3D%2234%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22414%22%20r%3D%2239%22%2F%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22430%22%20r%3D%2240%22%2F%3E%3Ccircle%20cx%3D%22812%22%20cy%3D%22408%22%20r%3D%2234%22%2F%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22520%22%20r%3D%2225%22%2F%3E%3Ccircle%20cx%3D%22592%22%20cy%3D%22520%22%20r%3D%2228%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f7bfd9%22%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%22435%22%20r%3D%226%22%2F%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%22414%22%20r%3D%226%22%2F%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22430%22%20r%3D%226%22%2F%3E%3Ccircle%20cx%3D%22812%22%20cy%3D%22408%22%20r%3D%226%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%3E%3Ccircle%20cx%3D%22280%22%20cy%3D%22180%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22575%22%20cy%3D%22145%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22235%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M325%20190l5%2012%2012%205-12%205-5%2012-5-12-12-5%2012-5Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important;
+ background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
+ border:2px solid rgba(255,255,255,.85)!important;border-radius:30px!important;
+ box-shadow:0 10px 28px rgba(116,139,111,.16)!important;
+}
+#home .penny-orbit-stage #homeLauncher:before,
+#home .penny-orbit-stage #homeLauncher:after{content:none!important;display:none!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-heading{
+ display:block!important;position:relative!important;z-index:2!important;
+ text-align:center!important;margin:0 auto 14px!important
+}
+#home .penny-orbit-stage #homeLauncher .home-launcher-heading .money-overview-kicker{
+ display:inline-block!important;padding:5px 12px!important;border-radius:999px!important;
+ background:rgba(255,255,255,.86)!important;color:#8e6d79!important;font-size:9px!important;letter-spacing:1px!important
+}
+#home .penny-orbit-stage #homeLauncher .home-launcher-heading h2{color:#557b5d!important;text-shadow:0 1px 2px #fff!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-heading p{color:#66836a!important;text-shadow:0 1px 2px #fff!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid{
+ display:grid!important;position:relative!important;z-index:2!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 12px!important;
+ width:100%!important;max-width:620px!important;margin:0 auto!important;padding:8px 2px!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button,
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:hover,
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:focus,
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:active{
+ position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;
+ display:grid!important;grid-template-columns:1fr!important;grid-template-rows:78px auto auto!important;
+ justify-items:center!important;align-items:center!important;align-content:center!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:126px!important;min-height:126px!important;max-height:126px!important;
+ margin:0!important;padding:0 4px 6px!important;overflow:visible!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ transform:none!important;animation:none!important;text-align:center!important;touch-action:manipulation!important;
+}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:0!important;
+ left:50%!important;top:0!important;right:auto!important;bottom:auto!important;
+ width:116px!important;height:76px!important;transform:translateX(-50%)!important;
+ border:0!important;border-radius:0!important;
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20145%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22p%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fffaff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e8d9f4%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22edge%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.9%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cdb7df%22%20stop-opacity%3D%22.7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M44%20119C20%20119%208%20103%208%2083c0-18%2013-32%2031-34%203-23%2022-38%2046-35%2018%202%2031%2014%2035%2031%209-17%2027-24%2045-17%2013%205%2020%2016%2021%2029%2019%200%2031%2013%2031%2030%200%2019-14%2032-35%2032H44Z%22%20fill%3D%22%23bda9cf%22%20opacity%3D%22.3%22%20transform%3D%22translate(0%207)%22%2F%3E%3Cpath%20d%3D%22M44%20113C20%20113%208%2097%208%2077c0-18%2013-32%2031-34%203-23%2022-38%2046-35%2018%202%2031%2014%2035%2031%209-17%2027-24%2045-17%2013%205%2020%2016%2021%2029%2019%200%2031%2013%2031%2030%200%2019-14%2032-35%2032H44Z%22%20fill%3D%22url(%23p)%22%20stroke%3D%22%23dfcce9%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M32%2087c8%2017%2023%2022%2042%2022h103c13%200%2023-5%2029-14%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.95%22%2F%3E%3Cellipse%20cx%3D%2291%22%20cy%3D%2235%22%20rx%3D%2220%22%20ry%3D%225%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22%2F%3E%3C%2Fsvg%3E")!important;
+ background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;
+ filter:drop-shadow(0 5px 4px rgba(103,78,126,.2))!important;pointer-events:none!important;
+}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:after{content:none!important;display:none!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button .menu-icon{
+ position:relative!important;z-index:2!important;grid-column:1!important;grid-row:1!important;
+ display:grid!important;place-items:center!important;width:72px!important;height:72px!important;
+ min-width:72px!important;min-height:72px!important;margin:0 auto -3px!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;
+}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button .menu-icon img{
+ display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;background:transparent!important;border:0!important;box-shadow:none!important;
+ filter:drop-shadow(0 4px 3px rgba(73,83,69,.22))!important;
+}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button>b,
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button>small{
+ position:relative!important;z-index:3!important;display:block!important;visibility:visible!important;
+ grid-column:1!important;width:100%!important;max-width:100%!important;text-align:center!important;
+ overflow-wrap:anywhere!important;text-shadow:0 1px 2px #fff!important;
+}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button>b{grid-row:2!important;margin:0!important;color:#536c57!important;font-size:12px!important;font-weight:900!important;line-height:1.2!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button>small{grid-row:3!important;margin:3px 0 0!important;color:#526e58!important;font-size:9px!important;line-height:1.15!important}
+#home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:nth-child(7){grid-column:auto!important;justify-self:stretch!important;width:100%!important}
+@media(min-width:620px){
+ #home .penny-orbit-stage #homeLauncher{min-height:520px!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px 14px!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button{height:138px!important;min-height:138px!important}
+}
+@media(max-width:390px){
+ #home .penny-orbit-stage #homeLauncher{min-height:450px!important;padding:14px 8px 18px!important;border-radius:24px!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid{gap:9px 5px!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button{height:116px!important;min-height:116px!important;max-height:116px!important;grid-template-rows:70px auto auto!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button:before{width:104px!important;height:69px!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button .menu-icon{width:64px!important;height:64px!important;min-width:64px!important;min-height:64px!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button>b{font-size:10px!important}
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button>small{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .penny-orbit-stage #homeLauncher .home-launcher-grid>button{animation:none!important;transition:none!important}
+}
+/* ===== END FINAL DREAMLAND CASCADE REPAIR v287 ===== */
+
 </style>
 
 <script id="penny-reactions-v284">
