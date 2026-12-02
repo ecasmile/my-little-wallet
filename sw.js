@@ -1,4 +1,4 @@
-const CACHE='my-little-wallet-v268';
+const CACHE='my-little-wallet-v269';
 
 /* Keep the first install small and reliable on mobile connections. */
 const CORE_FILES=[
@@ -22,8 +22,7 @@ const OPTIONAL_ASSETS=[
  './Penny%20welcome.gif',
  './Penny%20Waving.gif',
  './Penny%20home.webp',
- // OCR is optional: cache it opportunistically so a missing large OCR file
- // cannot prevent the core wallet app from installing its service worker.
+ // OCR is optional: a missing large OCR file must not prevent installation.
  './ocr/tesseract.min.js',
  './ocr/worker.min.js',
  './ocr/tesseract-core.wasm.js',
@@ -36,7 +35,8 @@ self.addEventListener('install',event=>{
   const cache=await caches.open(CACHE);
   await cache.addAll(CORE_FILES);
   await Promise.allSettled(OPTIONAL_ASSETS.map(file=>cache.add(file)));
-  await self.skipWaiting();
+  // Let the current app session finish. The browser activates this worker
+  // after old controlled pages are closed; do not force a reload mid-session.
  })());
 });
 
@@ -46,7 +46,6 @@ self.addEventListener('activate',event=>{
    .then(keys=>Promise.all(keys
     .filter(key=>key.startsWith('my-little-wallet-')&&key!==CACHE)
     .map(key=>caches.delete(key))))
-   .then(()=>self.clients.claim())
  );
 });
 
@@ -71,7 +70,6 @@ self.addEventListener('fetch',event=>{
    return response;
   }catch(error){
    // Only page navigations may fall back to the cached app shell.
-   // Never return index.html for an image, script, or stylesheet request.
    if(request.mode==='navigate'){
     const shell=await caches.match('./index.html');
     if(shell)return shell;
