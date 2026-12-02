@@ -1,7 +1,12 @@
-MY LITTLE WALLET — PINK PANDA DREAMLAND (VISUAL MATCH UPDATE)
+Penny's Dreamland Village – 3D illustration assets
 
-Upload all files in this ZIP to the ROOT of your GitHub Pages repository, replacing files with matching names.
+Transparent-background PNG illustrations, 512 x 512 pixels.
+money-hub.png      -> Money Hub
+savings.png        -> Savings
+panda-garden.png   -> Panda Garden / Goals
+apartment.png      -> Apartment
+bills-debts.png    -> Bills & Debts
+reports.png        -> Reports
+backup-trash.png  -> Backup & Trash
 
-Files: index.html, sw.js, manifest.json, icon-192.png, icon-512.png, apple-touch-icon.png, favicon.png, penny.png, dreamland-banner.jpg.
-
-The app keeps wallet records locally in this Chrome profile using localStorage key myLittleWalletDataV1. Keep a separate JSON backup. Do not clear Chrome/site storage or uninstall the app. After GitHub Pages finishes publishing, open the updated app in the same Chrome profile that contains your wallet data. Incognito uses separate storage and will not show your existing wallet.
+These are real image assets, not a screenshot or mockup. They still need to be uploaded into the app repository and wired into the launcher HTML/CSS before they appear in the live app.
