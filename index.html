@@ -3299,9 +3299,18 @@ button.primary{border-radius:15px!important}
 </head>
 <body>
 
-<div id="walletAfterPinWelcome" role="dialog" aria-modal="true" aria-label="Penny's welcome">
+<div id="walletOpeningWelcome" role="dialog" aria-modal="true" aria-label="Penny's welcome">
   <div class="penny-welcome-card">
-    <img src="./Penny%20welcome.gif?v=262" alt="Penny welcoming you after PIN unlock">
+    <img src="./Penny%20welcome.gif?v=265" alt="Penny welcoming you">
+    <h1>Welcome to My Little Wallet!</h1>
+    <p>Let's make your money dreams come true, one little step at a time.</p>
+    <button type="button" onclick="walletContinueToPin()">Continue</button>
+  </div>
+</div>
+
+<div id="walletAfterPinWelcome" role="dialog" aria-modal="true" aria-label="Penny waving welcome">
+  <div class="penny-welcome-card">
+    <img src="./Penny%20Waving.gif?v=265" alt="Penny waving after PIN unlock">
     <h1>Welcome to your little wallet!</h1>
     <p>Your money dreams start with one little step.</p>
     <button type="button" onclick="walletContinueAfterPinWelcome()">Open my wallet</button>
@@ -3357,7 +3366,7 @@ button.primary{border-radius:15px!important}
 <section id="home" class="panel">
 <div class="penny-hero">
   <div class="penny-welcome-picture">
-    <img src="./Penny%20Waving.gif?v=262" alt="Penny the sunflower panda waving on your dashboard" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
+    <img src="./Penny%20for%20mean%20time.gif?v=265" alt="Penny the sunflower panda waving on your dashboard" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
     <span class="penny-sparkle sparkle-one" aria-hidden="true">✧</span>
     <span class="penny-sparkle sparkle-two" aria-hidden="true">♡</span>
     <span class="penny-sparkle sparkle-three" aria-hidden="true">✦</span>
@@ -7765,9 +7774,11 @@ const WALLET_SESSION_UNLOCK = 'myLittleWalletSessionUnlockedV1';
 function walletUnlock() {
   try { sessionStorage.setItem(WALLET_SESSION_UNLOCK, 'yes'); } catch (error) {}
   const lock = document.getElementById('walletLockScreen');
+  const opening = document.getElementById('walletOpeningWelcome');
   const toast = document.getElementById('walletWelcomeToast');
   const afterPin = document.getElementById('walletAfterPinWelcome');
   if (lock) lock.style.display = 'none';
+  if (opening) opening.style.display = 'none';
   if (toast) toast.style.display = 'none';
   if (afterPin) afterPin.style.display = 'flex';
 }
@@ -7792,27 +7803,32 @@ function walletGoToDashboard() {
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
-  // Run startup only after the welcome, PIN, and dashboard elements exist in the page.
-  document.addEventListener('DOMContentLoaded', function () {
-    if(walletDataLoadWarning){
-      setTimeout(()=>alert(walletDataLoadWarning),350);
-    }
-    const walletAlreadyUnlockedThisTab =
-      sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
-      !!localStorage.getItem(WALLET_PIN_HASH);
-
-    if (walletAlreadyUnlockedThisTab) {
-      document.getElementById('walletLockScreen').style.display = 'none';
-      document.querySelectorAll('.panel').forEach(panel => panel.classList.add('hidden'));
-      document.getElementById('home').classList.remove('hidden');
-      document.querySelectorAll('.nav button').forEach(button => button.classList.remove('active'));
-      const homeButton = document.querySelector('.nav button[data-tab="home"]');
-      if (homeButton) homeButton.classList.add('active');
+  function walletContinueToPin() {
+    const opening = document.getElementById('walletOpeningWelcome');
+    if (opening) opening.style.display = 'none';
+    let alreadyUnlocked = false;
+    try {
+      alreadyUnlocked = sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
+        !!localStorage.getItem(WALLET_PIN_HASH);
+    } catch (error) {}
+    if (alreadyUnlocked) {
+      const afterPin = document.getElementById('walletAfterPinWelcome');
+      if (afterPin) afterPin.style.display = 'flex';
     } else {
-      const opening = document.getElementById('walletOpeningWelcome');
-      if (opening) opening.style.display = 'none';
       walletLock();
     }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    if (walletDataLoadWarning) setTimeout(() => alert(walletDataLoadWarning), 350);
+    document.querySelectorAll('.panel').forEach(panel => panel.classList.add('hidden'));
+    const opening = document.getElementById('walletOpeningWelcome');
+    const afterPin = document.getElementById('walletAfterPinWelcome');
+    const lock = document.getElementById('walletLockScreen');
+    if (afterPin) afterPin.style.display = 'none';
+    if (lock) lock.style.display = 'none';
+    if (opening) opening.style.display = 'flex';
+    if (typeof walletEnsureHomeButtons === 'function') walletEnsureHomeButtons();
   });
   
 </script>
