@@ -3489,7 +3489,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 <div class="penny-orbit-stage">
 <div class="penny-hero">
   <div class="penny-welcome-picture">
-    <img src="./Penny%20for%20mean%20time.gif?v=265" alt="Penny the sunflower panda waving on your dashboard" style="display:block;width:240px;height:240px;object-fit:contain;margin:auto;">
+    <img src="./penny_09_waving.png?v=309" alt="Penny the sunflower panda waving on your dashboard" style="display:block;width:112px;height:112px;max-width:100%;object-fit:contain;margin:auto;">
     <span class="penny-sparkle sparkle-one" aria-hidden="true">✧</span>
     <span class="penny-sparkle sparkle-two" aria-hidden="true">♡</span>
     <span class="penny-sparkle sparkle-three" aria-hidden="true">✦</span>
@@ -8251,6 +8251,22 @@ function receiptScanSourceChanged(){
   #home #homeLauncher .home-launcher-grid>button:before{top:46px!important;height:68px!important;width:min(100%,132px)!important}
 }
 /* ===== END CONSOLIDATED DREAMLAND CLOUD BUTTONS ===== */
+/* Final compact artwork sizing + consistent expression-Penny dashboard source. */
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  max-width:36px!important;max-height:36px!important;
+}
+#home #homeLauncher .home-launcher-grid>button img.launcher-art{
+  display:block!important;width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+  max-width:34px!important;max-height:34px!important;object-fit:contain!important;
+}
+@media(max-width:390px){
+ #home #homeLauncher .home-launcher-grid>button .menu-icon{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important}
+ #home #homeLauncher .home-launcher-grid>button img.launcher-art{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;max-width:32px!important;max-height:32px!important}
+}
+#home .penny-hero .penny-welcome-picture>img{width:112px!important;height:112px!important;max-width:112px!important;max-height:112px!important;object-fit:contain!important}
+@media(max-width:390px){#home .penny-hero .penny-welcome-picture>img{width:104px!important;height:104px!important;max-width:104px!important;max-height:104px!important}}
+
 
 /* HARD CAP: dashboard village shortcut artwork must stay compact on phones. */
 #home #homeLauncher .home-launcher-grid>button .menu-icon{
@@ -8303,7 +8319,7 @@ function receiptScanSourceChanged(){
     try{localStorage.setItem(storageKey,name)}catch(e){}
     const img=image();
     if(img){
-      img.src='./'+mood.file+'?v=284';
+      img.src='./'+mood.file+'?v=309';
       img.alt=mood.alt;
       img.dataset.pennyMood=name;
     }
