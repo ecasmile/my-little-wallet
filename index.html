@@ -7439,12 +7439,12 @@ document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
  const messages=["I'm glad you're here. One little step at a time!","Your dreams matter. Let's give today's pesos a purpose.","You don't need a perfect budget. A gentle, realistic plan is enough.","Every peso saved is a little promise to your future self.","Take a breath. We can figure out your money together.","Small progress is still progress. I'm cheering for you!","Let's make room for needs, savings, and a little joy too."];
  function pickWelcome(){const bubble=document.getElementById('pennyOrbitThought');if(!bubble)return;let last=-1;try{last=Number(sessionStorage.getItem('pennyWelcomeMessageIndex')||-1)}catch(e){}let next=Math.floor(Math.random()*messages.length);if(messages.length>1&&next===last)next=(next+1)%messages.length;bubble.textContent='“'+messages[next]+'”';try{sessionStorage.setItem('pennyWelcomeMessageIndex',String(next))}catch(e){}}
  function setup(){
-  const home=document.getElementById('home'),hero=home&&home.querySelector('.penny-hero'),grid=home&&home.querySelector('.home-launcher-grid');
+  const home=document.getElementById('home'),hero=home&&home.querySelector('.penny-hero'),launcher=home&&home.querySelector('#homeLauncher');
   if(!home||!hero){document.documentElement.classList.remove('wallet-dashboard-preparing');return;}
   let stage=home.querySelector('.penny-orbit-stage');
   if(!stage){stage=document.createElement('div');stage.className='penny-orbit-stage';stage.setAttribute('aria-label','Penny and your wallet shortcuts');hero.parentNode.insertBefore(stage,hero);}
   if(hero.parentNode!==stage)stage.appendChild(hero);
-  if(grid&&grid.parentNode!==stage)stage.appendChild(grid);
+  if(launcher&&launcher.parentNode!==stage)stage.appendChild(launcher);
   let bubble=document.getElementById('pennyOrbitThought');
   if(!bubble){bubble=document.createElement('button');bubble.type='button';bubble.id='pennyOrbitThought';bubble.className='penny-orbit-thought';bubble.setAttribute('aria-label','Penny welcome message. Tap to chat with Penny.');hero.appendChild(bubble);}
   bubble.type='button';bubble.addEventListener('click',window.pennyOpenChat);
@@ -8335,6 +8335,11 @@ function receiptScanSourceChanged(){
     top:40px!important;width:min(100%,118px)!important;height:62px!important;
   }
 }
+</style>
+
+<style id="dashboard-launcher-structure-fix">
+/* Keep the Dreamland Village heading visible above its shortcut tiles. */
+#home #homeLauncher>.home-launcher-heading{display:block!important;}
 </style>
 
 <script id="penny-reactions-v284">
