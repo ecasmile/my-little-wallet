@@ -8343,29 +8343,18 @@ function receiptScanSourceChanged(){
 </style>
 
 <style id="wallet-all-buttons-cloud-style">
-/* True cloud silhouette: fixed-size rounded puffs, not stretched corner radii.
-   The mask changes only the visible shape; the full button remains clickable. */
+/* One scalable SVG cloud mask avoids the stretched, layered-gradient shape. */
 button:not(#home #homeLauncher .home-launcher-grid>button){
   border:0!important;
   border-radius:0!important;
-  -webkit-mask-image:
-    radial-gradient(circle 17px at 16% 25px,#000 98%,transparent 100%),
-    radial-gradient(circle 21px at 37% 20px,#000 98%,transparent 100%),
-    radial-gradient(circle 20px at 62% 20px,#000 98%,transparent 100%),
-    radial-gradient(circle 17px at 84% 26px,#000 98%,transparent 100%),
-    radial-gradient(ellipse 65% 70% at 50% 62%,#000 98%,transparent 100%);
-  -webkit-mask-size:100% 100%;
-  -webkit-mask-repeat:no-repeat;
-  -webkit-mask-composite:source-over;
-  mask-image:
-    radial-gradient(circle 17px at 16% 25px,#000 98%,transparent 100%),
-    radial-gradient(circle 21px at 37% 20px,#000 98%,transparent 100%),
-    radial-gradient(circle 20px at 62% 20px,#000 98%,transparent 100%),
-    radial-gradient(circle 17px at 84% 26px,#000 98%,transparent 100%),
-    radial-gradient(ellipse 65% 70% at 50% 62%,#000 98%,transparent 100%);
-  mask-size:100% 100%;
-  mask-repeat:no-repeat;
-  mask-composite:add;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='xMidYMid meet'%3E%3Cpath d='M43 105C21 105 7 90 7 70c0-19 14-34 33-35C45 16 60 5 77 5c18 0 31 13 33 30 8-10 19-15 31-13 17 2 29 16 29 33 17 1 23 14 23 27 0 15-12 25-29 25H43Z' fill='white'/%3E%3C/svg%3E")!important;
+  -webkit-mask-repeat:no-repeat!important;
+  -webkit-mask-position:center!important;
+  -webkit-mask-size:100% 100%!important;
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120' preserveAspectRatio='xMidYMid meet'%3E%3Cpath d='M43 105C21 105 7 90 7 70c0-19 14-34 33-35C45 16 60 5 77 5c18 0 31 13 33 30 8-10 19-15 31-13 17 2 29 16 29 33 17 1 23 14 23 27 0 15-12 25-29 25H43Z' fill='white'/%3E%3C/svg%3E")!important;
+  mask-repeat:no-repeat!important;
+  mask-position:center!important;
+  mask-size:100% 100%!important;
   box-shadow:0 4px 0 rgba(205,174,207,.62),0 7px 13px rgba(145,105,151,.13),inset 0 2px 0 rgba(255,255,255,.88)!important;
   filter:drop-shadow(0 4px 3px rgba(145,105,151,.12));
   transition:transform .16s ease,filter .16s ease!important;
