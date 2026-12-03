@@ -8205,6 +8205,51 @@ function receiptScanSourceChanged(){
  #moneyhub>.hub-tabs>.hub-tab:before{top:27px!important}
  #moneyhub>.hub-tabs>.hub-tab>img{width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;max-width:49px!important;max-height:49px!important}
 }
+
+/* FINAL SAFETY OVERRIDE: keep dashboard launcher artwork inside its own tile.
+   This prevents any broad image rule from letting the Money Hub artwork cover Home. */
+#home #homeLauncher,
+#home #homeLauncher .home-launcher-grid{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+}
+#home #homeLauncher .home-launcher-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:end!important;gap:10px 8px!important;
+}
+#home #homeLauncher .home-launcher-grid>button{
+  position:relative!important;display:block!important;
+  width:100%!important;height:158px!important;min-height:158px!important;max-height:158px!important;
+  min-width:0!important;overflow:visible!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+  position:absolute!important;left:50%!important;top:0!important;
+  width:86px!important;height:86px!important;min-width:86px!important;min-height:86px!important;
+  max-width:86px!important;max-height:86px!important;transform:translateX(-50%)!important;
+  overflow:visible!important;
+}
+#home #homeLauncher .home-launcher-grid>button img.launcher-art,
+#home #homeLauncher .home-launcher-grid>button img.launcher-art[src="money-hub.png"]{
+  display:block!important;position:relative!important;inset:auto!important;
+  width:86px!important;height:86px!important;min-width:86px!important;min-height:86px!important;
+  max-width:86px!important;max-height:86px!important;object-fit:contain!important;
+  object-position:center!important;transform:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:before{
+  top:68px!important;width:min(100%,158px)!important;height:82px!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b{
+  bottom:12px!important;
+}
+@media(max-width:390px){
+  #home #homeLauncher .home-launcher-grid>button{height:146px!important;min-height:146px!important;max-height:146px!important}
+  #home #homeLauncher .home-launcher-grid>button .menu-icon,
+  #home #homeLauncher .home-launcher-grid>button img.launcher-art,
+  #home #homeLauncher .home-launcher-grid>button img.launcher-art[src="money-hub.png"]{
+    width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important;
+    max-width:78px!important;max-height:78px!important;
+  }
+}
+
 /* ===== END CONSOLIDATED DREAMLAND CLOUD BUTTONS ===== */
 
 </style>
