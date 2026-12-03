@@ -7440,29 +7440,54 @@ document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
  function pickWelcome(){const bubble=document.getElementById('pennyOrbitThought');if(!bubble)return;let last=-1;try{last=Number(sessionStorage.getItem('pennyWelcomeMessageIndex')||-1)}catch(e){}let next=Math.floor(Math.random()*messages.length);if(messages.length>1&&next===last)next=(next+1)%messages.length;bubble.textContent='“'+messages[next]+'”';try{sessionStorage.setItem('pennyWelcomeMessageIndex',String(next))}catch(e){}}
  function setup(){
   const home=document.getElementById('home'),hero=home&&home.querySelector('.penny-hero'),grid=home&&home.querySelector('.home-launcher-grid');
-  if(!home||!hero||!grid){document.documentElement.classList.remove('wallet-dashboard-preparing');return;}
-  if(home.querySelector('.penny-orbit-stage')){document.documentElement.classList.remove('wallet-dashboard-preparing');return;}
-  const stage=document.createElement('div');stage.className='penny-orbit-stage';stage.setAttribute('aria-label','Penny in the middle, surrounded by wallet shortcuts');hero.parentNode.insertBefore(stage,hero);stage.appendChild(hero);stage.appendChild(grid);
-  const bubble=document.createElement('button');bubble.type='button';bubble.id='pennyOrbitThought';bubble.className='penny-orbit-thought';bubble.addEventListener('click',()=>window.pennyOpenChat());bubble.setAttribute('aria-label','Penny welcome message. Tap to talk to Penny.');
-  const talk=document.createElement('button');talk.type='button';talk.className='penny-talk-button';talk.textContent='Talk to Penny';talk.addEventListener('click',()=>window.pennyOpenChat());hero.appendChild(bubble);hero.appendChild(talk);
-  const image=hero.querySelector('img');if(image){image.tabIndex=0;image.setAttribute('role','button');image.setAttribute('aria-label','Tap Penny to talk');image.addEventListener('click',()=>window.pennyOpenChat());image.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.pennyOpenChat()}})}
-  pickWelcome();const input=document.getElementById('pennyChatInput');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter')window.pennySendChat()});
+  if(!home||!hero){document.documentElement.classList.remove('wallet-dashboard-preparing');return;}
+  let stage=home.querySelector('.penny-orbit-stage');
+  if(!stage){stage=document.createElement('div');stage.className='penny-orbit-stage';stage.setAttribute('aria-label','Penny and your wallet shortcuts');hero.parentNode.insertBefore(stage,hero);}
+  if(hero.parentNode!==stage)stage.appendChild(hero);
+  if(grid&&grid.parentNode!==stage)stage.appendChild(grid);
+  let bubble=document.getElementById('pennyOrbitThought');
+  if(!bubble){bubble=document.createElement('button');bubble.type='button';bubble.id='pennyOrbitThought';bubble.className='penny-orbit-thought';bubble.setAttribute('aria-label','Penny welcome message. Tap to chat with Penny.');hero.appendChild(bubble);}
+  bubble.type='button';bubble.addEventListener('click',window.pennyOpenChat);
+  let talk=hero.querySelector('.penny-talk-button');
+  if(!talk){talk=document.createElement('button');talk.type='button';talk.className='penny-talk-button';talk.textContent='Chat with Penny';hero.appendChild(talk);}
+  talk.addEventListener('click',window.pennyOpenChat);
+  const image=hero.querySelector('.penny-welcome-picture img')||hero.querySelector('img');
+  if(image&&!image.dataset.pennyChatBound){image.dataset.pennyChatBound='yes';image.tabIndex=0;image.setAttribute('role','button');image.setAttribute('aria-label','Tap Penny to chat');image.addEventListener('click',window.pennyOpenChat);image.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();window.pennyOpenChat();}});}
+  pickWelcome();
+  const input=document.getElementById('pennyChatInput');if(input&&!input.dataset.pennyEnterBound){input.dataset.pennyEnterBound='yes';input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();window.pennySendChat();}});}
+  const dialog=document.getElementById('pennyCompanionDialog');if(dialog&&!dialog.dataset.pennyCloseBound){dialog.dataset.pennyCloseBound='yes';dialog.addEventListener('click',e=>{if(e.target===dialog)window.pennyCloseChat();});}
   document.documentElement.classList.remove('wallet-dashboard-preparing');
  }
- window.pennyOpenChat=function(){const d=document.getElementById('pennyCompanionDialog');if(d){d.classList.add('open');const input=document.getElementById('pennyChatInput');if(input)input.focus()}};
- window.pennyCloseChat=function(){const d=document.getElementById('pennyCompanionDialog');if(d)d.classList.remove('open')};
- window.pennyAskPreset=function(q){const input=document.getElementById('pennyChatInput');if(input)input.value=q;window.pennySendChat()};
- function addLine(value,who){const log=document.getElementById('pennyChatLog');if(!log)return;const item=document.createElement('div');item.className='penny-chat-line '+who;item.textContent=value;log.appendChild(item);log.scrollTop=log.scrollHeight}
+ window.pennyOpenChat=function(){const d=document.getElementById('pennyCompanionDialog');if(d){d.classList.add('open');d.setAttribute('aria-hidden','false');const input=document.getElementById('pennyChatInput');if(input)setTimeout(()=>input.focus(),50);}};
+ window.pennyCloseChat=function(){const d=document.getElementById('pennyCompanionDialog');if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}};
+ window.pennyAskPreset=function(q){const input=document.getElementById('pennyChatInput');if(input){input.value=q;window.pennySendChat();}};
+ function addLine(value,who){const log=document.getElementById('pennyChatLog');if(!log)return;const item=document.createElement('div');item.className='penny-chat-line '+who;item.textContent=value;log.appendChild(item);log.scrollTop=log.scrollHeight;}
  window.pennySendChat=function(){
   const input=document.getElementById('pennyChatInput');if(!input)return;const q=input.value.trim();if(!q)return;input.value='';addLine(q,'user');
   const lower=q.toLowerCase(),match=q.replace(/,/g,'').match(/\d+(?:\.\d{1,2})?/);let answer='';
-  if(lower.includes('salary')||lower.includes('payday')||lower.includes('divide')||lower.includes('budget')||lower.includes('allocate')){
-   if(match&&Number(match[0])>0){answer='I noted the amount you mentioned. Open the full Payday Planner below and enter ₱'+Number(match[0]).toLocaleString('en-PH')+' as your expected take-home pay. Then we can organize it around your actual bills and priorities.'}
-   else{answer='Of course! Open the full Payday Planner below. It lets you plan your 15th and end-month pay around bills, essentials, savings, and personal spending.'}
-  }else if(lower.includes('save')||lower.includes('goal')){answer='Start with an amount you can keep consistently after essentials and bills. A smaller repeatable amount is better than a target that leaves you short.'}
-  else if(lower.includes('bill')||lower.includes('debt')||lower.includes('due')){answer='List due dates and required payments first. Cover essentials and minimum payments, then decide what extra amount can go toward a debt.'}
-  else if(lower.includes('buy')||lower.includes('purchase')||lower.includes('afford')||lower.includes('shopping')){answer='Check what remains after upcoming bills, essentials, and planned savings. If the purchase would make those short, consider waiting.'}
-  else{answer='I can help with salary division, savings goals, bills, debt priorities, and spending decisions. Tell me your take-home pay or the decision you are weighing.'}
+  const incomeCats=['Salary','Overtime','Night differential','Holiday pay','Other income'];
+  const month=new Date().toISOString().slice(0,7),entries=Array.isArray(window.db?.personal)?window.db.personal.filter(x=>(x.date||'').slice(0,7)===month):[];
+  const income=entries.filter(x=>incomeCats.includes(x.category)).reduce((a,x)=>a+(Number(x.amount)||0),0);
+  const spending=entries.filter(x=>!incomeCats.includes(x.category)).reduce((a,x)=>a+(Number(x.amount)||0),0);
+  const savings=Array.isArray(window.db?.savings)?window.db.savings.reduce((sum,x)=>sum+((x.type==='Deposit'||x.type==='Transfer in')?1:-1)*(Number(x.amount)||0),0):0;
+  if(/salary|payday|divide|budget|allocate|plan my pay/.test(lower)){
+   answer=match&&Number(match[0])>0?'For the ₱'+Number(match[0]).toLocaleString('en-PH')+' you mentioned, let’s make a realistic plan. Open my Payday Planner below and enter that amount as your expected take-home pay. We can divide it between bills, essentials, savings and personal spending.':'Absolutely. Open my Payday Planner below to plan your 15th or end-month pay. We’ll cover bills and essentials first, choose a manageable savings amount, then set a safe personal-spending limit.';
+  }else if(/sav(ed|ings)|deposit|balance/.test(lower)){
+   answer='Based on the savings transactions recorded in your wallet, your net savings balance is '+(typeof money==='function'?money(savings):'₱'+savings.toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}))+'. I can also help you choose a realistic next savings target.';
+  }else if(/spend|expense|spent/.test(lower)){
+   answer='For this month, your recorded personal income is '+(typeof money==='function'?money(income):'₱'+income.toLocaleString('en-PH'))+' and recorded personal spending is '+(typeof money==='function'?money(spending):'₱'+spending.toLocaleString('en-PH'))+'. We can look for a category to gently reduce.';
+  }else if(/income|salary amount/.test(lower)){
+   answer='Your recorded personal income this month is '+(typeof money==='function'?money(income):'₱'+income.toLocaleString('en-PH'))+'. If you want to plan your next pay, open my Payday Planner below.';
+  }else if(/bill|debt|due|pay first|priority/.test(lower)){
+   answer='Let’s prioritize anything due soon, essential bills, and required debt payments first. Then we can decide what extra amount is safe to put toward a debt. Open Bills & Debts to review the recorded due dates.';
+  }else if(/buy|purchase|afford|shopping/.test(lower)){
+   answer='Before buying it, subtract upcoming bills, essentials and your planned savings from the money available until your next payday. If the purchase uses money needed for those priorities, it may be safer to wait.';
+  }else if(/goal|progress|panda garden/.test(lower)){
+   const goals=Array.isArray(window.db?.goals)?window.db.goals:[];
+   answer=goals.length?'You have '+goals.length+' savings goal(s) saved. Open Panda Garden to see each target and its progress. We can adjust the next contribution to fit your payday plan.':'You have no savings goals recorded yet. Let’s create one in Panda Garden, then choose a small payday contribution you can maintain.';
+  }else{
+   answer='I’m here to help you plan your money. You can ask me about your salary, spending, savings, goals, bills, debts, or whether you can afford a purchase. I use your wallet’s locally saved summary for relevant answers; I do not send your full wallet or PIN anywhere.';
+  }
   addLine(answer,'penny');
  };
  document.addEventListener('DOMContentLoaded',setup);if(document.readyState!=='loading')setup();
