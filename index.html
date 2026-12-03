@@ -8291,6 +8291,50 @@ function receiptScanSourceChanged(){
 }
 
 
+
+/* Dashboard shortcut size correction — one compact icon above each cloud. */
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+  height:126px!important;min-height:126px!important;max-height:126px!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+  top:0!important;left:50%!important;
+  width:38px!important;height:38px!important;
+  min-width:38px!important;min-height:38px!important;
+  max-width:38px!important;max-height:38px!important;
+  transform:translateX(-50%)!important;
+}
+#home #homeLauncher .home-launcher-grid>button img.launcher-art{
+  width:38px!important;height:38px!important;
+  min-width:38px!important;min-height:38px!important;
+  max-width:38px!important;max-height:38px!important;
+  object-fit:contain!important;object-position:center!important;
+}
+#home #homeLauncher .home-launcher-grid>button:before{
+  top:44px!important;width:min(100%,126px)!important;height:66px!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b{
+  bottom:5px!important;font-size:12px!important;
+}
+@media(max-width:390px){
+  #home #homeLauncher .home-launcher-grid>button,
+  #home #homeLauncher .home-launcher-grid>button:hover,
+  #home #homeLauncher .home-launcher-grid>button:focus,
+  #home #homeLauncher .home-launcher-grid>button:active{
+    height:118px!important;min-height:118px!important;max-height:118px!important;
+  }
+  #home #homeLauncher .home-launcher-grid>button .menu-icon,
+  #home #homeLauncher .home-launcher-grid>button img.launcher-art{
+    width:34px!important;height:34px!important;
+    min-width:34px!important;min-height:34px!important;
+    max-width:34px!important;max-height:34px!important;
+  }
+  #home #homeLauncher .home-launcher-grid>button:before{
+    top:40px!important;width:min(100%,118px)!important;height:62px!important;
+  }
+}
 </style>
 
 <script id="penny-reactions-v284">
