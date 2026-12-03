@@ -8101,6 +8101,19 @@ function receiptScanSourceChanged(){
  margin:0 auto!important;filter:drop-shadow(0 9px 8px rgba(90,58,91,.22))!important;
  transition:transform .2s ease,filter .2s ease!important;
 }
+/* Clean the exported dashboard artwork: trim stray lavender edge fragments
+   while preserving the full illustrated buildings and cloud bases. */
+#home #homeLauncher .home-launcher-grid>button img.launcher-art[src="panda-garden.png"],
+#home #homeLauncher .home-launcher-grid>button img.launcher-art[src="apartment.png"],
+#home #homeLauncher .home-launcher-grid>button img.launcher-art[src="bills-debts.png"],
+#home #homeLauncher .home-launcher-grid>button img.launcher-art[src="reports.png"]{
+ clip-path:inset(13% 0 0 0)!important;
+}
+#home #homeLauncher .home-launcher-grid>button img.launcher-art[src="backup-trash.png"]{
+ /* Notch out the thin top strip and the small left-edge remnant only. */
+ clip-path:polygon(0 0,11% 0,11% 11.5%,74% 11.5%,74% 0,100% 0,100% 100%,0 100%,0 92%,13% 92%,13% 74%,0 74%)!important;
+}
+
 #home #homeLauncher .home-launcher-grid>button:hover img.launcher-art{transform:translateY(-4px) scale(1.04)!important}
 #home #homeLauncher .home-launcher-grid>button:active img.launcher-art{transform:translateY(2px) scale(.98)!important}
 #home #homeLauncher .home-launcher-grid>button>b{
