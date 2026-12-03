@@ -4114,7 +4114,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 <section id="moneyhub" class="panel hidden">
 <div class="card"><h2>Money Hub</h2><p class="muted">Track salary, spending, transfers, and money lent. Transfers are not income or expenses. Loans are receivables, not spending.</p><div class="grid">
 <div class="metric"><small>Salary available</small><strong id="hubSalaryBalance">₱0.00</strong></div><div class="metric"><small>Extra Money</small><strong id="hubExtraBalance">₱0.00</strong></div><div class="metric"><small>Money lent outstanding</small><strong id="hubLoanBalance">₱0.00</strong></div><div class="metric"><small>Apartment cash available</small><strong id="hubApartmentBalance">₱0.00</strong></div></div></div>
-<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')"><img src="./icons/salary.png?v=224" alt="">Salary</button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')"><img src="./icons/personal.png?v=224" alt="">Personal</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')"><img src="./icons/spending.png?v=224" alt="">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')"><img src="./icons/transfers.png?v=224" alt="">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')"><img src="./icons/money-lent.png?v=224" alt="">Money Lent</button></div>
+<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')" aria-label="Salary"><img src="./icons/salary.png?v=224" alt="">Salary</button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')" aria-label="Personal"><img src="./icons/personal.png?v=224" alt="">Personal</button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')" aria-label="Spending"><img src="./icons/spending.png?v=224" alt="">Spending</button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')" aria-label="Transfers"><img src="./icons/transfers.png?v=224" alt="">Transfers</button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')" aria-label="Money Lent"><img src="./icons/money-lent.png?v=224" alt="">Money Lent</button></div>
 <div id="hubPersonalPanel" class="hub-subpanel hidden"><div class="card"><h2>Personal money</h2>
 <div class="forms">
 <div><label>Entry type</label><select id="pType"><option>Income</option><option>Expense</option></select></div>
@@ -8129,7 +8129,7 @@ function receiptScanSourceChanged(){
  box-sizing:border-box!important;padding:0 3px 10px!important;margin:0!important;gap:0!important;
  border:0!important;border-radius:0!important;background:transparent!important;
  background-color:transparent!important;box-shadow:none!important;
- color:#704969!important;font-size:11px!important;font-weight:800!important;line-height:1.15!important;
+ color:transparent!important;font-size:0!important;font-weight:800!important;line-height:0!important;
  text-align:center!important;white-space:normal!important;
 }
 #moneyhub>.hub-tabs>.hub-tab:before,
@@ -8163,7 +8163,7 @@ function receiptScanSourceChanged(){
 #moneyhub>.hub-tabs>.hub-tab:active{transform:translateY(2px) scale(.98)!important}
 @media(max-width:390px){
  #moneyhub>.hub-tabs{gap:2px!important;padding:8px 2px 12px!important}
- #moneyhub>.hub-tabs>.hub-tab{flex-basis:74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;height:96px!important;min-height:96px!important;max-height:96px!important;font-size:10px!important}
+ #moneyhub>.hub-tabs>.hub-tab{flex-basis:74px!important;width:74px!important;min-width:74px!important;max-width:74px!important;height:96px!important;min-height:96px!important;max-height:96px!important;font-size:0!important}
  #moneyhub>.hub-tabs>.hub-tab:before{top:27px!important}
  #moneyhub>.hub-tabs>.hub-tab>img{width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;max-width:49px!important;max-height:49px!important}
 }
