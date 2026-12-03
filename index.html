@@ -3420,7 +3420,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 
 
 <style id="penny-village-cloud-size-and-label-fix">
-/* Bigger, fuller cloud platforms with readable labels on phone screens. */
+/* Cloud platforms stay consistent; label type scales to each shortcut name. */
 #home #homeLauncher .home-launcher-grid{gap:12px 9px!important}
 #home #homeLauncher .home-launcher-grid>button,
 #home #homeLauncher .home-launcher-grid>button:hover,
@@ -3440,10 +3440,16 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
   max-width:48px!important;max-height:48px!important;
 }
 #home #homeLauncher .home-launcher-grid>button>b{
-  bottom:13px!important;width:94%!important;max-width:none!important;
-  font-size:13px!important;line-height:1.22!important;white-space:normal!important;
-  overflow-wrap:anywhere!important;text-align:center!important;
+  bottom:13px!important;width:96%!important;max-width:none!important;
+  font-size:13px!important;line-height:1.2!important;white-space:normal!important;
+  overflow-wrap:normal!important;word-break:normal!important;text-align:center!important;
+  text-wrap:balance!important;
 }
+/* Longer names get slightly smaller type so they fit without awkward breaks. */
+#home #homeLauncher .home-launcher-grid>button:nth-child(1)>b{font-size:12.5px!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(3)>b{font-size:12px!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(5)>b{font-size:11.5px!important}
+#home #homeLauncher .home-launcher-grid>button:nth-child(7)>b{font-size:11.5px!important}
 @media(max-width:390px){
   #home #homeLauncher .home-launcher-grid>button,
   #home #homeLauncher .home-launcher-grid>button:hover,
@@ -3459,9 +3465,11 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
     max-width:46px!important;max-height:46px!important;
   }
-  #home #homeLauncher .home-launcher-grid>button>b{
-    bottom:12px!important;font-size:12.5px!important;line-height:1.2!important;
-  }
+  #home #homeLauncher .home-launcher-grid>button>b{bottom:12px!important}
+  #home #homeLauncher .home-launcher-grid>button:nth-child(1)>b{font-size:12px!important}
+  #home #homeLauncher .home-launcher-grid>button:nth-child(3)>b{font-size:11.5px!important}
+  #home #homeLauncher .home-launcher-grid>button:nth-child(5)>b{font-size:11px!important}
+  #home #homeLauncher .home-launcher-grid>button:nth-child(7)>b{font-size:11px!important}
 }
 </style>
 
