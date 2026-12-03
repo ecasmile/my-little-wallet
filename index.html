@@ -8206,50 +8206,50 @@ function receiptScanSourceChanged(){
  #moneyhub>.hub-tabs>.hub-tab>img{width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;max-width:49px!important;max-height:49px!important}
 }
 
-/* FINAL SAFETY OVERRIDE: keep dashboard launcher artwork inside its own tile.
-   This prevents any broad image rule from letting the Money Hub artwork cover Home. */
+/* FINAL DASHBOARD ICON SCALE: compact artwork, cloud remains the clickable platform. */
 #home #homeLauncher,
 #home #homeLauncher .home-launcher-grid{
   position:relative!important;isolation:isolate!important;overflow:visible!important;
 }
 #home #homeLauncher .home-launcher-grid{
   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  align-items:end!important;gap:10px 8px!important;
+  align-items:end!important;gap:6px 8px!important;
 }
 #home #homeLauncher .home-launcher-grid>button{
-  position:relative!important;display:block!important;
-  width:100%!important;height:158px!important;min-height:158px!important;max-height:158px!important;
-  min-width:0!important;overflow:visible!important;
+  position:relative!important;display:block!important;box-sizing:border-box!important;
+  width:100%!important;height:132px!important;min-height:132px!important;max-height:132px!important;
+  min-width:0!important;padding:0!important;overflow:visible!important;
 }
 #home #homeLauncher .home-launcher-grid>button .menu-icon{
   position:absolute!important;left:50%!important;top:0!important;
-  width:86px!important;height:86px!important;min-width:86px!important;min-height:86px!important;
-  max-width:86px!important;max-height:86px!important;transform:translateX(-50%)!important;
-  overflow:visible!important;
+  display:grid!important;place-items:center!important;
+  width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;
+  max-width:62px!important;max-height:62px!important;transform:translateX(-50%)!important;
+  margin:0!important;padding:0!important;overflow:visible!important;background:transparent!important;
 }
 #home #homeLauncher .home-launcher-grid>button img.launcher-art,
 #home #homeLauncher .home-launcher-grid>button img.launcher-art[src="money-hub.png"]{
   display:block!important;position:relative!important;inset:auto!important;
-  width:86px!important;height:86px!important;min-width:86px!important;min-height:86px!important;
-  max-width:86px!important;max-height:86px!important;object-fit:contain!important;
+  width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;
+  max-width:60px!important;max-height:60px!important;object-fit:contain!important;
   object-position:center!important;transform:none!important;
 }
 #home #homeLauncher .home-launcher-grid>button:before{
-  top:68px!important;width:min(100%,158px)!important;height:82px!important;
+  top:51px!important;width:min(100%,140px)!important;height:72px!important;
 }
 #home #homeLauncher .home-launcher-grid>button>b{
-  bottom:12px!important;
+  bottom:7px!important;font-size:12px!important;
 }
 @media(max-width:390px){
-  #home #homeLauncher .home-launcher-grid>button{height:146px!important;min-height:146px!important;max-height:146px!important}
+  #home #homeLauncher .home-launcher-grid>button{height:124px!important;min-height:124px!important;max-height:124px!important}
   #home #homeLauncher .home-launcher-grid>button .menu-icon,
   #home #homeLauncher .home-launcher-grid>button img.launcher-art,
   #home #homeLauncher .home-launcher-grid>button img.launcher-art[src="money-hub.png"]{
-    width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important;
-    max-width:78px!important;max-height:78px!important;
+    width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;
+    max-width:54px!important;max-height:54px!important;
   }
+  #home #homeLauncher .home-launcher-grid>button:before{top:46px!important;height:68px!important;width:min(100%,132px)!important}
 }
-
 /* ===== END CONSOLIDATED DREAMLAND CLOUD BUTTONS ===== */
 
 </style>
