@@ -7466,10 +7466,10 @@ document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
   const input=document.getElementById('pennyChatInput');if(!input)return;const q=input.value.trim();if(!q)return;input.value='';addLine(q,'user');
   const lower=q.toLowerCase(),match=q.replace(/,/g,'').match(/\d+(?:\.\d{1,2})?/);let answer='';
   const incomeCats=['Salary','Overtime','Night differential','Holiday pay','Other income'];
-  const month=new Date().toISOString().slice(0,7),entries=Array.isArray(window.db?.personal)?window.db.personal.filter(x=>(x.date||'').slice(0,7)===month):[];
+  const walletData=(typeof db!=='undefined'&&db)?db:{};const month=new Date().toISOString().slice(0,7),entries=Array.isArray(walletData.personal)?walletData.personal.filter(x=>(x.date||'').slice(0,7)===month):[];
   const income=entries.filter(x=>incomeCats.includes(x.category)).reduce((a,x)=>a+(Number(x.amount)||0),0);
   const spending=entries.filter(x=>!incomeCats.includes(x.category)).reduce((a,x)=>a+(Number(x.amount)||0),0);
-  const savings=Array.isArray(window.db?.savings)?window.db.savings.reduce((sum,x)=>sum+((x.type==='Deposit'||x.type==='Transfer in')?1:-1)*(Number(x.amount)||0),0):0;
+  const savings=Array.isArray(walletData.savings)?walletData.savings.reduce((sum,x)=>sum+((x.type==='Deposit'||x.type==='Transfer in')?1:-1)*(Number(x.amount)||0),0):0;
   if(/salary|payday|divide|budget|allocate|plan my pay/.test(lower)){
    answer=match&&Number(match[0])>0?'For the ₱'+Number(match[0]).toLocaleString('en-PH')+' you mentioned, let’s make a realistic plan. Open my Payday Planner below and enter that amount as your expected take-home pay. We can divide it between bills, essentials, savings and personal spending.':'Absolutely. Open my Payday Planner below to plan your 15th or end-month pay. We’ll cover bills and essentials first, choose a manageable savings amount, then set a safe personal-spending limit.';
   }else if(/sav(ed|ings)|deposit|balance/.test(lower)){
@@ -7483,7 +7483,7 @@ document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
   }else if(/buy|purchase|afford|shopping/.test(lower)){
    answer='Before buying it, subtract upcoming bills, essentials and your planned savings from the money available until your next payday. If the purchase uses money needed for those priorities, it may be safer to wait.';
   }else if(/goal|progress|panda garden/.test(lower)){
-   const goals=Array.isArray(window.db?.goals)?window.db.goals:[];
+   const goals=Array.isArray(walletData.goals)?walletData.goals:[];
    answer=goals.length?'You have '+goals.length+' savings goal(s) saved. Open Panda Garden to see each target and its progress. We can adjust the next contribution to fit your payday plan.':'You have no savings goals recorded yet. Let’s create one in Panda Garden, then choose a small payday contribution you can maintain.';
   }else{
    answer='I’m here to help you plan your money. You can ask me about your salary, spending, savings, goals, bills, debts, or whether you can afford a purchase. I use your wallet’s locally saved summary for relevant answers; I do not send your full wallet or PIN anywhere.';
