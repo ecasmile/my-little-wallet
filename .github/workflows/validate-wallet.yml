@@ -3,7 +3,12 @@ name: Validate wallet JavaScript
 on:
   push:
     branches:
+      - main
+      - fix/shared-clickable-styling
       - money-hub-upgrade
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -12,10 +17,8 @@ jobs:
   syntax-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out upgrade branch
+      - name: Check out triggering branch or pull request
         uses: actions/checkout@v4
-        with:
-          ref: money-hub-upgrade
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -27,7 +30,7 @@ jobs:
           from pathlib import Path
           import re
           html = Path("index.html").read_text()
-          scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", html, flags=re.I | re.S)
+          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", html, flags=re.I | re.S)
           count = 0
           for i, script in enumerate(scripts):
               if script.strip():
@@ -42,7 +45,7 @@ jobs:
           const fs = require('fs');
           const acorn = require('acorn');
           let failed = false;
-          for (const file of fs.readdirSync('/tmp').filter(x => /^wallet-inline-.*\.js$/.test(x))) {
+          for (const file of fs.readdirSync('/tmp').filter(x => /^wallet-inline-.*\\.js$/.test(x))) {
             const path = '/tmp/' + file;
             try {
               acorn.parse(fs.readFileSync(path, 'utf8'), { ecmaVersion: 'latest', sourceType: 'script' });
@@ -62,7 +65,7 @@ jobs:
                 const before = source.slice(0, pos);
                 return { line: before.split('\\n').length, column: pos - before.lastIndexOf('\\n') - 1, context: source.slice(pos, pos + 100) };
               }));
-              const candidates = [';', '}', ')', ']', '};', ');', '});', '})();', '}\n', ')\n', '];'];
+              const candidates = [';', '}', ')', ']', '};', ');', '});', '})();', '}\\n', ')\\n', '];'];
               for (const suffix of candidates) {
                 try { acorn.parse(source + String.fromCharCode(10) + suffix, { ecmaVersion: 'latest', sourceType: 'script' }); console.error('PARSES WITH SUFFIX:', JSON.stringify(suffix)); } catch (e) {}
               }
