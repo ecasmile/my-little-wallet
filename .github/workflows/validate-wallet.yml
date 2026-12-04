@@ -3,7 +3,12 @@ name: Validate wallet JavaScript
 on:
   push:
     branches:
+      - main
+      - fix/shared-clickable-styling
       - money-hub-upgrade
+  pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -12,10 +17,8 @@ jobs:
   syntax-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out upgrade branch
+      - name: Check out triggering branch or pull request
         uses: actions/checkout@v4
-        with:
-          ref: money-hub-upgrade
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -55,12 +58,12 @@ jobs:
               const stack = [];
               let token;
               while ((token = tokenizer.getToken()).type.label !== 'eof') {
-                if (token.type.label === '{' || token.type.label === '${') stack.push(token.start);
+                if (token.type.label === '{' || token.type.label === '\${') stack.push(token.start);
                 if (token.type.label === '}' && stack.length) stack.pop();
               }
               console.error('Unclosed opening braces:', stack.map(pos => {
                 const before = source.slice(0, pos);
-                return { line: before.split('\\n').length, column: pos - before.lastIndexOf('\\n') - 1, context: source.slice(pos, pos + 100) };
+                return { line: before.split('\n').length, column: pos - before.lastIndexOf('\n') - 1, context: source.slice(pos, pos + 100) };
               }));
               const candidates = [';', '}', ')', ']', '};', ');', '});', '})();', '}\n', ')\n', '];'];
               for (const suffix of candidates) {
