@@ -8550,3 +8550,39 @@ button:not(#home #homeLauncher .home-launcher-grid>button):disabled{
 #moneyhub>.hub-tabs>.hub-tab:before{
   z-index:1!important;
 }
+
+<style id="money-hub-floating-icons-final-fix">
+/* Apply this override inside a real style element. Keep icons above, not inside, clouds. */
+#moneyhub>.hub-tabs{
+  overflow-x:auto!important;
+  overflow-y:visible!important;
+}
+#moneyhub>.hub-tabs>.hub-tab,
+#moneyhub>.hub-tabs>.hub-tab:hover,
+#moneyhub>.hub-tabs>.hub-tab:focus,
+#moneyhub>.hub-tabs>.hub-tab:active,
+#moneyhub>.hub-tabs>.hub-tab.active{
+  -webkit-clip-path:none!important;
+  clip-path:none!important;
+  -webkit-mask:none!important;
+  mask:none!important;
+  overflow:visible!important;
+  position:relative!important;
+  isolation:isolate!important;
+}
+#moneyhub>.hub-tabs>.hub-tab>img{
+  position:absolute!important;
+  z-index:5!important;
+  top:2px!important;
+  left:50%!important;
+  bottom:auto!important;
+  transform:translateX(-50%)!important;
+}
+#moneyhub>.hub-tabs>.hub-tab:before{
+  z-index:1!important;
+  top:60px!important;
+}
+@media(max-width:390px){
+  #moneyhub>.hub-tabs>.hub-tab:before{top:56px!important}
+}
+</style>
