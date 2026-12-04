@@ -3419,59 +3419,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 
 
 
-<style id="penny-village-cloud-size-and-label-fix">
-/* Cloud platforms stay consistent; label type scales to each shortcut name. */
-#home #homeLauncher .home-launcher-grid{gap:12px 9px!important}
-#home #homeLauncher .home-launcher-grid>button,
-#home #homeLauncher .home-launcher-grid>button:hover,
-#home #homeLauncher .home-launcher-grid>button:focus,
-#home #homeLauncher .home-launcher-grid>button:active{
-  height:158px!important;min-height:158px!important;max-height:158px!important;
-}
-#home #homeLauncher .home-launcher-grid>button:before{
-  top:49px!important;width:100%!important;max-width:none!important;height:104px!important;
-}
-#home #homeLauncher .home-launcher-grid>button .menu-icon{
-  width:50px!important;height:50px!important;min-width:50px!important;min-height:50px!important;
-  max-width:50px!important;max-height:50px!important;
-}
-#home #homeLauncher .home-launcher-grid>button img.launcher-art{
-  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
-  max-width:48px!important;max-height:48px!important;
-}
-#home #homeLauncher .home-launcher-grid>button>b{
-  bottom:13px!important;width:96%!important;max-width:none!important;
-  font-size:13px!important;line-height:1.2!important;white-space:normal!important;
-  overflow-wrap:normal!important;word-break:normal!important;text-align:center!important;
-  text-wrap:balance!important;
-}
-/* Longer names get slightly smaller type so they fit without awkward breaks. */
-#home #homeLauncher .home-launcher-grid>button:nth-child(1)>b{font-size:12.5px!important}
-#home #homeLauncher .home-launcher-grid>button:nth-child(3)>b{font-size:12px!important}
-#home #homeLauncher .home-launcher-grid>button:nth-child(5)>b{font-size:11.5px!important}
-#home #homeLauncher .home-launcher-grid>button:nth-child(7)>b{font-size:11.5px!important}
-@media(max-width:390px){
-  #home #homeLauncher .home-launcher-grid>button,
-  #home #homeLauncher .home-launcher-grid>button:hover,
-  #home #homeLauncher .home-launcher-grid>button:focus,
-  #home #homeLauncher .home-launcher-grid>button:active{
-    height:152px!important;min-height:152px!important;max-height:152px!important;
-  }
-  #home #homeLauncher .home-launcher-grid>button:before{
-    top:47px!important;width:100%!important;max-width:none!important;height:100px!important;
-  }
-  #home #homeLauncher .home-launcher-grid>button .menu-icon,
-  #home #homeLauncher .home-launcher-grid>button img.launcher-art{
-    width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
-    max-width:46px!important;max-height:46px!important;
-  }
-  #home #homeLauncher .home-launcher-grid>button>b{bottom:12px!important}
-  #home #homeLauncher .home-launcher-grid>button:nth-child(1)>b{font-size:12px!important}
-  #home #homeLauncher .home-launcher-grid>button:nth-child(3)>b{font-size:11.5px!important}
-  #home #homeLauncher .home-launcher-grid>button:nth-child(5)>b{font-size:11px!important}
-  #home #homeLauncher .home-launcher-grid>button:nth-child(7)>b{font-size:11px!important}
-}
-</style>
+
 
 </head>
 <body>
@@ -8261,50 +8209,7 @@ function receiptScanSourceChanged(){
  #moneyhub>.hub-tabs>.hub-tab>img{width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;max-width:49px!important;max-height:49px!important}
 }
 
-/* FINAL DASHBOARD ICON SCALE: compact artwork, cloud remains the clickable platform. */
-#home #homeLauncher,
-#home #homeLauncher .home-launcher-grid{
-  position:relative!important;isolation:isolate!important;overflow:visible!important;
-}
-#home #homeLauncher .home-launcher-grid{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  align-items:end!important;gap:6px 8px!important;
-}
-#home #homeLauncher .home-launcher-grid>button{
-  position:relative!important;display:block!important;box-sizing:border-box!important;
-  width:100%!important;height:132px!important;min-height:132px!important;max-height:132px!important;
-  min-width:0!important;padding:0!important;overflow:visible!important;
-}
-#home #homeLauncher .home-launcher-grid>button .menu-icon{
-  position:absolute!important;left:50%!important;top:0!important;
-  display:grid!important;place-items:center!important;
-  width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;
-  max-width:62px!important;max-height:62px!important;transform:translateX(-50%)!important;
-  margin:0!important;padding:0!important;overflow:visible!important;background:transparent!important;
-}
-#home #homeLauncher .home-launcher-grid>button img.launcher-art,
-#home #homeLauncher .home-launcher-grid>button img.launcher-art[src="money-hub.png"]{
-  display:block!important;position:relative!important;inset:auto!important;
-  width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;
-  max-width:60px!important;max-height:60px!important;object-fit:contain!important;
-  object-position:center!important;transform:none!important;
-}
-#home #homeLauncher .home-launcher-grid>button:before{
-  top:51px!important;width:min(100%,140px)!important;height:72px!important;
-}
-#home #homeLauncher .home-launcher-grid>button>b{
-  bottom:7px!important;font-size:12px!important;
-}
-@media(max-width:390px){
-  #home #homeLauncher .home-launcher-grid>button{height:124px!important;min-height:124px!important;max-height:124px!important}
-  #home #homeLauncher .home-launcher-grid>button .menu-icon,
-  #home #homeLauncher .home-launcher-grid>button img.launcher-art,
-  #home #homeLauncher .home-launcher-grid>button img.launcher-art[src="money-hub.png"]{
-    width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;
-    max-width:54px!important;max-height:54px!important;
-  }
-  #home #homeLauncher .home-launcher-grid>button:before{top:46px!important;height:68px!important;width:min(100%,132px)!important}
-}
+/* Dashboard launcher sizing is controlled by one final rule block at the end of this file. */
 /* ===== END CONSOLIDATED DREAMLAND CLOUD BUTTONS ===== */
 /* Final compact artwork sizing + consistent expression-Penny dashboard source. */
 #home #homeLauncher .home-launcher-grid>button .menu-icon{
@@ -8542,15 +8447,20 @@ button:not(#home #homeLauncher .home-launcher-grid>button):disabled{
 </script>
 
 <style id="penny-village-final-cloud-label-override">
-/* Final dashboard-only sizing: larger cloud platform and always-visible labels. */
+/* Single source of truth for dashboard village shortcut sizing.
+   Two-column layout: each cloud fills its own tile; labels remain inside it. */
+#home #homeLauncher .home-launcher-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:12px 9px!important;
+}
 #home #homeLauncher .home-launcher-grid>button,
 #home #homeLauncher .home-launcher-grid>button:hover,
 #home #homeLauncher .home-launcher-grid>button:focus,
 #home #homeLauncher .home-launcher-grid>button:active{
-  position:relative!important;display:flex!important;flex-direction:column!important;
-  align-items:center!important;justify-content:flex-start!important;
-  height:178px!important;min-height:178px!important;max-height:178px!important;
-  overflow:visible!important;padding:0!important;
+  position:relative!important;isolation:isolate!important;display:block!important;
+  box-sizing:border-box!important;width:100%!important;
+  height:184px!important;min-height:184px!important;max-height:184px!important;
+  padding:0!important;margin:0!important;overflow:visible!important;
 }
 #home #homeLauncher .home-launcher-grid>button:before,
 #home #homeLauncher .home-launcher-grid>button:hover:before,
@@ -8559,29 +8469,31 @@ button:not(#home #homeLauncher .home-launcher-grid>button):disabled{
   content:""!important;display:block!important;visibility:visible!important;opacity:1!important;
   position:absolute!important;left:50%!important;right:auto!important;
   top:66px!important;bottom:auto!important;transform:translateX(-50%)!important;
-  width:100%!important;max-width:none!important;height:105px!important;
+  width:100%!important;max-width:none!important;height:112px!important;
   z-index:1!important;pointer-events:none!important;
 }
 #home #homeLauncher .home-launcher-grid>button .menu-icon{
-  position:relative!important;z-index:3!important;display:flex!important;
-  align-items:center!important;justify-content:center!important;
-  margin-top:0!important;width:58px!important;height:58px!important;
-  min-width:58px!important;min-height:58px!important;
+  position:absolute!important;z-index:3!important;left:50%!important;right:auto!important;top:0!important;
+  display:grid!important;place-items:center!important;margin:0!important;padding:0!important;
+  width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;
+  max-width:58px!important;max-height:58px!important;transform:translateX(-50%)!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important;
 }
 #home #homeLauncher .home-launcher-grid>button img.launcher-art{
   display:block!important;width:56px!important;height:56px!important;
-  min-width:56px!important;min-height:56px!important;
-  max-width:56px!important;max-height:56px!important;object-fit:contain!important;
+  min-width:56px!important;min-height:56px!important;max-width:56px!important;max-height:56px!important;
+  object-fit:contain!important;object-position:center!important;
 }
 #home #homeLauncher .home-launcher-grid>button>b{
   display:block!important;visibility:visible!important;opacity:1!important;
   position:absolute!important;z-index:5!important;left:50%!important;right:auto!important;
-  bottom:13px!important;top:auto!important;transform:translateX(-50%)!important;
+  top:auto!important;bottom:13px!important;transform:translateX(-50%)!important;
   width:94%!important;max-width:none!important;margin:0!important;padding:0 3px!important;
   color:#704969!important;font-size:13px!important;font-weight:800!important;
   line-height:1.2!important;text-align:center!important;white-space:normal!important;
   overflow-wrap:break-word!important;word-break:normal!important;text-shadow:0 1px 0 #fff!important;
 }
+/* Longer names get a little more room without shrinking every label. */
 #home #homeLauncher .home-launcher-grid>button:nth-child(3)>b,
 #home #homeLauncher .home-launcher-grid>button:nth-child(5)>b,
 #home #homeLauncher .home-launcher-grid>button:nth-child(7)>b{font-size:12px!important}
@@ -8590,10 +8502,10 @@ button:not(#home #homeLauncher .home-launcher-grid>button):disabled{
   #home #homeLauncher .home-launcher-grid>button:hover,
   #home #homeLauncher .home-launcher-grid>button:focus,
   #home #homeLauncher .home-launcher-grid>button:active{
-    height:172px!important;min-height:172px!important;max-height:172px!important;
+    height:178px!important;min-height:178px!important;max-height:178px!important;
   }
   #home #homeLauncher .home-launcher-grid>button:before{
-    top:64px!important;height:101px!important;width:100%!important;max-width:none!important;
+    top:64px!important;height:108px!important;width:100%!important;max-width:none!important;
   }
   #home #homeLauncher .home-launcher-grid>button .menu-icon,
   #home #homeLauncher .home-launcher-grid>button img.launcher-art{
