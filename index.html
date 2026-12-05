@@ -5645,6 +5645,66 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 }
 </style>
 </style>
+
+<style id="dreamland-reference-layout-v1">
+/* Match the approved village reference: generous cloud platforms and clear icon spacing. */
+#home #homeLauncher .home-launcher-grid{
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:10px 8px!important;
+}
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+ height:148px!important;min-height:148px!important;max-height:148px!important;
+ position:relative!important;overflow:visible!important;
+}
+#home #homeLauncher .home-launcher-grid>button:before,
+#home #homeLauncher .home-launcher-grid>button:hover:before,
+#home #homeLauncher .home-launcher-grid>button:focus:before,
+#home #homeLauncher .home-launcher-grid>button:active:before{
+ left:50%!important;right:auto!important;top:42px!important;bottom:auto!important;
+ width:min(100%,270px)!important;height:auto!important;aspect-ratio:1.82!important;
+ transform:translateX(-50%)!important;
+ background:var(--wallet-nav-cloud-art) center/100% 100% no-repeat!important;
+ filter:drop-shadow(0 4px 0 #d9c3e7) drop-shadow(0 8px 10px rgba(115,82,128,.18))!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+ top:0!important;width:62px!important;height:62px!important;
+ min-width:62px!important;min-height:62px!important;
+}
+#home #homeLauncher .home-launcher-grid>button img.launcher-art{
+ width:62px!important;height:62px!important;
+ min-width:62px!important;min-height:62px!important;
+ object-fit:contain!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b{
+ bottom:13px!important;width:94%!important;
+ font-size:13px!important;line-height:1.15!important;
+ color:#684765!important;text-shadow:0 1px 0 #fff,0 0 5px rgba(255,255,255,.9)!important;
+}
+@media(max-width:390px){
+ #home #homeLauncher .home-launcher-grid{gap:8px 4px!important}
+ #home #homeLauncher .home-launcher-grid>button,
+ #home #homeLauncher .home-launcher-grid>button:hover,
+ #home #homeLauncher .home-launcher-grid>button:focus,
+ #home #homeLauncher .home-launcher-grid>button:active{
+  height:140px!important;min-height:140px!important;max-height:140px!important;
+ }
+ #home #homeLauncher .home-launcher-grid>button:before{
+  top:40px!important;width:100%!important;aspect-ratio:1.78!important;
+ }
+ #home #homeLauncher .home-launcher-grid>button .menu-icon,
+ #home #homeLauncher .home-launcher-grid>button img.launcher-art{
+  width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;
+ }
+ #home #homeLauncher .home-launcher-grid>button>b{
+  bottom:12px!important;font-size:12px!important;
+ }
+}
+</style>
+
 </body></html>`);w.document.close();
 }
 </script>
