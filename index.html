@@ -8008,6 +8008,52 @@ function receiptScanPopulateAccounts(){
   const list=$('receiptScanAccountOptions');if(!list)return;
   const names=Object.keys(hubSavingsBalances());list.innerHTML=names.map(n=>'<option value="'+esc(n)+'"></option>').join('');
 }
+async function receiptScanSave(){
+  const button=$('receiptScanSaveButton');
+  const file=receiptScanSelectedFile;
+  const desc=$('receiptScanMerchant')?.value.trim()||'Receipt purchase';
+  const date=$('receiptScanDate')?.value||today;
+  const amount=Number($('receiptScanAmount')?.value);
+  const category=$('receiptScanCategory')?.value||'Other';
+  const source=$('receiptScanSource')?.value||'Salary';
+  const account=source==='Savings'?($('receiptScanAccount')?.value.trim()||''):'';
+  if(!file||!file.type||!file.type.startsWith('image/'))return alert('Please choose a receipt photo first.');
+  if(!Number.isFinite(amount)||amount<=0)return alert('Check the receipt total. Enter an amount greater than zero.');
+  if(source==='Savings'&&!account)return alert('Choose or enter the exact savings account name.');
+  if(!['Salary','Savings','Extra Money','Apartment'].includes(source))return alert('Choose a valid expense source.');
+  if(amount>hubFundBalance(source,account)+.00001)return alert('This fund does not have enough available money. Check the selected source and balance before saving.');
+  if(button)button.disabled=true;
+  let receiptId='',spendRecord=null,personalRecord=null;
+  try{
+    receiptId='receipt-'+Date.now()+'-'+Math.floor(Math.random()*100000);
+    await hubReceiptSave(receiptId,file);
+    const spendId='spend-'+Date.now()+'-'+Math.floor(Math.random()*100000);
+    spendRecord={id:spendId,personalLinkId:source==='Apartment'?'':spendId,date,desc,category,source,account,amount,notes:'Saved from Penny’s receipt scanner',receiptId};
+    db.hubSpend.unshift(spendRecord);
+    if(source!=='Apartment'){
+      personalRecord={id:spendId,hubLinkId:spendId,type:'Expense',date,desc,cat:category,cut:'Other',moneySource:source,amount,method:'',notes:'Receipt attached'};
+      db.personal.unshift(personalRecord);
+    }
+    if(!save()){
+      db.hubSpend.splice(db.hubSpend.indexOf(spendRecord),1);
+      if(personalRecord)db.personal.splice(db.personal.indexOf(personalRecord),1);
+      await hubReceiptDelete(receiptId).catch(()=>{});
+      return;
+    }
+    $('receiptScanStatus').textContent='Expense saved successfully with its receipt photo.';
+    receiptScannerClose();
+    if($('receiptScanFile'))$('receiptScanFile').value='';
+    if(typeof walletGo==='function')walletGo('moneyhub','spending');
+    alert('Expense saved to Money Hub spending, with the receipt attached.');
+  }catch(error){
+    if(spendRecord){const i=db.hubSpend.indexOf(spendRecord);if(i>=0)db.hubSpend.splice(i,1);}
+    if(personalRecord){const i=db.personal.indexOf(personalRecord);if(i>=0)db.personal.splice(i,1);}
+    if(receiptId)await hubReceiptDelete(receiptId).catch(()=>{});
+    alert('The expense was not saved. '+(error.message||'Receipt storage error.'));
+  }finally{
+    if(button)button.disabled=false;
+  }
+}
 function receiptScanSourceChanged(){
   const source=$('receiptScanSource')?.value||'Salary',wrap=$('receiptScanSavingsWrap');
   if(wrap)wrap.classList.toggle('hidden',source!=='Savings');
