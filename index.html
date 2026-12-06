@@ -3495,21 +3495,6 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 </div>
 <div class="card" id="homeReceiptShortcut" style="margin:12px 0;text-align:center"><button type="button" class="primary" style="width:100%;font-size:16px;padding:15px" onclick="walletOpenReceiptShortcut()">Scan / Attach Receipt</button><p class="muted" style="margin:7px 0 0">Open your camera or choose a receipt photo, then save it with a purchase.</p></div>
 
-<div class="card quick-add-card" id="quickAddCard">
-  <span class="money-overview-kicker">FAST ENTRY</span><h3>Quick Add</h3>
-  <p class="muted">Add a personal income or expense without opening another page.</p>
-  <div class="form-grid">
-    <div><label for="quickType">Entry type</label><select id="quickType"><option>Expense</option><option>Income</option></select></div>
-    <div><label for="quickDate">Date</label><input id="quickDate" type="date"></div>
-    <div><label for="quickDescription">Description</label><input id="quickDescription" maxlength="100" placeholder="e.g. Lunch"></div>
-    <div><label for="quickCategory">Category</label><select id="quickCategory"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option>Other</option><option>Salary</option><option>Overtime</option><option>Night differential</option><option>Holiday pay</option><option>Other income</option></select></div>
-    <div><label for="quickMoneySource">Money source</label><select id="quickMoneySource"><option>Salary</option><option>Savings</option><option>Extra Money</option><option>Rent Payment</option><option>Other</option></select></div><div><label for="quickAmount">Amount (₱)</label><input id="quickAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div>
-    <div><label for="quickCutoff">Cutoff</label><select id="quickCutoff"><option>15th</option><option>End-month</option></select></div>
-  </div>
-  <button class="primary" type="button" onclick="quickAddPersonal()">Save entry</button>
-  <button class="secondary" type="button" onclick="quickSaveFavorite()">Save this as a favorite</button>
-  <div id="quickFavoriteList" aria-live="polite"></div>
-</div>
 <div class="card payday-planner-card" id="paydayPlannerCard">
   <span class="money-overview-kicker">PLAN BEFORE PAYDAY</span><h3>Payday Planner</h3>
   <p class="muted">Plan each half of the month. These figures are planning notes only and never change your recorded balances.</p>
