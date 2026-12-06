@@ -2085,6 +2085,7 @@ html, body{max-width:100%;overflow-x:hidden}
 
 html.wallet-session-active #walletLockScreen{display:none!important}
 html.wallet-dashboard-preparing #home{visibility:hidden!important}
+html.wallet-startup-pending #home{visibility:hidden!important}
 #walletLockScreen{display:none}
 
 
@@ -3286,8 +3287,9 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 
 
 <script id="wallet-first-paint-session-check-v193">
-/* Prevent the opening welcome from flashing on refresh after this tab is unlocked. */
+/* Keep the dashboard hidden from the very first paint until startup chooses the correct screen. */
 (function(){
+  document.documentElement.classList.add('wallet-startup-pending');
   try{
     if(sessionStorage.getItem('myLittleWalletSessionUnlockedV1')==='yes' &&
        localStorage.getItem('myLittleWalletPinHashV1')){
@@ -7318,6 +7320,7 @@ function walletGoToDashboard() {
   if (afterPin) afterPin.style.display = 'none';
   document.documentElement.classList.remove('wallet-dashboard-preparing');
   document.documentElement.classList.remove('wallet-session-active');
+  document.documentElement.classList.remove('wallet-startup-pending');
   document.querySelectorAll('.panel').forEach(panel => panel.classList.add('hidden'));
   if (home) home.classList.remove('hidden');
   document.querySelectorAll('.nav button').forEach(button => button.classList.remove('active'));
