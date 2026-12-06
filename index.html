@@ -8853,6 +8853,90 @@ main>.panel:not(#home) .chart-card{
  0 2px 7px rgba(178,119,177,.18),0 0 16px rgba(245,177,219,.38)!important;
 }
 
+
+/* HIGH-SPECIFICITY FINAL OVERRIDE — real transparent soap-glass bubbles */
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active,
+#home #homeLauncher .home-backup-shortcut,
+.hub-tabs>.hub-tab,.hub-tabs>.hub-tab:hover,.hub-tabs>.hub-tab:focus,
+.hub-tabs>.hub-tab:active,.hub-tabs>.hub-tab.active,
+.reports-switcher button,.reports-switcher button.active,
+.backup-switcher button,.backup-switcher button.active,
+.panel:not(#home) .section-home-button{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ border:1px solid rgba(255,255,255,.96)!important;border-radius:50%!important;
+ background:
+  radial-gradient(ellipse at 29% 15%,rgba(255,255,255,.98) 0 3%,rgba(255,255,255,.62) 7%,transparent 23%),
+  radial-gradient(ellipse at 73% 78%,rgba(180,151,255,.23),transparent 40%),
+  radial-gradient(ellipse at 22% 76%,rgba(255,132,205,.22),transparent 43%),
+  radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.08) 0 44%,rgba(255,255,255,.28) 68%,rgba(255,255,255,.08) 78%,transparent 83%),
+  linear-gradient(135deg,rgba(255,255,255,.30),rgba(255,229,246,.08) 40%,rgba(217,205,255,.18))!important;
+ -webkit-backdrop-filter:blur(1.5px) saturate(1.9)!important;
+ backdrop-filter:blur(1.5px) saturate(1.9)!important;
+ box-shadow:
+  inset 0 2px 3px rgba(255,255,255,.98),
+  inset 2px 0 5px rgba(255,255,255,.68),
+  inset -3px -5px 9px rgba(179,150,224,.20),
+  inset 0 0 0 1px rgba(255,255,255,.48),
+  0 0 0 1px rgba(226,177,222,.35),
+  0 5px 12px rgba(128,91,145,.15),
+  0 0 18px rgba(255,167,218,.36),
+  0 0 25px rgba(183,163,255,.25)!important;
+ color:#704568!important;
+}
+/* Curved glossy reflection and a second refracted crescent on the bubble rim */
+#home #homeLauncher .home-launcher-grid>button::before,
+#home #homeLauncher .home-backup-shortcut::before,
+.hub-tabs>.hub-tab::before,
+.reports-switcher button::before,.backup-switcher button::before,
+.panel:not(#home) .section-home-button::before{
+ content:""!important;display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;pointer-events:none!important;z-index:0!important;
+ inset:3px 8px auto 8px!important;height:31%!important;border-radius:50%!important;
+ background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.30) 34%,transparent 100%)!important;
+ filter:blur(.25px)!important;
+}
+#home #homeLauncher .home-launcher-grid>button::after,
+#home #homeLauncher .home-backup-shortcut::after,
+.hub-tabs>.hub-tab::after,
+.reports-switcher button::after,.backup-switcher button::after,
+.panel:not(#home) .section-home-button::after{
+ content:""!important;display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;pointer-events:none!important;z-index:0!important;
+ inset:9px 5px 5px!important;border-radius:50%!important;
+ border:1px solid rgba(255,255,255,.38)!important;
+ border-top-color:rgba(255,255,255,.12)!important;
+ border-left-color:rgba(255,255,255,.58)!important;
+ background:radial-gradient(ellipse at 78% 82%,rgba(255,255,255,.14),transparent 45%)!important;
+ box-shadow:inset 0 -2px 5px rgba(188,159,238,.13)!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon,
+#home #homeLauncher .home-launcher-grid>button img.launcher-art,
+#home #homeLauncher .home-backup-shortcut img,
+.hub-tabs>.hub-tab>img,.hub-tabs>.hub-tab>.hub-tab-label,
+.reports-switcher button>*,.backup-switcher button>*,
+.panel:not(#home) .section-home-button>*{
+ position:relative!important;z-index:2!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;backdrop-filter:none!important;
+}
+.hub-tabs>.hub-tab>img,.panel:not(#home) .section-home-button>.section-home-png{
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;padding:0!important;
+}
+#home #homeLauncher .home-backup-shortcut img{
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:active,
+.hub-tabs>.hub-tab:active,.reports-switcher button:active,
+.backup-switcher button:active,.panel:not(#home) .section-home-button:active{
+ transform:scale(.97)!important;
+}
+
 </style>
 </body>
 </html>
