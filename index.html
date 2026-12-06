@@ -6200,11 +6200,17 @@ async function moveToTrash(key,index){
   if(key==='hubSpend'&&(record.personalLinkId||record.id)){const j=db.personal.findIndex(x=>x.hubLinkId===(record.personalLinkId||record.id));if(j>=0)linkedRecords.push({key:'personal',record:db.personal[j],index:j});}
   const spendRecord=key==='hubSpend'?record:linkedRecords.find(x=>x.key==='hubSpend')?.record;
   if(spendRecord?.billPaymentId){const j=db.billPayments.findIndex(x=>x.id===spendRecord.billPaymentId);if(j>=0){const payment=db.billPayments[j];linkedRecords.push({key:'billPayments',record:payment,index:j});const bill=db.bills.find(x=>x.id===payment.billId);if(bill)bill.paid=Math.max(0,(Number(bill.paid)||0)-(Number(payment.amount)||0));}}
-  db.trash.unshift({key:key,record:record,index:index,linkedRecords,title:record.desc||record.account||record.ref||record.name||record.tenant||record.borrower||'Deleted record',section:key});
+  const trashEntry={key:key,record:record,index:index,linkedRecords,title:record.desc||record.account||record.ref||record.name||record.tenant||record.borrower||'Deleted record',section:key};
+  db.trash.unshift(trashEntry);
   db[key].splice(index,1);
   linkedRecords.forEach(link=>{const j=db[link.key].indexOf(link.record);if(j>=0)db[link.key].splice(j,1);});
   document.getElementById('recordActionMenu')?.remove();
-  save();
+  if(!save()&&key==='hubTransfers'){
+    const trashIndex=db.trash.indexOf(trashEntry);
+    if(trashIndex>=0)db.trash.splice(trashIndex,1);
+    db[key].splice(Math.min(index,db[key].length),0,record);
+    return;
+  }
 }
 function editRecord(key,index){
   let x=db[key]?.[index];
