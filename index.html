@@ -5749,6 +5749,30 @@ function pennyOfflineSend(){const input=document.getElementById('pennyOfflineInp
 }
 </style>
 
+
+<style id="dashboard-icon-soft-glow-v225">
+/* Step 1: add a gentle glow to the existing dashboard PNG artwork.
+   Keep the original images, dimensions, labels, and navigation behavior unchanged. */
+#home .home-launcher-grid button .launcher-art{
+  filter:drop-shadow(0 2px 3px rgba(178,112,160,.22))
+         drop-shadow(0 0 7px rgba(244,184,218,.34))!important;
+  transition:filter .2s ease,transform .2s ease!important;
+}
+#home .home-launcher-grid button:active .launcher-art,
+#home .home-launcher-grid button:focus-visible .launcher-art{
+  filter:drop-shadow(0 3px 4px rgba(160,94,146,.28))
+         drop-shadow(0 0 11px rgba(235,160,207,.58))!important;
+}
+#home .metric-icon img,
+#home .money-overview-tile .overview-tile-icon{
+  filter:drop-shadow(0 2px 3px rgba(160,104,150,.2))
+         drop-shadow(0 0 6px rgba(238,184,216,.28))!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #home .home-launcher-grid button .launcher-art{transition:none!important}
+}
+</style>
+
 </body></html>`);w.document.close();
 }
 </script>
