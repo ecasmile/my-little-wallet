@@ -6160,6 +6160,7 @@ async function moveToTrash(key,index){
   if(!record)return;
 
   if(key==='hubLoans'&&db.hubLoanRepayments.some(r=>r.loanId===record.id)){alert('This loan has linked repayments. Move its repayment records to Trash first so the history stays connected.');return;}
+  if(key==='hubBorrowings'&&db.hubBorrowingRepayments.some(r=>r.borrowingId===record.id)){alert('This borrowed-money record has linked repayments. Move its repayment records to Trash first so the history stays connected.');return;}
   if(key==='bills'&&(record.paid>0||(record.id&&db.trash.some(t=>[t.record,...(t.linkedRecords||[]).map(l=>l.record)].some(r=>r&&r.billId===record.id))))){
     alert('This bill has recorded or recoverable payments. Restore or permanently delete those payment records first.');
     return;
@@ -6210,7 +6211,7 @@ function editRecord(key,index){
 
   let fields={
     personal:['desc','date','type','cat','moneySource','amount','method','notes'],
-    hubSalary:['date','cutoff','amount'],hubSpend:['date','desc','category','source','account','amount','notes'],hubTransfers:['date','from','to','fromAccount','toAccount','amount','notes'],hubLoans:['borrower','reason','date','source','account','amount','plan','installments'],hubLoanRepayments:['date','amount','destination','account','notes'],
+    hubSalary:['date','cutoff','amount'],hubSpend:['date','desc','category','source','account','amount','notes'],hubTransfers:['date','from','to','fromAccount','toAccount','amount','notes'],hubLoans:['borrower','reason','date','source','account','amount','plan','installments'],hubLoanRepayments:['date','amount','destination','account','notes'],hubBorrowings:['lender','reason','date','destination','account','amount'],hubBorrowingRepayments:['date','amount','source','account','notes'],
     savings:['account','date','type','amount','goal','note'],
     repay:['ref','date','type','amount'],
     rentalExpenses:['desc','date','amount','paidBy','deductFromApartmentCash'],
@@ -6336,6 +6337,24 @@ function editRecord(key,index){
     if(x.source===nextSource&&(nextSource!=='Savings'||String(x.account||'')===nextAccount))available+=(Number(x.amount)||0);
     if(nextAmount>available+.00001){alert('This edit would exceed the available balance in the selected fund. The original record was left unchanged.');return;}
   }
+  if(key==='hubBorrowings'){
+    const repaid=db.hubBorrowingRepayments.filter(r=>r.borrowingId===x.id).reduce((n,r)=>n+(Number(r.amount)||0),0);
+    if(Number(changes.amount??x.amount)<repaid){alert('The borrowed amount cannot be less than the repayments already recorded. The original record was left unchanged.');return;}
+    const nextDestination=changes.destination||x.destination,nextAccount=nextDestination==='Savings'?String(changes.account??x.account??'').trim():'';
+    if(nextDestination==='Savings'&&!nextAccount){alert('Enter the exact savings account name.');return;}
+  }
+  if(key==='hubBorrowingRepayments'){
+    const debt=db.hubBorrowings.find(r=>r.id===x.borrowingId);
+    if(!debt){alert('The linked borrowed-money record was not found.');return;}
+    const nextAmount=Number(changes.amount??x.amount)||0,nextSource=changes.source||x.source,nextAccount=nextSource==='Savings'?String(changes.account??x.account??'').trim():'';
+    const outstanding=hubBorrowingOutstanding(debt)+(Number(x.amount)||0);
+    if(nextAmount<=0||nextAmount>outstanding+.00001){alert('The edited payment cannot exceed the remaining borrowed amount.');return;}
+    if(nextSource==='Savings'&&!nextAccount){alert('Enter the exact savings account name.');return;}
+    let available=hubFundBalance(nextSource,nextAccount);
+    if(x.source===nextSource&&(nextSource!=='Savings'||String(x.account||'')===nextAccount))available+=(Number(x.amount)||0);
+    if(nextAmount>available+.00001){alert('This edit would exceed the available balance in the selected fund. The original repayment was left unchanged.');return;}
+  }
+
   if(key==='personal'&&linkedSpend&&changes.amount!==undefined){
     const source=linkedSpend.source||'Salary',account=linkedSpend.account||'';
     const available=hubFundBalance(source,account)+(Number(linkedSpend.amount)||0);
