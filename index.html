@@ -6195,6 +6195,7 @@ async function moveToTrash(key,index){
   }
 
   const linkedRecords=[];
+  if(key==='savings'&&record.type==='Withdrawal'&&record.id){const j=db.repay.findIndex(x=>x.savingsId===record.id&&x.source==='savings-withdrawal');if(j>=0)linkedRecords.push({key:'repay',record:db.repay[j],index:j});}
   if(key==='personal'&&record.hubLinkId){const j=db.hubSpend.findIndex(x=>(x.personalLinkId||x.id)===record.hubLinkId);if(j>=0)linkedRecords.push({key:'hubSpend',record:db.hubSpend[j],index:j});}
   if(key==='hubSpend'&&(record.personalLinkId||record.id)){const j=db.personal.findIndex(x=>x.hubLinkId===(record.personalLinkId||record.id));if(j>=0)linkedRecords.push({key:'personal',record:db.personal[j],index:j});}
   const spendRecord=key==='hubSpend'?record:linkedRecords.find(x=>x.key==='hubSpend')?.record;
