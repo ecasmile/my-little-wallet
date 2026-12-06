@@ -8520,6 +8520,38 @@ main>.panel:not(#home) .chart-card{
  min-width:34px!important;min-height:34px!important;max-width:34px!important;max-height:34px!important;
 }
 .panel:not(#home) .section-home-button>.section-home-label{position:static!important;display:inline-block!important}
+
+/* Match navigation controls to the app's pink-and-purple clickable theme. */
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active,
+#moneyhub>.hub-tabs>.hub-tab,
+#moneyhub>.hub-tabs>.hub-tab:hover,
+#moneyhub>.hub-tabs>.hub-tab:focus,
+#moneyhub>.hub-tabs>.hub-tab:active,
+#moneyhub>.hub-tabs>.hub-tab.active,
+.reports-switcher button,.backup-switcher button,
+.panel:not(#home) .section-home-button{
+ border:1px solid #edcce2!important;
+ border-radius:16px!important;
+ background:linear-gradient(145deg,#fff0f7 0%,#f7ddec 48%,#e9e1fb 100%)!important;
+ color:#704b68!important;
+ box-shadow:0 3px 0 #dfc4df,0 7px 13px rgba(139,91,132,.15),inset 0 1px 0 #fff!important;
+}
+#moneyhub>.hub-tabs>.hub-tab.active,
+.reports-switcher button.active,.backup-switcher button.active{
+ background:linear-gradient(145deg,#f9dceB 0%,#efdafa 55%,#ded5f8 100%)!important;
+ box-shadow:0 3px 0 #cfb4dc,0 8px 15px rgba(139,91,132,.19),inset 0 1px 0 #fff!important;
+}
+#home #homeLauncher .home-launcher-grid>button:active,
+#moneyhub>.hub-tabs>.hub-tab:active,
+.reports-switcher button:active,.backup-switcher button:active,
+.panel:not(#home) .section-home-button:active{
+ filter:brightness(.98)!important;
+ box-shadow:0 1px 0 #dfc4df,0 3px 7px rgba(139,91,132,.13),inset 0 1px 0 #fff!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b{color:#704b68!important}
 </style>
 </body>
 </html>
