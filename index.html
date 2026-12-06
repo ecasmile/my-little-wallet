@@ -8409,5 +8409,33 @@ function receiptScanSourceChanged(){
  background:linear-gradient(120deg,#fff0f7,#f0eaff)!important;
  border-color:#ead7f0!important;
 }
+
+/* Savings Dreamlight: soft pink-purple glow and animated twinkles */
+#hubSavingsPanel .savings-subpanel>.card{
+ position:relative!important;isolation:isolate;
+ box-shadow:0 0 0 1px rgba(239,205,231,.55),
+            0 5px 18px rgba(194,139,190,.13),
+            0 0 22px rgba(213,190,247,.20)!important;
+}
+#hubSavingsPanel .savings-subpanel>.card::before,
+#hubSavingsPanel .savings-subpanel>.card::after{
+ content:"✦";position:absolute;z-index:0;pointer-events:none;
+ color:#d99bc9;text-shadow:0 0 7px rgba(232,174,218,.8);
+ font-size:17px;animation:savingsDreamTwinkle 2.8s ease-in-out infinite;
+}
+#hubSavingsPanel .savings-subpanel>.card::before{top:12px;right:16px}
+#hubSavingsPanel .savings-subpanel>.card::after{
+ content:"✧";bottom:12px;left:15px;color:#b8a0e8;
+ animation-delay:1.25s;font-size:15px;
+}
+#hubSavingsPanel .savings-subpanel>.card>*{position:relative;z-index:1}
+@keyframes savingsDreamTwinkle{
+ 0%,100%{opacity:.35;transform:scale(.78) rotate(-9deg)}
+ 50%{opacity:1;transform:scale(1.18) rotate(12deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ #hubSavingsPanel .savings-subpanel>.card::before,
+ #hubSavingsPanel .savings-subpanel>.card::after{animation:none;opacity:.75}
+}
 </style>
 </html>
