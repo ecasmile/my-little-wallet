@@ -3248,6 +3248,39 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 
 
 
+
+/* FINAL v351 — float the original Money Hub PNG icons and add soft extra twinkles */
+@keyframes moneyHubIconFloat351{
+  0%,100%{transform:translateY(0) scale(1);filter:drop-shadow(0 3px 4px rgba(143,91,145,.20))}
+  50%{transform:translateY(-5px) scale(1.035);filter:drop-shadow(0 6px 7px rgba(218,111,183,.30))}
+}
+@keyframes moneyHubBubbleGlow351{
+  0%,100%{box-shadow:inset 0 2px 6px rgba(255,255,255,.98),inset 0 -3px 7px rgba(184,151,224,.12),0 3px 10px rgba(166,111,170,.15),0 0 14px rgba(255,133,207,.36),0 0 18px rgba(186,160,255,.28)!important}
+  50%{box-shadow:inset 0 2px 7px rgba(255,255,255,1),inset 0 -3px 8px rgba(184,151,224,.14),0 4px 12px rgba(166,111,170,.18),0 0 19px rgba(255,133,207,.52),0 0 24px rgba(186,160,255,.40)!important}
+}
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]{
+  background:
+    radial-gradient(circle at 42% 15%,rgba(255,255,255,.98) 0 1px,transparent 2px),
+    radial-gradient(circle at 72% 37%,rgba(255,255,255,.92) 0 1px,transparent 2px),
+    radial-gradient(circle at 25% 76%,rgba(255,231,248,.96) 0 1.1px,transparent 2.2px),
+    radial-gradient(circle at 58% 86%,rgba(255,255,255,.90) 0 .8px,transparent 1.8px),
+    radial-gradient(circle at 17% 22%,rgba(255,255,255,.98) 0 1.3px,transparent 2.3px),
+    radial-gradient(circle at 82% 76%,rgba(255,226,246,.95) 0 1.2px,transparent 2.2px),
+    radial-gradient(ellipse at 28% 12%,rgba(255,255,255,.48),transparent 40%),
+    linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,211,239,.16) 52%,rgba(204,190,255,.20))!important;
+  animation:moneyHubBubbleGlow351 3.8s ease-in-out infinite!important;
+}
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]>img{
+  animation:moneyHubIconFloat351 2.8s ease-in-out infinite!important;
+  will-change:transform;
+}
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]:nth-child(2n)>img{animation-delay:-1.1s!important}
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]:nth-child(3n)>img{animation-delay:-1.9s!important}
+@media(prefers-reduced-motion:reduce){
+  #moneyhub .hub-tabs>.hub-tab[data-hub-tab],
+  #moneyhub .hub-tabs>.hub-tab[data-hub-tab]>img{animation:none!important;will-change:auto!important}
+}
+
 </style>
 
 
