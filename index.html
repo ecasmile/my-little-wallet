@@ -9578,6 +9578,26 @@ body::before{
   display:block!important;position:relative!important;z-index:3!important;
   font-size:8px!important;line-height:1!important;color:#78436f!important;
 }
+
+/* FINAL v345 — remove every previously-added Money Hub symbol/sparkle overlay; keep original PNGs */
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]::before,
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]::after,
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]:hover::before,
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]:hover::after,
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]:focus::before,
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]:focus::after,
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]:active::before,
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]:active::after,
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab].active::before,
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab].active::after{
+  content:none!important;display:none!important;visibility:hidden!important;
+  background:none!important;background-image:none!important;box-shadow:none!important;
+  border:0!important;filter:none!important;text-shadow:none!important;animation:none!important;
+}
+#moneyhub .hub-tabs>.hub-tab[data-hub-tab]>img{
+  display:block!important;visibility:visible!important;opacity:1!important;
+}
+
 </style>
 </body>
 </html>
