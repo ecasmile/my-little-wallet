@@ -8523,5 +8523,56 @@ main>.panel:not(#home) .hub-subpanel>.card{
   radial-gradient(ellipse at 10% 8%,rgba(247,205,226,.17),transparent 48%),
   radial-gradient(ellipse at 94% 92%,rgba(205,192,242,.16),transparent 48%)!important;
 }
+
+/* Extra Dreamlight: brighter ambient glow and more visible floating sparkles */
+main>.panel{
+ position:relative;
+}
+main>.panel:not(#home){
+ overflow:visible!important;
+}
+main>.panel:not(#home)::before,
+main>.panel:not(#home)::after{
+ content:"✧       ✦";
+ white-space:pre;
+ position:absolute;z-index:4;pointer-events:none;
+ font-size:clamp(15px,4vw,21px);letter-spacing:12px;
+ color:#d99bc9;
+ text-shadow:
+  0 0 5px #fff,
+  0 0 10px rgba(237,165,216,.95),
+  0 0 19px rgba(215,164,232,.78);
+ animation:appDreamSparkle 2.4s ease-in-out infinite;
+}
+main>.panel:not(#home)::before{top:12px;right:12px}
+main>.panel:not(#home)::after{
+ content:"✦       ✧";left:14px;bottom:12px;
+ color:#b6a0e8;animation-delay:1.15s;
+ text-shadow:0 0 5px #fff,0 0 11px rgba(190,166,239,.95),0 0 20px rgba(190,166,239,.8);
+}
+main>.panel:not(#home)>.card,
+main>.panel:not(#home) .hub-subpanel>.card,
+main>.panel:not(#home) .chart-card{
+ box-shadow:
+  0 6px 18px rgba(170,119,166,.12),
+  0 0 10px rgba(244,190,222,.30),
+  0 0 26px rgba(205,181,242,.32),
+  inset 0 1px 0 rgba(255,255,255,.98)!important;
+}
+main>.panel:not(#home){
+ box-shadow:
+  0 6px 20px rgba(170,119,166,.10),
+  0 0 18px rgba(244,190,222,.30),
+  0 0 34px rgba(205,181,242,.30),
+  inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+@keyframes appDreamSparkle{
+ 0%,100%{opacity:.38;transform:scale(.78) rotate(-12deg)}
+ 50%{opacity:1;transform:scale(1.22) rotate(14deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ main>.panel:not(#home)::before,
+ main>.panel:not(#home)::after{animation:none;opacity:.85}
+}
 </style>
 </html>
