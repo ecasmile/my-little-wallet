@@ -8551,5 +8551,43 @@ main>.panel:not(#home) .chart-card{
         input[type="button"],input[type="submit"],input[type="checkbox"],input[type="radio"],
         select,[tabindex]:not([tabindex="-1"])){animation:none!important}
 }
+
+/* Final Money Hub cloud correction: force the shared rounded 3D cloud behind each icon */
+#moneyhub>.hub-tabs>.hub-tab,
+#moneyhub>.hub-tabs>.hub-tab:hover,
+#moneyhub>.hub-tabs>.hub-tab:focus,
+#moneyhub>.hub-tabs>.hub-tab:active,
+#moneyhub>.hub-tabs>.hub-tab.active{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;
+}
+#moneyhub>.hub-tabs>.hub-tab::before,
+#moneyhub>.hub-tabs>.hub-tab:hover::before,
+#moneyhub>.hub-tabs>.hub-tab:focus::before,
+#moneyhub>.hub-tabs>.hub-tab:active::before,
+#moneyhub>.hub-tabs>.hub-tab.active::before{
+ content:""!important;display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;z-index:0!important;left:0!important;right:0!important;
+ top:52px!important;bottom:0!important;width:auto!important;height:auto!important;
+ border:0!important;border-radius:0!important;transform:none!important;
+ background:var(--wallet-nav-cloud-art) center/100% 100% no-repeat!important;
+ filter:drop-shadow(0 4px 0 #d9c3e7) drop-shadow(0 8px 11px rgba(115,82,128,.24))!important;
+ pointer-events:none!important;
+}
+#moneyhub>.hub-tabs>.hub-tab>img{
+ position:absolute!important;z-index:2!important;left:50%!important;top:1px!important;
+ transform:translateX(-50%)!important;
+}
+#moneyhub>.hub-tabs>.hub-tab>.hub-tab-label{
+ position:relative!important;z-index:2!important;
+}
+@media(max-width:390px){
+ #moneyhub>.hub-tabs>.hub-tab::before,
+ #moneyhub>.hub-tabs>.hub-tab:hover::before,
+ #moneyhub>.hub-tabs>.hub-tab:focus::before,
+ #moneyhub>.hub-tabs>.hub-tab:active::before,
+ #moneyhub>.hub-tabs>.hub-tab.active::before{top:57px!important}
+}
 </style>
 </html>
