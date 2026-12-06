@@ -8218,7 +8218,8 @@ function receiptScanSourceChanged(){
  display:flex!important;flex-direction:column!important;align-items:center!important;
  justify-content:flex-start!important;gap:4px!important;width:100%!important;
  height:auto!important;min-height:0!important;max-height:none!important;
- margin:0!important;padding:4px 2px!important;overflow:visible!important;
+ margin:0!important;padding:7px 4px!important;overflow:visible!important;
+ position:relative!important;isolation:isolate!important;
  background:transparent!important;border:0!important;border-radius:12px!important;
  box-shadow:none!important;transform:none!important;
 }
@@ -8226,8 +8227,12 @@ function receiptScanSourceChanged(){
 #home #homeLauncher .home-launcher-grid>button:hover:before,
 #home #homeLauncher .home-launcher-grid>button:focus:before,
 #home #homeLauncher .home-launcher-grid>button:active:before{
- content:none!important;display:none!important;background:none!important;
+ content:""!important;display:block!important;position:absolute!important;
+ z-index:0!important;inset:0!important;pointer-events:none!important;
+ background:var(--wallet-nav-cloud-art) center/100% 100% no-repeat!important;
+ filter:drop-shadow(0 4px 0 #d9c3e7) drop-shadow(0 8px 10px rgba(115,82,128,.22))!important;
 }
+#home #homeLauncher .home-launcher-grid>button>*{position:relative!important;z-index:1!important;}
 #home #homeLauncher .home-launcher-grid>button .menu-icon,
 #home #homeLauncher .home-launcher-grid>button img.launcher-art{
  display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
