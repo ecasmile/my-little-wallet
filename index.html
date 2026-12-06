@@ -3494,7 +3494,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 
 
 <div class="home-launcher card" id="homeLauncher">
-  <div class="home-launcher-heading"><div><span class="money-overview-kicker">YOUR WALLET</span><h2>Quick Access</h2><p>Everything you need, in one simple place.</p></div></div>
+  <div class="home-launcher-heading"><div><span class="money-overview-kicker">YOUR WALLET</span><h2>Quick Access</h2><p>Everything you need, in one simple place.</p></div><button type="button" class="home-backup-shortcut" onclick="walletGo('backup')" aria-label="Backup and Trash" title="Backup &amp; Trash"><img src="./backup-trash.png" alt="" loading="eager" decoding="async"></button></div>
   <div class="home-launcher-grid">
     <button type="button" onclick="walletGo('moneyhub')" aria-label="Money Hub"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="money-hub.png" alt="" loading="eager" decoding="async"></span><b>Money Hub</b></button>
     <button type="button" onclick="walletGo('apartment')" aria-label="Apartment"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="apartment.png" alt="" loading="eager" decoding="async"></span><b>Apartment</b></button>
@@ -8443,5 +8443,10 @@ function receiptScanSourceChanged(){
 }
 #home #homeLauncher .home-launcher-grid>button{width:100%!important;max-width:132px!important;}
 
+
+/* Compact Backup & Trash utility shortcut beside the dashboard heading */
+#home #homeLauncher .home-launcher-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#home #homeLauncher .home-backup-shortcut{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;padding:4px!important;margin:0 2px 0 0!important;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;cursor:pointer!important}
+#home #homeLauncher .home-backup-shortcut img{display:block!important;width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;object-fit:contain!important}
 </style>
 </html>
