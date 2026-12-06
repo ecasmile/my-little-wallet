@@ -8371,5 +8371,43 @@ function receiptScanSourceChanged(){
 #home #homeLauncher .home-launcher-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
 #home #homeLauncher .home-backup-shortcut{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;padding:4px!important;margin:0 2px 0 0!important;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;cursor:pointer!important}
 #home #homeLauncher .home-backup-shortcut img{display:block!important;width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;object-fit:contain!important}
+
+/* Savings area: pink-lavender palette; remove yellow-toned surfaces */
+#hubSavingsPanel .card,
+#hubSavingsPanel .savings-snapshot-card,
+#hubSavingsPanel .savings-center-card,
+#hubSavingsPanel .sinking-funds-card{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(247,194,220,.30),transparent 48%),
+  radial-gradient(ellipse at 92% 88%,rgba(199,180,244,.28),transparent 50%),
+  linear-gradient(135deg,#fff8fc 0%,#f8f3ff 55%,#fffafd 100%)!important;
+ border:1px solid #ead7f0!important;
+ box-shadow:0 5px 16px rgba(139,96,151,.09)!important;
+}
+#hubSavingsPanel .metric,
+#hubSavingsPanel .savings-snapshot-card .metric{
+ background:linear-gradient(135deg,#fce8f2 0%,#eee7ff 100%)!important;
+ border:1px solid #ead7f0!important;color:#684765!important;
+}
+#hubSavingsPanel .metric strong,
+#hubSavingsPanel .metric small{color:#684765!important}
+#hubSavingsPanel button.primary,
+#hubSavingsPanel button.secondary{
+ background:linear-gradient(120deg,#edc9df 0%,#dcd0f5 100%)!important;
+ border-color:#dfc4e9!important;color:#654766!important;
+}
+#hubSavingsPanel .savings-switcher{
+ background:linear-gradient(120deg,#fff0f7 0%,#f0eaff 100%)!important;
+ border-color:#e8d4ef!important;
+}
+#hubSavingsPanel .savings-switcher button.active{
+ background:linear-gradient(120deg,#f3cfe2 0%,#dcd0f5 100%)!important;
+ border-color:#dfc4e9!important;color:#624463!important;
+}
+#hubSavingsPanel .goal-account-chip,
+#hubSavingsPanel .savings-subpanel .item{
+ background:linear-gradient(120deg,#fff0f7,#f0eaff)!important;
+ border-color:#ead7f0!important;
+}
 </style>
 </html>
