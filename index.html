@@ -3497,12 +3497,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">YOUR WALLET</span><h2>Quick Access</h2><p>Everything you need, in one simple place.</p></div></div>
   <div class="home-launcher-grid">
     <button type="button" onclick="walletGo('moneyhub')" aria-label="Money Hub"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="money-hub.png" alt="" loading="eager" decoding="async"></span><b>Money Hub</b></button>
-    <button type="button" onclick="walletGo('savings')" aria-label="Savings"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="savings.png" alt="" loading="eager" decoding="async"></span><b>Savings</b></button>
-    <button type="button" onclick="walletGo('goals')" aria-label="Panda Garden"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="panda-garden.png" alt="" loading="eager" decoding="async"></span><b>Panda Garden</b></button>
     <button type="button" onclick="walletGo('apartment')" aria-label="Apartment"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="apartment.png" alt="" loading="eager" decoding="async"></span><b>Apartment</b></button>
-    <button type="button" onclick="walletGo('bills')" aria-label="Bills and Debts"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="bills-debts.png" alt="" loading="eager" decoding="async"></span><b>Bills & Debts</b></button>
-    <button type="button" onclick="walletGo('reports')" aria-label="Reports"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="reports.png" alt="" loading="eager" decoding="async"></span><b>Reports</b></button>
-    <button type="button" onclick="walletGo('backup')" aria-label="Backup and Trash"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="backup-trash.png" alt="" loading="eager" decoding="async"></span><b>Backup & Trash</b></button>
   </div>
 </div>
 </div>
@@ -8440,5 +8435,13 @@ function receiptScanSourceChanged(){
 @media(prefers-reduced-motion:reduce){
  #home .home-launcher-grid button .launcher-art{transition:none!important}
 }
+/* Dashboard now has only the two agreed top-level destinations. */
+#home #homeLauncher .home-launcher-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ justify-items:center!important;max-width:320px!important;
+ margin-left:auto!important;margin-right:auto!important;
+}
+#home #homeLauncher .home-launcher-grid>button{width:100%!important;max-width:132px!important;}
+
 </style>
 </html>
