@@ -8503,5 +8503,25 @@ body::after{right:-95px;bottom:12%;background:rgba(190,174,239,.72)}
 .panel:not(#home) .hub-record-list{
  scroll-margin-top:12px;
 }
+
+/* Dreamlight page surfaces: keep the pink-lavender atmosphere visible after navigation */
+main>.panel:not(#home){
+ background:
+  radial-gradient(ellipse at 7% 5%,rgba(246,190,220,.22),transparent 43%),
+  radial-gradient(ellipse at 96% 88%,rgba(194,178,240,.23),transparent 46%),
+  linear-gradient(155deg,#fffafd 0%,#fff8fc 48%,#faf7ff 100%)!important;
+ border:1px solid rgba(237,213,235,.72)!important;
+ border-radius:22px!important;
+ box-shadow:
+  0 5px 18px rgba(170,119,166,.08),
+  0 0 25px rgba(213,181,230,.19),
+  inset 0 1px 0 rgba(255,255,255,.92)!important;
+}
+main>.panel:not(#home)>.card,
+main>.panel:not(#home) .hub-subpanel>.card{
+ background-image:
+  radial-gradient(ellipse at 10% 8%,rgba(247,205,226,.17),transparent 48%),
+  radial-gradient(ellipse at 94% 92%,rgba(205,192,242,.16),transparent 48%)!important;
+}
 </style>
 </html>
