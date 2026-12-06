@@ -8520,5 +8520,36 @@ main>.panel:not(#home) .chart-card{
 @media(prefers-reduced-motion:reduce){
  :where(button,a,[role="button"],.hub-tab,.dream-action,.section-home-button){transition:none}
 }
+
+/* Dreamlight finish: always-visible glow with a gentle twinkling sparkle pulse */
+:where(button,a,[role="button"],summary,label,.hub-tab,.dream-action,.section-home-button,
+       input[type="button"],input[type="submit"],input[type="checkbox"],input[type="radio"],
+       select,[tabindex]:not([tabindex="-1"])){
+ animation:walletClickableTwinkle 3.1s ease-in-out infinite!important;
+}
+:where(button,a,[role="button"],summary,label,.hub-tab,.dream-action,.section-home-button,
+       input[type="button"],input[type="submit"],input[type="checkbox"],input[type="radio"],
+       select,[tabindex]:not([tabindex="-1"])){
+ filter:drop-shadow(0 0 5px rgba(244,164,211,.62))
+        drop-shadow(0 0 11px rgba(190,164,244,.48))!important;
+}
+@keyframes walletClickableTwinkle{
+ 0%,100%{
+  filter:drop-shadow(0 0 4px rgba(244,174,216,.48))
+         drop-shadow(0 0 8px rgba(194,174,239,.36));
+  text-shadow:0 0 4px rgba(255,255,255,.65);
+ }
+ 50%{
+  filter:drop-shadow(0 0 7px rgba(255,164,218,.88))
+         drop-shadow(0 0 15px rgba(187,157,248,.72))
+         drop-shadow(0 0 21px rgba(255,220,239,.38));
+  text-shadow:0 0 7px rgba(255,255,255,.95),0 0 12px rgba(232,170,220,.7);
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ :where(button,a,[role="button"],summary,label,.hub-tab,.dream-action,.section-home-button,
+        input[type="button"],input[type="submit"],input[type="checkbox"],input[type="radio"],
+        select,[tabindex]:not([tabindex="-1"])){animation:none!important}
+}
 </style>
 </html>
