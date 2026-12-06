@@ -7613,9 +7613,12 @@ function walletStartTransaction(type){
  };
  const route=routes[type];if(!route)return;
  if(type==='income'&&$('pType'))$('pType').value='Income';
+ const focusFields={income:'pType',expense:'hubSpendDate',salary:'hubSalaryDate',transfer:'hubTransferDate',savings:'sType',lending:'hubLoanBorrower',repayment:'hubRepayLoan',borrowing:'hubBorrowingLender',borrowRepayment:'hubBorrowingRepayLoan'};
  const choices=$('centralAddChoices');if(choices)choices.classList.add('hidden');
  const button=document.querySelector('#centralAddTransaction .central-add-entry-button');if(button)button.setAttribute('aria-expanded','false');
  walletGo(route[0],route[1]);
+ const focus=document.getElementById(focusFields[type]);
+ if(focus)requestAnimationFrame(()=>{const card=focus.closest('.card')||focus;card.scrollIntoView({behavior:'smooth',block:'center'});});
 }
 function walletGo(tab,subtab){
  if(tab==='repay'){tab='savings';subtab='repayments';}
