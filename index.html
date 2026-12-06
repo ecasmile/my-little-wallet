@@ -8505,5 +8505,20 @@ main>.panel:not(#home) .chart-card{
   0 0 14px rgba(244,190,222,.38),0 0 30px rgba(205,181,242,.36),
   inset 0 1px 0 rgba(255,255,255,.98)!important;
 }
+
+/* Final clickable glow: soft Dreamlight halo on every interactive control */
+:where(button,a,[role="button"],.hub-tab,.dream-action,.section-home-button){
+ filter:drop-shadow(0 0 4px rgba(244,174,216,.48))
+        drop-shadow(0 0 8px rgba(194,174,239,.34))!important;
+ transition:filter .2s ease,transform .2s ease;
+}
+:where(button,a,[role="button"],.hub-tab,.dream-action,.section-home-button):hover,
+:where(button,a,[role="button"],.hub-tab,.dream-action,.section-home-button):focus-visible{
+ filter:drop-shadow(0 0 6px rgba(244,160,211,.78))
+        drop-shadow(0 0 13px rgba(190,164,244,.62))!important;
+}
+@media(prefers-reduced-motion:reduce){
+ :where(button,a,[role="button"],.hub-tab,.dream-action,.section-home-button){transition:none}
+}
 </style>
 </html>
