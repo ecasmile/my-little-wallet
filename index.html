@@ -6347,6 +6347,43 @@ function editRecord(key,index){
       return;
     }
   }
+  if(key==='repay'){
+    const nextType=String(changes.type??x.type??'');
+    const nextAmount=Number(changes.amount??x.amount);
+    if(!['Amount used','Repayment'].includes(nextType)){
+      alert('Choose Amount used or Repayment.');
+      return;
+    }
+    if(!Number.isFinite(nextAmount)||nextAmount<=0){
+      alert('Enter a valid amount greater than zero.');
+      return;
+    }
+    const linkedWithdrawal=x.savingsId?db.savings.find(r=>r.id===x.savingsId):null;
+    if(linkedWithdrawal&&nextType!=='Amount used'){
+      alert('This entry is linked to a Savings withdrawal. Keep its type as Amount used so the records stay connected.');
+      return;
+    }
+    if(nextType==='Repayment'){
+      const destination=String(changes.destination??x.destination??'');
+      const account=destination==='Savings'?String(changes.account??x.account??'').trim():'';
+      if(!['Untracked','Savings','Salary','Extra Money'].includes(destination)){
+        alert('Choose a valid repayment destination.');
+        return;
+      }
+      if(destination==='Savings'&&!account){
+        alert('Enter the exact Savings account name.');
+        return;
+      }
+      const used=db.repay.filter(r=>r.type==='Amount used').reduce((n,r)=>n+(Number(r.amount)||0),0);
+      const otherPaid=db.repay.filter(r=>r.type==='Repayment'&&r!==x).reduce((n,r)=>n+(Number(r.amount)||0),0);
+      if(nextAmount>Math.max(0,used-otherPaid)+.00001){
+        alert('This repayment would be greater than the remaining Savings Used debt.');
+        return;
+      }
+      changes.destination=destination;
+      changes.account=account;
+    }
+  }
   if(key==='hubBorrowings'){
     const repaid=db.hubBorrowingRepayments.filter(r=>r.borrowingId===x.id).reduce((n,r)=>n+(Number(r.amount)||0),0);
     if(Number(changes.amount??x.amount)<repaid){alert('The borrowed amount cannot be less than the repayments already recorded. The original record was left unchanged.');return;}
