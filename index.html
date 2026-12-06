@@ -4118,7 +4118,8 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 <section id="moneyhub" class="panel hidden">
 <div class="card"><h2>Money Hub</h2><p class="muted">Track salary, spending, transfers, and money lent. Transfers are not income or expenses. Loans are receivables, not spending.</p><div class="grid">
 <div class="metric"><small>Salary available</small><strong id="hubSalaryBalance">₱0.00</strong></div><div class="metric"><small>Extra Money</small><strong id="hubExtraBalance">₱0.00</strong></div><div class="metric"><small>Money lent outstanding</small><strong id="hubLoanBalance">₱0.00</strong></div><div class="metric"><small>Apartment cash available</small><strong id="hubApartmentBalance">₱0.00</strong></div></div></div>
-<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')" aria-label="Salary"><img src="./icons/salary.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Salary</span></button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')" aria-label="Personal"><img src="./icons/personal.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Personal</span></button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')" aria-label="Spending"><img src="./icons/spending.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Spending</span></button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')" aria-label="Transfers"><img src="./icons/transfers.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Transfers</span></button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')" aria-label="Money Lent"><img src="./icons/money-lent.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Money Lent</span></button></div>
+<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')" aria-label="Salary"><img src="./icons/salary.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Salary</span></button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')" aria-label="Personal"><img src="./icons/personal.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Personal</span></button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')" aria-label="Spending"><img src="./icons/spending.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Spending</span></button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')" aria-label="Transfers"><img src="./icons/transfers.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Transfers</span></button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')" aria-label="Money Lent"><img src="./icons/money-lent.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Money Lent</span></button><button type="button" class="hub-tab" data-hub-tab="savings" onclick="hubTab('savings')" aria-label="Savings"><img src="./icons/savings.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Savings</span></button></div>
+<div id="hubSavingsPanel" class="hub-subpanel hidden"></div>
 <div id="hubPersonalPanel" class="hub-subpanel hidden"><div class="card"><h2>Personal income</h2><p class="muted">Use Salary Register for your regular 15th or end-month salary. Do not enter the same salary in both places. Use this form for other income or one-off money received.</p>
 <div class="forms">
 <div><label>Entry type</label><select id="pType"><option>Income</option></select></div>
@@ -4696,7 +4697,7 @@ function hubFundBalance(fund,account){if(fund==='Savings')return hubSavingsBalan
 function hubLoanOutstanding(loan){return Math.max(0,(+loan.amount||0)-db.hubLoanRepayments.filter(x=>x.loanId===loan.id).reduce((n,x)=>n+(+x.amount||0),0));}
 function hubTable(headers,rows){return rows.length?'<div class="hub-record-list">'+rows.join('')+'</div>':'<div class="hub-empty">No records yet.</div>';}
 function hubTr(key,i,cells){let labels={hubSalary:['Date received','Cutoff','Coverage','Amount'],hubSpend:['Date','Description','Category','Source','Amount'],hubTransfers:['Date','From','To','Notes','Amount'],hubLoans:['Borrower','Reason','Date lent','Source','Plan','Principal','Outstanding'],hubLoanRepayments:['Date','Borrower / loan','Destination','Notes','Amount']}[key]||[];let titleIndex=key==='hubLoans'?0:(key==='hubSpend'?1:0);let amountIndex=key==='hubSpend'?4:cells.length-1;return '<article class="hub-record" role="button" tabindex="0" onclick="recordMenu(\''+key+'\','+i+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();recordMenu(\''+key+'\','+i+')}"><div class="hub-record-heading">'+(cells[titleIndex]||'Record')+(cells[amountIndex]&&amountIndex!==titleIndex?'<strong>'+cells[amountIndex]+'</strong>':'')+'</div><div class="hub-record-details">'+cells.map((v,n)=>n===titleIndex||n===amountIndex?(n===amountIndex&&n!==titleIndex?'<span class="hub-record-field hub-record-amount"><small>'+esc(labels[n]||'Amount')+'</small>'+v+'</span>':''):'<span class="hub-record-field"><small>'+esc(labels[n]||'Details')+'</small>'+v+'</span>').join('')+'</div><div class="hub-record-hint">Tap to edit or delete</div></article>';}
-function hubTab(name){['salary','personal','spending','transfers','loans'].forEach(k=>{let p=k==='personal'?$('hubPersonalPanel'):$('hub'+k[0].toUpperCase()+k.slice(1)+'Panel');if(p)p.classList.toggle('hidden',k!==name);});document.querySelectorAll('.hub-tab').forEach(b=>b.classList.toggle('active',b.dataset.hubTab===name));}
+function hubTab(name){['salary','personal','spending','transfers','loans','savings'].forEach(k=>{let p=k==='personal'?$('hubPersonalPanel'):$('hub'+k[0].toUpperCase()+k.slice(1)+'Panel');if(p)p.classList.toggle('hidden',k!==name);});document.querySelectorAll('.hub-tab').forEach(b=>b.classList.toggle('active',b.dataset.hubTab===name));if(name==='savings'&&typeof savingsShow==='function')savingsShow('accounts');}
 function hubRender(){if(!$('hubSalaryTable'))return;let month=$('hubMonthFilter')?.value||'',cut=$('hubSalaryFilter')?.value||'',ok=x=>!month||(x.date||'').startsWith(month);$('hubSalaryBalance').textContent=money(hubFundBalance('Salary'));$('hubExtraBalance').textContent=money(hubFundBalance('Extra Money'));$('hubApartmentBalance').textContent=money(hubFundBalance('Apartment'));$('hubLoanBalance').textContent=money(db.hubLoans.reduce((n,x)=>n+hubLoanOutstanding(x),0));$('hubBorrowingDebtBalance').textContent=money(db.hubBorrowings.reduce((n,x)=>n+hubBorrowingOutstanding(x),0));
 $('hubSalaryTable').innerHTML=hubTable(['Date received','Cutoff','Coverage','Amount'],db.hubSalary.map((x,i)=>({x,i})).filter(o=>ok(o.x)&&(!cut||o.x.cutoff===cut)).map(({x,i})=>{let p=hubCutoffPeriod(x.date,x.cutoff);return hubTr('hubSalary',i,[esc(x.date),esc(x.cutoff==='15th'?'15th':'End-month'),esc(p.start+' to '+p.end),money(x.amount)]);}));
 $('hubSpendTable').innerHTML=hubTable(['Date','Description','Category','Source','Amount'],db.hubSpend.map((x,i)=>({x,i})).filter(o=>ok(o.x)).map(({x,i})=>hubTr('hubSpend',i,[esc(x.date),esc(x.desc),esc(x.category),esc(x.source+(x.account?' · '+x.account:'')),money(x.amount),x.receiptId?'<button type=\"button\" class=\"soft\" onclick=\"event.stopPropagation();hubViewReceipt(\\\''+esc(x.receiptId)+'\\\')\">View receipt</button>':'No receipt'])));
@@ -7654,7 +7655,7 @@ function walletStartTransaction(type){
   expense:['moneyhub','spending'],
   salary:['moneyhub','salary'],
   transfer:['moneyhub','transfers'],
-  savings:['savings','accounts'],
+  savings:['moneyhub','savings'],
   lending:['moneyhub','loans'],
   repayment:['moneyhub','loans'],
   borrowing:['moneyhub','loans'],
@@ -7670,15 +7671,16 @@ function walletStartTransaction(type){
  if(focus)requestAnimationFrame(()=>{const card=focus.closest('.card')||focus;card.scrollIntoView({behavior:'smooth',block:'center'});});
 }
 function walletGo(tab,subtab){
+ let savingsSubtab='accounts';
  if(tab==='repay'){tab='savings';subtab='repayments';}
  if(tab==='personal'){tab='moneyhub';subtab='personal';}
+ if(tab==='savings'){savingsSubtab=subtab||'accounts';tab='moneyhub';subtab='savings';}
  const target=document.getElementById(tab);if(!target)return;
  document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
  target.classList.remove('hidden');
  if(tab==='reports'){reportsShow('main');requestAnimationFrame(()=>renderReports());}
  if(tab==='backup'){backupShow('backup');requestAnimationFrame(()=>renderWalletSafetyCenter());}
- if(tab==='savings'&&typeof savingsShow==='function')savingsShow(subtab||'accounts');
- if(tab==='moneyhub'&&typeof hubTab==='function')hubTab(subtab||'salary');
+ if(tab==='moneyhub'&&typeof hubTab==='function'){hubTab(subtab||'salary');if(subtab==='savings'&&typeof savingsShow==='function')savingsShow(savingsSubtab);}
  if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
  window.scrollTo({top:0,behavior:'auto'});
 }
@@ -7830,6 +7832,18 @@ document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
    const repayment=document.createElement('div');repayment.id='savingsRepayPanel';repayment.className='savings-subpanel hidden';
    while(repay.firstChild)repayment.appendChild(repay.firstChild);
    repay.remove();savings.appendChild(tabs);savings.appendChild(main);savings.appendChild(repayment);
+  }
+  const hubSavings=document.getElementById('hubSavingsPanel');
+  if(savings&&hubSavings&&!hubSavings.dataset.organized){
+   const switcher=savings.querySelector('.savings-switcher');
+   const main=document.getElementById('savingsMainPanel');
+   const repayment=document.getElementById('savingsRepayPanel');
+   if(switcher&&main&&repayment){
+    savings.querySelectorAll('.section-home-button').forEach(button=>button.remove());
+    hubSavings.append(switcher,main,repayment);
+    savings.classList.add('hidden');
+    hubSavings.dataset.organized='yes';
+   }
   }
   const payday=document.getElementById('paydayPlannerCard'),moneyhub=document.getElementById('moneyhub'),hubTabs=moneyhub&&moneyhub.querySelector('.hub-tabs');
   if(payday&&hubTabs&&!moneyhub.contains(payday))hubTabs.parentNode.insertBefore(payday,hubTabs);
