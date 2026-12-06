@@ -9368,42 +9368,58 @@ body::before{
 #backupDataPanel .card>button:active{transform:translateY(1px)!important}
 
 /* FINAL v340 — correct live selectors for Money Hub bubbles and opening screens */
+/* FINAL v342 — compact transparent glass bubbles for Money Hub */
+#moneyhub .hub-tabs{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-wrap:wrap!important;gap:12px!important;padding:14px 8px!important;
+}
 #moneyhub .hub-tabs>.hub-tab,
 #moneyhub .hub-tabs>.hub-tab:hover,
 #moneyhub .hub-tabs>.hub-tab:focus,
 #moneyhub .hub-tabs>.hub-tab:active,
 #moneyhub .hub-tabs>.hub-tab.active{
   position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  flex:0 0 88px!important;width:88px!important;min-width:88px!important;max-width:88px!important;
-  height:88px!important;min-height:88px!important;max-height:88px!important;
-  aspect-ratio:1/1!important;border-radius:50%!important;padding:8px 5px!important;
+  flex:0 0 64px!important;width:64px!important;min-width:64px!important;max-width:64px!important;
+  height:64px!important;min-height:64px!important;max-height:64px!important;
+  aspect-ratio:1/1!important;border-radius:50%!important;padding:5px!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-  gap:4px!important;border:1px solid rgba(255,255,255,.96)!important;
+  gap:2px!important;border:1px solid rgba(255,255,255,.98)!important;
   background:
-    radial-gradient(ellipse at 27% 14%,rgba(255,255,255,.78),transparent 31%),
-    radial-gradient(circle at 76% 80%,rgba(190,166,255,.22),transparent 55%),
-    radial-gradient(circle at 18% 80%,rgba(255,132,205,.22),transparent 52%),
-    linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,220,243,.20),rgba(207,194,255,.30))!important;
-  box-shadow:inset 0 2px 6px rgba(255,255,255,.98),inset -5px -7px 13px rgba(174,145,238,.24),
-    0 5px 14px rgba(166,111,170,.19),0 0 18px rgba(255,133,207,.58),0 0 29px rgba(186,160,255,.42)!important;
+    radial-gradient(ellipse at 28% 13%,rgba(255,255,255,.88),transparent 34%),
+    radial-gradient(circle at 75% 82%,rgba(191,169,255,.16),transparent 56%),
+    radial-gradient(circle at 20% 82%,rgba(255,139,207,.16),transparent 54%),
+    linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,221,243,.12) 48%,rgba(207,194,255,.20))!important;
+  box-shadow:inset 0 2px 5px rgba(255,255,255,.98),inset -4px -5px 9px rgba(174,145,238,.20),
+    0 3px 9px rgba(166,111,170,.16),0 0 13px rgba(255,133,207,.42),0 0 19px rgba(186,160,255,.30)!important;
   color:#78436f!important;transform:none!important;
+  -webkit-backdrop-filter:blur(7px) saturate(1.35)!important;backdrop-filter:blur(7px) saturate(1.35)!important;
 }
 #moneyhub .hub-tabs>.hub-tab::before{
   content:""!important;display:block!important;position:absolute!important;pointer-events:none!important;
-  inset:4px 10px auto!important;height:29%!important;z-index:2!important;border:0!important;
-  border-radius:50%!important;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,255,255,.30) 48%,transparent)!important;
+  inset:3px 8px auto!important;height:25%!important;z-index:2!important;border:0!important;
+  border-radius:50%!important;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.24) 55%,transparent)!important;
   box-shadow:none!important;filter:none!important;transform:none!important;
 }
 #moneyhub .hub-tabs>.hub-tab::after{
   content:"✦ · ✧"!important;display:block!important;position:absolute!important;
-  right:7px!important;top:6px!important;inset:auto 7px 6px auto!important;
-  width:auto!important;height:auto!important;z-index:3!important;border:0!important;border-radius:0!important;
-  background:none!important;color:rgba(255,255,255,.98)!important;font-size:9px!important;letter-spacing:2px!important;
-  text-shadow:0 0 5px #fff,0 0 10px #f5a6df,0 0 14px #c8b5ff!important;pointer-events:none!important;
+  right:5px!important;bottom:4px!important;z-index:3!important;border:0!important;border-radius:0!important;
+  background:none!important;color:rgba(255,255,255,.98)!important;font-size:7px!important;letter-spacing:1px!important;
+  text-shadow:0 0 4px #fff,0 0 8px #f5a6df,0 0 11px #c8b5ff!important;pointer-events:none!important;
 }
-#moneyhub .hub-tabs>.hub-tab>img{position:relative!important;z-index:2!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;object-fit:contain!important;background:transparent!important;mix-blend-mode:normal!important}
-#moneyhub .hub-tabs>.hub-tab>.hub-tab-label{position:relative!important;z-index:2!important;font-size:10px!important;line-height:1.05!important;color:#78436f!important}
-@media(max-width:390px){#moneyhub .hub-tabs>.hub-tab{flex-basis:82px!important;width:82px!important;min-width:82px!important;max-width:82px!important;height:82px!important;min-height:82px!important;max-height:82px!important}}
+#moneyhub .hub-tabs>.hub-tab>img{
+  position:relative!important;z-index:2!important;width:24px!important;height:24px!important;
+  min-width:24px!important;min-height:24px!important;max-width:24px!important;max-height:24px!important;
+  object-fit:contain!important;background:transparent!important;mix-blend-mode:normal!important;
+}
+#moneyhub .hub-tabs>.hub-tab>.hub-tab-label{
+  position:relative!important;z-index:2!important;font-size:8px!important;line-height:1!important;color:#78436f!important;
+}
+@media(max-width:390px){
+  #moneyhub .hub-tabs{gap:9px!important}
+  #moneyhub .hub-tabs>.hub-tab{flex-basis:60px!important;width:60px!important;min-width:60px!important;max-width:60px!important;height:60px!important;min-height:60px!important;max-height:60px!important}
+  #moneyhub .hub-tabs>.hub-tab>img{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;max-width:22px!important;max-height:22px!important}
+}
+
 
 /* Welcome and Penny Wave: glossy glass treatment, with no changes to GIFs or flow */
 #walletOpeningWelcome,#walletAfterPinWelcome{
