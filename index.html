@@ -8628,6 +8628,41 @@ main>.panel:not(#home) .chart-card{
  #moneyhub>.hub-tabs>.hub-tab>img{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;max-width:38px!important;max-height:38px!important}
 }
 
+
+
+/* Correct Money Hub selector: the live markup uses .hub-tabs, not #moneyhub. */
+.hub-tabs{align-items:center!important;gap:10px!important;padding:8px 4px 16px!important}
+.hub-tabs>.hub-tab,
+.hub-tabs>.hub-tab:hover,
+.hub-tabs>.hub-tab:focus,
+.hub-tabs>.hub-tab:active,
+.hub-tabs>.hub-tab.active{
+ flex:0 0 104px!important;width:104px!important;height:104px!important;
+ min-width:104px!important;min-height:104px!important;max-width:104px!important;max-height:104px!important;
+ aspect-ratio:1/1!important;padding:9px 6px!important;border-radius:50%!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:5px!important;white-space:normal!important;
+ background:linear-gradient(145deg,#ffc9e2 0%,#edb5df 48%,#cdbaff 100%)!important;
+ border:2px solid #dfa8d7!important;color:#704568!important;
+ box-shadow:0 4px 0 #bd91cc,0 8px 18px rgba(164,105,176,.26),inset 0 2px 0 rgba(255,255,255,.98),inset 0 -5px 12px rgba(181,139,220,.2)!important;
+}
+.hub-tabs>.hub-tab>img{
+ position:static!important;top:auto!important;width:40px!important;height:40px!important;
+ min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;
+}
+.hub-tabs>.hub-tab>.hub-tab-label{
+ display:block!important;min-height:0!important;max-width:100%!important;
+ font-size:11px!important;line-height:1.1!important;text-align:center!important;white-space:normal!important;
+}
+.hub-tabs>.hub-tab.active{
+ background:linear-gradient(145deg,#ffafd5 0%,#e9aee4 48%,#c1aaff 100%)!important;
+ border-color:#d391d0!important;
+}
+@media(max-width:390px){
+ .hub-tabs>.hub-tab{flex-basis:96px!important;width:96px!important;height:96px!important;min-width:96px!important;min-height:96px!important;max-width:96px!important;max-height:96px!important}
+ .hub-tabs>.hub-tab>img{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important}
+}
+
 </style>
 </body>
 </html>
