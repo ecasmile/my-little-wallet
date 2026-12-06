@@ -8262,6 +8262,27 @@ function receiptScanSourceChanged(){
 
 
 
+
+<style id="all-navigation-clouds-3d-v1">
+/* Use the same glossy 3D cloud artwork on every navigation cloud. */
+#moneyhub>.hub-tabs>.hub-tab:before,
+.reports-switcher button:before,.backup-switcher button:before,
+.panel:not(#home) .section-home-button:before,
+.panel:not(#home) .section-home-button:after{
+ background:var(--wallet-nav-cloud-art) center/100% 100% no-repeat!important;
+ filter:drop-shadow(0 4px 0 #d9c3e7) drop-shadow(0 8px 10px rgba(115,82,128,.22))!important;
+}
+#moneyhub>.hub-tabs>.hub-tab:before{
+ left:0!important;right:0!important;top:52px!important;bottom:0!important;
+}
+.reports-switcher button:before,.backup-switcher button:before{
+ inset:0!important;z-index:-1!important;
+}
+.panel:not(#home) .section-home-button:after{content:none!important;display:none!important}
+#home #homeLauncher .home-launcher-grid>button:before{
+ background:var(--wallet-nav-cloud-art) center/100% 100% no-repeat!important;
+}
+</style>
 </body>
 <style id="simple-dashboard-live-v2">
 /* Live simplified dashboard overrides — placed in the main document stylesheet. */
