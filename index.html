@@ -3351,6 +3351,19 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 }
 /* ===== END DREAMLAND SHAPE REWORK v285 ===== */
 
+/* Central transaction entry — first migration step */
+.central-add-entry{margin:14px 0 18px;padding:12px!important;border:1px solid #ead8f1!important;border-radius:22px!important;background:linear-gradient(135deg,#fff8fc,#f7f3ff 65%,#f1fbf5)!important;box-shadow:0 5px 0 rgba(226,205,235,.72),0 9px 18px rgba(128,100,145,.09)!important}
+.central-add-entry-button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0!important;border-radius:16px!important;padding:9px 10px!important;background:transparent!important;color:inherit!important}
+.central-add-entry-plus{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:50%;font-size:29px;line-height:1;color:#fff;background:linear-gradient(145deg,#f29ac5,#b89bea);box-shadow:0 4px 10px #d9b9e6}
+.central-add-entry-button strong{display:block;font-size:16px}
+.central-add-entry-button small{display:block;margin-top:3px;font-size:11px;opacity:.72}
+.central-add-entry-chevron{margin-left:auto;font-size:22px;color:#a17ab2}
+.central-add-entry-choices{padding:10px 4px 2px}
+.central-add-entry-choices>p{margin:0 0 9px;font-size:13px;font-weight:700}
+.central-add-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.central-add-entry-grid button{min-height:42px;border:1px solid #ead8ef!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#faf4ff)!important;color:#594b68!important;font-weight:700;padding:9px 8px!important;box-shadow:0 3px 0 #eee2f2!important}
+.central-add-entry-note{display:block;margin:10px 2px 2px;line-height:1.45;opacity:.7}
+@media(min-width:700px){.central-add-entry-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 
 
@@ -3521,6 +3534,26 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <button type="button" onclick="walletGo('backup')" aria-label="Village Archive"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="backup-trash.png" alt="" loading="eager" decoding="async"></span><b>Backup & Trash</b></button>
   </div>
 </div>
+</div>
+<div class="central-add-entry card" id="centralAddTransaction">
+  <button type="button" class="central-add-entry-button" onclick="walletToggleAddTransaction()" aria-expanded="false" aria-controls="centralAddChoices">
+    <span class="central-add-entry-plus" aria-hidden="true">+</span>
+    <span><strong>Add Transaction</strong><small>Record money in, money out, or a transfer</small></span>
+    <span class="central-add-entry-chevron" aria-hidden="true">⌄</span>
+  </button>
+  <div class="central-add-entry-choices hidden" id="centralAddChoices">
+    <p>What would you like to record?</p>
+    <div class="central-add-entry-grid">
+      <button type="button" onclick="walletStartTransaction('income')">Income</button>
+      <button type="button" onclick="walletStartTransaction('expense')">Expense</button>
+      <button type="button" onclick="walletStartTransaction('salary')">Salary</button>
+      <button type="button" onclick="walletStartTransaction('transfer')">Transfer</button>
+      <button type="button" onclick="walletStartTransaction('savings')">Savings</button>
+      <button type="button" onclick="walletStartTransaction('lending')">Money Lent</button>
+      <button type="button" onclick="walletStartTransaction('repayment')">Repayment Received</button>
+    </div>
+    <small class="central-add-entry-note">This first step opens the existing entry screen for each type. Your current records and forms are being kept while the new flow is connected.</small>
+  </div>
 </div>
 <div class="money-overview card" id="moneyOverview">
   <div class="money-overview-heading">
@@ -7531,6 +7564,28 @@ function walletGoToDashboard() {
 </script>
 <script id="dashboard-first-navigation-logic">
 function walletOpenReceiptShortcut(){receiptScannerOpen();}
+function walletToggleAddTransaction(){
+ const choices=$('centralAddChoices'),button=document.querySelector('#centralAddTransaction .central-add-entry-button');
+ if(!choices||!button)return;
+ const opening=choices.classList.contains('hidden');
+ choices.classList.toggle('hidden',!opening);
+ button.setAttribute('aria-expanded',String(opening));
+}
+function walletStartTransaction(type){
+ const routes={
+  income:['moneyhub','personal'],
+  expense:['moneyhub','spending'],
+  salary:['moneyhub','salary'],
+  transfer:['moneyhub','transfers'],
+  savings:['savings','accounts'],
+  lending:['moneyhub','loans'],
+  repayment:['moneyhub','loans']
+ };
+ const route=routes[type];if(!route)return;
+ const choices=$('centralAddChoices');if(choices)choices.classList.add('hidden');
+ const button=document.querySelector('#centralAddTransaction .central-add-entry-button');if(button)button.setAttribute('aria-expanded','false');
+ walletGo(route[0],route[1]);
+}
 function walletGo(tab,subtab){
  if(tab==='repay'){tab='savings';subtab='repayments';}
  if(tab==='personal'){tab='moneyhub';subtab='personal';}
