@@ -3708,9 +3708,9 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 
 
 
-<section id="savings" class="panel hidden"><div class="card"><h2>Savings accounts & transactions</h2><p class="muted">Use Money Hub → Transfers when moving money already tracked in Salary or Extra Money into Savings. Do not also record that same movement here. Use this form for deposits from money not already tracked, or for withdrawals.</p>
+<section id="savings" class="panel hidden"><div class="card"><h2>Savings accounts & transactions</h2><p class="muted">Use Money Hub → Transfers for movements between tracked funds, including Salary, Extra Money, and Savings. Do not record the same movement here as a deposit or withdrawal. Use this form only for deposits from money outside tracked funds or withdrawals to money outside tracked funds.</p>
 <label>Institution / account name</label><input id="sAccount" placeholder="e.g. Bank, cooperative, cash wallet">
-<div class="row"><div><label>Transaction</label><select id="sType"><option>Deposit</option><option>Withdrawal</option><option>Transfer in</option><option>Transfer out</option></select></div><div><label>Date</label><input id="sDate" type="date"></div></div>
+<div class="row"><div><label>Transaction</label><select id="sType"><option>Deposit</option><option>Withdrawal</option></select></div><div><label>Date</label><input id="sDate" type="date"></div></div>
 <div class="row"><div><label>Amount (₱)</label><input id="sAmount" type="number" min="0" step=".01"></div><div><label>Goal (optional)</label><input id="sGoal" placeholder="e.g. Emergency fund"></div></div>
 <label>Reason / where spent / notes</label><input id="sNote" placeholder="Required for withdrawals: what was it used for?">
 <button class="primary" onclick="addSaving()">Save savings transaction</button></div>
