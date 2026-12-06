@@ -3287,16 +3287,10 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 
 
 <script id="wallet-first-paint-session-check-v193">
-/* Keep the dashboard hidden from the very first paint until startup chooses the correct screen. */
+/* Always begin with Penny's opening screen; require the PIN on each fresh app load. */
 (function(){
   document.documentElement.classList.add('wallet-startup-pending');
-  try{
-    if(sessionStorage.getItem('myLittleWalletSessionUnlockedV1')==='yes' &&
-       localStorage.getItem('myLittleWalletPinHashV1')){
-      document.documentElement.classList.add('wallet-session-active');
-      document.documentElement.classList.add('wallet-dashboard-preparing');
-    }
-  }catch(error){}
+  try{sessionStorage.removeItem('myLittleWalletSessionUnlockedV1');}catch(error){}
 })();
 </script>
 
@@ -7360,20 +7354,9 @@ function walletGoToDashboard() {
     const afterPin = document.getElementById('walletAfterPinWelcome');
     const lock = document.getElementById('walletLockScreen');
 
-    let alreadyUnlocked = false;
-    try {
-      alreadyUnlocked =
-        sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
-        !!localStorage.getItem(WALLET_PIN_HASH);
-    } catch (error) {}
-
     if (lock) lock.style.display = 'none';
-    if (opening) opening.style.display = alreadyUnlocked ? 'none' : 'flex';
+    if (opening) opening.style.display = 'flex';
     if (afterPin) afterPin.style.display = 'none';
-
-    if (alreadyUnlocked && typeof walletGoToDashboard === 'function') {
-      walletGoToDashboard();
-    }
     if (typeof walletEnsureHomeButtons === 'function') walletEnsureHomeButtons();
   });
   
@@ -9657,6 +9640,7 @@ body::before{
   box-shadow:0 4px 11px rgba(194,139,190,.20),inset 0 1px 4px rgba(255,255,255,.92)!important;
 }
 
+/* FINAL v350 — startup always follows Penny welcome, PIN, wave, dashboard */
 </style>
 </body>
 </html>
