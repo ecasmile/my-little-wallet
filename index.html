@@ -7582,6 +7582,7 @@ function walletStartTransaction(type){
   repayment:['moneyhub','loans']
  };
  const route=routes[type];if(!route)return;
+ if(type==='income'&&$('pType'))$('pType').value='Income';
  const choices=$('centralAddChoices');if(choices)choices.classList.add('hidden');
  const button=document.querySelector('#centralAddTransaction .central-add-entry-button');if(button)button.setAttribute('aria-expanded','false');
  walletGo(route[0],route[1]);
