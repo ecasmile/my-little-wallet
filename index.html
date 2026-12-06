@@ -4681,7 +4681,7 @@ function hubAddLoanRepayment(){let loan=db.hubLoans.find(x=>x.id===$('hubRepayLo
 
 function pennyHomeCheer(){
   const messages=['You do not need a perfect month. Just one honest little step.','Every peso you give a purpose is progress.','Rest is part of the plan too. You can continue when you are ready.','A small deposit today can become a lovely milestone tomorrow.','Your budget is a guide, not a measure of your worth.','Penny is proud of you for showing up for your money dreams.','One bill at a time, one goal at a time. You are getting there.'];
-  const reactions=['./Penny%20welcome.gif','./Penny%20Waving.gif','./Penny%20Waving.gif'];
+  const reactions=['./Penny%20welcome.gif','./Penny%20Waving.gif','./Penny%20for%20mean%20time.gif'];
   const el=$('pennyHomeMessage');if(!el)return;
   const next=(Number(el.dataset.message||-1)+1)%messages.length;
   el.dataset.message=String(next);el.textContent=messages[next];
@@ -7610,7 +7610,7 @@ document.addEventListener('DOMContentLoaded',refresh);setTimeout(refresh,500);
 
 <div id="pennyCompanionDialog" role="dialog" aria-modal="true" aria-labelledby="pennyDialogTitle">
  <div class="penny-dialog-card">
-  <div class="penny-dialog-head"><img src="./Penny%20for%20mean%20time.gif" alt=""><div style="flex:1"><h2 id="pennyDialogTitle">Talk to Penny</h2><small style="color:#92758a">Your offline money buddy</small></div><button type="button" onclick="pennyCloseChat()" aria-label="Close Penny chat">✕</button></div>
+  <div class="penny-dialog-head"><img src="./Penny%20Waving.gif" alt="Penny waving"><div style="flex:1"><h2 id="pennyDialogTitle">Talk to Penny</h2><small style="color:#92758a">Your offline money buddy</small></div><button type="button" onclick="pennyCloseChat()" aria-label="Close Penny chat">✕</button></div>
   <div class="penny-chat-log" id="pennyChatLog" aria-live="polite"><div class="penny-chat-line penny">Hi! Tell me what you're planning, and we'll work through it together.</div></div>
   <label for="pennyChatInput">Ask Penny a money question</label>
   <input id="pennyChatInput" type="text" maxlength="240" placeholder="e.g. How should I divide ₱12,000?">
