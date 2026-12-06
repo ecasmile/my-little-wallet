@@ -4681,7 +4681,7 @@ function hubAddLoanRepayment(){let loan=db.hubLoans.find(x=>x.id===$('hubRepayLo
 
 function pennyHomeCheer(){
   const messages=['You do not need a perfect month. Just one honest little step.','Every peso you give a purpose is progress.','Rest is part of the plan too. You can continue when you are ready.','A small deposit today can become a lovely milestone tomorrow.','Your budget is a guide, not a measure of your worth.','Penny is proud of you for showing up for your money dreams.','One bill at a time, one goal at a time. You are getting there.'];
-  const reactions=['./Penny%20welcome.gif','./Penny%20Waving.gif','./Penny%20for%20mean%20time.gif'];
+  const reactions=['./Penny%20welcome.gif','./Penny%20Waving.gif','./Penny%20Waving.gif'];
   const el=$('pennyHomeMessage');if(!el)return;
   const next=(Number(el.dataset.message||-1)+1)%messages.length;
   el.dataset.message=String(next);el.textContent=messages[next];
@@ -8573,6 +8573,72 @@ main>.panel:not(#home){
 @media(prefers-reduced-motion:reduce){
  main>.panel:not(#home)::before,
  main>.panel:not(#home)::after{animation:none;opacity:.85}
+}
+
+/* Final Home return button repair: one clear panda icon above its cloud */
+.panel:not(#home) .section-home-button{
+ display:block!important;position:relative!important;isolation:isolate!important;
+ box-sizing:border-box!important;width:126px!important;min-width:126px!important;
+ max-width:126px!important;height:106px!important;min-height:106px!important;
+ margin:28px auto 14px!important;padding:0!important;overflow:visible!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;transform:none;
+}
+.panel:not(#home) .section-home-button::before{
+ content:""!important;display:block!important;position:absolute!important;
+ z-index:0!important;left:0!important;right:0!important;top:34px!important;
+ bottom:0!important;inset:34px 0 0!important;pointer-events:none!important;
+ background:var(--wallet-nav-cloud-art) center/100% 100% no-repeat!important;
+ filter:drop-shadow(0 4px 0 #d9c3e7) drop-shadow(0 8px 11px rgba(115,82,128,.22))!important;
+}
+.panel:not(#home) .section-home-button::after{content:none!important;display:none!important}
+.panel:not(#home) .section-home-button>.section-home-png{
+ display:block!important;position:absolute!important;z-index:2!important;
+ top:0!important;left:50%!important;right:auto!important;bottom:auto!important;
+ width:58px!important;height:58px!important;max-width:58px!important;max-height:58px!important;
+ margin:0!important;padding:0!important;transform:translateX(-50%)!important;
+ object-fit:contain!important;background:transparent!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;
+ filter:drop-shadow(0 4px 5px rgba(118,80,107,.25))!important;
+}
+.panel:not(#home) .section-home-button>.section-home-label{
+ display:block!important;position:absolute!important;z-index:2!important;
+ left:0!important;right:0!important;bottom:7px!important;margin:0!important;padding:0!important;
+ text-align:center!important;font-size:12px!important;line-height:1.1!important;
+ font-weight:800!important;color:#704969!important;
+}
+.panel:not(#home) .section-home-button:active{transform:translateY(2px) scale(.98)!important}
+@media(max-width:390px){
+ .panel:not(#home) .section-home-button{margin-top:26px!important}
+}
+/* Stronger Dreamlight: several twinkles on every opened page and brighter card halos */
+main>.panel:not(#home)::before,
+main>.panel:not(#home)::after{
+ content:"✧   ✦   ✧"!important;white-space:pre!important;
+ font-size:clamp(16px,4.5vw,22px)!important;letter-spacing:7px!important;
+ opacity:.9!important;z-index:8!important;
+ text-shadow:0 0 5px #fff,0 0 12px rgba(244,166,215,.98),0 0 24px rgba(204,174,245,.9)!important;
+ animation:appDreamSparkle 2.1s ease-in-out infinite!important;
+}
+main>.panel:not(#home)::before{top:8px!important;right:8px!important;left:auto!important}
+main>.panel:not(#home)::after{
+ content:"✦   ✧   ✦"!important;left:10px!important;right:auto!important;
+ bottom:8px!important;top:auto!important;color:#b49ae7!important;
+ animation-delay:1s!important;
+ text-shadow:0 0 5px #fff,0 0 12px rgba(194,167,241,.98),0 0 24px rgba(194,167,241,.9)!important;
+}
+body::before,body::after{width:240px!important;height:240px!important;filter:blur(48px)!important;opacity:.38!important}
+main>.panel:not(#home){
+ box-shadow:0 6px 20px rgba(170,119,166,.13),
+  0 0 24px rgba(244,190,222,.42),0 0 42px rgba(205,181,242,.40),
+  inset 0 1px 0 rgba(255,255,255,.98)!important;
+}
+main>.panel:not(#home)>.card,
+main>.panel:not(#home) .hub-subpanel>.card,
+main>.panel:not(#home) .chart-card{
+ box-shadow:0 6px 18px rgba(170,119,166,.13),
+  0 0 14px rgba(244,190,222,.38),0 0 30px rgba(205,181,242,.36),
+  inset 0 1px 0 rgba(255,255,255,.98)!important;
 }
 </style>
 </html>
