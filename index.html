@@ -6461,6 +6461,7 @@ function editRecord(key,index){
     }
   }
 
+  const previousTransfer=key==='hubTransfers'?{...x}:null;
   Object.assign(x,changes);
   if(key==='savings'&&x.type==='Withdrawal'&&x.id){
     const linkedUsed=db.repay.find(r=>r.savingsId===x.id&&r.source==='savings-withdrawal');
@@ -6480,7 +6481,7 @@ function editRecord(key,index){
   if(key==='hubSalary'&&x.personalLinkId){const linked=db.personal.find(r=>r.hubLinkId===x.personalLinkId);if(linked){linked.date=x.date;linked.amount=x.amount;linked.cut=x.cutoff;}}
   if(key==='hubSpend'&&x.personalLinkId){const linked=db.personal.find(r=>r.hubLinkId===x.personalLinkId);if(linked){linked.date=x.date;linked.amount=x.amount;linked.desc=x.desc;linked.cat=x.category;linked.moneySource=x.source==='Apartment'?'Rent Payment':x.source;linked.notes=x.notes||linked.notes;}}
   document.getElementById('recordActionMenu')?.remove();
-  save();
+  if(!save()&&previousTransfer){Object.assign(x,previousTransfer);return;}
   }
 let moneyCalendarSelectedDate='';
 function moneyCalendarMonthValue(){
