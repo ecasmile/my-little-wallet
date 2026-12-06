@@ -3551,6 +3551,8 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
       <button type="button" onclick="walletStartTransaction('savings')">Savings</button>
       <button type="button" onclick="walletStartTransaction('lending')">Money Lent</button>
       <button type="button" onclick="walletStartTransaction('repayment')">Repayment Received</button>
+      <button type="button" onclick="walletStartTransaction('borrowing')">Borrowed Money</button>
+      <button type="button" onclick="walletStartTransaction('borrowRepayment')">Pay Back Borrowed Money</button>
     </div>
     <small class="central-add-entry-note">This first step opens the existing entry screen for each type. Your current records and forms are being kept while the new flow is connected.</small>
   </div>
@@ -7586,7 +7588,9 @@ function walletStartTransaction(type){
   transfer:['moneyhub','transfers'],
   savings:['savings','accounts'],
   lending:['moneyhub','loans'],
-  repayment:['moneyhub','loans']
+  repayment:['moneyhub','loans'],
+  borrowing:['moneyhub','loans'],
+  borrowRepayment:['moneyhub','loans']
  };
  const route=routes[type];if(!route)return;
  if(type==='income'&&$('pType'))$('pType').value='Income';
