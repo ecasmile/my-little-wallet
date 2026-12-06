@@ -6272,7 +6272,6 @@ function editRecord(key,index){
       return;
     }
     let available=hubFundBalance(nextFrom,nextFrom==='Savings'?nextFromAccount:'');
-    const sameAccount=(a,b)=>a===b&&(a!=='Savings'||nextFromAccount===b);
     if(x.to===nextFrom&&(nextFrom!=='Savings'||String(x.toAccount||'')===nextFromAccount))available-=(Number(x.amount)||0);
     if(x.from===nextFrom&&(nextFrom!=='Savings'||String(x.fromAccount||'')===nextFromAccount))available+=(Number(x.amount)||0);
     if(nextAmount>available+.00001){
