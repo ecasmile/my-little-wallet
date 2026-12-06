@@ -8437,5 +8437,50 @@ function receiptScanSourceChanged(){
  #hubSavingsPanel .savings-subpanel>.card::before,
  #hubSavingsPanel .savings-subpanel>.card::after{animation:none;opacity:.75}
 }
+
+/* App-wide Dreamlight atmosphere: soft pink-purple glow and subtle sparkles */
+:root{
+ --dreamlight-pink:rgba(244,183,216,.20);
+ --dreamlight-lilac:rgba(190,174,239,.19);
+ --dreamlight-glow:rgba(216,174,222,.16);
+}
+body{
+ background-color:#fffafd!important;
+ background-image:
+  radial-gradient(ellipse at 8% 12%,var(--dreamlight-pink),transparent 34%),
+  radial-gradient(ellipse at 92% 34%,var(--dreamlight-lilac),transparent 36%),
+  radial-gradient(ellipse at 48% 96%,var(--dreamlight-glow),transparent 40%)!important;
+ background-attachment:fixed!important;
+}
+main{position:relative;isolation:isolate}
+main::before{
+ content:"✧";position:fixed;z-index:0;pointer-events:none;
+ top:19%;left:4%;color:#d99bc9;font-size:17px;
+ text-shadow:0 0 7px rgba(237,177,218,.9),0 0 16px rgba(237,177,218,.45);
+ animation:appDreamTwinkle 3.2s ease-in-out infinite;
+}
+main::after{
+ content:"✦";position:fixed;z-index:0;pointer-events:none;
+ right:5%;bottom:17%;color:#b9a4e8;font-size:19px;
+ text-shadow:0 0 8px rgba(190,174,239,.9),0 0 17px rgba(190,174,239,.45);
+ animation:appDreamTwinkle 3.6s ease-in-out infinite reverse;
+}
+main>.panel,main>.card,main>.chart-card{position:relative;z-index:1}
+.panel>.card,.panel>.chart-card,.panel>.dream-card,
+.hub-subpanel>.card,.hub-subpanel>.chart-card,
+#home #homeLauncher,#home #moneyOverview,
+#home .central-add-entry,.money-overview,.dream-card,.chart-card{
+ box-shadow:
+  0 5px 16px rgba(170,119,166,.08),
+  0 0 18px rgba(220,180,225,.16),
+  inset 0 1px 0 rgba(255,255,255,.92)!important;
+}
+@keyframes appDreamTwinkle{
+ 0%,100%{opacity:.30;transform:scale(.78) rotate(-10deg)}
+ 50%{opacity:.95;transform:scale(1.16) rotate(12deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ main::before,main::after{animation:none;opacity:.7}
+}
 </style>
 </html>
