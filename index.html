@@ -3530,7 +3530,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
 </div>
 <div class="money-overview card" id="moneyOverview">
   <div class="money-overview-heading">
-    <div><span class="money-overview-kicker">YOUR VILLAGE MONEY CHECKUP</span><h2>Your Money at a Glance</h2><p>One clear picture of your money, payments, and goals.</p></div>
+    <div><span class="money-overview-kicker">YOUR MONEY SNAPSHOT</span><h2>Your Money at a Glance</h2><p>One clear picture of your money, payments, and goals.</p></div>
     <img src="./penny.png" alt="Penny the panda">
   </div>
   <div class="money-overview-grid">
@@ -8344,4 +8344,101 @@ function receiptScanSourceChanged(){
 
 
 
-</body></html>
+</body>
+<style id="simple-dashboard-live-v2">
+/* Live simplified dashboard overrides — placed in the main document stylesheet. */
+#home .penny-orbit-stage{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;gap:8px!important;width:100%!important;height:auto!important;
+ min-height:0!important;max-width:760px!important;margin:8px auto 12px!important;
+ padding:8px 0!important;overflow:visible!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#home .penny-orbit-stage:before,#home .penny-orbit-stage:after{
+ content:none!important;display:none!important;
+}
+#home .penny-orbit-stage>.penny-hero{
+ position:relative!important;inset:auto!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;max-width:none!important;margin:0 auto 8px!important;
+ padding:0!important;transform:none!important;background:transparent!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-picture,
+#home .penny-orbit-stage>.penny-hero .penny-welcome-picture img{
+ display:block!important;flex:0 0 112px!important;width:112px!important;height:112px!important;
+ min-width:112px!important;min-height:112px!important;max-width:112px!important;max-height:112px!important;
+ object-fit:contain!important;margin:0 auto!important;background:transparent!important;
+}
+#home .penny-orbit-stage>.penny-hero .penny-welcome-message{
+ display:block!important;width:100%!important;max-width:520px!important;padding:0 10px!important;
+ text-align:center!important;background:transparent!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;
+}
+#home #homeLauncher{
+ width:100%!important;max-width:760px!important;margin:0 auto 12px!important;padding:12px!important;
+ border:1px solid #f0dce9!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#fffafd,#fff2f8)!important;
+ box-shadow:0 4px 14px rgba(145,99,135,.08)!important;
+}
+#home #homeLauncher .home-launcher-grid{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:10px 8px!important;align-items:start!important;
+}
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:flex-start!important;gap:4px!important;width:100%!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0!important;padding:4px 2px!important;overflow:visible!important;
+ background:transparent!important;border:0!important;border-radius:12px!important;
+ box-shadow:none!important;transform:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:before,
+#home #homeLauncher .home-launcher-grid>button:hover:before,
+#home #homeLauncher .home-launcher-grid>button:focus:before,
+#home #homeLauncher .home-launcher-grid>button:active:before{
+ content:none!important;display:none!important;background:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon,
+#home #homeLauncher .home-launcher-grid>button img.launcher-art{
+ display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
+ min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;
+ object-fit:contain!important;background:transparent!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b{
+ position:static!important;width:100%!important;margin:0!important;
+ color:#684765!important;font-size:11px!important;line-height:1.2!important;
+ text-align:center!important;text-shadow:none!important;
+}
+#home .central-add-entry{
+ margin:12px 0 16px!important;padding:10px!important;border:1px solid #ead8f1!important;
+ border-radius:20px!important;background:linear-gradient(135deg,#fff8fc,#f7f3ff 65%,#f1fbf5)!important;
+ box-shadow:0 4px 0 rgba(226,205,235,.65),0 8px 16px rgba(128,100,145,.08)!important;
+}
+#home #moneyOverview{
+ max-width:760px!important;margin:12px auto!important;padding:15px!important;
+ border:1px solid #edd4e7!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#fff 0%,#fff4fa 58%,#f2edff 100%)!important;
+ box-shadow:0 6px 0 #ead8e9,0 10px 20px rgba(139,91,132,.10)!important;
+}
+#home .home-launcher-grid button .launcher-art{
+ filter:drop-shadow(0 2px 3px rgba(178,112,160,.22))
+        drop-shadow(0 0 7px rgba(244,184,218,.34))!important;
+}
+@media(max-width:390px){
+ #home #homeLauncher{padding:10px!important}
+ #home #homeLauncher .home-launcher-grid{gap:8px 5px!important}
+ #home #homeLauncher .home-launcher-grid>button .menu-icon,
+ #home #homeLauncher .home-launcher-grid>button img.launcher-art{
+  flex-basis:40px!important;width:40px!important;height:40px!important;
+  min-width:40px!important;min-height:40px!important;max-width:40px!important;max-height:40px!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #home .home-launcher-grid button .launcher-art{transition:none!important}
+}
+</style>
+</html>
