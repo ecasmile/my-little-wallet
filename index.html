@@ -5018,7 +5018,7 @@ function renderApartmentV3(){
     const cashReceived=cashPayments.reduce((sum,p)=>sum+(Number(p.amount)||0),0);
     const oldReceived=cashPayments.filter(p=>p.purpose==='Old balance').reduce((sum,p)=>sum+(Number(p.amount)||0),0);
     const advanceReceived=cashPayments.filter(p=>p.purpose==='Advance rent').reduce((sum,p)=>sum+(Number(p.amount)||0),0);
-    return {tenant,figures,cashReceived,oldReceived,advanceReceived};
+    return {tenant:t,figures,cashReceived,oldReceived,advanceReceived};
   });
   const tenantExpected=tenantMonthFigures.reduce((sum,x)=>sum+x.figures.rent,0);
   const tenantCovered=tenantMonthFigures.reduce((sum,x)=>sum+Math.min(x.figures.rent,x.figures.monthly+x.figures.advance+x.figures.credits),0);
