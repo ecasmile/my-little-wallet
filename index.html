@@ -4241,24 +4241,26 @@ function saveRaceData(){try{localStorage.setItem(RACE_KEY,JSON.stringify(raceDat
 const WALLET_EMPTY_DATA={personal:[],savings:[],goals:[],repay:[],tenants:[],payments:[],rentalExpenses:[]};
 const WALLET_DATA_RECOVERY_KEY='myLittleWalletDataRecoveryV1';
 let walletDataLoadWarning='';
+let walletDataLoadBlocked=false;
 let db;
 try{
  const storedWalletData=localStorage.getItem(KEY);
- const parsedWalletData=storedWalletData?JSON.parse(storedWalletData):WALLET_EMPTY_DATA;
+ const parsedWalletData=storedWalletData?JSON.parse(storedWalletData):JSON.parse(JSON.stringify(WALLET_EMPTY_DATA));
  if(!parsedWalletData||typeof parsedWalletData!=='object'||Array.isArray(parsedWalletData)){
   throw new Error('Saved wallet data is not a valid wallet object.');
  }
  db=parsedWalletData;
 }catch(walletDataError){
- db={...WALLET_EMPTY_DATA};
- walletDataLoadWarning='Your saved wallet data could not be read. A copy of the original saved text was kept separately when browser storage allowed it. Do not clear browser data; contact support before attempting recovery.';
+ walletDataLoadBlocked=true;
+ db=JSON.parse(JSON.stringify(WALLET_EMPTY_DATA));
+ walletDataLoadWarning='Your saved wallet data could not be read. Wallet changes are temporarily disabled to protect your original records. Do not clear browser data or enter new records until the saved data is recovered.';
  try{
   const originalWalletText=localStorage.getItem(KEY);
   if(originalWalletText!==null&&!localStorage.getItem(WALLET_DATA_RECOVERY_KEY)){
    localStorage.setItem(WALLET_DATA_RECOVERY_KEY,originalWalletText);
   }
  }catch(recoveryError){
-  walletDataLoadWarning='Your saved wallet data could not be read, and the browser could not create a separate recovery copy. Do not clear browser data or save new wallet entries until the original data is recovered.';
+  walletDataLoadWarning='Your saved wallet data could not be read, and a separate recovery copy could not be confirmed. Wallet changes are disabled. Do not clear browser data or enter new records.';
  }
  console.error('My Little Wallet could not parse saved wallet data:',walletDataError);
 }
@@ -4280,6 +4282,10 @@ if(advMonthEl)advMonthEl.value=today.slice(0,7);
 let teApplyMonthEl=document.getElementById('teApplyMonth');
 if(teApplyMonthEl)teApplyMonthEl.value=today.slice(0,7);
 function save(){
+  if(walletDataLoadBlocked){
+   alert('Wallet saving is temporarily disabled because the saved records could not be read. Your original data is being protected. Do not clear browser data or add records until recovery is completed.');
+   return false;
+  }
   let previous=null;
   try{previous=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
   captureAutomaticWalletMilestones(previous);
@@ -5515,7 +5521,7 @@ document.addEventListener("DOMContentLoaded",function(){
  function weekly(){const h=$('weeklyMoneyReview');if(!h)return;const end=new Date(today+'T12:00:00'),start=new Date(end);start.setDate(start.getDate()-6);const pe=new Date(start);pe.setDate(pe.getDate()-1);const ps=new Date(pe);ps.setDate(ps.getDate()-6);const k=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),rows=hubMoneyRows(),sum=(r,t)=>r.filter(x=>x.type===t).reduce((n,x)=>n+(Number(x.amount)||0),0),cur=rows.filter(x=>(x.date||'')>=k(start)&&(x.date||'')<=k(end)),prev=rows.filter(x=>(x.date||'')>=k(ps)&&(x.date||'')<=k(pe)),ci=sum(cur,'Income'),ce=sum(cur,'Expense'),pi=sum(prev,'Income'),px=sum(prev,'Expense');h.innerHTML='<div class="grid"><div class="metric"><small>Income · last 7 days</small><strong>'+M(ci)+'</strong></div><div class="metric"><small>Spending · last 7 days</small><strong>'+M(ce)+'</strong></div><div class="metric"><small>Net · last 7 days</small><strong>'+M(ci-ce)+'</strong></div><div class="metric"><small>Previous 7-day net</small><strong>'+M(pi-px)+'</strong></div></div><p class="muted">'+(cur.length?cur.length+' recorded item(s) in the last 7 days. ':'No records in the last 7 days. ')+(ce>px?'Spending was higher':ce<px?'Spending was lower':'Spending matched')+' the previous 7-day period. This is a comparison, not a target.</p>';}
  function net(){const savings=Object.values(hubSavingsBalances()).reduce((n,x)=>n+(Number(x)||0),0),salary=hubFundBalance('Salary'),extra=hubFundBalance('Extra Money'),apt=apartmentCashFigures().cash,loans=A(db.hubLoans).reduce((n,x)=>n+hubLoanOutstanding(x),0),bills=A(db.bills).reduce((n,x)=>n+Math.max(0,(Number(x.total)||0)-(Number(x.paid)||0)),0),used=A(db.repay).filter(x=>x.type==='Amount used').reduce((n,x)=>n+(Number(x.amount)||0),0),repaid=A(db.repay).filter(x=>x.type==='Repayment').reduce((n,x)=>n+(Number(x.amount)||0),0);return savings+salary+extra+apt+loans-bills-Math.max(0,used-repaid);}
  function score(){const h=$('financialHealthScore');if(!h)return;const n=net(),month=hubMoneyRows().filter(x=>(x.date||'').startsWith(today.slice(0,7))),inc=month.filter(x=>x.type==='Income').reduce((a,x)=>a+(Number(x.amount)||0),0),sp=month.filter(x=>x.type==='Expense').reduce((a,x)=>a+(Number(x.amount)||0),0),savings=Object.values(hubSavingsBalances()).reduce((a,x)=>a+(Number(x)||0),0),b=A(db.bills),parts=[['Tracked net position is positive',n>0,25],['Tracked savings balance is positive',savings>0,20],['Recorded monthly cash flow is positive',inc>0&&inc>=sp,20],['No recorded bill is overdue',!b.some(x=>(Number(x.total)||0)>(Number(x.paid)||0)&&x.due&&x.due<today),20],['Bills and debts have payment progress',b.length>0&&b.every(x=>Number(x.paid)>=Number(x.total)),15]],v=parts.reduce((a,x)=>a+(x[1]?x[2]:0),0);h.innerHTML='<div class="wallet-score">'+v+' / 100</div><div class="wallet-score-track"><span style="width:'+v+'%"></span></div>'+parts.map(x=>'<div class="wallet-insight-row"><span>'+esc(x[0])+'</span><b>'+(x[1]?'Met':'Not yet')+'</b></div>').join('')+'<p class="muted">This is a simple checklist, not a professional financial assessment. “Not yet” may mean information has not been entered. It is not a measure of your worth.</p>';}
- function history(){const h=$('netWorthHistory');if(!h)return;if(!Array.isArray(db.netWorthSnapshots))db.netWorthSnapshots=[];const v=net(),last=db.netWorthSnapshots[db.netWorthSnapshots.length-1];if(!last||last.date!==today)db.netWorthSnapshots.push({date:today,value:v});else if(Math.abs(Number(last.value)-v)>.005)last.value=v;if(db.netWorthSnapshots.length>180)db.netWorthSnapshots=db.netWorthSnapshots.slice(-180);try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}h.innerHTML=db.netWorthSnapshots.slice(-12).reverse().map(x=>'<div class="wallet-insight-row"><span>'+esc(x.date)+'</span><b>'+M(x.value)+'</b></div>').join('')||'History will build as you update your wallet.';}
+ function history(){const h=$('netWorthHistory');if(!h)return;if(walletDataLoadBlocked){h.textContent='History is unavailable until the saved wallet data is recovered. Your original records are protected.';return;}if(!Array.isArray(db.netWorthSnapshots))db.netWorthSnapshots=[];const v=net(),last=db.netWorthSnapshots[db.netWorthSnapshots.length-1];if(!last||last.date!==today)db.netWorthSnapshots.push({date:today,value:v});else if(Math.abs(Number(last.value)-v)>.005)last.value=v;if(db.netWorthSnapshots.length>180)db.netWorthSnapshots=db.netWorthSnapshots.slice(-180);try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}h.innerHTML=db.netWorthSnapshots.slice(-12).reverse().map(x=>'<div class="wallet-insight-row"><span>'+esc(x.date)+'</span><b>'+M(x.value)+'</b></div>').join('')||'History will build as you update your wallet.';}
  function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('myLittleWalletDocumentsV1',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('files'))r.result.createObjectStore('files',{keyPath:'id'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
  async function storeFile(id,file){const d=await openDB();return new Promise((res,rej)=>{const t=d.transaction('files','readwrite');t.objectStore('files').put({id,blob:file,name:file.name});t.oncomplete=()=>{d.close();res();};t.onerror=()=>{d.close();rej(t.error);};});}
  async function readFile(id){const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction('files').objectStore('files').get(id);r.onsuccess=()=>{d.close();res(r.result||null);};r.onerror=()=>{d.close();rej(r.error);};});}
