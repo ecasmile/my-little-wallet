@@ -138,6 +138,14 @@ section.panel:not(#home)>.card:first-child h2:before{
 #tenantDetail .metric{padding:10px}
 #tenantDetail button{margin:5px 5px 5px 0}
 #apartment .notice{margin-top:8px}
+#apartment .apartment-fold{padding:0;overflow:hidden}
+#apartment .apartment-fold>summary{cursor:pointer;list-style:none;padding:15px 17px;font-weight:700;color:#a95d88}
+#apartment .apartment-fold>summary::-webkit-details-marker{display:none}
+#apartment .apartment-fold>summary:after{content:"＋";float:right;color:#bd83a5}
+#apartment .apartment-fold[open]>summary:after{content:"－"}
+#apartment .apartment-fold-content{padding:0 14px 14px}
+#apartment .apartment-fold-content>.card{box-shadow:none;margin:12px 0;padding:12px;border:1px solid #f1e2eb}
+
 .chart-card{padding:17px}
 .chart-card h3{margin-bottom:5px}
 .chart-note{font-size:11px;color:var(--muted);margin:0 0 12px}
@@ -3660,8 +3668,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <p class="muted">Collected includes all actual tenant payments. Remaining rental cash subtracts expenses marked Yes for deduction from apartment cash.</p>
   </div>
 
-  <div class="card">
-    <h3>➕ Add tenant</h3>
+  <details class="card apartment-fold"><summary>➕ Add tenant</summary><div class="apartment-fold-content">
     <label>Tenant name / unit</label>
     <input id="tName" placeholder="e.g. Tenant A - Unit 1">
     <div class="row">
@@ -3670,7 +3677,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
       <div><label>Lease start (optional)</label><input id="tLeaseStart" type="date"></div><div><label>Lease end (optional)</label><input id="tLeaseEnd" type="date"></div></div>
     </div>
     <button class="primary" onclick="addTenant()">Add tenant</button>
-  </div>
+  </div></details>
 
   <div class="card">
     <h3>💵 Record tenant payment</h3>
@@ -3701,7 +3708,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <div id="tList"></div>
   </div>
 
-  <div class="card" id="apTenantCollectionCard">
+  <details class="card apartment-fold" id="apTenantCollectionCard"><summary>Monthly rent tracker and report</summary><div class="apartment-fold-content">
     <h3>Tenant rent collection tracker</h3>
     <p class="muted">Compare each tenant's rent with monthly payments, advance rent, and eligible expense credits already applied. This report does not move or allocate money.</p>
     <label for="apTenantReportMonth">Rent month</label>
@@ -3709,7 +3716,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <div id="apTenantCollectionSummary" class="grid"></div>
     <div id="apTenantCollectionList" aria-live="polite"></div>
     <div id="apRentStatusSummary" class="grid" aria-live="polite"></div>
-  </div>
+  </div></details>
 
   <div class="card" id="tenantDetail" style="display:none">
     <h3 id="tdTitle">Tenant details</h3>
@@ -3765,6 +3772,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <div id="tdExpenseApps"></div>
   </div>
 
+  <details class="card apartment-fold"><summary>Apartment expenses</summary><div class="apartment-fold-content">
   <div class="card">
     <h3>🧾 Shared apartment expenses</h3>
     <label>Description</label><input id="eDesc" placeholder="Repairs, utilities, cleaning">
@@ -3812,6 +3820,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <button class="primary" type="button" onclick="addApartmentMaintenance()">Save maintenance record</button>
     <div id="apartmentMaintenanceList" aria-live="polite"></div>
   </div>
+  </div></details>
 
 </section>
 <section id="bills" class="panel hidden"><div class="card"><h2>🧾 Bills, subscriptions & debts</h2>
