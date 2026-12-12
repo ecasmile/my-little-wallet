@@ -3292,6 +3292,64 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
   #moneyhub .hub-tabs>.hub-tab[data-hub-tab]>img{animation:none!important;will-change:auto!important}
 }
 
+
+/* PINK PANDA DREAMLAND — gentle cute polish v368 (visual only) */
+:root{
+ --dream-pink:#f7d9e9;
+ --dream-rose:#eebbd8;
+ --dream-lilac:#e7defb;
+ --dream-ink:#76516f;
+ --dream-glass:rgba(255,255,255,.72);
+}
+/* Soft rosy-lilac atmosphere behind the app; welcome screens keep their own art. */
+body{
+ background-color:#f8edf5!important;
+ background-image:
+  radial-gradient(ellipse at 8% 4%,rgba(255,255,255,.92),transparent 34%),
+  radial-gradient(ellipse at 92% 18%,rgba(225,211,255,.48),transparent 38%),
+  radial-gradient(ellipse at 12% 88%,rgba(255,203,229,.42),transparent 38%),
+  linear-gradient(145deg,#fff7fb 0%,#f8edf7 48%,#f0edff 100%)!important;
+ background-attachment:fixed!important;
+}
+/* Make section surfaces feel soft and airy without changing layout or content. */
+.panel:not(#home):not(#walletOpeningWelcome):not(#walletAfterPinWelcome){
+ background-color:rgba(255,250,253,.30)!important;
+}
+.panel .card,.panel .metric,.panel .chart-card,.panel .notice,
+.panel .dream-entry,.panel .hub-record,.panel .money-overview-tile,
+.panel .wallet-insight-row{
+ border-radius:20px!important;
+ border:1px solid rgba(255,255,255,.88)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,242,250,.72) 55%,rgba(242,237,255,.72))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 5px 16px rgba(181,126,164,.10),0 0 15px rgba(208,185,255,.12)!important;
+}
+/* Soft, readable headings and labels. */
+.panel h1,.panel h2,.panel h3,.panel .section-title{
+ color:#805777!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.85);
+ letter-spacing:.01em;
+}
+.panel p,.panel label,.panel .muted,.panel small{
+ text-shadow:0 1px 0 rgba(255,255,255,.45);
+}
+/* Inputs get a pearly inset finish, while staying easy to read and tap. */
+.panel input:not([type="checkbox"]):not([type="radio"]),
+.panel select,.panel textarea{
+ background:rgba(255,255,255,.86)!important;
+ border:1px solid rgba(230,190,218,.86)!important;
+ border-radius:13px!important;
+ color:#654a62!important;
+}
+.panel input::placeholder,.panel textarea::placeholder{color:#b18da9!important;opacity:1!important}
+/* Gentle sparkle accents around headings only — no replacement icons or cloud overlays. */
+.panel:not(#home) h1::after,.panel:not(#home) h2::after{
+ content:"  ✧";font-size:.72em;color:#d79bc9;
+ text-shadow:0 0 7px rgba(255,255,255,.95),0 0 10px rgba(230,166,215,.7);
+}
+@media(prefers-reduced-motion:reduce){
+ body{background-attachment:scroll!important}
+}
+
 </style>
 
 
@@ -9980,64 +10038,5 @@ button:disabled{filter:saturate(.65);box-shadow:inset 0 1px 3px rgba(255,255,255
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
 
 
-<style id="pink-panda-dreamland-polish-v368">
-/* PINK PANDA DREAMLAND — gentle cute polish v368 (visual only) */
-:root{
- --dream-pink:#f7d9e9;
- --dream-rose:#eebbd8;
- --dream-lilac:#e7defb;
- --dream-ink:#76516f;
- --dream-glass:rgba(255,255,255,.72);
-}
-/* Soft rosy-lilac atmosphere behind the app; welcome screens keep their own art. */
-body{
- background-color:#f8edf5!important;
- background-image:
-  radial-gradient(ellipse at 8% 4%,rgba(255,255,255,.92),transparent 34%),
-  radial-gradient(ellipse at 92% 18%,rgba(225,211,255,.48),transparent 38%),
-  radial-gradient(ellipse at 12% 88%,rgba(255,203,229,.42),transparent 38%),
-  linear-gradient(145deg,#fff7fb 0%,#f8edf7 48%,#f0edff 100%)!important;
- background-attachment:fixed!important;
-}
-/* Make section surfaces feel soft and airy without changing layout or content. */
-.panel:not(#home):not(#walletOpeningWelcome):not(#walletAfterPinWelcome){
- background-color:rgba(255,250,253,.30)!important;
-}
-.panel .card,.panel .metric,.panel .chart-card,.panel .notice,
-.panel .dream-entry,.panel .hub-record,.panel .money-overview-tile,
-.panel .wallet-insight-row{
- border-radius:20px!important;
- border:1px solid rgba(255,255,255,.88)!important;
- background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,242,250,.72) 55%,rgba(242,237,255,.72))!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 5px 16px rgba(181,126,164,.10),0 0 15px rgba(208,185,255,.12)!important;
-}
-/* Soft, readable headings and labels. */
-.panel h1,.panel h2,.panel h3,.panel .section-title{
- color:#805777!important;
- text-shadow:0 1px 0 rgba(255,255,255,.85);
- letter-spacing:.01em;
-}
-.panel p,.panel label,.panel .muted,.panel small{
- text-shadow:0 1px 0 rgba(255,255,255,.45);
-}
-/* Inputs get a pearly inset finish, while staying easy to read and tap. */
-.panel input:not([type="checkbox"]):not([type="radio"]),
-.panel select,.panel textarea{
- background:rgba(255,255,255,.86)!important;
- border:1px solid rgba(230,190,218,.86)!important;
- border-radius:13px!important;
- color:#654a62!important;
-}
-.panel input::placeholder,.panel textarea::placeholder{color:#b18da9!important;opacity:1!important}
-/* Gentle sparkle accents around headings only — no replacement icons or cloud overlays. */
-.panel:not(#home) h1::after,.panel:not(#home) h2::after{
- content:"  ✧";font-size:.72em;color:#d79bc9;
- text-shadow:0 0 7px rgba(255,255,255,.95),0 0 10px rgba(230,166,215,.7);
-}
-@media(prefers-reduced-motion:reduce){
- body{background-attachment:scroll!important}
-}
-</style>
-</style>
 </body>
 </html>
