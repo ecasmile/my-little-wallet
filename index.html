@@ -5661,6 +5661,35 @@ body:after{
 })();
 </script>
 
+
+<script id="wallet-tenant-payment-receipt-v1">
+/* Add individual printable rent receipts without exposing payment notes. */
+(function(){
+  window.printTenantPaymentReceipt=function(index){
+    const payment=db.payments?.[index];
+    if(!payment)return alert('That payment record could not be found.');
+    const tenant=String(payment.tenant||'');
+    const receiptNo='MW-'+String(payment.date||today).replace(/[^0-9]/g,'')+'-'+String(index+1).padStart(3,'0');
+    const page=window.open('','_blank');
+    if(!page)return alert('Please allow pop-ups for My Little Wallet so the receipt can open for printing.');
+    page.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rent payment receipt</title><style>body{font:15px/1.5 Arial,sans-serif;color:#493b46;margin:28px;max-width:720px}h1{margin:0 0 4px;color:#9a547d}small{color:#766775}.receipt{border:1px solid #e8d7e2;border-radius:14px;padding:22px;margin-top:20px}.row{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid #eee;padding:10px 0}.amount{font-size:24px;font-weight:bold;color:#79466e}.foot{margin-top:28px;color:#777;font-size:12px}@media print{body{margin:12mm}.no-print{display:none}}</style></head><body><div class="no-print"><button onclick="window.print()">Print / Save PDF</button></div><h1>Rent Payment Receipt</h1><small>My Little Wallet · Receipt '+esc(receiptNo)+'</small><div class="receipt"><div class="row"><span>Tenant</span><b>'+esc(tenant)+'</b></div><div class="row"><span>Payment date</span><b>'+esc(payment.date||'Not recorded')+'</b></div><div class="row"><span>Payment purpose</span><b>'+esc(payment.purpose||'Payment')+'</b></div>'+(payment.month?'<div class="row"><span>Rent month covered</span><b>'+esc(payment.month)+'</b></div>':'')+'<div class="row"><span>Amount received</span><b class="amount">'+esc(money(payment.amount))+'</b></div></div><p class="foot">This receipt reflects the payment record saved in My Little Wallet. Payment notes are intentionally excluded from the printable receipt.</p></body></html>');
+    page.document.close();
+  };
+  const oldOpenTenantDetail=window.openTenantDetail;
+  if(typeof oldOpenTenantDetail==='function'){
+    window.openTenantDetail=function(index){
+      const result=oldOpenTenantDetail(index);
+      const tenant=db.tenants?.[index];
+      const host=document.getElementById('tdPayments');
+      if(!tenant||!host)return result;
+      const rows=(db.payments||[]).map((p,i)=>({p,i})).filter(x=>x.p.tenant===tenant.name);
+      host.innerHTML=rows.map(({p,i})=>'<div class="item"><div><b>'+esc(p.purpose||'Payment')+(p.month?' · '+esc(p.month):'')+'</b><div class="muted">'+esc(p.date||'')+' · '+esc(money(p.amount))+'</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="secondary" onclick="event.stopPropagation();printTenantPaymentReceipt('+i+')">Print receipt</button><button type="button" onclick="recordMenu(\'payments\','+i+')">Edit / Trash</button></div></div>').join('')||'<span class="muted">No payments yet.</span>';
+      return result;
+    };
+  }
+})();
+</script>
+
 </body></html>`);w.document.close();
 }
 </script>
