@@ -138,6 +138,9 @@ section.panel:not(#home)>.card:first-child h2:before{
 #tenantDetail .metric{padding:10px}
 #tenantDetail button{margin:5px 5px 5px 0}
 #apartment .notice{margin-top:8px}
+#apartment .apartment-subfold{margin-top:12px;border-top:1px solid #f1e2eb;padding-top:10px}
+#apartment .apartment-subfold>summary{cursor:pointer;color:#a95d88;font-weight:600;font-size:13px}
+#apartment .apartment-subfold .grid{margin-top:10px}
 #apartment .apartment-fold{padding:0;overflow:hidden}
 #apartment .apartment-fold>summary{cursor:pointer;list-style:none;padding:15px 17px;font-weight:700;color:#a95d88}
 #apartment .apartment-fold>summary::-webkit-details-marker{display:none}
@@ -3658,13 +3661,18 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <div class="grid">
       <div class="metric"><small>Monthly rent expected</small><strong id="apExpected">₱0.00</strong></div>
       <div class="metric"><small>Rent collected</small><strong id="apCollected">₱0.00</strong></div>
-      <div class="metric"><small>Old balances remaining</small><strong id="apOld">₱0.00</strong></div>
-      <div class="metric"><small>Advance credits available</small><strong id="apAdvance">₱0.00</strong></div>
-      <div class="metric"><small>Tenant expense credits</small><strong id="apTenantCredits">₱0.00</strong></div>
-      <div class="metric"><small>Apartment expenses</small><strong id="apExpenses">₱0.00</strong></div>
-      <div class="metric"><small>Owner bills / withdrawals</small><strong id="apOwnerExpenses">₱0.00</strong></div>
+      <div class="metric"><small>Outstanding old balance</small><strong id="apOld">₱0.00</strong></div>
       <div class="metric"><small>Remaining rental cash</small><strong id="apCash">₱0.00</strong></div>
     </div>
+    <details class="apartment-subfold">
+      <summary>More financial details</summary>
+      <div class="grid">
+        <div class="metric"><small>Advance credits available</small><strong id="apAdvance">₱0.00</strong></div>
+        <div class="metric"><small>Tenant expense credits</small><strong id="apTenantCredits">₱0.00</strong></div>
+        <div class="metric"><small>Apartment expenses</small><strong id="apExpenses">₱0.00</strong></div>
+        <div class="metric"><small>Owner bills / withdrawals</small><strong id="apOwnerExpenses">₱0.00</strong></div>
+      </div>
+    </details>
     <p class="muted">Collected includes all actual tenant payments. Remaining rental cash subtracts expenses marked Yes for deduction from apartment cash.</p>
   </div>
 
@@ -3673,8 +3681,11 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <input id="tName" placeholder="e.g. Tenant A - Unit 1">
     <div class="row">
       <div><label>Monthly rent (₱)</label><input id="tRent" type="number" min="0" step=".01"></div>
-      <div><label>Previous balance (₱)</label><input id="tOld" type="number" min="0" step=".01">
-      <div><label>Lease start (optional)</label><input id="tLeaseStart" type="date"></div><div><label>Lease end (optional)</label><input id="tLeaseEnd" type="date"></div></div>
+      <div><label>Previous balance (₱)</label><input id="tOld" type="number" min="0" step=".01"></div>
+    </div>
+    <div class="row">
+      <div><label>Lease start (optional)</label><input id="tLeaseStart" type="date"></div>
+      <div><label>Lease end (optional)</label><input id="tLeaseEnd" type="date"></div>
     </div>
     <button class="primary" onclick="addTenant()">Add tenant</button>
   </div></details>
