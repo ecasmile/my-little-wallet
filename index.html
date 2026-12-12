@@ -3661,7 +3661,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
     <div class="grid">
       <div class="metric"><small>Monthly rent expected</small><strong id="apExpected">₱0.00</strong></div>
       <div class="metric"><small>Rent collected</small><strong id="apCollected">₱0.00</strong></div>
-      <div class="metric"><small>Outstanding old balance</small><strong id="apOld">₱0.00</strong></div>
+      <div class="metric"><small>Outstanding balance (old + tracked rent)</small><strong id="apOld">₱0.00</strong></div>
       <div class="metric"><small>Remaining rental cash</small><strong id="apCash">₱0.00</strong></div>
     </div>
     <details class="apartment-subfold">
@@ -3710,7 +3710,7 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
           <option>Other</option>
         </select>
       </div>
-      <div><label>Rent month (for monthly rent)</label><input id="rentMonth" type="month"></div>
+      <div><label>Rent month (for monthly rent)</label><input id="rentMonth" type="month"><p class="muted">For a missed earlier month, choose that month here so the payment reduces its tracked balance.</p></div>
     </div>
     <label>Payment note / reason (optional)</label><textarea id="payNote" rows="3" maxlength="500" placeholder="e.g. Partial payment for December; remaining balance next payday."></textarea>
     <button class="primary" onclick="addPayment()">Save tenant payment</button>
@@ -3735,6 +3735,10 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
   <div class="card" id="tenantDetail" style="display:none">
     <h3 id="tdTitle">Tenant details</h3>
     <div id="tdSummary"></div>
+    <div class="divider"></div>
+    <h3>Monthly rent history</h3>
+    <p class="muted">Tracks only from the month you selected for this tenant. Payments, advance applications, and eligible rent credits are included. To settle an earlier month, record a Monthly rent payment and select that month.</p>
+    <div id="tdRentHistory"></div>
     <button onclick="closeTenantDetail()">← Back to tenant list</button>
     <button onclick="editSelectedTenant()">✏️ Edit tenant</button>
 
@@ -4869,6 +4873,35 @@ function tenantRentFigures(t,month){
   };
 }
 
+function tenantTrackedRentRows(t){
+  const start=String(t.trackingStart||'');
+  const currentMonth=today.slice(0,7);
+  if(!/^\d{4}-\d{2}$/.test(start)||Number(start.slice(5,7))<1||Number(start.slice(5,7))>12||start>currentMonth)return [];
+  const leaseEnd=String(t.leaseEnd||'').slice(0,7);
+  const lastMonth=leaseEnd&&/^\d{4}-\d{2}$/.test(leaseEnd)&&leaseEnd<currentMonth?leaseEnd:currentMonth;
+  if(start>lastMonth)return [];
+  const rows=[];
+  let cursor=start;
+  while(cursor<=lastMonth&&rows.length<600){
+    const figures=tenantRentFigures(t,cursor);
+    const covered=figures.monthly+figures.advance+figures.credits;
+    let status='Paid';
+    if(figures.due>0){
+      if(cursor<currentMonth)status=covered>0?'Partially paid · overdue':'Overdue';
+      else status=covered>0?'Partially paid':'Due this month';
+    }
+    rows.push({month:cursor,figures,covered,status});
+    const [year,month]=cursor.split('-').map(Number);
+    const next=new Date(year,month,1);
+    cursor=next.getFullYear()+'-'+String(next.getMonth()+1).padStart(2,'0');
+  }
+  return rows;
+}
+
+function tenantTrackedRentBalance(t){
+  return tenantTrackedRentRows(t).reduce((sum,row)=>sum+row.figures.due,0);
+}
+
 function apartmentCashFigures(){
   let collected=db.payments.reduce((s,x)=>s+(+x.amount||0),0);
 
@@ -5018,7 +5051,7 @@ function renderApartmentV3(){
     .filter(x=>x.purpose==='Monthly rent'&&x.month===month)
     .reduce((s,x)=>s+(+x.amount||0),0);
 
-  let old=db.tenants.reduce((s,t)=>s+(+t.old||0),0);
+  let old=db.tenants.reduce((s,t)=>s+(+t.old||0)+tenantTrackedRentBalance(t),0);
   let advances=db.tenants.reduce((s,t)=>s+tenantAdvanceAvailable(t),0);
   let credits=db.tenants.reduce((s,t)=>s+tenantExpenseCreditAvailable(t),0);
 
@@ -5035,7 +5068,7 @@ function renderApartmentV3(){
     <div class="item" onclick="openTenantDetail(${i})" style="cursor:pointer">
       <div>
         <b>🏠 ${esc(t.name)}</b>
-        <div class="muted">Rent ${money(t.rent)} · Old balance ${money(t.old)} · Advance credit ${money(tenantAdvanceAvailable(t))}${t.trackingStart?' · Tracking from '+esc(t.trackingStart):' · Tracking start not set'}</div>
+        <div class="muted">Rent ${money(t.rent)} · Outstanding ${money((+t.old||0)+tenantTrackedRentBalance(t))} · Advance credit ${money(tenantAdvanceAvailable(t))}${t.trackingStart?' · Tracking from '+esc(t.trackingStart):' · Tracking start not set'}</div>
       </div>
       <b>View →</b>
     </div>
@@ -5103,10 +5136,24 @@ function renderApartmentV3(){
   detail.style.display='block';
 
   $('tdTitle').textContent='🏠 '+t.name;
+  const trackedRows=tenantTrackedRentRows(t);
+  $('tdRentHistory').innerHTML=t.trackingStart
+    ?trackedRows.map(row=>`
+      <div class="item">
+        <div style="min-width:0;flex:1">
+          <b>${esc(row.month)}</b>
+          <div class="muted">Rent ${money(row.figures.rent)} · Covered ${money(row.covered)} · Balance ${money(row.figures.due)}</div>
+        </div>
+        <b>${esc(row.status)}</b>
+      </div>
+    `).join('')||'<span class="muted">No months to track yet. Check the tracking start month.</span>'
+    :'<div class="notice">Rent tracking has not started for this tenant. Edit tenant details and choose a tracking start month to begin. Earlier months will not be counted.</div>';
   $('tdSummary').innerHTML=`
     <div class="grid">
       <div class="metric"><small>Monthly rent</small><strong>${money(t.rent)}</strong></div>
       <div class="metric"><small>Old balance</small><strong>${money(t.old)}</strong></div>
+      <div class="metric"><small>Tracked rent unpaid</small><strong>${money(tenantTrackedRentBalance(t))}</strong></div>
+      <div class="metric"><small>Total outstanding</small><strong>${money((+t.old||0)+tenantTrackedRentBalance(t))}</strong></div>
       <div class="metric"><small>Available advance</small><strong>${money(tenantAdvanceAvailable(t))}</strong></div>
       <div class="metric"><small>Expense credit available</small><strong>${money(tenantExpenseCreditAvailable(t))}</strong></div>
     </div>
