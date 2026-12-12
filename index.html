@@ -5595,6 +5595,72 @@ body:after{
 }
 
 </style>
+
+<script id="wallet-trash-search-undo-v1">
+/* Safe quality-of-life additions: searchable Trash, one-tap restore, and duplicate-entry warning. */
+(function(){
+  const oldRenderTrash=window.renderTrash;
+  window.renderTrash=function(){
+    const box=document.getElementById('trashList');
+    if(!box)return;
+    let controls=document.getElementById('walletTrashTools');
+    if(!controls){
+      controls=document.createElement('div');
+      controls.id='walletTrashTools';
+      controls.style.cssText='display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:10px 0';
+      const search=document.createElement('input');
+      search.id='walletTrashSearch';
+      search.type='search';
+      search.placeholder='Search deleted records…';
+      search.setAttribute('aria-label','Search deleted records');
+      search.addEventListener('input',function(){window.renderTrash();});
+      const undo=document.createElement('button');
+      undo.type='button';
+      undo.className='secondary';
+      undo.textContent='Undo latest';
+      undo.addEventListener('click',function(){
+        if(!Array.isArray(db.trash)||!db.trash.length)return alert('There is no deleted record to restore.');
+        window.restoreRecord(0);
+      });
+      controls.append(search,undo);
+      box.parentNode.insertBefore(controls,box);
+    }
+    const term=(document.getElementById('walletTrashSearch')?.value||'').trim().toLowerCase();
+    const rows=(db.trash||[]).map((item,index)=>({item,index})).filter(({item})=>
+      !term||[item.title,item.section,item.key,item.record?.desc,item.record?.name,item.record?.tenant,item.record?.account,item.record?.date,item.record?.note,item.record?.notes]
+        .filter(v=>v!==undefined&&v!==null).join(' ').toLowerCase().includes(term)
+    );
+    if(!(db.trash||[]).length){
+      box.innerHTML='<p class="muted">Your Trash Bin is empty.</p>';
+      return;
+    }
+    if(!rows.length){
+      box.innerHTML='<p class="muted">No deleted records match that search.</p>';
+      return;
+    }
+    box.innerHTML='<p class="muted">'+rows.length+' matching deleted record'+(rows.length===1?'':'s')+'. The Undo latest button restores the newest item.</p>'+
+      rows.map(({item,index})=>'<div class="item"><div><b>'+esc(item.title||'Deleted record')+'</b><div class="muted">'+esc(item.section||item.key||'Record')+(item.record?.date?' · '+esc(item.record.date):'')+'</div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" onclick="restoreRecord('+index+')">Restore</button><button type="button" onclick="permanentDelete('+index+')">Delete forever</button></div></div>').join('');
+  };
+
+  const oldRecordPersonalEntry=window.recordPersonalEntry;
+  if(typeof oldRecordPersonalEntry==='function'){
+    window.recordPersonalEntry=function(entry){
+      const description=String(entry?.desc||'').trim().toLowerCase();
+      const amount=Number(entry?.amount);
+      const duplicate=(db.personal||[]).some(row=>
+        String(row.desc||'').trim().toLowerCase()===description&&
+        String(row.date||'')===String(entry.date||'')&&
+        String(row.type||'')===String(entry.type||'')&&
+        Math.abs((Number(row.amount)||0)-amount)<0.005&&
+        String(row.cat||'')===String(entry.cat||'')
+      );
+      if(duplicate&&!confirm('A similar Personal entry already exists with the same description, date, type, category and amount. Add this record anyway?'))return false;
+      return oldRecordPersonalEntry(entry);
+    };
+  }
+})();
+</script>
+
 </body></html>`);w.document.close();
 }
 </script>
