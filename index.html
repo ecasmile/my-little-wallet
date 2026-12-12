@@ -3687,6 +3687,9 @@ html.wallet-dashboard-preparing #home{visibility:hidden!important}
       <div><label>Lease start (optional)</label><input id="tLeaseStart" type="date"></div>
       <div><label>Lease end (optional)</label><input id="tLeaseEnd" type="date"></div>
     </div>
+    <label>Rent tracking start month (optional)</label>
+    <input id="tTrackingStart" type="month">
+    <p class="muted">Choose the first month you want to monitor. Earlier months will not be treated as unpaid.</p>
     <button class="primary" onclick="addTenant()">Add tenant</button>
   </div></details>
 
@@ -4472,7 +4475,7 @@ function pandaRaceMoney(index,type){let goal=db.goals[index];if(!goal)return;let
 function repayTypeChanged(){const isRepayment=val('rType')==='Repayment';$('repayDestinationWrap')?.classList.toggle('hidden',!isRepayment);repayDestinationChanged();}
 function repayDestinationChanged(){const isSavings=val('rDestination')==='Savings';$('rAccountWrap')?.classList.toggle('hidden',!isSavings);}
 function addRepay(){let a=+val('rAmount'),type=val('rType');if(!Number.isFinite(a)||a<=0||!val('rRef'))return alert('Enter a reference and an amount greater than zero.');let destination=type==='Repayment'?val('rDestination'):'',account=type==='Repayment'&&destination==='Savings'?val('rAccount').trim():'';if(type==='Repayment'){let used=db.repay.filter(x=>x.type==='Amount used').reduce((n,x)=>n+(Number(x.amount)||0),0),paid=db.repay.filter(x=>x.type==='Repayment').reduce((n,x)=>n+(Number(x.amount)||0),0),remaining=Math.max(0,used-paid);if(a>remaining+.00001)return alert('This repayment is greater than your remaining savings debt of '+money(remaining)+'.');if(destination==='Savings'&&!account)return alert('Enter the exact Savings account name.');}const record={ref:val('rRef'),type,date:val('rDate'),amount:a,destination,account};db.repay.unshift(record);if(!save()){const index=db.repay.indexOf(record);if(index>=0)db.repay.splice(index,1);return;}document.getElementById('rAmount').value='';if($('rAccount'))$('rAccount').value='';}
-function addTenant(){let n=val('tName').trim();if(!n)return alert('Enter a tenant name or unit.');const leaseStart=$('tLeaseStart')?.value||'',leaseEnd=$('tLeaseEnd')?.value||'';if(leaseStart&&leaseEnd&&leaseEnd<leaseStart)return alert('Lease end date cannot be earlier than lease start date.');db.tenants.push({name:n,rent:+val('tRent')||0,old:+val('tOld')||0,advance:0,leaseStart,leaseEnd});save();['tName','tRent','tOld','tLeaseStart','tLeaseEnd'].forEach(id=>{if($(id))$(id).value='';});}
+function addTenant(){let n=val('tName').trim();if(!n)return alert('Enter a tenant name or unit.');const leaseStart=$('tLeaseStart')?.value||'',leaseEnd=$('tLeaseEnd')?.value||'',trackingStart=$('tTrackingStart')?.value||'';if(leaseStart&&leaseEnd&&leaseEnd<leaseStart)return alert('Lease end date cannot be earlier than lease start date.');db.tenants.push({name:n,rent:+val('tRent')||0,old:+val('tOld')||0,advance:0,leaseStart,leaseEnd,trackingStart});save();['tName','tRent','tOld','tLeaseStart','tLeaseEnd','tTrackingStart'].forEach(id=>{if($(id))$(id).value='';});}
 function addPayment(){
   let t=db.tenants[+val('payTenant')];
   let a=Number(val('payAmount'));
@@ -5032,7 +5035,7 @@ function renderApartmentV3(){
     <div class="item" onclick="openTenantDetail(${i})" style="cursor:pointer">
       <div>
         <b>🏠 ${esc(t.name)}</b>
-        <div class="muted">Rent ${money(t.rent)} · Old balance ${money(t.old)} · Advance credit ${money(tenantAdvanceAvailable(t))}</div>
+        <div class="muted">Rent ${money(t.rent)} · Old balance ${money(t.old)} · Advance credit ${money(tenantAdvanceAvailable(t))}${t.trackingStart?' · Tracking from '+esc(t.trackingStart):' · Tracking start not set'}</div>
       </div>
       <b>View →</b>
     </div>
@@ -6026,7 +6029,7 @@ function editRecord(key,index){
     tenantExpenseApplications:['date','month','amount','note'],
     bills:['name','type','total','due','note'],
     goals:['name','target','deadline'],
-    tenants:['name','rent','old','advance'],
+    tenants:['name','rent','old','advance','trackingStart'],
     payments:['date','amount','purpose','month','note']
   }[key];
 
