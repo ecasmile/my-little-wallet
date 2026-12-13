@@ -3404,6 +3404,89 @@ input:focus,select:focus,textarea:focus{
  .metric:hover,.dream-action:hover,.home-fund-card:hover{transform:none}
 }
 
+
+/* FINAL v376 — dimensional glossy glass finish (layout and data untouched) */
+:root{
+ --panda-glass-edge:rgba(255,255,255,.98);
+ --panda-glass-pink:rgba(255,190,224,.46);
+ --panda-glass-lilac:rgba(202,185,255,.40);
+ --panda-depth:0 9px 18px rgba(153,91,145,.13),0 3px 6px rgba(153,91,145,.08);
+}
+.card,.dream-card,.chart-card{
+ position:relative;
+ border:1px solid rgba(255,255,255,.98)!important;
+ background:
+  radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.98),transparent 43%),
+  linear-gradient(145deg,rgba(255,255,255,.97) 0%,rgba(255,239,248,.94) 52%,rgba(239,232,255,.96) 100%)!important;
+ box-shadow:
+  inset 0 2px 3px rgba(255,255,255,1),
+  inset 0 -3px 7px rgba(183,145,210,.10),
+  0 2px 3px rgba(255,255,255,.95),
+  var(--panda-depth),
+  0 0 15px rgba(255,180,220,.13)!important;
+}
+.metric,.home-fund-card{
+ position:relative;
+ border:1px solid rgba(255,255,255,.98)!important;
+ background:
+  radial-gradient(ellipse at 25% 5%,rgba(255,255,255,.98),transparent 48%),
+  linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,224,240,.84) 56%,rgba(226,216,255,.88))!important;
+ box-shadow:
+  inset 0 2px 4px rgba(255,255,255,1),
+  inset 0 -4px 7px rgba(175,139,207,.12),
+  0 5px 10px rgba(160,103,157,.13),
+  0 0 13px rgba(255,172,216,.18)!important;
+}
+.dream-action,#home .home-launcher-grid>button,
+#home .home-backup-shortcut,#moneyhub .hub-tabs>.hub-tab,
+.backup-switcher>button{
+ position:relative!important;
+ border:1px solid var(--panda-glass-edge)!important;
+ background:
+  radial-gradient(ellipse at 26% 8%,rgba(255,255,255,1) 0%,rgba(255,255,255,.58) 19%,transparent 48%),
+  linear-gradient(145deg,rgba(255,255,255,.82),var(--panda-glass-pink) 54%,var(--panda-glass-lilac))!important;
+ box-shadow:
+  inset 0 2px 5px rgba(255,255,255,1),
+  inset 0 -5px 9px rgba(157,121,199,.16),
+  0 2px 3px rgba(255,255,255,.95),
+  0 7px 13px rgba(154,96,151,.17),
+  0 0 16px rgba(255,158,211,.22),
+  0 0 19px rgba(183,160,255,.16)!important;
+ -webkit-backdrop-filter:blur(9px) saturate(1.55)!important;
+ backdrop-filter:blur(9px) saturate(1.55)!important;
+}
+.dream-action span,#home .home-launcher-grid>button .menu-icon{
+ filter:drop-shadow(0 3px 3px rgba(119,76,119,.24)) drop-shadow(0 0 5px rgba(255,255,255,.75))!important;
+}
+.penny-welcome,.penny-hero{
+ border:1px solid rgba(255,255,255,.98)!important;
+ background:
+  radial-gradient(circle at 12% 12%,rgba(255,255,255,.95) 0 2px,transparent 3px),
+  radial-gradient(circle at 88% 78%,rgba(255,255,255,.85) 0 1.5px,transparent 2.5px),
+  radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.8),transparent 45%),
+  linear-gradient(135deg,rgba(255,222,239,.94),rgba(231,220,255,.94) 66%,rgba(255,244,229,.96))!important;
+ box-shadow:inset 0 2px 5px rgba(255,255,255,.98),inset 0 -5px 10px rgba(171,132,204,.12),0 9px 20px rgba(160,96,151,.16),0 0 19px rgba(255,174,218,.20)!important;
+}
+input,select,textarea{
+ border:1px solid rgba(255,255,255,.98)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,247,252,.94))!important;
+ box-shadow:inset 0 2px 5px rgba(183,145,180,.09),0 2px 5px rgba(164,113,158,.07)!important;
+}
+@media(hover:hover){
+ .card,.dream-card,.chart-card,.metric,.home-fund-card,.dream-action,
+ #home .home-launcher-grid>button,#home .home-backup-shortcut{
+  transition:transform .2s ease,box-shadow .2s ease!important;
+ }
+ .card:hover,.dream-card:hover,.chart-card:hover,.metric:hover,.home-fund-card:hover,
+ .dream-action:hover,#home .home-launcher-grid>button:hover,#home .home-backup-shortcut:hover{
+  transform:translateY(-2px);
+  box-shadow:inset 0 2px 5px rgba(255,255,255,1),inset 0 -4px 8px rgba(157,121,199,.13),0 10px 19px rgba(154,96,151,.19),0 0 20px rgba(255,158,211,.25)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .card,.dream-card,.chart-card,.metric,.home-fund-card,.dream-action{transition:none!important}
+}
+
 </style>
 
 
