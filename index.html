@@ -3804,8 +3804,9 @@ input,select,textarea{
       <button type="button" onclick="walletStartTransaction('repayment')">Repayment Received</button>
       <button type="button" onclick="walletStartTransaction('borrowing')">Borrowed Money</button>
       <button type="button" onclick="walletStartTransaction('borrowRepayment')">Pay Back Borrowed Money</button>
+      <button type="button" class="central-scan-receipt-choice" onclick="walletOpenReceiptShortcut()"><span aria-hidden="true">✧</span> Scan Receipt <small>Read a receipt photo</small></button>
     </div>
-    <small class="central-add-entry-note">This first step opens the existing entry screen for each type. Your current records and forms are being kept while the new flow is connected.</small>
+    <small class="central-add-entry-note">Choose a transaction type or scan a receipt. Penny will let you review and edit scanned details before saving.</small>
   </div>
 </div>
 
@@ -10302,6 +10303,103 @@ button:disabled{filter:saturate(.65);box-shadow:inset 0 1px 3px rgba(255,255,255
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
 
 
+
+
+/* FINAL VISUAL REFRESH — transparent 3D glass bubbles, clearer icon treatment */
+:root{
+ --wallet-glass-pink:rgba(255,170,213,.22);
+ --wallet-glass-lav:rgba(190,169,255,.22);
+ --wallet-glass-shadow:rgba(150,105,166,.18);
+}
+/* Home app spaces: smaller, clearer glass orbs instead of solid flat tiles. */
+#home #homeLauncher .home-launcher-grid{
+ display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:18px!important;
+}
+#home #homeLauncher .home-launcher-grid>button,
+#home #homeLauncher .home-launcher-grid>button:hover,
+#home #homeLauncher .home-launcher-grid>button:focus,
+#home #homeLauncher .home-launcher-grid>button:active{
+ flex:0 0 94px!important;width:94px!important;min-width:94px!important;max-width:94px!important;
+ height:94px!important;min-height:94px!important;max-height:94px!important;
+ padding:9px!important;gap:5px!important;overflow:hidden!important;
+ border:1px solid rgba(255,255,255,.96)!important;border-radius:50%!important;
+ background:radial-gradient(ellipse at 28% 15%,rgba(255,255,255,.96),transparent 34%),
+  radial-gradient(ellipse at 75% 82%,rgba(190,166,255,.22),transparent 44%),
+  linear-gradient(145deg,rgba(255,255,255,.43),rgba(255,205,231,.18) 52%,rgba(210,196,255,.24))!important;
+ box-shadow:inset 0 2px 5px rgba(255,255,255,.98),inset 0 -5px 9px rgba(177,143,216,.18),
+  0 5px 13px rgba(150,105,166,.17),0 0 17px rgba(255,161,211,.28),0 0 23px rgba(190,169,255,.20)!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+ width:43px!important;height:43px!important;flex:0 0 43px!important;border-radius:50%!important;
+ display:grid!important;place-items:center!important;background:rgba(255,255,255,.22)!important;
+ border:1px solid rgba(255,255,255,.78)!important;box-shadow:inset 0 2px 5px #ffffffc9,0 3px 8px #bd8db333!important;
+}
+#home #homeLauncher .home-launcher-grid>button img.launcher-art{
+ width:36px!important;height:36px!important;object-fit:contain!important;
+ filter:drop-shadow(0 3px 4px rgba(103,66,108,.25))!important;
+}
+#home #homeLauncher .home-launcher-grid>button>b{font-size:10px!important;line-height:1.1!important;color:#704568!important}
+/* Money Hub navigation: compact glass bubbles, legible original artwork and labels. */
+#moneyhub .hub-tabs>.hub-tab,
+#moneyhub .hub-tabs>.hub-tab:hover,
+#moneyhub .hub-tabs>.hub-tab:focus,
+#moneyhub .hub-tabs>.hub-tab:active,
+#moneyhub .hub-tabs>.hub-tab.active{
+ flex:0 0 70px!important;width:70px!important;min-width:70px!important;max-width:70px!important;
+ height:70px!important;min-height:70px!important;max-height:70px!important;
+ padding:7px 4px!important;gap:4px!important;border:1px solid rgba(255,255,255,.96)!important;
+ border-radius:50%!important;overflow:hidden!important;
+ background:radial-gradient(ellipse at 28% 14%,rgba(255,255,255,.98),transparent 36%),
+  radial-gradient(ellipse at 78% 80%,rgba(190,166,255,.22),transparent 45%),
+  linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,205,231,.16) 52%,rgba(210,196,255,.24))!important;
+ box-shadow:inset 0 2px 5px rgba(255,255,255,.98),inset 0 -4px 8px rgba(177,143,216,.16),
+  0 4px 11px rgba(150,105,166,.15),0 0 14px rgba(255,161,211,.25),0 0 20px rgba(190,169,255,.18)!important;
+}
+#moneyhub .hub-tabs>.hub-tab>img{
+ width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+ max-width:32px!important;max-height:32px!important;object-fit:contain!important;
+ filter:drop-shadow(0 2px 3px rgba(103,66,108,.24))!important;
+}
+#moneyhub .hub-tabs>.hub-tab>.hub-tab-label{font-size:9px!important;line-height:1!important;font-weight:750!important;color:#75476f!important}
+#moneyhub .hub-tabs>.hub-tab.active{box-shadow:inset 0 2px 5px #ffffffed,inset 0 -4px 8px #b79be044,0 4px 12px #a66b9d35,0 0 18px #f3a8d5a8!important}
+/* Financial overview icons get their own soft glass lens without recoloring the art. */
+#moneyOverview .overview-tile-icon{
+ width:38px!important;height:38px!important;object-fit:contain!important;padding:5px!important;
+ border:1px solid rgba(255,255,255,.96)!important;border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,222,240,.52),rgba(224,213,255,.58))!important;
+ box-shadow:inset 0 2px 4px #ffffffed,0 3px 9px #b78db333!important;
+ filter:drop-shadow(0 2px 3px #a66b9d33)!important;
+}
+/* Softer depth and sparkle highlights across the app's panels and cards. */
+main>.panel:not(#home)>.card,
+#home .card,#home .home-launcher.card,#home .money-overview.card{
+ border:1px solid rgba(255,255,255,.94)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,241,249,.93) 58%,rgba(243,237,255,.94))!important;
+ box-shadow:inset 0 2px 4px rgba(255,255,255,.98),0 6px 17px rgba(170,119,166,.13),
+  0 0 15px rgba(244,190,222,.25),0 0 22px rgba(205,181,242,.19)!important;
+}
+#home #homeLauncher .home-backup-shortcut{
+ border:1px solid rgba(255,255,255,.96)!important;
+ background:radial-gradient(ellipse at 28% 15%,#ffffffed,transparent 36%),linear-gradient(145deg,#ffffff70,#ffd2e966,#d7c9ff77)!important;
+ box-shadow:inset 0 2px 5px #ffffffed,0 4px 12px #b78db344,0 0 16px #e9a9d566!important;
+}
+/* Scan Receipt is a clearly distinguished choice within Add Transaction. */
+#centralAddTransaction .central-add-entry-grid .central-scan-receipt-choice{
+ grid-column:1/-1!important;min-height:58px!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;gap:9px!important;flex-wrap:wrap!important;
+ border:1px solid rgba(255,255,255,.98)!important;border-radius:18px!important;
+ background:radial-gradient(ellipse at 25% 10%,#ffffffed,transparent 42%),
+  linear-gradient(135deg,rgba(255,213,235,.82),rgba(228,215,255,.88))!important;
+ color:#87436f!important;font-weight:800!important;
+ box-shadow:inset 0 2px 5px #ffffffed,0 4px 12px #bf8db533,0 0 15px #e9a9d566!important;
+}
+#centralAddTransaction .central-add-entry-grid .central-scan-receipt-choice>span{font-size:23px;color:#c05b9a;text-shadow:0 0 8px #ffffff}
+#centralAddTransaction .central-add-entry-grid .central-scan-receipt-choice>small{flex-basis:100%;font-size:10px;font-weight:550;color:#986b91;margin-top:-7px}
+@media(max-width:390px){
+ #home #homeLauncher .home-launcher-grid>button{flex-basis:88px!important;width:88px!important;min-width:88px!important;max-width:88px!important;height:88px!important;min-height:88px!important;max-height:88px!important}
+ #moneyhub .hub-tabs>.hub-tab{flex-basis:66px!important;width:66px!important;min-width:66px!important;max-width:66px!important;height:66px!important;min-height:66px!important;max-height:66px!important}
+ #moneyhub .hub-tabs>.hub-tab>img{width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important}
+}
 </style>
 </body>
 </html>
