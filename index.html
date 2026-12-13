@@ -10713,29 +10713,7 @@ main>.panel:not(#home)>.card,
 }
 
 
-/* Reliable dashboard destination taps: capture launcher clicks before inline handlers. */
-(function(){
- const launcher=document.getElementById('homeLauncher');
- if(!launcher||launcher.dataset.walletTapRepair==='yes')return;
- launcher.dataset.walletTapRepair='yes';
- launcher.addEventListener('click',function(event){
-  const button=event.target.closest('.home-launcher-grid > button');
-  if(!button||!launcher.contains(button))return;
-  const destination=button.getAttribute('aria-label');
-  if(destination!=='Money Hub'&&destination!=='Apartment')return;
-  const panelId=destination==='Money Hub'?'moneyhub':'apartment';
-  const panel=document.getElementById(panelId);
-  if(!panel)return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  if(typeof window.walletGo==='function')window.walletGo(panelId);
-  else{
-   document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
-   panel.classList.remove('hidden');
-   window.scrollTo({top:0,behavior:'auto'});
-  }
- },true);
-})();
+/* Launcher tap layering */
 #home #homeLauncher{position:relative!important;z-index:30!important;isolation:isolate!important}
 #home #homeLauncher .home-launcher-grid{position:relative!important;z-index:31!important}
 #home #homeLauncher .home-launcher-grid>button{position:relative!important;z-index:32!important;pointer-events:auto!important;touch-action:manipulation!important}
