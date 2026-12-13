@@ -3478,6 +3478,7 @@ body{
 #home .home-fund-value{min-width:0;padding:11px 10px;border:1px solid rgba(255,255,255,.98);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(249,231,248,.78),rgba(239,232,255,.8))}
 #home .home-fund-value small{display:block;color:#94728f;font-size:10px;line-height:1.35}
 #home .home-fund-value strong{display:block;margin-top:5px;color:#754767;font-size:clamp(15px,4vw,19px);overflow-wrap:anywhere}
+#home .combined-fund{background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,222,241,.92),rgba(224,215,255,.94));border-color:rgba(224,192,229,.9)}
 @media(min-width:620px){#home .home-fund-summaries{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -3618,6 +3619,13 @@ body{
     <div class="home-fund-values">
       <div class="home-fund-value"><small>Total extra money received</small><strong id="homeExtraReceived">₱0.00</strong></div>
       <div class="home-fund-value"><small>Remaining extra money balance</small><strong id="homeExtraBalance">₱0.00</strong></div>
+    </div>
+  </div>
+  <div class="home-fund-card combined-fund">
+    <div class="home-fund-heading"><span class="home-fund-icon">💗</span><div><h3>Combined</h3><p>Salary + Extra Money together.</p></div></div>
+    <div class="home-fund-values">
+      <div class="home-fund-value"><small>Total money received</small><strong id="homeCombinedReceived">₱0.00</strong></div>
+      <div class="home-fund-value"><small>Combined remaining balance</small><strong id="homeCombinedBalance">₱0.00</strong></div>
     </div>
   </div>
 </div>
@@ -4906,6 +4914,8 @@ homeFundPut('homeSalaryReceived',salaryReceived);
 homeFundPut('homeSalaryBalance',hubFundBalance('Salary'));
 homeFundPut('homeExtraReceived',extraReceived);
 homeFundPut('homeExtraBalance',hubFundBalance('Extra Money'));
+homeFundPut('homeCombinedReceived',salaryReceived+extraReceived);
+homeFundPut('homeCombinedBalance',hubFundBalance('Salary')+hubFundBalance('Extra Money'));
 const savingsNames=Object.keys(bal),negativeSavings=savingsNames.filter(name=>bal[name]<-.005),largestSavings=savingsNames.sort((a,b)=>(bal[b]||0)-(bal[a]||0))[0];
 const savingsPut=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
 savingsPut('savingsSnapshotTotal',money(sav));savingsPut('savingsSnapshotCount',String(savingsNames.length));savingsPut('savingsSnapshotNegative',String(negativeSavings.length));savingsPut('savingsSnapshotLargest',largestSavings?largestSavings+' · '+money(bal[largestSavings]):'—');
