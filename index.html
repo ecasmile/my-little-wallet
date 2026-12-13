@@ -3467,6 +3467,19 @@ body{
  #home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{width:50px!important;height:50px!important;max-width:50px!important;max-height:50px!important}
 }
 </style>
+<style id="home-salary-extra-summary-2026">
+#home .home-fund-summaries{display:grid;grid-template-columns:1fr;gap:11px;margin:0 0 13px}
+#home .home-fund-card{padding:14px;border:1px solid rgba(255,255,255,.96);border-radius:23px;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,237,247,.82),rgba(241,233,255,.84));box-shadow:0 6px 17px rgba(177,124,172,.11),inset 0 1px 4px #fff}
+#home .home-fund-heading{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+#home .home-fund-icon{display:flex;align-items:center;justify-content:center;width:43px;height:43px;flex:0 0 43px;border-radius:50%;background:linear-gradient(145deg,#fff,#f8dff1,#e9e1ff);box-shadow:0 3px 10px rgba(174,119,169,.16);font-size:21px}
+#home .home-fund-heading h3{margin:0;color:#895779;font-size:16px}
+#home .home-fund-heading p{margin:3px 0 0;color:#927b93;font-size:11px}
+#home .home-fund-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#home .home-fund-value{min-width:0;padding:11px 10px;border:1px solid rgba(255,255,255,.98);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(249,231,248,.78),rgba(239,232,255,.8))}
+#home .home-fund-value small{display:block;color:#94728f;font-size:10px;line-height:1.35}
+#home .home-fund-value strong{display:block;margin-top:5px;color:#754767;font-size:clamp(15px,4vw,19px);overflow-wrap:anywhere}
+@media(min-width:620px){#home .home-fund-summaries{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 
@@ -3591,6 +3604,22 @@ body{
 
   </div>
 
+</div>
+<div class="home-fund-summaries" id="homeFundSummaries">
+  <div class="home-fund-card salary-fund">
+    <div class="home-fund-heading"><span class="home-fund-icon">🌸</span><div><h3>Salary</h3><p>Your regular pay, tracked separately.</p></div></div>
+    <div class="home-fund-values">
+      <div class="home-fund-value"><small>Total salary received</small><strong id="homeSalaryReceived">₱0.00</strong></div>
+      <div class="home-fund-value"><small>Remaining salary balance</small><strong id="homeSalaryBalance">₱0.00</strong></div>
+    </div>
+  </div>
+  <div class="home-fund-card extra-fund">
+    <div class="home-fund-heading"><span class="home-fund-icon">✨</span><div><h3>Extra Money</h3><p>Gifts, bonuses, side income, and more.</p></div></div>
+    <div class="home-fund-values">
+      <div class="home-fund-value"><small>Total extra money received</small><strong id="homeExtraReceived">₱0.00</strong></div>
+      <div class="home-fund-value"><small>Remaining extra money balance</small><strong id="homeExtraBalance">₱0.00</strong></div>
+    </div>
+  </div>
 </div>
 <div class="central-add-entry card" id="centralAddTransaction">
   <button type="button" class="central-add-entry-button" onclick="walletToggleAddTransaction()" aria-expanded="false" aria-controls="centralAddChoices">
@@ -4868,6 +4897,15 @@ let financial=hubMoneyRows(),inc=financial.filter(x=>x.type==='Income').reduce((
 let bal=hubSavingsBalances();
 let sav=Object.values(bal).reduce((s,x)=>s+x,0),rent=db.payments.reduce((s,x)=>s+x.amount,0);
 mIncome.textContent=money(inc);mSpend.textContent=money(sp);mSavings.textContent=money(sav);mRent.textContent=money(rent);
+const salaryLinkedIds=new Set((db.hubSalary||[]).map(x=>x.personalLinkId||x.id).filter(Boolean));
+const salaryReceived=(db.hubSalary||[]).reduce((n,x)=>n+(Number(x.amount)||0),0)
+  +(db.personal||[]).filter(x=>x.type==='Income'&&x.moneySource==='Salary'&&(!x.hubLinkId||!salaryLinkedIds.has(x.hubLinkId))).reduce((n,x)=>n+(Number(x.amount)||0),0);
+const extraReceived=(db.personal||[]).filter(x=>x.type==='Income'&&x.moneySource==='Extra Money').reduce((n,x)=>n+(Number(x.amount)||0),0);
+const homeFundPut=(id,value)=>{const el=$(id);if(el)el.textContent=money(value);};
+homeFundPut('homeSalaryReceived',salaryReceived);
+homeFundPut('homeSalaryBalance',hubFundBalance('Salary'));
+homeFundPut('homeExtraReceived',extraReceived);
+homeFundPut('homeExtraBalance',hubFundBalance('Extra Money'));
 const savingsNames=Object.keys(bal),negativeSavings=savingsNames.filter(name=>bal[name]<-.005),largestSavings=savingsNames.sort((a,b)=>(bal[b]||0)-(bal[a]||0))[0];
 const savingsPut=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
 savingsPut('savingsSnapshotTotal',money(sav));savingsPut('savingsSnapshotCount',String(savingsNames.length));savingsPut('savingsSnapshotNegative',String(negativeSavings.length));savingsPut('savingsSnapshotLargest',largestSavings?largestSavings+' · '+money(bal[largestSavings]):'—');
