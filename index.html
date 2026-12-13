@@ -3481,6 +3481,25 @@ body{
 #home .combined-fund{background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,222,241,.92),rgba(224,215,255,.94));border-color:rgba(224,192,229,.9)}
 @media(min-width:620px){#home .home-fund-summaries{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="home-income-overview-compact-2026">
+#home .home-income-fold{margin:0 0 13px;border:1px solid rgba(255,255,255,.98);border-radius:23px;background:linear-gradient(135deg,rgba(255,255,255,.91),rgba(255,235,247,.84),rgba(239,231,255,.88));box-shadow:0 6px 18px rgba(177,124,172,.11),inset 0 1px 4px #fff;overflow:hidden}
+#home .home-income-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;align-items:center;list-style:none;padding:14px;cursor:pointer}
+#home .home-income-summary::-webkit-details-marker{display:none}
+#home .home-income-title{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-width:0}
+#home .home-income-icon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:linear-gradient(145deg,#fff,#f8dff1,#e9e1ff);box-shadow:0 3px 10px rgba(174,119,169,.15);font-size:20px}
+#home .home-income-title strong{display:block;color:#895779;font-size:16px}
+#home .home-income-title small,#home .home-income-summary>span:not(.home-income-title):not(.home-income-chevron) small{display:block;color:#927b93;font-size:10px;line-height:1.35}
+#home .home-income-total,#home .home-income-balance{min-width:0;padding:10px;border:1px solid rgba(255,255,255,.98);border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(247,231,249,.8))}
+#home .home-income-total strong,#home .home-income-balance strong{display:block;margin-top:4px;color:#754767;font-size:clamp(15px,4vw,18px);overflow-wrap:anywhere}
+#home .home-income-chevron{grid-column:2;grid-row:1;justify-self:end;color:#a46c9a;font-size:19px;transition:transform .2s}
+#home .home-income-fold[open] .home-income-chevron{transform:rotate(180deg)}
+#home .home-income-breakdown{padding:0 12px 12px;border-top:1px solid rgba(224,196,221,.55)}
+#home .home-income-breakdown .home-fund-card{margin:10px 0 0;padding:12px;border-radius:18px}
+#home .home-income-breakdown .home-fund-heading{margin-bottom:8px}
+#home .home-income-breakdown .home-fund-heading p{font-size:10px}
+#home .home-money-snapshot .income-duplicate{display:none!important}
+@media(min-width:620px){#home .home-income-summary{grid-template-columns:1fr 1fr 1fr}#home .home-income-title{grid-column:1/-1}#home .home-income-chevron{grid-column:3;grid-row:1}}
+</style>
 </head>
 <body>
 
@@ -3606,29 +3625,30 @@ body{
   </div>
 
 </div>
-<div class="home-fund-summaries" id="homeFundSummaries">
-  <div class="home-fund-card salary-fund">
-    <div class="home-fund-heading"><span class="home-fund-icon">🌸</span><div><h3>Salary</h3><p>Your regular pay, tracked separately.</p></div></div>
-    <div class="home-fund-values">
-      <div class="home-fund-value"><small>Total salary received</small><strong id="homeSalaryReceived">₱0.00</strong></div>
-      <div class="home-fund-value"><small>Remaining salary balance</small><strong id="homeSalaryBalance">₱0.00</strong></div>
+<details class="home-income-fold" id="homeFundSummaries">
+  <summary class="home-income-summary">
+    <span class="home-income-title"><span class="home-income-icon">💗</span><span><strong>Income Overview</strong><small>Salary + Extra Money combined</small></span></span>
+    <span class="home-income-chevron" aria-hidden="true">⌄</span>
+    <span class="home-income-total"><small>Total received</small><strong id="homeCombinedReceived">₱0.00</strong></span>
+    <span class="home-income-balance"><small>Remaining balance</small><strong id="homeCombinedBalance">₱0.00</strong></span>
+  </summary>
+  <div class="home-income-breakdown">
+    <div class="home-fund-card salary-fund">
+      <div class="home-fund-heading"><span class="home-fund-icon">🌸</span><div><h3>Salary</h3><p>Your regular pay.</p></div></div>
+      <div class="home-fund-values">
+        <div class="home-fund-value"><small>Total received</small><strong id="homeSalaryReceived">₱0.00</strong></div>
+        <div class="home-fund-value"><small>Remaining balance</small><strong id="homeSalaryBalance">₱0.00</strong></div>
+      </div>
+    </div>
+    <div class="home-fund-card extra-fund">
+      <div class="home-fund-heading"><span class="home-fund-icon">✨</span><div><h3>Extra Money</h3><p>Gifts, bonuses, side income, and more.</p></div></div>
+      <div class="home-fund-values">
+        <div class="home-fund-value"><small>Total received</small><strong id="homeExtraReceived">₱0.00</strong></div>
+        <div class="home-fund-value"><small>Remaining balance</small><strong id="homeExtraBalance">₱0.00</strong></div>
+      </div>
     </div>
   </div>
-  <div class="home-fund-card extra-fund">
-    <div class="home-fund-heading"><span class="home-fund-icon">✨</span><div><h3>Extra Money</h3><p>Gifts, bonuses, side income, and more.</p></div></div>
-    <div class="home-fund-values">
-      <div class="home-fund-value"><small>Total extra money received</small><strong id="homeExtraReceived">₱0.00</strong></div>
-      <div class="home-fund-value"><small>Remaining extra money balance</small><strong id="homeExtraBalance">₱0.00</strong></div>
-    </div>
-  </div>
-  <div class="home-fund-card combined-fund">
-    <div class="home-fund-heading"><span class="home-fund-icon">💗</span><div><h3>Combined</h3><p>Salary + Extra Money together.</p></div></div>
-    <div class="home-fund-values">
-      <div class="home-fund-value"><small>Total money received</small><strong id="homeCombinedReceived">₱0.00</strong></div>
-      <div class="home-fund-value"><small>Combined remaining balance</small><strong id="homeCombinedBalance">₱0.00</strong></div>
-    </div>
-  </div>
-</div>
+</details>
 <div class="central-add-entry card" id="centralAddTransaction">
   <button type="button" class="central-add-entry-button" onclick="walletToggleAddTransaction()" aria-expanded="false" aria-controls="centralAddChoices">
     <span class="central-add-entry-plus" aria-hidden="true">+</span>
