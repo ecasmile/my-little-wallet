@@ -3526,10 +3526,10 @@ input,select,textarea{
 
 
 <script id="wallet-first-paint-session-check-v193">
-/* Always begin with Penny's opening screen; require the PIN on each fresh app load. */
+/* Keep the startup screen hidden for an already-unlocked tab after refresh.
+   A new tab has its own sessionStorage and still follows Penny's welcome + PIN flow. */
 (function(){
   document.documentElement.classList.add('wallet-startup-pending');
-  try{sessionStorage.removeItem('myLittleWalletSessionUnlockedV1');}catch(error){}
 })();
 </script>
 
