@@ -8023,9 +8023,24 @@ function walletGoToDashboard() {
     const lock = document.getElementById('walletLockScreen');
 
     if (lock) lock.style.display = 'none';
-    if (opening) opening.style.display = 'flex';
     if (afterPin) afterPin.style.display = 'none';
     if (typeof walletEnsureHomeButtons === 'function') walletEnsureHomeButtons();
+
+    // A refresh in an already-unlocked tab should return directly to the dashboard.
+    // A new tab/session still follows the normal Penny welcome and PIN flow.
+    let sessionAlreadyUnlocked = false;
+    try {
+      sessionAlreadyUnlocked =
+        sessionStorage.getItem(WALLET_SESSION_UNLOCK) === 'yes' &&
+        !!localStorage.getItem(WALLET_PIN_HASH);
+    } catch (error) {}
+
+    if (sessionAlreadyUnlocked) {
+      if (opening) opening.style.display = 'none';
+      if (typeof walletGoToDashboard === 'function') walletGoToDashboard();
+    } else {
+      if (opening) opening.style.display = 'flex';
+    }
   });
   
 </script>
