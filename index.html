@@ -10400,6 +10400,60 @@ main>.panel:not(#home)>.card,
  #moneyhub .hub-tabs>.hub-tab{flex-basis:66px!important;width:66px!important;min-width:66px!important;max-width:66px!important;height:66px!important;min-height:66px!important;max-height:66px!important}
  #moneyhub .hub-tabs>.hub-tab>img{width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important}
 }
+
+
+/* HEARTS + FLOWERS ACCENT LAYER — final override, decorative only */
+#home #homeLauncher,
+#home #moneyOverview,
+#home #homeRecent,
+#home #homeReminders,
+#centralAddTransaction{
+ position:relative!important;isolation:isolate;
+}
+#home #homeLauncher:before,
+#home #moneyOverview:before,
+#home #homeRecent:before,
+#home #homeReminders:before,
+#centralAddTransaction:before{
+ content:"♡  ✿  ♡";position:absolute;z-index:2;top:9px;right:13px;
+ color:#e79bc5;font-size:15px;letter-spacing:4px;line-height:1;
+ text-shadow:0 1px 5px rgba(255,255,255,.98),0 0 8px rgba(238,160,205,.5);
+ pointer-events:none;opacity:.92;
+}
+#home #homeLauncher .home-launcher-grid>button:after,
+#moneyhub .hub-tabs>.hub-tab:after{
+ content:"♡";position:absolute;right:10px;top:7px;
+ color:#e78fbd;font-size:13px;line-height:1;
+ text-shadow:0 1px 4px #fff,0 0 7px rgba(245,154,204,.65);
+ pointer-events:none;
+}
+#home #homeLauncher .home-launcher-grid>button,
+#moneyhub .hub-tabs>.hub-tab{position:relative!important;isolation:isolate}
+#home #homeLauncher .home-launcher-grid>button:before,
+#moneyhub .hub-tabs>.hub-tab:before{
+ content:"✿";position:absolute;left:9px;bottom:7px;
+ color:#c49bdc;font-size:12px;line-height:1;
+ text-shadow:0 1px 4px #fff,0 0 7px rgba(190,160,225,.7);
+ pointer-events:none;
+}
+#centralAddTransaction .central-add-entry-button:after{
+ content:"♡  ✿";margin-left:auto;color:#df91bd;letter-spacing:4px;
+ font-size:16px;text-shadow:0 1px 5px #fff,0 0 8px #efb1d6;
+ pointer-events:none;
+}
+#home .home-fund-card,
+#home .money-overview-tile,
+#moneyhub .hub-subpanel .card{
+ position:relative;overflow:hidden;
+}
+#home .home-fund-card:after,
+#home .money-overview-tile:after,
+#moneyhub .hub-subpanel .card:after{
+ content:"✿";position:absolute;right:12px;bottom:8px;
+ color:rgba(208,158,207,.48);font-size:17px;
+ text-shadow:0 1px 5px rgba(255,255,255,.9);pointer-events:none;
+}
+
 </style>
 </body>
 </html>
