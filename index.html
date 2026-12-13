@@ -6345,12 +6345,8 @@ if($('tenantDetail'))renderApartmentV3();
 }
 
 function moneyOverviewGo(tab){
-  document.querySelectorAll('.panel').forEach(panel=>panel.classList.add('hidden'));
-  const target=document.getElementById(tab);
-  if(target)target.classList.remove('hidden');
-  document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===tab));
-  if(tab==='reports'&&typeof renderReports==='function')requestAnimationFrame(()=>renderReports());
-  if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
+  // Route dashboard overview shortcuts through the same main-section switcher.
+  if(typeof walletGo==='function')walletGo(tab);
 }
 function calculateDebtCountdown(){
   const monthly=Number($('debtPlanMonthly')?.value);
@@ -8089,6 +8085,7 @@ function walletGo(tab,subtab){
  if(tab==='reports'){reportsShow('main');requestAnimationFrame(()=>renderReports());}
  if(tab==='backup'){backupShow('backup');requestAnimationFrame(()=>renderWalletSafetyCenter());}
  if(tab==='moneyhub'&&typeof hubTab==='function'){hubTab(subtab||'salary');if(subtab==='savings'&&typeof savingsShow==='function')savingsShow(savingsSubtab);}
+ document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===tab));
  if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
  window.scrollTo({top:0,behavior:'auto'});
 }
