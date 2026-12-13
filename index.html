@@ -10692,6 +10692,26 @@ main>.panel:not(#home)>.card,
 #home>.notice{margin-top:0!important}
 #home>.home-yearly-chart{margin-bottom:8px!important}
 
+
+
+/* MOBILE LAUNCHER TAP FIX: keep the two dashboard destinations above decoration layers. */
+#home #homeLauncher,
+#home #homeLauncher .home-launcher-grid{
+ position:relative!important;z-index:20!important;pointer-events:auto!important;
+}
+#home #homeLauncher .home-launcher-grid>button{
+ position:relative!important;z-index:21!important;pointer-events:auto!important;
+ touch-action:manipulation!important;cursor:pointer!important;
+}
+#home #homeLauncher .home-launcher-grid>button *,
+#home #homeLauncher .home-launcher-grid>button:before,
+#home #homeLauncher .home-launcher-grid>button:after{
+ pointer-events:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button:active{
+ transform:translateY(1px) scale(.97)!important;
+}
+
 </style>
 </body>
 </html>
