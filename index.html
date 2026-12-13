@@ -10663,6 +10663,35 @@ main>.panel:not(#home)>.card,
  #home .home-money-snapshot,#home .tracked-networth-card,#home .home-penny-tip{padding:13px!important}
 }
 
+
+
+/* FIX DASHBOARD FLOW: explicitly place every direct child so utility panels
+   cannot jump ahead of the main dashboard when flex ordering is active. */
+#home{display:flex!important;flex-direction:column!important;gap:16px!important}
+#home>.penny-orbit-stage{order:1!important}
+#home>.home-money-snapshot{order:2!important}
+#home>#centralAddTransaction{order:3!important}
+#home>#homeRecent{order:4!important}
+#home>#homeReminders{order:5!important}
+#home>#homeLauncher{order:6!important}
+#home>#moneyOverview{order:7!important}
+#home>#homeFundSummaries{order:8!important}
+#home>.tracked-networth-card{order:9!important}
+#home>.home-penny-tip{order:10!important}
+#home>.penny-home-cheer{order:11!important}
+#home>.payday-planner-card{order:12!important}
+#home>.spending-insights-card{order:13!important}
+#home>#walletSearchCard{order:14!important}
+#home>.notice{order:15!important}
+#home>.home-yearly-chart{order:16!important}
+#home>.penny-orbit-stage,#home>.home-money-snapshot,#home>#centralAddTransaction,
+#home>#homeRecent,#home>#homeReminders,#home>#homeLauncher,#home>#moneyOverview,
+#home>#homeFundSummaries,#home>.tracked-networth-card,#home>.home-penny-tip,
+#home>.penny-home-cheer,#home>.payday-planner-card,#home>.spending-insights-card,
+#home>#walletSearchCard,#home>.notice,#home>.home-yearly-chart{flex:0 0 auto!important;width:100%!important}
+#home>.notice{margin-top:0!important}
+#home>.home-yearly-chart{margin-bottom:8px!important}
+
 </style>
 </body>
 </html>
