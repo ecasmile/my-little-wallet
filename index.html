@@ -10736,6 +10736,13 @@ main>.panel:not(#home)>.card,
 #home #homeLauncher .home-launcher-grid>button:after,
 #home #homeLauncher .home-launcher-grid>button *{pointer-events:none!important}
 
+
+/* Critical panel visibility correction:
+   #home has an !important flex display, so give its hidden state higher specificity. */
+#home.hidden{display:none!important}
+main>.panel:not(.hidden){display:block}
+main>#home:not(.hidden){display:flex!important}
+
 </style>
 
 <script id="wallet-launcher-navigation-repair-v1">
