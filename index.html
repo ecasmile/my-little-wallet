@@ -4383,8 +4383,44 @@ input,select,textarea{
 <section id="moneyhub" class="panel hidden">
 <div class="card"><h2>Money Hub</h2><p class="muted">Track salary, spending, transfers, and money lent. Transfers are not income or expenses. Loans are receivables, not spending.</p><div class="grid">
 <div class="metric"><small>Salary available</small><strong id="hubSalaryBalance">₱0.00</strong></div><div class="metric"><small>Extra Money</small><strong id="hubExtraBalance">₱0.00</strong></div><div class="metric"><small>Money lent outstanding</small><strong id="hubLoanBalance">₱0.00</strong></div><div class="metric"><small>Apartment cash available</small><strong id="hubApartmentBalance">₱0.00</strong></div></div></div>
-<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')" aria-label="Salary"><img src="./icons/salary.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Salary</span></button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')" aria-label="Personal"><img src="./icons/personal.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Personal</span></button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')" aria-label="Spending"><img src="./icons/spending.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Spending</span></button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')" aria-label="Transfers"><img src="./icons/transfers.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Transfers</span></button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')" aria-label="Money Lent"><img src="./icons/money-lent.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Money Lent</span></button><button type="button" class="hub-tab" data-hub-tab="savings" onclick="hubTab('savings')" aria-label="Savings"><img src="./icons/savings.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Savings</span></button></div>
+<div class="hub-tabs"><button type="button" class="hub-tab active" data-hub-tab="salary" onclick="hubTab('salary')" aria-label="Salary"><img src="./icons/salary.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Salary</span></button><button type="button" class="hub-tab" data-hub-tab="personal" onclick="hubTab('personal')" aria-label="Personal"><img src="./icons/personal.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Personal</span></button><button type="button" class="hub-tab" data-hub-tab="spending" onclick="hubTab('spending')" aria-label="Spending"><img src="./icons/spending.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Spending</span></button><button type="button" class="hub-tab" data-hub-tab="transfers" onclick="hubTab('transfers')" aria-label="Transfers"><img src="./icons/transfers.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Transfers</span></button><button type="button" class="hub-tab" data-hub-tab="loans" onclick="hubTab('loans')" aria-label="Money Lent"><img src="./icons/money-lent.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Money Lent</span></button><button type="button" class="hub-tab" data-hub-tab="savings" onclick="hubTab('savings')" aria-label="Savings"><img src="./icons/savings.png?v=224" alt="" loading="eager" decoding="async"><span class="hub-tab-label">Savings</span></button><button type="button" class="hub-tab" data-hub-tab="historical" onclick="hubTab('historical')" aria-label="Historical Records"><img src="./icons/reports.png?v=224" alt="" loading="lazy" decoding="async"><span class="hub-tab-label">History Import</span></button></div>
 <div id="hubSavingsPanel" class="hub-subpanel hidden"></div>
+<div id="hubHistoricalPanel" class="hub-subpanel hidden">
+ <div class="card">
+  <h3>Historical Records Import</h3>
+  <p class="muted">Bring older records from your phone Notes into one review workspace. These are historical records only and will not change current balances or rent status.</p>
+  <label for="historicalImportCategory">What kind of records are these?</label>
+  <select id="historicalImportCategory" onchange="historicalImportCategoryChanged()">
+   <option value="personal">Personal Spending</option>
+   <option value="debt">Debt &amp; Repayments</option>
+   <option value="tenantPayment">Tenant Payment History</option>
+  </select>
+  <div id="historicalTenantWrap" class="hidden">
+   <label for="historicalImportTenant">Choose the existing tenant</label>
+   <select id="historicalImportTenant"></select>
+   <p class="muted">Imported payments will be attached to this tenant's history only. They will not settle current rent.</p>
+  </div>
+  <label for="historicalImportFiles">Choose multiple screenshots from your Notes app</label>
+  <input id="historicalImportFiles" type="file" accept="image/*" multiple>
+  <p class="muted">You can select several screenshots at once. For very long notes, import smaller batches so your phone does not run out of memory.</p>
+  <button id="historicalImportReadButton" class="primary" type="button" onclick="historicalImportRead()">Read selected screenshots</button>
+  <div id="historicalImportStatus" class="receipt-scan-status" role="status" aria-live="polite">No screenshots have been read yet.</div>
+ </div>
+ <div class="card">
+  <h3>Recognized text · Review workspace</h3>
+  <p class="muted">Penny will show the text it can read. Nothing is saved to your wallet yet. Check the wording before we turn it into individual records.</p>
+  <div id="historicalImportResults"><span class="muted">Your screenshot text will appear here after reading.</span></div>
+ </div>
+ <div class="card">
+  <h3>Before importing</h3>
+  <ul>
+   <li>Old spending, debt, repayments, and tenant payments stay separate from current balances.</li>
+   <li>Unclear dates, amounts, people, or debt status must be reviewed.</li>
+   <li>Possible duplicates will be flagged before anything is saved.</li>
+   <li>No record is imported until you confirm it in a later review step.</li>
+  </ul>
+ </div>
+</div>
 <div id="hubPersonalPanel" class="hub-subpanel hidden"><div class="card"><h2>Add Extra Money</h2><p class="muted">Record money you receive outside your regular salary, such as gifts, bonuses, side income, refunds, or other extra cash. It will be added to your Extra Money balance.</p>
 <div class="forms">
 <div><label>Entry type</label><select id="pType"><option value="Income">Extra Money</option></select></div>
@@ -4969,7 +5005,54 @@ function hubFundBalance(fund,account){if(fund==='Savings')return hubSavingsBalan
 function hubLoanOutstanding(loan){return Math.max(0,(+loan.amount||0)-db.hubLoanRepayments.filter(x=>x.loanId===loan.id).reduce((n,x)=>n+(+x.amount||0),0));}
 function hubTable(headers,rows){return rows.length?'<div class="hub-record-list">'+rows.join('')+'</div>':'<div class="hub-empty">No records yet.</div>';}
 function hubTr(key,i,cells){let labels={hubSalary:['Date received','Cutoff','Coverage','Amount'],hubSpend:['Date','Description','Category','Source','Amount'],hubTransfers:['Date','From','To','Notes','Amount'],hubLoans:['Borrower','Reason','Date lent','Source','Plan','Principal','Outstanding'],hubLoanRepayments:['Date','Borrower / loan','Destination','Notes','Amount']}[key]||[];let titleIndex=key==='hubLoans'?0:(key==='hubSpend'?1:0);let amountIndex=key==='hubSpend'?4:cells.length-1;return '<article class="hub-record" role="button" tabindex="0" onclick="recordMenu(\''+key+'\','+i+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();recordMenu(\''+key+'\','+i+')}"><div class="hub-record-heading">'+(cells[titleIndex]||'Record')+(cells[amountIndex]&&amountIndex!==titleIndex?'<strong>'+cells[amountIndex]+'</strong>':'')+'</div><div class="hub-record-details">'+cells.map((v,n)=>n===titleIndex||n===amountIndex?(n===amountIndex&&n!==titleIndex?'<span class="hub-record-field hub-record-amount"><small>'+esc(labels[n]||'Amount')+'</small>'+v+'</span>':''):'<span class="hub-record-field"><small>'+esc(labels[n]||'Details')+'</small>'+v+'</span>').join('')+'</div><div class="hub-record-hint">Tap to edit or delete</div></article>';}
-function hubTab(name){['salary','personal','spending','transfers','loans','savings'].forEach(k=>{let p=k==='personal'?$('hubPersonalPanel'):$('hub'+k[0].toUpperCase()+k.slice(1)+'Panel');if(p)p.classList.toggle('hidden',k!==name);});document.querySelectorAll('.hub-tab').forEach(b=>b.classList.toggle('active',b.dataset.hubTab===name));if(name==='savings'&&typeof savingsShow==='function')savingsShow('accounts');}
+let historicalImportDrafts=[];
+function historicalImportCategoryChanged(){
+ const category=$('historicalImportCategory')?.value||'personal';
+ const wrap=$('historicalTenantWrap'),select=$('historicalImportTenant');
+ if(wrap)wrap.classList.toggle('hidden',category!=='tenantPayment');
+ if(select){
+  const previous=select.value;
+  select.innerHTML=(db.tenants||[]).map(t=>'<option value="'+esc(t.name)+'">'+esc(t.name)+'</option>').join('')||'<option value="">No tenants added yet</option>';
+  if([...select.options].some(o=>o.value===previous))select.value=previous;
+ }
+}
+function historicalImportRenderDrafts(){
+ const host=$('historicalImportResults');if(!host)return;
+ if(!historicalImportDrafts.length){host.innerHTML='<span class="muted">Your screenshot text will appear here after reading.</span>';return;}
+ host.innerHTML=historicalImportDrafts.map((x,i)=>'<details class="card" open><summary><b>'+esc(x.name)+'</b> · '+(x.error?'Could not read':'Text recognized')+'</summary><p class="muted">'+esc(x.status||'')+'</p><textarea rows="8" data-historical-draft="'+i+'" aria-label="Recognized text from '+esc(x.name)+'">'+esc(x.text||'')+'</textarea></details>').join('');
+ host.querySelectorAll('textarea[data-historical-draft]').forEach(el=>el.addEventListener('input',()=>{
+  const index=Number(el.dataset.historicalDraft);if(historicalImportDrafts[index])historicalImportDrafts[index].text=el.value;
+ }));
+}
+async function historicalImportRead(){
+ const input=$('historicalImportFiles'),files=[...(input?.files||[])],button=$('historicalImportReadButton'),status=$('historicalImportStatus');
+ if(!files.length){alert('Choose one or more screenshots from your Notes app first.');return;}
+ if(files.some(f=>!f.type.startsWith('image/'))){alert('Please select image screenshots only.');return;}
+ if(files.length>20){alert('Please choose up to 20 screenshots per batch to keep the app responsive on your phone.');return;}
+ if(button)button.disabled=true;
+ historicalImportDrafts=[];historicalImportRenderDrafts();
+ try{
+  const worker=await receiptGetOcrWorker();
+  for(let i=0;i<files.length;i++){
+   const file=files[i];
+   if(status)status.textContent='Reading screenshot '+(i+1)+' of '+files.length+': '+file.name;
+   try{
+    const image=await receiptPrepareImage(file);
+    const result=await worker.recognize(image);
+    const text=String(result?.data?.text||'').trim();
+    historicalImportDrafts.push({name:file.name,text,status:text?'Text extracted. Please review for OCR mistakes.':'No readable text found; try a clearer screenshot.',category:$('historicalImportCategory')?.value||'personal'});
+   }catch(error){
+    historicalImportDrafts.push({name:file.name,text:'',error:true,status:error?.message||'This screenshot could not be read.'});
+   }
+   historicalImportRenderDrafts();
+  }
+  const succeeded=historicalImportDrafts.filter(x=>x.text).length;
+  if(status)status.textContent='Finished reading '+files.length+' screenshot(s). '+succeeded+' contained recognizable text. Nothing has been imported.';
+ }catch(error){
+  if(status)status.textContent='Penny could not start the offline reader: '+(error?.message||'Unknown OCR error')+'. Please try again while connected so the reader files can load.';
+ }finally{if(button)button.disabled=false;}
+}
+function hubTab(name){['salary','personal','spending','transfers','loans','savings','historical'].forEach(k=>{let p=k==='personal'?$('hubPersonalPanel'):$('hub'+k[0].toUpperCase()+k.slice(1)+'Panel');if(p)p.classList.toggle('hidden',k!==name);});document.querySelectorAll('.hub-tab').forEach(b=>b.classList.toggle('active',b.dataset.hubTab===name));if(name==='savings'&&typeof savingsShow==='function')savingsShow('accounts');}
 function hubRender(){if(!$('hubSalaryTable'))return;let month=$('hubMonthFilter')?.value||'',cut=$('hubSalaryFilter')?.value||'',ok=x=>!month||(x.date||'').startsWith(month);$('hubSalaryBalance').textContent=money(hubFundBalance('Salary'));$('hubExtraBalance').textContent=money(hubFundBalance('Extra Money'));$('hubApartmentBalance').textContent=money(hubFundBalance('Apartment'));$('hubLoanBalance').textContent=money(db.hubLoans.reduce((n,x)=>n+hubLoanOutstanding(x),0));$('hubBorrowingDebtBalance').textContent=money(db.hubBorrowings.reduce((n,x)=>n+hubBorrowingOutstanding(x),0));
 $('hubSalaryTable').innerHTML=hubTable(['Date received','Cutoff','Coverage','Amount'],db.hubSalary.map((x,i)=>({x,i})).filter(o=>ok(o.x)&&(!cut||o.x.cutoff===cut)).map(({x,i})=>{let p=hubCutoffPeriod(x.date,x.cutoff);return hubTr('hubSalary',i,[esc(x.date),esc(x.cutoff==='15th'?'15th':'End-month'),esc(p.start+' to '+p.end),money(x.amount)]);}));
 $('hubSpendTable').innerHTML=hubTable(['Date','Description','Category','Source','Amount'],db.hubSpend.map((x,i)=>({x,i})).filter(o=>ok(o.x)).map(({x,i})=>hubTr('hubSpend',i,[esc(x.date),esc(x.desc),esc(x.category),esc(x.source+(x.account?' · '+x.account:'')),money(x.amount),x.receiptId?'<button type=\"button\" class=\"soft\" onclick=\"event.stopPropagation();hubViewReceipt(\\\''+esc(x.receiptId)+'\\\')\">View receipt</button>':'No receipt'])));
