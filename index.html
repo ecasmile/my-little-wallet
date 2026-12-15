@@ -5105,11 +5105,13 @@ function historicalImportRenderReview(){
   el.addEventListener('change',update);el.addEventListener('input',update);
  });
  host.querySelectorAll('select[data-hist-field="tenant"]').forEach(el=>{const i=Number(el.dataset.histIndex);if(historicalImportCandidates[i])el.value=historicalImportCandidates[i].tenant||$('historicalImportTenant')?.value||'';});
+ host.querySelectorAll('select[data-hist-field="debtType"]').forEach(el=>{const i=Number(el.dataset.histIndex);if(historicalImportCandidates[i])el.value=historicalImportCandidates[i].debtType||'unclear';});
 }
 function historicalImportConfirm(){
  const chosen=historicalImportCandidates.filter(x=>x.selected&&!x.duplicate);
  if(!chosen.length)return alert('Select at least one non-duplicate record to import.');
- const category=$('historicalImportCategory')?.value||'personal';
+ const category=chosen[0].category||'personal';
+ if(chosen.some(x=>x.category!==category))return alert('Please prepare one category at a time.');
  for(const x of chosen){
   if(!x.description.trim())return alert('Each selected record needs a description.');
   if(!x.date||!/^\d{4}-\d{2}-\d{2}$/.test(x.date))return alert('Please correct the date for: '+x.description);
@@ -5126,7 +5128,7 @@ function historicalImportConfirm(){
   if(type==='lent'||type==='repaymentPaid')direction='out';
   db.historicalRecords.unshift({
    id:'historical-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),
-   category:category==='personal'?'personalSpending':category,
+   category:category,
    date:x.date,amount:Number(x.amount),description:x.description.trim(),
    tenant:category==='tenantPayment'?(x.tenant||$('historicalImportTenant')?.value||''):'',
    debtType:type,direction,historyOnly:true,source:'historical_import',
