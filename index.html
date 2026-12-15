@@ -8443,13 +8443,13 @@ async function receiptScanRun(){
     const raw=result?.data?.text||'',parsed=receiptScanExtract(raw);
     $('receiptScanRaw').value=raw;$('receiptScanMerchant').value=parsed.merchant;
     $('receiptScanDate').value=parsed.date;$('receiptScanAmount').value=Number.isFinite(parsed.total)?parsed.total.toFixed(2):'';
-    $('receiptScanReview').classList.remove('hidden');
+    $('receiptScanReview').classList.remove('hidden');receiptScanModeChanged();
     $('receiptScanStatus').textContent='Reading finished. Please check the recognized text. Receipt details are only suggestions; nothing is saved until you confirm.';
     receiptScanPopulateAccounts();receiptScanSourceChanged();
   }catch(error){
     receiptOcrWorker=null;
     $('receiptScanStatus').textContent='Automatic reading could not finish: '+(error.message||'OCR error')+'. You can still enter the details manually.';
-    $('receiptScanReview').classList.remove('hidden');receiptScanPopulateAccounts();receiptScanSourceChanged();
+    $('receiptScanReview').classList.remove('hidden');receiptScanModeChanged();receiptScanPopulateAccounts();receiptScanSourceChanged();
   }finally{button.disabled=!receiptScanSelectedFile;}
 }
 window.addEventListener('pagehide',()=>{
