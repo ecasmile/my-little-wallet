@@ -4404,12 +4404,14 @@ input,select,textarea{
   <input id="historicalImportFiles" type="file" accept="image/*" multiple>
   <p class="muted">You can select several screenshots at once. For very long notes, import smaller batches so your phone does not run out of memory.</p>
   <button id="historicalImportReadButton" class="primary" type="button" onclick="historicalImportRead()">Read selected screenshots</button>
+  <button id="historicalImportBuildButton" class="secondary" type="button" onclick="historicalImportBuildReview()" disabled>Prepare entries for review</button>
   <div id="historicalImportStatus" class="receipt-scan-status" role="status" aria-live="polite">No screenshots have been read yet.</div>
  </div>
  <div class="card">
   <h3>Recognized text · Review workspace</h3>
   <p class="muted">Penny will show the text it can read. Nothing is saved to your wallet yet. Check the wording before we turn it into individual records.</p>
   <div id="historicalImportResults"><span class="muted">Your screenshot text will appear here after reading.</span></div>
+  <div id="historicalImportReview" class="historical-import-review"></div>
  </div>
  <div class="card">
   <h3>Before importing</h3>
@@ -5048,9 +5050,95 @@ async function historicalImportRead(){
   }
   const succeeded=historicalImportDrafts.filter(x=>x.text).length;
   if(status)status.textContent='Finished reading '+files.length+' screenshot(s). '+succeeded+' contained recognizable text. Nothing has been imported.';
+  const build=$('historicalImportBuildButton');if(build)build.disabled=!succeeded;
  }catch(error){
   if(status)status.textContent='Penny could not start the offline reader: '+(error?.message||'Unknown OCR error')+'. Please try again while connected so the reader files can load.';
  }finally{if(button)button.disabled=false;}
+}
+function historicalImportBuildReview(){
+ const category=$('historicalImportCategory')?.value||'personal';
+ const tenant=$('historicalImportTenant')?.value||'';
+ const review=$('historicalImportReview');
+ if(!historicalImportDrafts.some(x=>String(x.text||'').trim()))return alert('Read at least one screenshot first.');
+ if(category==='tenantPayment'&&!tenant)return alert('Add or choose the tenant before preparing tenant payment records.');
+ const candidates=[];
+ historicalImportDrafts.forEach((draft,sourceIndex)=>{
+  String(draft.text||'').split(/\r?\n|\s+[•▪]\s+/).map(x=>x.trim()).filter(Boolean).forEach((line,lineIndex)=>{
+   let rest=line, date='';
+   let m=rest.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
+   if(m){const mm=+m[2],dd=+m[3];if(mm>=1&&mm<=12&&dd>=1&&dd<=31)date=m[1]+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');rest=rest.replace(m[0],' ');}
+   else{
+    m=rest.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](20\d{2})\b/);
+    if(m){const dd=+m[1],mm=+m[2];if(mm>=1&&mm<=12&&dd>=1&&dd<=31)date=m[3]+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');rest=rest.replace(m[0],' ');}
+   }
+   const matches=[...rest.matchAll(/(?:₱|PHP\s*)\s*(\d[\d,]*(?:\.\d{1,2})?)|\b(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+\.\d{2})\b|\b(\d{3,})\b/gi)];
+   if(!matches.length)return;
+   const found=matches[matches.length-1],raw=(found[1]||found[2]||found[3]||'').replace(/,/g,''),amount=Number(raw);
+   if(!Number.isFinite(amount)||amount<=0)return;
+   const desc=rest.replace(found[0],' ').replace(/[•▪·|]+/g,' ').replace(/\s+/g,' ').replace(/^[-–—:;,\s]+|[-–—:;,\s]+$/g,'').trim();
+   if(!desc)return;
+   const debtMatch=/borrow|borrowed|utang|loan|lend|lent|pahiram|hiram|repay|repaid|bayad utang|hulog/i.test(desc);
+   candidates.push({sourceIndex,lineIndex,category,tenant,date,amount,description:desc,debtType:category==='debt'?( /repay|repaid|bayad utang|hulog/i.test(desc)?'repayment':/lent|pahiram|pinahiram/i.test(desc)?'lent':/borrow|borrowed|utang|hiram/i.test(desc)?'borrowed':'unclear'):'',direction:category==='personal'?'out':'',duplicate:false,selected:true,original:line,debtMatch});
+  });
+ });
+ historicalImportCandidates=candidates;
+ historicalImportRenderReview();
+ if($('historicalImportStatus'))$('historicalImportStatus').textContent='Prepared '+candidates.length+' possible entries. Review dates, amounts, descriptions, and classifications; OCR guesses may be wrong.';
+}
+let historicalImportCandidates=[];
+function historicalImportRenderReview(){
+ const host=$('historicalImportReview');if(!host)return;
+ if(!historicalImportCandidates.length){host.innerHTML='<p class="muted">No candidate entries yet. Check that your screenshots contain readable dates, descriptions, and amounts.</p>';return;}
+ const tenantOptions=(db.tenants||[]).map(t=>'<option value="'+esc(t.name)+'">'+esc(t.name)+'</option>').join('');
+ host.innerHTML='<h3>Review possible records</h3><p class="muted">Unclear information is left for you to correct. Possible duplicates are unchecked. Import affects historical records only.</p>'+historicalImportCandidates.map((x,i)=>{
+  const duplicate=(db.historicalRecords||[]).some(r=>r.category===x.category&&String(r.date||'')===x.date&&Math.abs((Number(r.amount)||0)-x.amount)<.005&&String(r.tenant||'')===String(x.tenant||'')&&String(r.description||r.desc||'').trim().toLowerCase()===x.description.trim().toLowerCase());
+  x.duplicate=duplicate;
+  return '<article class="card historical-review-row"><label><input type="checkbox" data-hist-field="selected" data-hist-index="'+i+'" '+(x.selected&&!duplicate?'checked':'')+' '+(duplicate?'disabled':'')+'> Include this record '+(duplicate?'<b>· Possible duplicate</b>':'')+'</label>'+
+   '<label>Description<input data-hist-field="description" data-hist-index="'+i+'" value="'+esc(x.description)+'"></label>'+
+   '<div class="row"><label>Date<input type="date" data-hist-field="date" data-hist-index="'+i+'" value="'+esc(x.date)+'"></label><label>Amount (₱)<input type="number" min="0" step=".01" data-hist-field="amount" data-hist-index="'+i+'" value="'+esc(String(x.amount))+'"></label></div>'+
+   (x.category==='tenantPayment'?'<label>Tenant<select data-hist-field="tenant" data-hist-index="'+i+'">'+tenantOptions+'</select></label>':'')+
+   (x.category==='debt'?'<label>Debt activity<select data-hist-field="debtType" data-hist-index="'+i+'"><option value="unclear">Unclear · please classify</option><option value="borrowed">Borrowed · money received</option><option value="lent">Lent · money given</option><option value="repaymentPaid">Repayment made · paid by me</option><option value="repaymentReceived">Repayment received · paid to me</option></select></label>':'')+
+   '<p class="muted">Source: '+esc(historicalImportDrafts[x.sourceIndex]?.name||'Screenshot')+' · OCR line: '+esc(x.original)+'</p></article>';
+ }).join('')+'<button type="button" class="primary" onclick="historicalImportConfirm()">Import checked historical records</button><p class="muted">Records are saved only after you tap Import. They do not change current balances or rent calculations.</p>';
+ host.querySelectorAll('[data-hist-field]').forEach(el=>{
+  const update=()=>{const i=Number(el.dataset.histIndex),field=el.dataset.histField;if(historicalImportCandidates[i])historicalImportCandidates[i][field]=field==='selected'?el.checked:el.value;};
+  el.addEventListener('change',update);el.addEventListener('input',update);
+ });
+ host.querySelectorAll('select[data-hist-field="tenant"]').forEach(el=>{const i=Number(el.dataset.histIndex);if(historicalImportCandidates[i])el.value=historicalImportCandidates[i].tenant||$('historicalImportTenant')?.value||'';});
+}
+function historicalImportConfirm(){
+ const chosen=historicalImportCandidates.filter(x=>x.selected&&!x.duplicate);
+ if(!chosen.length)return alert('Select at least one non-duplicate record to import.');
+ const category=$('historicalImportCategory')?.value||'personal';
+ for(const x of chosen){
+  if(!x.description.trim())return alert('Each selected record needs a description.');
+  if(!x.date||!/^\d{4}-\d{2}-\d{2}$/.test(x.date))return alert('Please correct the date for: '+x.description);
+  if(!(Number(x.amount)>0&&Number.isFinite(Number(x.amount))))return alert('Please correct the amount for: '+x.description);
+  if(category==='tenantPayment'&&!(x.tenant||$('historicalImportTenant')?.value))return alert('Choose a tenant for every selected payment.');
+  if(category==='debt'&&(!x.debtType||x.debtType==='unclear'))return alert('Please classify each selected debt entry as borrowed, lent, or a repayment. Do not guess if unclear.');
+ }
+ if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];
+ const batchId='history-'+Date.now();
+ chosen.forEach(x=>{
+  const type=x.debtType||'';
+  let direction=category==='personal'?'out':'';
+  if(type==='borrowed'||type==='repaymentReceived')direction='in';
+  if(type==='lent'||type==='repaymentPaid')direction='out';
+  db.historicalRecords.unshift({
+   id:'historical-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),
+   category:category==='personal'?'personalSpending':category,
+   date:x.date,amount:Number(x.amount),description:x.description.trim(),
+   tenant:category==='tenantPayment'?(x.tenant||$('historicalImportTenant')?.value||''):'',
+   debtType:type,direction,historyOnly:true,source:'historical_import',
+   sourceImage:historicalImportDrafts[x.sourceIndex]?.name||'',batchId,importedAt:new Date().toISOString()
+  });
+ });
+ const count=chosen.length;
+ if(!save())return;
+ historicalImportCandidates=[];
+ historicalImportRenderReview();
+ if($('historicalImportStatus'))$('historicalImportStatus').textContent='Imported '+count+' historical record(s). Current balances and rent calculations were not changed.';
+ alert('Imported '+count+' historical record(s). They remain history-only and do not change current balances.');
 }
 function hubTab(name){['salary','personal','spending','transfers','loans','savings','historical'].forEach(k=>{let p=k==='personal'?$('hubPersonalPanel'):$('hub'+k[0].toUpperCase()+k.slice(1)+'Panel');if(p)p.classList.toggle('hidden',k!==name);});document.querySelectorAll('.hub-tab').forEach(b=>b.classList.toggle('active',b.dataset.hubTab===name));if(name==='savings'&&typeof savingsShow==='function')savingsShow('accounts');}
 function hubRender(){if(!$('hubSalaryTable'))return;let month=$('hubMonthFilter')?.value||'',cut=$('hubSalaryFilter')?.value||'',ok=x=>!month||(x.date||'').startsWith(month);$('hubSalaryBalance').textContent=money(hubFundBalance('Salary'));$('hubExtraBalance').textContent=money(hubFundBalance('Extra Money'));$('hubApartmentBalance').textContent=money(hubFundBalance('Apartment'));$('hubLoanBalance').textContent=money(db.hubLoans.reduce((n,x)=>n+hubLoanOutstanding(x),0));$('hubBorrowingDebtBalance').textContent=money(db.hubBorrowings.reduce((n,x)=>n+hubBorrowingOutstanding(x),0));
