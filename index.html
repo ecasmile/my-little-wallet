@@ -5102,7 +5102,7 @@ function historicalImportRenderReview(){
    '<p class="muted">Source: '+esc(historicalImportDrafts[x.sourceIndex]?.name||'Screenshot')+' · OCR line: '+esc(x.original)+'</p></article>';
  }).join('')+'<button type="button" class="primary" onclick="historicalImportConfirm()">Import checked historical records</button><p class="muted">Records are saved only after you tap Import. They do not change current balances or rent calculations.</p>';
  host.querySelectorAll('[data-hist-field]').forEach(el=>{
-  const update=()=>{const i=Number(el.dataset.histIndex),field=el.dataset.histField;if(historicalImportCandidates[i])historicalImportCandidates[i][field]=field==='selected'?el.checked:el.value;};
+  const update=()=>{const i=Number(el.dataset.histIndex),field=el.dataset.histField;if(historicalImportCandidates[i])historicalImportCandidates[i][field]=field==='selected'?el.checked:(field==='counted'?el.value==='true':el.value);};
   el.addEventListener('change',update);el.addEventListener('input',update);
  });
  host.querySelectorAll('select[data-hist-field="counted"]').forEach(el=>{const i=Number(el.dataset.histIndex);if(historicalImportCandidates[i])el.value=String(!!historicalImportCandidates[i].counted);});
