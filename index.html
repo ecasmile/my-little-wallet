@@ -4603,6 +4603,7 @@ try{
  }
  console.error('My Little Wallet could not parse saved wallet data:',walletDataError);
 }
+if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];
 if(!Array.isArray(db.monthlyLetters))db.monthlyLetters=[];if(!Array.isArray(db.walletMemories))db.walletMemories=[];if(!Array.isArray(db.recurringReminders))db.recurringReminders=[];if(!db.dreamHouse||typeof db.dreamHouse!=='object'||Array.isArray(db.dreamHouse))db.dreamHouse={target:0};
 const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','hubBorrowings','hubBorrowingRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance'];
 collectionKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
@@ -5116,9 +5117,17 @@ const recentRows=[
  ...db.hubSalary.map(x=>({date:x.date,title:'Salary received',detail:'Money Hub · '+(x.cutoff||'Salary'),amount:+x.amount||0})),
  ...db.hubSpend.map(x=>({date:x.date,title:x.desc||'Spending',detail:'Money Hub · '+(x.category||'Spending'),amount:-(+x.amount||0)})),
  ...db.hubLoans.map(x=>({date:x.date,title:'Money lent · '+(x.borrower||'Borrower'),detail:'Money Hub · Loan issued',amount:-(+x.amount||0)})),
- ...db.hubLoanRepayments.map(x=>{const loan=db.hubLoans.find(y=>y.id===x.loanId);return {date:x.date,title:'Loan repayment received',detail:'Money Hub · '+(loan?.borrower||'Borrower'),amount:+x.amount||0};})
+ ...db.hubLoanRepayments.map(x=>{const loan=db.hubLoans.find(y=>y.id===x.loanId);return {date:x.date,title:'Loan repayment received',detail:'Money Hub · '+(loan?.borrower||'Borrower'),amount:+x.amount||0};}),
+ ...db.payments.map(x=>({date:x.date,title:'Tenant payment · '+(x.tenant||'Tenant'),detail:'Apartment · '+(x.purpose||'Payment'),amount:+x.amount||0})),
+ ...(db.historicalRecords||[]).map(x=>({
+   date:x.date||'',
+   title:x.category==='tenantPayment'?'Tenant payment · '+(x.tenant||'Tenant'):(x.description||x.title||'Historical record'),
+   detail:(x.category==='tenantPayment'?'Apartment · ':'Historical · ')+(x.purpose||x.categoryLabel||x.category||'Imported record')+' · History only',
+   amount:x.direction==='out'?-(Number(x.amount)||0):(Number(x.amount)||0),
+   historical:true
+ }))
 ].filter(x=>x.date).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,8);
-recent.innerHTML=recentRows.map(x=>'<div class="item"><div><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.date)+' · '+esc(x.detail)+'</div></div><b>'+((x.amount>0?'+':x.amount<0?'−':'')+money(Math.abs(x.amount)))+'</b></div>').join('')||'No entries yet.';
+recent.innerHTML=recentRows.map(x=>'<div class="item"><div><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.date)+' · '+esc(x.detail)+'</div>'+(x.historical?'<small class="muted">Historical record · Does not change current balances</small>':'')+'</div><b>'+((x.amount>0?'+':x.amount<0?'−':'')+money(Math.abs(x.amount)))+'</b></div>').join('')||'No entries yet.';
  renderTrackedNetWorth();
  hubRender();
  renderUpgradeCards();
@@ -5486,9 +5495,14 @@ function renderApartmentV3(){
     <div id="tdMonthStatus"></div>
   `;
 
-  $('tdPayments').innerHTML=db.payments.map((p,i)=>
-    p.tenant===t.name?line(p.purpose+' '+(p.month||''),(p.date||'')+' · '+(p.note||''),p.amount,'payments',i):''
-  ).join('')||'<span class="muted">No payments yet.</span>';
+  const tenantPaymentRows=[
+    ...db.payments.map((p,i)=>p.tenant===t.name?{date:p.date||'',html:line(p.purpose+' '+(p.month||''),(p.date||'')+' · '+(p.note||''),p.amount,'payments',i)}:null),
+    ...(db.historicalRecords||[]).filter(x=>x.category==='tenantPayment'&&x.tenant===t.name).map(x=>({
+      date:x.date||'',
+      html:'<div class="item historical-record"><div><b>'+esc(x.purpose||x.description||'Tenant payment')+'</b><div class="muted">'+esc(x.date||'')+' · '+esc(x.note||x.description||'Imported tenant history')+'</div><small class="muted">Historical record · Does not affect current rent or balances</small></div><b>'+money(x.amount)+'</b></div>'
+    }))
+  ].filter(Boolean).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $('tdPayments').innerHTML=tenantPaymentRows.map(x=>x.html).join('')||'<span class="muted">No payments yet.</span>';
 
   $('tdExpenses').innerHTML=db.tenantExpenses.map((x,i)=>
     x.tenant===t.name?line(x.desc,(x.date||'')+' · '+x.category+' · '+x.paidBy+' · '+(x.eligibleForRentDeduction?'Eligible for rent credit':'Not eligible')+' · '+(x.deductFromApartmentCash?'Deducted from apartment cash':'Not deducted'),x.amount,'tenantExpenses',i):''
@@ -5569,7 +5583,11 @@ function printTenantStatement(){
   const figures=tenantRentFigures(tenant,month);
   const monthLabel=new Date(month+'-01T12:00:00').toLocaleDateString('en-PH',{month:'long',year:'numeric'});
   const payments=db.payments.filter(x=>x.tenant===tenant.name&&(x.date||'').startsWith(month));
-  const paymentRows=payments.map(x=>'<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.purpose||'Payment')+(x.month?' · '+esc(x.month):'')+'</td><td class="amount">'+money(x.amount)+'</td></tr>').join('');
+  const historicalPayments=(db.historicalRecords||[]).filter(x=>x.category==='tenantPayment'&&x.tenant===tenant.name&&(x.date||'').startsWith(month));
+  const paymentRows=[
+    ...payments.map(x=>'<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.purpose||'Payment')+(x.month?' · '+esc(x.month):'')+'</td><td class="amount">'+money(x.amount)+'</td></tr>'),
+    ...historicalPayments.map(x=>'<tr><td>'+esc(x.date||'')+'</td><td>'+esc(x.purpose||x.description||'Tenant payment')+' <strong>(Historical · Not included in current rent calculations)</strong></td><td class="amount">'+money(x.amount)+'</td></tr>')
+  ].join('');
   const cashByPurpose={monthly:0,old:0,advance:0,other:0};
   payments.forEach(x=>{
     const amount=Number(x.amount)||0;
