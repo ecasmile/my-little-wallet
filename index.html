@@ -160,6 +160,10 @@ section.panel:not(#home)>.card:first-child h2:before{
 #trashList button{font-size:12px}
 #recordActionMenu button, #pennyConfirmBox button{min-height:42px}
 #recordActionMenu h3, #pennyConfirmBox h3{color:#ad5e88}
+.receipt-scan-source-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.receipt-scan-source-actions button{min-height:54px!important;border-radius:16px!important;font-weight:750!important}
+@media(max-width:360px){.receipt-scan-source-actions{grid-template-columns:1fr}}
+
 @keyframes pennyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes panelIn{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 @media(min-width:620px){
@@ -8516,21 +8520,23 @@ function receiptScanCopyTranslation(){
 function receiptScannerOpen(){
   const modal=$('receiptScannerModal');if(!modal)return;
   receiptScanSelectedFile=null;receiptScanCancelled=false;
-  $('receiptScanFile').value='';$('receiptScanPreviewWrap').classList.add('hidden');if($('receiptScanMode'))$('receiptScanMode').value='receipt';receiptScanModeChanged();if($('receiptScanTranslation'))$('receiptScanTranslation').value='';
-  $('receiptScanReview').classList.add('hidden');$('receiptScanStatus').textContent='Choose a clear screenshot or photo to begin.';
+  $('receiptScanFile').value='';$('receiptScanCamera').value='';$('receiptScanPreviewWrap').classList.add('hidden');if($('receiptScanMode'))$('receiptScanMode').value='receipt';receiptScanModeChanged();if($('receiptScanTranslation'))$('receiptScanTranslation').value='';
+  $('receiptScanReview').classList.add('hidden');$('receiptScanStatus').textContent='Choose Take Photo or Upload Image to begin.';
   $('receiptScanRunButton').disabled=true;$('receiptScanMerchant').value='';$('receiptScanDate').value=today;
   $('receiptScanAmount').value='';$('receiptScanRaw').value='';$('receiptScanSource').value='Salary';
   $('receiptScanCategory').value='Groceries';$('receiptScanAccount').value='';
   receiptScanSourceChanged();modal.classList.remove('hidden');
-  setTimeout(()=>$('receiptScanFile')?.click(),180);
 }
 function receiptScannerClose(){
   receiptScanCancelled=true;
   $('receiptScannerModal')?.classList.add('hidden');
   if(receiptScanObjectUrl){URL.revokeObjectURL(receiptScanObjectUrl);receiptScanObjectUrl='';}
 }
-function receiptScanFileChanged(){
-  const file=$('receiptScanFile')?.files?.[0];receiptScanSelectedFile=file||null;
+function receiptScanFileChanged(event){
+  const file=event?.target?.files?.[0];receiptScanSelectedFile=file||null;
+  /* Clear the other picker so the selected image is always unambiguous. */
+  const otherId=event?.target?.id==='receiptScanCamera'?'receiptScanFile':'receiptScanCamera';
+  if($(otherId))$(otherId).value='';
   $('receiptScanReview').classList.add('hidden');
   $('receiptScanRunButton').disabled=!file;
   if(!file){$('receiptScanStatus').textContent='Choose a clear screenshot or photo to begin.';return;}
@@ -8727,8 +8733,12 @@ function receiptScanSourceChanged(){
   <div class="receipt-scan-card">
     <div class="receipt-scan-heading"><div><small>PENNY'S SMART SCAN & IMPORT</small><h2 id="receiptScanTitle">Scan & Import</h2></div><button type="button" class="soft" onclick="receiptScannerClose()">Close</button></div>
     <p class="muted">Receipts and phone screenshots are read on this device. Choose what you are importing, then review the recognized text.</p>
-    <label for="receiptScanMode">What are you importing?</label><select id="receiptScanMode" onchange="receiptScanModeChanged()"><option value="receipt">Receipt / expense</option><option value="note">Notes or other screenshot</option></select><label for="receiptScanFile">Take a photo or choose an image from your phone</label>
-    <input id="receiptScanFile" type="file" accept="image/*" capture="environment" onchange="receiptScanFileChanged()">
+    <label for="receiptScanMode">What are you importing?</label><select id="receiptScanMode" onchange="receiptScanModeChanged()"><option value="receipt">Receipt / expense</option><option value="note">Notes or other screenshot</option></select><div class="receipt-scan-source-actions">
+      <button type="button" class="secondary" onclick="document.getElementById('receiptScanCamera').click()">📷 Take Photo</button>
+      <button type="button" class="secondary" onclick="document.getElementById('receiptScanFile').click()">🖼️ Upload Image</button>
+    </div>
+    <input id="receiptScanCamera" type="file" accept="image/*" capture="environment" hidden onchange="receiptScanFileChanged(event)">
+    <input id="receiptScanFile" type="file" accept="image/*" hidden onchange="receiptScanFileChanged(event)">
     <div id="receiptScanPreviewWrap" class="receipt-scan-preview hidden"><img id="receiptScanPreview" alt="Receipt preview"></div>
     <div id="receiptScanStatus" class="receipt-scan-status" role="status" aria-live="polite">Choose a clear, well-lit receipt photo to begin.</div>
     <div class="receipt-scan-actions"><button id="receiptScanRunButton" type="button" class="primary" onclick="receiptScanRun()" disabled>Read image</button><button type="button" class="secondary" onclick="receiptScanManual()">Enter details manually</button></div>
