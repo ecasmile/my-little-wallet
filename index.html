@@ -8738,9 +8738,12 @@ function receiptScanSourceChanged(){
 <div class="receipt-scan-card panda-organizer-modal">
 <div class="receipt-scan-heading"><div><small>🐼 PENNY'S DREAMY SCREENSHOT ORGANIZER</small><h2 id="receiptScanTitle">Screenshot Organizer</h2></div><button type="button" class="soft" onclick="receiptScannerClose()">Close</button></div>
 <p class="muted">Upload a screenshot or take a photo. Sort every record separately.</p>
-<input id="receiptScanCamera" type="file" accept="image/*" hidden onchange="receiptScanFileChanged(event)">
+<input id="receiptScanCamera" type="file" accept="image/*" capture="environment" hidden onchange="receiptScanFileChanged(event)">
 <input id="receiptScanFile" type="file" accept="image/*" hidden onchange="receiptScanFileChanged(event)">
-<button type="button" class="primary panda-organizer-upload" onclick="document.getElementById('receiptScanFile').click()">🐼 Choose Screenshot — Penny Reads It</button>
+<div class="panda-organizer-actions">
+<button type="button" class="primary panda-organizer-upload" onclick="document.getElementById('receiptScanCamera').click()">📸 Take a Photo</button>
+<button type="button" class="primary panda-organizer-upload" onclick="document.getElementById('receiptScanFile').click()">🖼️ Upload a Photo</button>
+</div>
 <div id="receiptScanPreviewWrap" class="receipt-scan-preview hidden"><img id="receiptScanPreview" alt="Selected screenshot"></div>
 <div id="receiptScanStatus" class="receipt-scan-status" role="status" aria-live="polite">Choose a screenshot to begin.</div>
 
@@ -8748,7 +8751,7 @@ function receiptScanSourceChanged(){
 </div></div>
 
 <style id="panda-screenshot-organizer-v1">
-.panda-organizer-modal{background:linear-gradient(145deg,#fffaff,#fff1f8 52%,#f2eaff)!important;border:1px solid #fff!important;border-radius:28px!important;box-shadow:0 18px 48px #805c8b40,inset 0 2px 8px #fff!important}
+.panda-organizer-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.panda-organizer-actions .panda-organizer-upload{margin-top:0;min-width:0;padding:12px 8px;font-size:14px}@media(max-width:360px){.panda-organizer-actions{gap:7px}.panda-organizer-actions .panda-organizer-upload{font-size:12px;padding:11px 5px}}.panda-organizer-modal{background:linear-gradient(145deg,#fffaff,#fff1f8 52%,#f2eaff)!important;border:1px solid #fff!important;border-radius:28px!important;box-shadow:0 18px 48px #805c8b40,inset 0 2px 8px #fff!important}
 .panda-organizer-upload,.panda-organizer-add{width:100%;border-radius:20px!important;background:linear-gradient(135deg,#f9ddec,#e8dcff 60%,#fff7fc)!important;color:#765475!important;border:1px solid #fff!important;box-shadow:0 7px 18px #b18ac533,inset 0 2px 5px #fff!important;margin-top:10px}
 .panda-organizer-record{padding:11px!important;margin:10px 0!important;border:1px solid #ead8f2!important;border-radius:19px!important;background:linear-gradient(145deg,#fff,#fff5fb 58%,#f4efff)!important;box-shadow:0 5px 14px #aa8ab51c,inset 0 1px 4px #fff}
 .panda-organizer-record-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,auto);align-items:center;gap:8px}
