@@ -4411,10 +4411,9 @@ input,select,textarea{
  <div class="card">
   <h3>Historical Records Import</h3>
   <p class="muted">Bring older records from your phone Notes into one review workspace. These are historical records only and will not change current balances or rent status.</p>
-  <label class="panda-upload-label" for="historicalImportFiles">Add screenshots from your phone</label>
-  <input id="historicalImportFiles" class="panda-upload-input" type="file" accept="image/*" multiple>
-  <p class="muted">Choose one or several screenshots. Penny will read them and prepare individual records for review. Nothing is saved until you confirm.</p>
-  <button id="historicalImportReadButton" class="primary panda-upload-button" type="button" onclick="historicalImportRead()">🐼 Upload &amp; organize screenshots</button>
+  <input id="historicalImportFiles" type="file" accept="image/*" multiple hidden onchange="historicalImportRead()">
+  <p class="muted">Upload one or several screenshots. Penny will read each one and prepare individual records. Nothing is saved until you confirm.</p>
+  <button id="historicalImportReadButton" class="primary panda-upload-button" type="button" onclick="document.getElementById('historicalImportFiles').click()">🐼 Upload screenshots</button>
   <div id="historicalImportStatus" class="receipt-scan-status" role="status" aria-live="polite">No screenshots have been read yet.</div>
  </div>
  <div class="card">
