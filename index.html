@@ -5062,7 +5062,7 @@ async function historicalImportRead(){
   if(succeeded)historicalImportBuildReview();
  }catch(error){
   if(status)status.textContent='Penny could not start the offline reader: '+(error?.message||'Unknown OCR error')+'. Please try again while connected so the reader files can load.';
- }finally{if(button)button.disabled=false;}
+ }finally{if(button)button.disabled=false;if(input)input.value='';}
 }
 function historicalImportBuildReview(){
  const category='personal';
