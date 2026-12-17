@@ -1,4 +1,4 @@
-const CACHE='my-little-wallet-v399';
+const CACHE='my-little-wallet-v400';
 
 /* Keep the first install small and reliable on mobile connections. */
 const CORE_FILES=[
@@ -56,17 +56,16 @@ self.addEventListener('install',event=>{
   const cache=await caches.open(CACHE);
   await cache.addAll(CORE_FILES);
   await Promise.allSettled(OPTIONAL_ASSETS.map(file=>cache.add(file)));
-  // Let the current app session finish. The browser activates this worker
-  // after old controlled pages are closed; do not force a reload mid-session.
+  // Activate the new app shell immediately so stale scanner markup is replaced.
+  await self.skipWaiting();
  })());
 });
 
 self.addEventListener('activate',event=>{
- event.waitUntil(
-  caches.keys()
+ event.waitUntil((async()=>{await self.clients.claim(); await caches.keys()
    .then(keys=>Promise.all(keys
     .filter(key=>key.startsWith('my-little-wallet-')&&key!==CACHE)
-    .map(key=>caches.delete(key))))
+    .map(key=>caches.delete(key)));})()
  );
 });
 
