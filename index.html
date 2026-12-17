@@ -8543,7 +8543,7 @@ function receiptScanFileChanged(event){
   const otherId=event?.target?.id==='receiptScanCamera'?'receiptScanFile':'receiptScanCamera';
   if($(otherId))$(otherId).value='';
   $('receiptScanReview').classList.add('hidden');
-  $('receiptScanRunButton').disabled=!file;
+  const scanButton=$('receiptScanRunButton');if(scanButton)scanButton.disabled=!file;
   if(!file){$('receiptScanStatus').textContent='Choose a clear screenshot or photo to begin.';return;}
   if(!file.type||!file.type.startsWith('image/')){receiptScanSelectedFile=null;$('receiptScanFile').value='';$('receiptScanStatus').textContent='Please choose an image file.';return;}
   if(receiptScanObjectUrl)URL.revokeObjectURL(receiptScanObjectUrl);
@@ -8645,7 +8645,7 @@ function receiptScanExtract(text){
 }
 async function receiptScanRun(){
   if(!receiptScanSelectedFile)return alert('Choose a screenshot or photo from your gallery first.');
-  const button=$('receiptScanRunButton');button.disabled=true;receiptScanCancelled=false;
+  const button=$('receiptScanRunButton');if(button)button.disabled=true;receiptScanCancelled=false;
   try{
     $('receiptScanStatus').textContent='Preparing image…';
     const image=await receiptPrepareImage(receiptScanSelectedFile);if(receiptScanCancelled)return;
