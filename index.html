@@ -8542,7 +8542,7 @@ function receiptScanFileChanged(event){
   $('receiptScanReview').classList.add('hidden');
   $('receiptScanRunButton').disabled=!file;
   if(!file){$('receiptScanStatus').textContent='Choose a clear screenshot or photo to begin.';return;}
-  if(!file.type||!file.type.startsWith('image/')){receiptScanSelectedFile=null;$('receiptScanFile').value='';$('receiptScanRunButton').disabled=true;$('receiptScanStatus').textContent='Please choose an image file.';return;}
+  if(!file.type||!file.type.startsWith('image/')){receiptScanSelectedFile=null;$('receiptScanFile').value='';$('receiptScanStatus').textContent='Please choose an image file.';return;}
   if(receiptScanObjectUrl)URL.revokeObjectURL(receiptScanObjectUrl);
   receiptScanObjectUrl=URL.createObjectURL(file);$('receiptScanPreview').src=receiptScanObjectUrl;
   $('receiptScanPreviewWrap').classList.remove('hidden');
