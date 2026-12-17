@@ -8662,7 +8662,7 @@ async function receiptScanRun(){
     receiptOcrWorker=null;
     $('receiptScanStatus').textContent='Automatic reading could not finish: '+(error.message||'OCR error')+'. You can still enter the details manually.';
     $('receiptScanReview').classList.remove('hidden');receiptScanModeChanged();receiptScanPopulateAccounts();receiptScanSourceChanged();
-  }finally{button.disabled=!receiptScanSelectedFile;}
+  }finally{if(button)button.disabled=!receiptScanSelectedFile;}
 }
 window.addEventListener('pagehide',()=>{
   const worker=receiptOcrWorker;receiptOcrWorker=null;
