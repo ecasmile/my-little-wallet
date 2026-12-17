@@ -3494,6 +3494,21 @@ input,select,textarea{
  .card,.dream-card,.chart-card,.metric,.home-fund-card,.dream-action{transition:none!important}
 }
 
+
+/* Penny Dreamy Panda screenshot organizer */
+.panda-upload-label{display:block;font-weight:800;color:#795879;margin:12px 0 7px}
+.panda-upload-input{width:100%;padding:10px;border:1px solid #ead6f4;border-radius:16px;background:linear-gradient(145deg,#fffaff,#f5edff);color:#765b7c}
+.panda-upload-button{border-radius:22px!important;background:linear-gradient(135deg,#f8d9eb,#e8ddff 58%,#fff5fb)!important;color:#684d70!important;border:1px solid #fff!important;box-shadow:0 8px 20px rgba(171,133,190,.22),inset 0 2px 5px rgba(255,255,255,.95)!important}
+.panda-history-row{border:1px solid rgba(229,204,241,.9)!important;border-radius:20px!important;background:linear-gradient(145deg,rgba(255,250,255,.97),rgba(246,239,255,.96))!important;box-shadow:0 7px 18px rgba(156,121,177,.12),inset 0 1px 4px #fff!important;padding:12px!important}
+.panda-history-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(112px,auto);align-items:center;gap:9px}
+.panda-history-top>strong{color:#765477;font-size:15px;white-space:nowrap}
+.panda-history-include{font-size:12px!important;margin:0!important;white-space:nowrap}
+.panda-category-select select{min-width:112px;max-width:132px;padding:8px 24px 8px 10px;border-radius:14px;background:linear-gradient(135deg,#fff,#f0e5ff);border:1px solid #e5d3f0;color:#694e70;font-weight:750}
+.panda-history-fields,.panda-history-date{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.panda-history-fields label,.panda-history-date label{min-width:0;font-size:11px!important;color:#856987}
+.panda-history-fields input,.panda-history-date input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #eadcf1;border-radius:12px;background:rgba(255,255,255,.82);padding:9px;color:#59475a}
+.panda-history-source{font-size:10px;color:#9a829f;margin:8px 0 0;overflow-wrap:anywhere}
+@media(max-width:370px){.panda-history-top{grid-template-columns:minmax(0,1fr) auto;}.panda-history-include{grid-column:1/-1}.panda-category-select select{max-width:120px}.panda-history-fields,.panda-history-date{gap:6px}}
 </style>
 
 
@@ -4396,22 +4411,10 @@ input,select,textarea{
  <div class="card">
   <h3>Historical Records Import</h3>
   <p class="muted">Bring older records from your phone Notes into one review workspace. These are historical records only and will not change current balances or rent status.</p>
-  <label for="historicalImportCategory">What kind of records are these?</label>
-  <select id="historicalImportCategory" onchange="historicalImportCategoryChanged()">
-   <option value="personal">Personal Spending</option>
-   <option value="debt">Debt &amp; Repayments</option>
-   <option value="tenantPayment">Tenant Payment History</option>
-  </select>
-  <div id="historicalTenantWrap" class="hidden">
-   <label for="historicalImportTenant">Choose the existing tenant</label>
-   <select id="historicalImportTenant"></select>
-   <p class="muted">Imported payments will be attached to this tenant's history only. They will not settle current rent.</p>
-  </div>
-  <label for="historicalImportFiles">Choose multiple screenshots from your Notes app</label>
-  <input id="historicalImportFiles" type="file" accept="image/*" multiple>
-  <p class="muted">You can select several screenshots at once. For very long notes, import smaller batches so your phone does not run out of memory.</p>
-  <button id="historicalImportReadButton" class="primary" type="button" onclick="historicalImportRead()">Read selected screenshots</button>
-  <button id="historicalImportBuildButton" class="secondary" type="button" onclick="historicalImportBuildReview()" disabled>Prepare entries for review</button>
+  <label class="panda-upload-label" for="historicalImportFiles">Add screenshots from your phone</label>
+  <input id="historicalImportFiles" class="panda-upload-input" type="file" accept="image/*" multiple>
+  <p class="muted">Choose one or several screenshots. Penny will read them and prepare individual records for review. Nothing is saved until you confirm.</p>
+  <button id="historicalImportReadButton" class="primary panda-upload-button" type="button" onclick="historicalImportRead()">🐼 Upload &amp; organize screenshots</button>
   <div id="historicalImportStatus" class="receipt-scan-status" role="status" aria-live="polite">No screenshots have been read yet.</div>
  </div>
  <div class="card">
@@ -5057,17 +5060,15 @@ async function historicalImportRead(){
   }
   const succeeded=historicalImportDrafts.filter(x=>x.text).length;
   if(status)status.textContent='Finished reading '+files.length+' screenshot(s). '+succeeded+' contained recognizable text. Nothing has been imported.';
-  const build=$('historicalImportBuildButton');if(build)build.disabled=!succeeded;
+  if(succeeded)historicalImportBuildReview();
  }catch(error){
   if(status)status.textContent='Penny could not start the offline reader: '+(error?.message||'Unknown OCR error')+'. Please try again while connected so the reader files can load.';
  }finally{if(button)button.disabled=false;}
 }
 function historicalImportBuildReview(){
- const category=$('historicalImportCategory')?.value||'personal';
- const tenant=$('historicalImportTenant')?.value||'';
+ const category='personal';
  const review=$('historicalImportReview');
  if(!historicalImportDrafts.some(x=>String(x.text||'').trim()))return alert('Read at least one screenshot first.');
- if(category==='tenantPayment'&&!tenant)return alert('Add or choose the tenant before preparing tenant payment records.');
  const candidates=[];
  historicalImportDrafts.forEach((draft,sourceIndex)=>{
   String(draft.text||'').split(/\r?\n|\s+[•▪]\s+/).map(x=>x.trim()).filter(Boolean).forEach((line,lineIndex)=>{
@@ -5085,7 +5086,7 @@ function historicalImportBuildReview(){
    const desc=rest.replace(found[0],' ').replace(/[•▪·|]+/g,' ').replace(/\s+/g,' ').replace(/^[-–—:;,\s]+|[-–—:;,\s]+$/g,'').trim();
    if(!desc)return;
    const debtMatch=/borrow|borrowed|utang|loan|lend|lent|pahiram|hiram|repay|repaid|bayad utang|hulog/i.test(desc);
-   candidates.push({sourceIndex,lineIndex,category,tenant,date,amount,description:desc,debtType:category==='debt'?( /repay|repaid|bayad utang|hulog/i.test(desc)?'repayment':/lent|pahiram|pinahiram/i.test(desc)?'lent':/borrow|borrowed|utang|hiram/i.test(desc)?'borrowed':'unclear'):'',direction:category==='personal'?'out':'',recordType:'Expense',moneySource:'Salary',cutoff:'',counted:false,duplicate:false,selected:true,original:line,debtMatch});
+   candidates.push({sourceIndex,lineIndex,category:'expense',tenant:'',date,amount,description:desc,note:'',customCategory:'',debtType:/repay|repaid|bayad utang|hulog/i.test(desc)?'repayment':/lent|pahiram|pinahiram/i.test(desc)?'lent':/borrow|borrowed|utang|hiram/i.test(desc)?'borrowed':'unclear',direction:'out',recordType:'Expense',moneySource:'Salary',cutoff:'',counted:false,duplicate:false,selected:true,original:line,debtMatch});
   });
  });
  historicalImportCandidates=candidates;
@@ -5097,61 +5098,60 @@ function historicalImportRenderReview(){
  const host=$('historicalImportReview');if(!host)return;
  if(!historicalImportCandidates.length){host.innerHTML='<p class="muted">No candidate entries yet. Check that your screenshots contain readable dates, descriptions, and amounts.</p>';return;}
  const tenantOptions=(db.tenants||[]).map(t=>'<option value="'+esc(t.name)+'">'+esc(t.name)+'</option>').join('');
- host.innerHTML='<h3>Review possible records</h3><p class="muted">Unclear information is left for you to correct. Possible duplicates are unchecked. Import affects historical records only.</p>'+historicalImportCandidates.map((x,i)=>{
-  const duplicate=(db.historicalRecords||[]).some(r=>r.category===x.category&&String(r.date||'')===x.date&&Math.abs((Number(r.amount)||0)-x.amount)<.005&&String(r.tenant||'')===String(x.tenant||'')&&String(r.description||r.desc||'').trim().toLowerCase()===x.description.trim().toLowerCase());
+ const categories=[['expense','Expense'],['income','Income'],['savings','Savings'],['debt','Debt'],['rent','Rent'],['transfers','Transfers'],['apartment','Apartment'],['other','Other']];
+ host.innerHTML='<h3>Review screenshot records</h3><p class="muted">Each line has its own category. Edit the information and note before saving. Records remain historical only.</p>'+historicalImportCandidates.map((x,i)=>{
+  const duplicate=(db.historicalRecords||[]).some(r=>String(r.sourceImage||'')===String(historicalImportDrafts[x.sourceIndex]?.name||'')&&String(r.date||'')===x.date&&Math.abs((Number(r.amount)||0)-x.amount)<.005&&String(r.description||'').trim().toLowerCase()===x.description.trim().toLowerCase());
   x.duplicate=duplicate;
-  return '<article class="card historical-review-row"><label><input type="checkbox" data-hist-field="selected" data-hist-index="'+i+'" '+(x.selected&&!duplicate?'checked':'')+' '+(duplicate?'disabled':'')+'> Include this record '+(duplicate?'<b>· Possible duplicate</b>':'')+'</label>'+
-   '<label>Description<input data-hist-field="description" data-hist-index="'+i+'" value="'+esc(x.description)+'"></label>'+
-   '<div class="row"><label>Date<input type="date" data-hist-field="date" data-hist-index="'+i+'" value="'+esc(x.date)+'"></label><label>Amount (₱)<input type="number" min="0" step=".01" data-hist-field="amount" data-hist-index="'+i+'" value="'+esc(String(x.amount))+'"></label></div>'+
-   (x.category==='personal'?'<div class="form-grid"><label>Entry type<select data-hist-field="recordType" data-hist-index="'+i+'"><option value="Expense">Personal spending</option><option value="Income">Money received</option></select></label><label>Money source<select data-hist-field="moneySource" data-hist-index="'+i+'"><option>Salary</option><option>Extra Money</option><option>Other (not tracked)</option></select></label><label class="'+(x.recordType==='Income'?'':'hidden')+'" data-hist-cutoff-wrap="'+i+'">Salary cutoff<select data-hist-field="cutoff" data-hist-index="'+i+'"><option value="">Not salary / choose if applicable</option><option value="15th">15th</option><option value="end">End-month</option></select></label></div><p class="muted">Count in wallet: <select data-hist-field="counted" data-hist-index="'+i+'"><option value="false">No · history only</option><option value="true">Yes · include in totals and available balance</option></select></p>':'')+
-   (x.category==='tenantPayment'?'<label>Tenant<select data-hist-field="tenant" data-hist-index="'+i+'">'+tenantOptions+'</select></label>':'')+
-   (x.category==='debt'?'<label>Debt activity<select data-hist-field="debtType" data-hist-index="'+i+'"><option value="unclear">Unclear · please classify</option><option value="borrowed">Borrowed · money received</option><option value="lent">Lent · money given</option><option value="repaymentPaid">Repayment made · paid by me</option><option value="repaymentReceived">Repayment received · paid to me</option></select></label>':'')+
-   '<p class="muted">Source: '+esc(historicalImportDrafts[x.sourceIndex]?.name||'Screenshot')+' · OCR line: '+esc(x.original)+'</p></article>';
- }).join('')+'<button type="button" class="primary" onclick="historicalImportConfirm()">Import checked historical records</button><p class="muted">Records are saved only after you tap Import. They do not change current balances or rent calculations.</p>';
+  const categoryOptions=categories.map(([v,label])=>'<option value="'+v+'" '+(x.category===v?'selected':'')+'>'+label+'</option>').join('');
+  return '<article class="card historical-review-row panda-history-row">'+
+   '<div class="panda-history-top"><label class="panda-history-include"><input type="checkbox" data-hist-field="selected" data-hist-index="'+i+'" '+(x.selected&&!duplicate?'checked':'')+' '+(duplicate?'disabled':'')+'> '+(duplicate?'Possible duplicate':'Include')+'</label>'+
+   '<strong>'+money(x.amount)+'</strong><label class="panda-category-select"><span class="sr-only">Record category</span><select data-hist-field="category" data-hist-index="'+i+'">'+categoryOptions+'</select></label></div>'+
+   '<div class="panda-history-fields"><label>Information<input data-hist-field="description" data-hist-index="'+i+'" value="'+esc(x.description)+'" placeholder="What is this record?"></label><label>Note<input data-hist-field="note" data-hist-index="'+i+'" value="'+esc(x.note||'')+'" placeholder="Add a note (optional)"></label></div>'+
+   '<div class="panda-history-date"><label>Date<input type="date" data-hist-field="date" data-hist-index="'+i+'" value="'+esc(x.date)+'"></label><label>Amount (₱)<input type="number" min="0" step=".01" data-hist-field="amount" data-hist-index="'+i+'" value="'+esc(String(x.amount))+'"></label></div>'+
+   '<div class="'+(x.category==='other'?'':'hidden')+'" data-hist-other-wrap="'+i+'"><label>Custom category<input data-hist-field="customCategory" data-hist-index="'+i+'" value="'+esc(x.customCategory||'')+'" placeholder="Type what this belongs to"></label></div>'+
+   '<div class="'+(x.category==='rent'?'':'hidden')+'" data-hist-rent-wrap="'+i+'"><label>Tenant<select data-hist-field="tenant" data-hist-index="'+i+'"><option value="">Choose tenant</option>'+tenantOptions+'</select></label><p class="muted">Historical rent only; this will not mark a current month as paid.</p></div>'+
+   '<div class="'+(x.category==='debt'?'':'hidden')+'" data-hist-debt-wrap="'+i+'"><label>Debt activity<select data-hist-field="debtType" data-hist-index="'+i+'"><option value="unclear">Choose debt activity</option><option value="borrowed">Borrowed</option><option value="lent">Lent</option><option value="repaymentPaid">Repayment made</option><option value="repaymentReceived">Repayment received</option></select></label></div>'+
+   '<p class="panda-history-source">From: '+esc(historicalImportDrafts[x.sourceIndex]?.name||'Screenshot')+' · '+esc(x.original)+'</p></article>';
+ }).join('')+'<button type="button" class="primary panda-upload-button" onclick="historicalImportConfirm()">Save checked historical records</button><p class="muted">These records will not change current balances or rent calculations.</p>';
  host.querySelectorAll('[data-hist-field]').forEach(el=>{
-  const update=()=>{const i=Number(el.dataset.histIndex),field=el.dataset.histField;if(historicalImportCandidates[i])historicalImportCandidates[i][field]=field==='selected'?el.checked:(field==='counted'?el.value==='true':el.value);};
+  const update=()=>{const i=Number(el.dataset.histIndex),field=el.dataset.histField;if(!historicalImportCandidates[i])return;historicalImportCandidates[i][field]=field==='selected'?el.checked:(field==='amount'?Number(el.value):el.value);if(field==='category')historicalImportRenderReview();};
   el.addEventListener('change',update);el.addEventListener('input',update);
  });
- host.querySelectorAll('select[data-hist-field="counted"]').forEach(el=>{const i=Number(el.dataset.histIndex);if(historicalImportCandidates[i])el.value=String(!!historicalImportCandidates[i].counted);});
- host.querySelectorAll('select[data-hist-field="tenant"]').forEach(el=>{const i=Number(el.dataset.histIndex);if(historicalImportCandidates[i])el.value=historicalImportCandidates[i].tenant||$('historicalImportTenant')?.value||'';});
+ host.querySelectorAll('select[data-hist-field="tenant"]').forEach(el=>{const i=Number(el.dataset.histIndex);if(historicalImportCandidates[i])el.value=historicalImportCandidates[i].tenant||'';});
  host.querySelectorAll('select[data-hist-field="debtType"]').forEach(el=>{const i=Number(el.dataset.histIndex);if(historicalImportCandidates[i])el.value=historicalImportCandidates[i].debtType||'unclear';});
 }
 function historicalImportConfirm(){
  const chosen=historicalImportCandidates.filter(x=>x.selected&&!x.duplicate);
- if(!chosen.length)return alert('Select at least one non-duplicate record to import.');
- const category=chosen[0].category||'personal';
- if(chosen.some(x=>x.category!==category))return alert('Please prepare one category at a time.');
+ if(!chosen.length)return alert('Select at least one non-duplicate record to save.');
  for(const x of chosen){
-  if(!x.description.trim())return alert('Each selected record needs a description.');
-  if(!x.date||!/^\d{4}-\d{2}-\d{2}$/.test(x.date))return alert('Please correct the date for: '+x.description);
+  if(!String(x.description||'').trim())return alert('Each selected record needs information/details.');
+  if(!x.date||!/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date))return alert('Please correct the date for: '+x.description);
   if(!(Number(x.amount)>0&&Number.isFinite(Number(x.amount))))return alert('Please correct the amount for: '+x.description);
-  if(category==='personal'&&(!['Expense','Income'].includes(x.recordType)||!['Salary','Extra Money','Other (not tracked)'].includes(x.moneySource)))return alert('Choose the correct entry type and money source for every personal record.');
-  if(category==='personal'&&x.counted&&x.moneySource==='Salary'&&x.recordType==='Income'&&!['15th','end'].includes(x.cutoff))return alert('Choose the salary cutoff for each counted salary record.');
-  if(category==='tenantPayment'&&!(x.tenant||$('historicalImportTenant')?.value))return alert('Choose a tenant for every selected payment.');
-  if(category==='debt'&&(!x.debtType||x.debtType==='unclear'))return alert('Please classify each selected debt entry as borrowed, lent, or a repayment. Do not guess if unclear.');
+  if(x.category==='other'&&!String(x.customCategory||'').trim())return alert('Type a custom category for: '+x.description);
+  if(x.category==='rent'&&!String(x.tenant||'').trim())return alert('Choose a tenant for: '+x.description);
+  if(x.category==='debt'&&(!x.debtType||x.debtType==='unclear'))return alert('Choose the debt activity for: '+x.description);
  }
  if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];
  const batchId='history-'+Date.now();
  chosen.forEach(x=>{
-  const type=x.debtType||'';
-  let direction=category==='personal'?'out':'';
-  if(type==='borrowed'||type==='repaymentReceived')direction='in';
-  if(type==='lent'||type==='repaymentPaid')direction='out';
+  const category=x.category==='expense'||x.category==='income'?'personal':x.category==='rent'?'tenantPayment':x.category==='transfers'?'transfer':x.category;
+  const recordType=x.category==='income'?'Income':'Expense';
+  let direction=x.category==='income'?'in':'out';
+  if(x.debtType==='borrowed'||x.debtType==='repaymentReceived')direction='in';
+  if(x.debtType==='lent'||x.debtType==='repaymentPaid')direction='out';
   db.historicalRecords.unshift({
    id:'historical-'+Date.now()+'-'+Math.random().toString(36).slice(2,9),
-   category:category,
-   date:x.date,amount:Number(x.amount),description:x.description.trim(),
-   tenant:category==='tenantPayment'?(x.tenant||$('historicalImportTenant')?.value||''):'',
-   debtType:type,direction,recordType:category==='personal'?(x.recordType||'Expense'):'',moneySource:category==='personal'?(x.moneySource||'Salary'):'',cutoff:category==='personal'?(x.cutoff||''):'',counted:category==='personal'?!!x.counted:false,historyOnly:true,source:'historical_import',
-   sourceImage:historicalImportDrafts[x.sourceIndex]?.name||'',batchId,importedAt:new Date().toISOString()
+   category,date:x.date,amount:Number(x.amount),description:String(x.description).trim(),note:String(x.note||'').trim(),
+   customCategory:String(x.customCategory||'').trim(),tenant:x.tenant||'',debtType:x.debtType||'',direction,
+   recordType:x.category==='expense'||x.category==='income'?recordType:'',moneySource:x.category==='income'?'Other (not tracked)':'',cutoff:'',counted:false,
+   historyOnly:true,source:'historical_import',sourceImage:historicalImportDrafts[x.sourceIndex]?.name||'',batchId,importedAt:new Date().toISOString()
   });
  });
  const count=chosen.length;
  if(!save())return;
- historicalImportCandidates=[];
- historicalImportRenderReview();
- if($('historicalImportStatus'))$('historicalImportStatus').textContent='Imported '+count+' historical record(s). Current balances and rent calculations were not changed.';
- alert('Imported '+count+' historical record(s). They remain history-only and do not change current balances.');
+ historicalImportCandidates=[];historicalImportRenderReview();
+ if($('historicalImportStatus'))$('historicalImportStatus').textContent='Saved '+count+' historical record(s). Current balances and rent calculations were not changed.';
+ alert('Saved '+count+' historical record(s). They remain history-only and do not change current balances.');
 }
 function historicalCountToggle(id,value){const record=(db.historicalRecords||[]).find(x=>x.id===id);if(!record||record.category!=='personal')return;const next=value==='true';if(next&&record.moneySource==='Other (not tracked)')return alert('This source is not connected to a tracked wallet balance yet. Keep Count No for now.');const previous=!!record.counted;record.counted=next;if(!save()){record.counted=previous;return;}hubRender();if(typeof render==='function')render();}
 function historicalPersonalRow(x){const sign=x.recordType==='Income'?'+':'−';return '<article class="hub-record"><div class="hub-record-heading">'+esc(x.description||'Historical record')+'<strong>'+sign+money(x.amount)+'</strong></div><div class="hub-record-details"><span class="hub-record-field"><small>Date</small>'+esc(x.date||'')+'</span><span class="hub-record-field"><small>Type</small>'+esc(x.recordType==='Income'?'Income':'Spending')+'</span><span class="hub-record-field"><small>Source</small>'+esc(x.moneySource||'')+'</span></div><label class="muted">Count in wallet <select onchange="historicalCountToggle(\''+esc(x.id)+'\',this.value)"><option value="false" '+(!x.counted?'selected':'')+'>No · history only</option><option value="true" '+(x.counted?'selected':'')+'>Yes · count it</option></select></label></article>';}
