@@ -8596,9 +8596,13 @@ async function receiptPrepareImage(file){
     const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,w,h);
     const frame=ctx.getImageData(0,0,w,h),p=frame.data;
+    let brightness=0,pixels=0;
+    for(let i=0;i<p.length;i+=4){brightness+=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];pixels++;}
+    const invert= pixels>0 && brightness/pixels<128;
     for(let i=0;i<p.length;i+=4){
-      const gray=(0.299*p[i]+0.587*p[i+1]+0.114*p[i+2]);
-      const contrast=Math.max(0,Math.min(255,(gray-128)*1.22+128));
+      let gray=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];
+      if(invert)gray=255-gray;
+      const contrast=Math.max(0,Math.min(255,(gray-128)*1.32+128));
       p[i]=p[i+1]=p[i+2]=contrast;
     }
     ctx.putImageData(frame,0,0);
@@ -8762,15 +8766,95 @@ function receiptScanSourceChanged(){
 .panda-organizer-custom{margin-top:8px}
 @media(max-width:370px){.panda-organizer-record-fields{gap:6px}}
 </style>
-<script id="panda-screenshot-organizer-logic-v1">
+<script id="panda-screenshot-organizer-logic-v2">
 let pandaScreenshotRecords=[];
 function receiptScanModeChanged(){}
-function receiptScannerOpen(){const m=$('receiptScannerModal');receiptScanSelectedFile=null;receiptScanCancelled=false;$('receiptScanFile').value='';$('receiptScanCamera').value='';$('receiptScanPreviewWrap').classList.add('hidden');$('receiptScanReview').classList.add('hidden');$('receiptScanStatus').textContent='Choose a screenshot to begin.';pandaScreenshotRecords=[];$('pandaScreenshotRecords').innerHTML='';m.classList.remove('hidden');}
-function receiptScanFileChanged(e){const f=e?.target?.files?.[0];receiptScanSelectedFile=f||null;$('receiptScanReview').classList.add('hidden');if(!f)return;if(receiptScanObjectUrl)URL.revokeObjectURL(receiptScanObjectUrl);receiptScanObjectUrl=URL.createObjectURL(f);$('receiptScanPreview').src=receiptScanObjectUrl;$('receiptScanPreviewWrap').classList.remove('hidden');receiptScanRun();}
-function pandaScreenshotAddRecord(){pandaScreenshotRecords.push({amount:'',category:'expense',info:'',note:'',customCategory:''});pandaScreenshotRenderRecords();}
-function pandaScreenshotRenderRecords(){const h=$('pandaScreenshotRecords');const cats=[['expense','Expense'],['savings','Savings'],['debt','Debt'],['rent','Rent'],['income','Income'],['transfers','Transfers'],['apartment','Apartment'],['other','Other']];h.innerHTML=pandaScreenshotRecords.map((r,i)=>'<article class="panda-organizer-record"><div class="panda-organizer-record-top"><label><small>Amount (₱)</small><input type="number" min="0" step=".01" data-r="'+i+'" data-f="amount" value="'+esc(r.amount)+'" placeholder="Amount"></label><label><small>Category</small><select data-r="'+i+'" data-f="category">'+cats.map(c=>'<option value="'+c[0]+'" '+(r.category===c[0]?'selected':'')+'>'+c[1]+'</option>').join('')+'</select></label></div><div class="panda-organizer-record-fields"><label>Information<input data-r="'+i+'" data-f="info" value="'+esc(r.info)+'" placeholder="Details"></label><label>Note<input data-r="'+i+'" data-f="note" value="'+esc(r.note)+'" placeholder="Optional note"></label></div><div class="panda-organizer-custom '+(r.category==='other'?'':'hidden')+'"><label>Custom category<input data-r="'+i+'" data-f="customCategory" value="'+esc(r.customCategory)+'" placeholder="Type what this is"></label></div><button type="button" data-remove="'+i+'">Remove</button></article>').join('');h.querySelectorAll('[data-r]').forEach(e=>{const fn=()=>{const r=pandaScreenshotRecords[Number(e.dataset.r)];r[e.dataset.f]=e.value;if(e.dataset.f==='category')pandaScreenshotRenderRecords();};e.addEventListener('input',fn);e.addEventListener('change',fn);});h.querySelectorAll('[data-remove]').forEach(e=>e.onclick=()=>{pandaScreenshotRecords.splice(Number(e.dataset.remove),1);pandaScreenshotRenderRecords();});}
-async function receiptScanRun(){if(!receiptScanSelectedFile)return alert('Choose a screenshot first.');try{$('receiptScanStatus').textContent='Penny is reading your screenshot…';const img=await receiptPrepareImage(receiptScanSelectedFile);const w=await receiptGetOcrWorker();const result=await w.recognize(img);const raw=result?.data?.text||'';const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);pandaScreenshotRecords=lines.map(line=>{const m=line.match(/(?:₱|PHP\s*)?([0-9][0-9,]*(?:\.[0-9]{2})?)/);const amount=m?Number(m[1].replace(/,/g,'')):'';return{amount:amount||'',category:'expense',info:m?line.replace(m[0],'').trim()||line:line,note:'',customCategory:''};});if(!pandaScreenshotRecords.length)pandaScreenshotAddRecord();$('receiptScanReview').classList.remove('hidden');pandaScreenshotRenderRecords();$('receiptScanStatus').textContent='Reading finished. Review each record before saving.';}catch(err){$('receiptScanStatus').textContent='Could not read screenshot: '+(err.message||'OCR error');}finally{}}
-function pandaScreenshotSave(){if(!pandaScreenshotRecords.length)return alert('Add at least one record.');for(const r of pandaScreenshotRecords){if(!(Number(r.amount)>0))return alert('Enter an amount for each record.');if(!r.info.trim())return alert('Enter information for each record.');if(r.category==='other'&&!r.customCategory.trim())return alert('Type the custom category.');}if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];const batch='scan-import-'+Date.now();pandaScreenshotRecords.forEach(r=>db.historicalRecords.unshift({id:'historical-'+Date.now()+'-'+Math.random().toString(36).slice(2),category:r.category,date:today,amount:Number(r.amount),description:r.info.trim(),note:r.note.trim(),customCategory:r.customCategory.trim(),historyOnly:true,source:'screenshot_import',sourceImage:receiptScanSelectedFile?.name||'',batchId:batch,importedAt:new Date().toISOString()}));if(!save())return;const n=pandaScreenshotRecords.length;receiptScannerClose();alert('Saved '+n+' historical records. Current balances were not changed.');}
+function receiptScannerOpen(){
+ const m=$('receiptScannerModal');if(!m)return;
+ receiptScanSelectedFile=null;receiptScanCancelled=false;
+ $('receiptScanFile').value='';$('receiptScanCamera').value='';
+ $('receiptScanPreviewWrap').classList.add('hidden');$('receiptScanReview').classList.add('hidden');
+ $('receiptScanStatus').textContent='Choose a screenshot or take a photo. Penny will read it automatically.';
+ pandaScreenshotRecords=[];$('pandaScreenshotRecords').innerHTML='';m.classList.remove('hidden');
+}
+function receiptScanFileChanged(e){
+ const f=e?.target?.files?.[0];receiptScanSelectedFile=f||null;
+ $('receiptScanReview').classList.add('hidden');if(!f)return;
+ if(!f.type||!f.type.startsWith('image/')){receiptScanSelectedFile=null;$('receiptScanStatus').textContent='Please choose an image.';return;}
+ if(receiptScanObjectUrl)URL.revokeObjectURL(receiptScanObjectUrl);
+ receiptScanObjectUrl=URL.createObjectURL(f);$('receiptScanPreview').src=receiptScanObjectUrl;
+ $('receiptScanPreviewWrap').classList.remove('hidden');receiptScanRun();
+}
+function pandaScreenshotParseDate(line){
+ const year=(new Date().getFullYear());
+ let m=line.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
+ if(m){const y=+m[1],mo=+m[2],d=+m[3];if(mo>=1&&mo<=12&&d>=1&&d<=31)return {date:y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'),token:m[0]};}
+ m=line.match(/\b(\d{1,2})[-/.](\d{1,2})(?:[-/.](20\d{2}))?\b/);
+ if(m){const mo=+m[1],d=+m[2],y=m[3]?+m[3]:year;if(mo>=1&&mo<=12&&d>=1&&d<=31)return {date:y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'),token:m[0]};}
+ return {date:'',token:''};
+}
+function pandaScreenshotParseLine(raw){
+ let line=String(raw||'').replace(/[•●▪◦]/g,' ').replace(/\s+/g,' ').trim();
+ if(!line)return null;
+ const parsedDate=pandaScreenshotParseDate(line);
+ if(parsedDate.token)line=line.replace(parsedDate.token,' ').replace(/\s+/g,' ').trim();
+ const amountMatch=line.match(/(?:₱|PHP\s*)?\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d{1,2}))?/i);
+ if(!amountMatch)return null;
+ const amount=Number((amountMatch[1]||'').replace(/,/g,'')+(amountMatch[2]!==undefined?'.'+amountMatch[2]:''));
+ if(!Number.isFinite(amount)||amount<=0)return null;
+ let info=(line.slice(0,amountMatch.index)+ ' '+line.slice(amountMatch.index+amountMatch[0].length)).replace(/\s+/g,' ').replace(/^[\s:|–—-]+|[\s:|–—-]+$/g,'').trim();
+ info=info.replace(/^(?:₱|PHP)\s*/i,'').trim();
+ if(!info)info='Imported entry — please describe';
+ return {amount:String(amount),date:parsedDate.date,category:'expense',info,note:'',customCategory:''};
+}
+function pandaScreenshotAddRecord(){
+ pandaScreenshotRecords.push({amount:'',date:'',category:'expense',info:'',note:'',customCategory:''});
+ pandaScreenshotRenderRecords();
+}
+function pandaScreenshotRenderRecords(){
+ const h=$('pandaScreenshotRecords');if(!h)return;
+ const cats=[['expense','Expense'],['savings','Savings'],['debt','Debt'],['rent','Rent'],['income','Income'],['transfers','Transfers'],['apartment','Apartment'],['other','Other']];
+ h.innerHTML=pandaScreenshotRecords.map((r,i)=>'<article class="panda-organizer-record"><div class="panda-organizer-record-top"><label><small>Amount (₱)</small><input type="number" min="0" step=".01" data-r="'+i+'" data-f="amount" value="'+esc(r.amount)+'" placeholder="Amount"></label><label><small>Category</small><select data-r="'+i+'" data-f="category">'+cats.map(c=>'<option value="'+c[0]+'" '+(r.category===c[0]?'selected':'')+'>'+c[1]+'</option>').join('')+'</select></label></div><div class="panda-organizer-record-fields"><label>Date<input type="date" data-r="'+i+'" data-f="date" value="'+esc(r.date||'')+'"></label><label>Information<input data-r="'+i+'" data-f="info" value="'+esc(r.info)+'" placeholder="Details"></label><label>Note<input data-r="'+i+'" data-f="note" value="'+esc(r.note)+'" placeholder="Optional note"></label></div><div class="panda-organizer-custom '+(r.category==='other'?'':'hidden')+'"><label>Custom category<input data-r="'+i+'" data-f="customCategory" value="'+esc(r.customCategory)+'" placeholder="Type what this is"></label></div><button type="button" data-remove="'+i+'">Remove</button></article>').join('');
+ h.querySelectorAll('[data-r]').forEach(e=>{const fn=()=>{const r=pandaScreenshotRecords[Number(e.dataset.r)];r[e.dataset.f]=e.value;if(e.dataset.f==='category')pandaScreenshotRenderRecords();};e.addEventListener('input',fn);e.addEventListener('change',fn);});
+ h.querySelectorAll('[data-remove]').forEach(e=>e.onclick=()=>{pandaScreenshotRecords.splice(Number(e.dataset.remove),1);pandaScreenshotRenderRecords();});
+}
+async function receiptScanRun(){
+ if(!receiptScanSelectedFile)return;
+ $('receiptScanStatus').textContent='Penny is reading your screenshot…';
+ try{
+  const img=await receiptPrepareImage(receiptScanSelectedFile);
+  const w=await receiptGetOcrWorker();
+  const result=await w.recognize(img);
+  const raw=result?.data?.text||'';
+  const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  pandaScreenshotRecords=lines.map(pandaScreenshotParseLine).filter(Boolean);
+  if(!pandaScreenshotRecords.length)pandaScreenshotRecords=[{amount:'',date:'',category:'expense',info:'',note:'',customCategory:''}];
+  $('receiptScanReview').classList.remove('hidden');pandaScreenshotRenderRecords();
+  $('receiptScanStatus').textContent=pandaScreenshotRecords.some(r=>!r.amount||!r.info)?'Penny found some text. Please complete the highlighted details before saving.':'Reading finished. Check every amount, description and date before saving.';
+ }catch(err){
+  $('receiptScanStatus').textContent='Could not read this image: '+(err.message||'OCR error')+'. You can still add the entries manually.';
+  $('receiptScanReview').classList.remove('hidden');pandaScreenshotRecords=[];pandaScreenshotAddRecord();
+ }
+}
+function pandaScreenshotSave(){
+ if(!pandaScreenshotRecords.length)return alert('Add at least one record.');
+ for(const r of pandaScreenshotRecords){
+  if(!(Number(r.amount)>0))return alert('Check each amount. Enter an amount greater than zero.');
+  if(!r.info.trim())return alert('Add a description for each entry.');
+  if(r.category==='other'&&!r.customCategory.trim())return alert('Type the custom category.');
+ }
+ if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];
+ const batch='scan-import-'+Date.now();
+ pandaScreenshotRecords.forEach(r=>db.historicalRecords.unshift({
+  id:'historical-'+Date.now()+'-'+Math.random().toString(36).slice(2),
+  category:r.category,date:r.date||today,amount:Number(r.amount),description:r.info.trim(),
+  note:r.note.trim(),customCategory:r.customCategory.trim(),historyOnly:true,
+  source:'screenshot_import',sourceImage:receiptScanSelectedFile?.name||'',batchId:batch,importedAt:new Date().toISOString()
+ }));
+ if(!save())return;
+ const n=pandaScreenshotRecords.length;receiptScannerClose();
+ alert('Saved '+n+' historical records. Current balances were not changed.');
+}
 </script>
 
 <!-- v199: final side-cloud size override -->
