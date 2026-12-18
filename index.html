@@ -8596,13 +8596,13 @@ async function receiptPrepareImage(file){
     const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,w,h);
     const frame=ctx.getImageData(0,0,w,h),p=frame.data;
-    let brightness=0,pixels=0;
-    for(let i=0;i<p.length;i+=4){brightness+=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];pixels++;}
-    const invert= pixels>0 && brightness/pixels<128;
+    const histogram=new Uint32Array(256);let pixels=0;
+    for(let i=0;i<p.length;i+=4){const gray=Math.max(0,Math.min(255,Math.round(0.299*p[i]+0.587*p[i+1]+0.114*p[i+2])));histogram[gray]++;pixels++;}
+    const percentile=q=>{let n=Math.floor(pixels*q),sum=0;for(let v=0;v<256;v++){sum+=histogram[v];if(sum>=n)return v;}return 255;};
+    const low=percentile(.04),high=percentile(.96),span=Math.max(35,high-low);
     for(let i=0;i<p.length;i+=4){
-      let gray=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];
-      if(invert)gray=255-gray;
-      const contrast=Math.max(0,Math.min(255,(gray-128)*1.32+128));
+      const gray=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];
+      const contrast=Math.max(0,Math.min(255,((gray-low)/span)*255));
       p[i]=p[i+1]=p[i+2]=contrast;
     }
     ctx.putImageData(frame,0,0);
@@ -8802,7 +8802,7 @@ function pandaScreenshotParseDate(line){
  return {date:'',token:''};
 }
 function pandaScreenshotParseLine(raw){
- let line=String(raw||'').replace(/[•●▪◦]/g,' ').replace(/\s+/g,' ').trim();
+ let line=String(raw||'').replace(/[☑☒✓✔☐□■▪◦•●]/g,' ').replace(/\s+/g,' ').trim();
  if(!line)return null;
  const parsedDate=pandaScreenshotParseDate(line);
  if(parsedDate.token)line=line.replace(parsedDate.token,' ').replace(/\s+/g,' ').trim();
@@ -8813,8 +8813,9 @@ function pandaScreenshotParseLine(raw){
  let info=(line.slice(0,amountMatch.index)+ ' '+line.slice(amountMatch.index+amountMatch[0].length)).replace(/\s+/g,' ').replace(/^[\s:|–—-]+|[\s:|–—-]+$/g,'').trim();
  info=info.replace(/^(?:₱|PHP)\s*/i,'').trim();
  if(!info)info='Imported entry — please describe';
- const debtLike=/\b(debt|borrow(?:ed|ing)?|loan|lent|lending|repay(?:ment|ed)?|paid back|utang|hulam)\b/i.test(info);
- return {amount:String(amount),date:parsedDate.date,category:debtLike?'debt':'expense',info,note:'',customCategory:''};
+ const pending=/\b(need(?:s)? to pay|to pay|unpaid|not yet paid|pending|due to pay|owe|owed)\b/i.test(info);
+ const debtLike=/\b(debt|borrow(?:ed|ing)?|loan|lent|lending|repay(?:ment|ed)?|paid back|utang|hulam|need(?:s)? to pay|to pay|unpaid|pending|owe|owed)\b/i.test(info);
+ return {amount:String(amount),date:parsedDate.date,category:debtLike?'debt':'expense',info,note:'',customCategory:'',paymentStatus:pending?'pending':'unspecified'};
 }
 function pandaScreenshotAddRecord(){
  pandaScreenshotRecords.push({amount:'',date:'',category:'expense',info:'',note:'',customCategory:''});
