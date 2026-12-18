@@ -8787,10 +8787,16 @@ function receiptScanFileChanged(e){
 }
 function pandaScreenshotParseDate(line){
  const year=(new Date().getFullYear());
+ const make=(y,mo,d,token)=>mo>=1&&mo<=12&&d>=1&&d<=31?{date:y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'),token}:{date:'',token:''};
  let m=line.match(/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/);
- if(m){const y=+m[1],mo=+m[2],d=+m[3];if(mo>=1&&mo<=12&&d>=1&&d<=31)return {date:y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'),token:m[0]};}
+ if(m){const r=make(+m[1],+m[2],+m[3],m[0]);if(r.date)return r;}
  m=line.match(/\b(\d{1,2})[-/.](\d{1,2})(?:[-/.](20\d{2}))?\b/);
- if(m){const mo=+m[1],d=+m[2],y=m[3]?+m[3]:year;if(mo>=1&&mo<=12&&d>=1&&d<=31)return {date:y+'-'+String(mo).padStart(2,'0')+'-'+String(d).padStart(2,'0'),token:m[0]};}
+ if(m){const r=make(m[3]?+m[3]:year,+m[1],+m[2],m[0]);if(r.date)return r;}
+ const months={jan:1,january:1,feb:2,february:2,mar:3,march:3,apr:4,april:4,may:5,jun:6,june:6,jul:7,july:7,aug:8,august:8,sep:9,sept:9,september:9,oct:10,october:10,nov:11,november:11,dec:12,december:12};
+ m=line.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:,?\s+(20\d{2}))?\b/i);
+ if(m){const r=make(m[3]?+m[3]:year,months[m[1].toLowerCase().replace('.','')],+m[2],m[0]);if(r.date)return r;}
+ m=line.match(/\b(\d{1,2})\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\s+(20\d{2}))?\b/i);
+ if(m){const r=make(m[3]?+m[3]:year,months[m[2].toLowerCase()],+m[1],m[0]);if(r.date)return r;}
  return {date:'',token:''};
 }
 function pandaScreenshotParseLine(raw){
@@ -8805,7 +8811,8 @@ function pandaScreenshotParseLine(raw){
  let info=(line.slice(0,amountMatch.index)+ ' '+line.slice(amountMatch.index+amountMatch[0].length)).replace(/\s+/g,' ').replace(/^[\s:|–—-]+|[\s:|–—-]+$/g,'').trim();
  info=info.replace(/^(?:₱|PHP)\s*/i,'').trim();
  if(!info)info='Imported entry — please describe';
- return {amount:String(amount),date:parsedDate.date,category:'expense',info,note:'',customCategory:''};
+ const debtLike=/\b(debt|borrow(?:ed|ing)?|loan|lent|lending|repay(?:ment|ed)?|paid back|utang|hulam)\b/i.test(info);
+ return {amount:String(amount),date:parsedDate.date,category:debtLike?'debt':'expense',info,note:'',customCategory:''};
 }
 function pandaScreenshotAddRecord(){
  pandaScreenshotRecords.push({amount:'',date:'',category:'expense',info:'',note:'',customCategory:''});
