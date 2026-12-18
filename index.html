@@ -8747,7 +8747,7 @@ function receiptScanSourceChanged(){
 <div class="panda-organizer-actions panda-organizer-restored-actions">
 <button type="button" class="primary panda-organizer-upload" onclick="document.getElementById('receiptScanCamera').click()">📸 Snap a Receipt</button>
 <label class="primary panda-organizer-upload panda-organizer-file-button">🐼 Upload a Picture
-<input id="receiptScanFile" type="file" accept="image/*" onchange="receiptScanFileChanged(event)" aria-label="Upload a receipt or screenshot">
+<input id="receiptScanFile" type="file" accept="image/*" multiple onchange="receiptScanFileChanged(event)" aria-label="Upload one or more receipts or screenshots">
 </label>
 </div>
 <div id="receiptScanPreviewWrap" class="receipt-scan-preview hidden"><img id="receiptScanPreview" alt="Selected screenshot"></div>
@@ -8857,9 +8857,9 @@ function pandaScreenshotSave(){
  const batch='scan-import-'+Date.now();
  pandaScreenshotRecords.forEach(r=>db.historicalRecords.unshift({
   id:'historical-'+Date.now()+'-'+Math.random().toString(36).slice(2),
-  category:r.category,date:r.date||today,amount:Number(r.amount),description:r.info.trim(),
+  category:r.category,date:r.date||'',amount:Number(r.amount),description:r.info.trim(),
   note:r.note.trim(),customCategory:r.customCategory.trim(),paymentStatus:r.paymentStatus||'unspecified',historyOnly:true,
-  source:'screenshot_import',sourceImage:receiptScanSelectedFile?.name||'',batchId:batch,importedAt:new Date().toISOString()
+  source:'screenshot_import',sourceImage:r.sourceImage||receiptScanSelectedFile?.name||'',batchId:batch,importedAt:new Date().toISOString()
  }));
  if(!save())return;
  const n=pandaScreenshotRecords.length;receiptScannerClose();
@@ -8867,6 +8867,48 @@ function pandaScreenshotSave(){
 }
 </script>
 
+
+<script id="penny-multi-image-import-v410">
+let receiptScanSelectedFiles=[];
+function receiptScanFileChanged(event){
+ const files=Array.from(event?.target?.files||[]).filter(f=>f&&f.type&&f.type.startsWith('image/'));
+ if(!files.length){receiptScanSelectedFiles=[];receiptScanSelectedFile=null;$('receiptScanStatus').textContent='Choose an image file to begin.';return;}
+ receiptScanSelectedFiles=files;receiptScanSelectedFile=files[0];
+ const otherId=event?.target?.id==='receiptScanCamera'?'receiptScanFile':'receiptScanCamera';
+ if($(otherId))$(otherId).value='';
+ if(receiptScanObjectUrl)URL.revokeObjectURL(receiptScanObjectUrl);
+ receiptScanObjectUrl=URL.createObjectURL(files[0]);$('receiptScanPreview').src=receiptScanObjectUrl;
+ $('receiptScanPreviewWrap').classList.remove('hidden');$('receiptScanReview').classList.add('hidden');
+ $('receiptScanStatus').textContent=files.length>1?files.length+' screenshots selected. Penny will read them one by one.':'Image ready. Penny will read it now.';
+ receiptScanRun();
+}
+async function receiptScanRun(){
+ const files=receiptScanSelectedFiles.length?receiptScanSelectedFiles:(receiptScanSelectedFile?[receiptScanSelectedFile]:[]);
+ if(!files.length)return;
+ const runButton=$('receiptScanRunButton');if(runButton)runButton.disabled=true;
+ receiptScanCancelled=false;pandaScreenshotRecords=[];
+ try{
+  const worker=await receiptGetOcrWorker();
+  for(let fileIndex=0;fileIndex<files.length;fileIndex++){
+   if(receiptScanCancelled)return;
+   const file=files[fileIndex];$('receiptScanStatus').textContent='Reading screenshot '+(fileIndex+1)+' of '+files.length+'…';
+   const image=await receiptPrepareImage(file);if(receiptScanCancelled)return;
+   const result=await worker.recognize(image);if(receiptScanCancelled)return;
+   const raw=result?.data?.text||'';
+   const lines=raw.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+   const records=lines.map(pandaScreenshotParseLine).filter(Boolean);
+   records.forEach(record=>{record.sourceImage=file.name||('Screenshot '+(fileIndex+1));record.sourceIndex=fileIndex;});
+   pandaScreenshotRecords.push(...records);
+  }
+  if(!pandaScreenshotRecords.length)pandaScreenshotRecords=[{amount:'',date:'',category:'expense',info:'',note:'',customCategory:'',sourceImage:files[0].name||''}];
+  $('receiptScanReview').classList.remove('hidden');pandaScreenshotRenderRecords();
+  $('receiptScanStatus').textContent='Finished reading '+files.length+' image(s). Check every amount, description, category and date. Unclear dates are left blank.';
+ }catch(err){
+  $('receiptScanStatus').textContent='Could not finish reading: '+(err.message||'OCR error')+'. You can still add or correct records manually.';
+  $('receiptScanReview').classList.remove('hidden');if(!pandaScreenshotRecords.length)pandaScreenshotAddRecord();
+ }finally{if(runButton)runButton.disabled=false;}
+}
+</script>
 <!-- v199: final side-cloud size override -->
 
 
