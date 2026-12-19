@@ -3891,7 +3891,7 @@ input,select,textarea{
     <button type="button" onclick="walletGo('apartment')" aria-label="Apartment"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="apartment.png" alt="" loading="eager" decoding="async"></span><b>Apartment</b></button>
   </div>
 </div>
-<div class="card home-recent-card" id="homeRecent"><h2>Recent activity</h2><div id="recent" class="muted">No entries yet. Add your first record in a section above.</div></div>
+<div class="card home-recent-card" id="homeRecent"><details class="home-recent-collapse"><summary><span class="home-recent-summary-copy"><strong>Recent activity</strong><small>Tap to view your latest records</small></span><span class="home-recent-chevron" aria-hidden="true">⌄</span></summary><div id="recent" class="muted">No entries yet. Add your first record in a section above.</div></details></div>
 <div class="card home-reminders-card" id="homeReminders"><div class="home-section-heading"><span class="money-overview-kicker">STAY ON TRACK</span><h2>Upcoming &amp; Overdue Reminders</h2><p class="muted">Payments that need your attention will appear here.</p></div><div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div></div>
 <div class="money-overview card" id="moneyOverview">
   <div class="money-overview-heading">
@@ -11289,7 +11289,7 @@ main>#home:not(.hidden){display:flex!important}
 #home #moneyOverview{padding:13px!important}
 #home #moneyOverview .money-overview-heading img{width:54px!important;height:54px!important;object-fit:contain!important}
 
-</style>
+\n/* Recent Activity starts compact and expands on tap */\n#home #homeRecent .home-recent-collapse>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;cursor:pointer;touch-action:manipulation}\n#home #homeRecent .home-recent-collapse>summary::-webkit-details-marker{display:none}\n#home #homeRecent .home-recent-summary-copy{display:flex;flex-direction:column;gap:3px}\n#home #homeRecent .home-recent-summary-copy strong{color:#805078;font-size:17px;font-weight:700}\n#home #homeRecent .home-recent-summary-copy small{color:#a17d95;font-size:11px}\n#home #homeRecent .home-recent-chevron{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:linear-gradient(145deg,#fff,#f4e4fb);box-shadow:inset 0 1px 3px #fff,0 3px 8px #b78bb522;color:#a65b91;font-size:22px;transition:transform .2s ease}\n#home #homeRecent .home-recent-collapse[open] .home-recent-chevron{transform:rotate(180deg)}\n#home #homeRecent .home-recent-collapse[open]>summary{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #f1ddea}\n</style>
 
 <script id="wallet-launcher-navigation-repair-v1">
 (function(){
