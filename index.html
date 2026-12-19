@@ -3659,6 +3659,58 @@ input,select,textarea{
 #home .home-money-snapshot .income-duplicate{display:none!important}
 @media(min-width:620px){#home .home-income-summary{grid-template-columns:1fr 1fr 1fr}#home .home-income-title{grid-column:1/-1}#home .home-income-chevron{grid-column:3;grid-row:1}}
 </style>
+
+<style id="dashboard-glass-icons-cleanup-2026">
+/* Dashboard icon polish: preserve the original artwork and make it read clearly. */
+#home #homeLauncher .home-launcher-grid>button{
+  overflow:visible!important;
+  background:
+    radial-gradient(ellipse at 28% 9%,rgba(255,255,255,.99) 0%,rgba(255,255,255,.58) 23%,transparent 53%),
+    linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,211,235,.68) 52%,rgba(218,207,255,.78))!important;
+  border:1px solid rgba(255,255,255,.99)!important;
+  box-shadow:inset 0 2px 5px rgba(255,255,255,1),inset 0 -5px 9px rgba(164,125,194,.13),0 8px 18px rgba(166,105,166,.18),0 0 18px rgba(247,174,216,.22)!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:82px!important;height:82px!important;min-width:82px!important;min-height:82px!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{
+  display:block!important;width:78px!important;height:78px!important;
+  min-width:78px!important;min-height:78px!important;max-width:78px!important;max-height:78px!important;
+  padding:0!important;object-fit:contain!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  filter:drop-shadow(0 4px 4px rgba(117,75,123,.20))!important;
+}
+#home #homeLauncher .home-launcher-grid>button:before,
+#home #homeLauncher .home-launcher-grid>button:after,
+#home #homeLauncher:before,
+#home #homeRecent:before,
+#home #homeReminders:before,
+#home #moneyOverview:before,
+#centralAddTransaction:before,
+#centralAddTransaction .central-add-entry-button:after{content:none!important;display:none!important}
+#centralAddTransaction .central-add-entry-plus{
+  width:50px!important;height:50px!important;flex:0 0 50px!important;
+  border:1px solid rgba(255,255,255,.98)!important;border-radius:50%!important;
+  color:#fff!important;font-size:27px!important;
+  background:radial-gradient(circle at 30% 18%,rgba(255,255,255,.9),transparent 42%),linear-gradient(145deg,#f5acd0 0%,#d79bd7 55%,#b6a0ed 100%)!important;
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.9),inset 0 -3px 5px rgba(119,77,151,.18),0 5px 12px rgba(177,119,181,.24)!important;
+}
+#centralAddTransaction .central-add-entry-button{
+  min-height:66px!important;border-radius:19px!important;
+  background:linear-gradient(120deg,rgba(255,255,255,.30),rgba(239,218,255,.18))!important;
+}
+#home #recent .item{
+  padding:12px 4px!important;border-bottom:1px solid rgba(202,164,196,.24)!important;
+  gap:12px!important;align-items:center!important;
+}
+#home #recent .item:last-child{border-bottom:0!important}
+@media(max-width:390px){
+  #home #homeLauncher .home-launcher-grid>button .menu-icon{width:74px!important;height:74px!important;min-width:74px!important;min-height:74px!important}
+  #home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{width:70px!important;height:70px!important;min-width:70px!important;min-height:70px!important;max-width:70px!important;max-height:70px!important}
+}
+</style>
 </head>
 <body>
 
