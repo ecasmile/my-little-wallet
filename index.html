@@ -8334,16 +8334,13 @@ function walletToggleAddTransaction(){
  button.setAttribute('aria-expanded',String(opening));
 }
 function walletStartTransaction(type){
+ /* hubTab accepts only mymoney, savings, loans, historical. */
  const routes={
-  income:['moneyhub','personal'],
-  expense:['moneyhub','spending'],
-  salary:['moneyhub','salary'],
-  transfer:['moneyhub','transfers'],
+  income:['moneyhub','mymoney'],expense:['moneyhub','mymoney'],
+  salary:['moneyhub','mymoney'],transfer:['moneyhub','mymoney'],
   savings:['moneyhub','savings'],
-  lending:['moneyhub','loans'],
-  repayment:['moneyhub','loans'],
-  borrowing:['moneyhub','loans'],
-  borrowRepayment:['moneyhub','loans']
+  lending:['moneyhub','loans'],repayment:['moneyhub','loans'],
+  borrowing:['moneyhub','loans'],borrowRepayment:['moneyhub','loans']
  };
  const route=routes[type];if(!route)return;
  if(type==='income'&&$('pType'))$('pType').value='Income';
@@ -8351,8 +8348,12 @@ function walletStartTransaction(type){
  const choices=$('centralAddChoices');if(choices)choices.classList.add('hidden');
  const button=document.querySelector('#centralAddTransaction .central-add-entry-button');if(button)button.setAttribute('aria-expanded','false');
  walletGo(route[0],route[1]);
- const focus=document.getElementById(focusFields[type]);
- if(focus)requestAnimationFrame(()=>{const card=focus.closest('.card')||focus;card.scrollIntoView({behavior:'smooth',block:'center'});});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  const field=document.getElementById(focusFields[type]);if(!field)return;
+  const section=field.closest('.card')||field;
+  section.scrollIntoView({behavior:'smooth',block:'center'});
+  if(typeof field.focus==='function')field.focus({preventScroll:true});
+ }));
 }
 function walletGo(tab,subtab){
  let savingsSubtab='accounts';
@@ -11299,6 +11300,22 @@ main>#home:not(.hidden){display:flex!important}
 #home #moneyOverview .money-overview-heading img{width:54px!important;height:54px!important;object-fit:contain!important}
 
 \n/* Recent Activity starts compact and expands on tap */\n#home #homeRecent .home-recent-collapse>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;cursor:pointer;touch-action:manipulation}\n#home #homeRecent .home-recent-collapse>summary::-webkit-details-marker{display:none}\n#home #homeRecent .home-recent-summary-copy{display:flex;flex-direction:column;gap:3px}\n#home #homeRecent .home-recent-summary-copy strong{color:#805078;font-size:17px;font-weight:700}\n#home #homeRecent .home-recent-summary-copy small{color:#a17d95;font-size:11px}\n#home #homeRecent .home-recent-chevron{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;background:linear-gradient(145deg,#fff,#f4e4fb);box-shadow:inset 0 1px 3px #fff,0 3px 8px #b78bb522;color:#a65b91;font-size:22px;transition:transform .2s ease}\n#home #homeRecent .home-recent-collapse[open] .home-recent-chevron{transform:rotate(180deg)}\n#home #homeRecent .home-recent-collapse[open]>summary{padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #f1ddea}\n</style>
+
+<style id="wallet-final-icon-cleanup-v1">
+/* Remove stacked decorative overlays; preserve original icon artwork. */
+#home #homeLauncher .home-launcher-grid>button:before,#home #homeLauncher .home-launcher-grid>button:after,
+#moneyhub .hub-tabs>.hub-tab:before,#moneyhub .hub-tabs>.hub-tab:after,
+#centralAddTransaction:before,#centralAddTransaction .central-add-entry-button:after,
+#home .home-fund-card:after,#home .money-overview-tile:after,#moneyhub .hub-subpanel .card:after{content:none!important;display:none!important}
+#home #homeLauncher .home-launcher-grid>button{width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;max-height:none!important;min-height:108px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;overflow:hidden!important}
+#home #homeLauncher .home-launcher-grid>button .menu-icon{display:grid!important;place-items:center!important;flex:0 0 64px!important;width:64px!important;height:64px!important;min-width:64px!important;min-height:64px!important;border-radius:22px!important;background:linear-gradient(145deg,#fff,#ffe9f4 52%,#e9e1ff)!important;border:1px solid rgba(255,255,255,.98)!important;box-shadow:inset 0 3px 5px #fff,inset 0 -3px 6px rgba(167,126,184,.12),0 6px 12px rgba(155,105,166,.18)!important}
+#home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{display:block!important;width:46px!important;height:46px!important;max-width:46px!important;max-height:46px!important;object-fit:contain!important}
+#home #homeLauncher .home-launcher-grid>button>b{display:block!important;font-size:13px!important;line-height:1.2!important;text-align:center!important;color:#76516f!important}
+#moneyhub .hub-tabs>.hub-tab{width:100%!important;max-width:none!important;min-width:0!important;min-height:76px!important;height:auto!important;overflow:hidden!important}
+#moneyhub .hub-tabs>.hub-tab>img{display:block!important;flex:0 0 46px!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important;object-fit:contain!important}
+#moneyhub .hub-tabs>.hub-tab .hub-tab-label{display:block!important;min-width:0!important;white-space:normal!important;font-size:12px!important;line-height:1.25!important}
+#centralAddTransaction .central-add-entry-button{width:100%!important;display:flex!important;align-items:center!important;gap:12px!important}
+</style>
 
 <script id="wallet-launcher-navigation-repair-v1">
 (function(){
