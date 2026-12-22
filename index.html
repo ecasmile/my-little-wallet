@@ -3887,8 +3887,8 @@ input,select,textarea{
 <div class="home-launcher card" id="homeLauncher">
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">YOUR WALLET</span><h2>Your Spaces</h2><p>Your main areas, together in one place.</p></div><button type="button" class="home-backup-shortcut" onclick="walletGo('backup')" aria-label="Backup and Trash" title="Backup &amp; Trash"><img src="./penny_09_waving.png?v=347" alt="Penny the sunflower panda" loading="eager" decoding="async"></button></div>
   <div class="home-launcher-grid">
-    <button type="button" onclick="walletGo('moneyhub')" aria-label="Money Hub"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="./icons/money-hub-dream.svg?v=414" alt="" loading="eager" decoding="async"></span><b>Money Hub</b></button>
-    <button type="button" onclick="walletGo('apartment')" aria-label="Apartment"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="./icons/apartment-dream.svg?v=414" alt="" loading="eager" decoding="async"></span><b>Apartment</b></button>
+    <button type="button" onclick="walletGo('moneyhub')" aria-label="Money Hub"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="./penny_09_waving.png?v=415" alt="" loading="eager" decoding="async"></span><b>Money Hub</b></button>
+    <button type="button" onclick="walletGo('apartment')" aria-label="Apartment"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="./penny.png?v=415" alt="" loading="eager" decoding="async"></span><b>Apartment</b></button>
   </div>
 </div>
 <div class="card home-recent-card" id="homeRecent"><details class="home-recent-collapse"><summary><span class="home-recent-summary-copy"><strong>Recent activity</strong><small>Tap to view your latest records</small></span><span class="home-recent-chevron" aria-hidden="true">⌄</span></summary><div id="recent" class="muted">No entries yet. Add your first record in a section above.</div></details></div>
@@ -5216,9 +5216,12 @@ function historicalPersonalRow(x){const sign=x.recordType==='Income'?'+':'−';r
 function hubTab(name){
  const groups={mymoney:['salary','personal','spending','transfers'],savings:['savings'],loans:['loans'],historical:['historical']};
  const keys=['salary','personal','spending','transfers','loans','savings','historical'];
- keys.forEach(k=>{const p=k==='personal'?$('hubPersonalPanel'):$('hub'+k[0].toUpperCase()+k.slice(1)+'Panel');if(p)p.classList.toggle('hidden',!(groups[name]||[]).includes(k));});
- document.querySelectorAll('.hub-tab').forEach(b=>{const active=b.dataset.hubTab===name;b.classList.toggle('active',active);b.setAttribute('aria-expanded',active?'true':'false');});
- if(name==='savings'&&typeof savingsShow==='function')savingsShow('accounts');
+ const clicked=document.querySelector('.hub-tab[data-hub-tab="'+name+'"]');
+ const closing=!!clicked&&clicked.classList.contains('active');
+ const openGroup=closing?'':name;
+ keys.forEach(k=>{const p=k==='personal'?$('hubPersonalPanel'):$('hub'+k[0].toUpperCase()+k.slice(1)+'Panel');if(p)p.classList.toggle('hidden',!(groups[openGroup]||[]).includes(k));});
+ document.querySelectorAll('#moneyhub .hub-tab').forEach(b=>{const active=!!openGroup&&b.dataset.hubTab===openGroup;b.classList.toggle('active',active);b.setAttribute('aria-expanded',active?'true':'false');});
+ if(openGroup==='savings'&&typeof savingsShow==='function')savingsShow('accounts');
 }
 function hubRender(){if(!$('hubSalaryTable'))return;let month=$('hubMonthFilter')?.value||'',cut=$('hubSalaryFilter')?.value||'',ok=x=>!month||(x.date||'').startsWith(month);$('hubSalaryBalance').textContent=money(hubFundBalance('Salary'));$('hubExtraBalance').textContent=money(hubFundBalance('Extra Money'));$('hubApartmentBalance').textContent=money(hubFundBalance('Apartment'));$('hubLoanBalance').textContent=money(db.hubLoans.reduce((n,x)=>n+hubLoanOutstanding(x),0));$('hubBorrowingDebtBalance').textContent=money(db.hubBorrowings.reduce((n,x)=>n+hubBorrowingOutstanding(x),0));
 $('hubSalaryTable').innerHTML=hubTable(['Date received','Cutoff','Coverage','Amount'],db.hubSalary.map((x,i)=>({x,i})).filter(o=>ok(o.x)&&(!cut||o.x.cutoff===cut)).map(({x,i})=>{let p=hubCutoffPeriod(x.date,x.cutoff);return hubTr('hubSalary',i,[esc(x.date),esc(x.cutoff==='15th'?'15th':'End-month'),esc(p.start+' to '+p.end),money(x.amount)]);}));
@@ -6400,6 +6403,31 @@ a.button:focus-visible,
 
 
 
+
+
+<style id="wallet-dashboard-final-repair-2026-12">
+/* One overview only: keep the detailed Financial Overview and remove the duplicate snapshot. */
+#home>.home-money-snapshot{display:none!important}
+/* The search card was accidentally hidden by the last dashboard cleanup. */
+#home>#walletSearchCard{display:block!important;visibility:visible!important;order:8!important;margin:0!important}
+#home>#walletSearchCard input{width:100%!important;min-height:46px!important;border-radius:15px!important}
+#home>#moneyOverview{order:7!important}
+#home>#walletSearchCard{order:8!important}
+/* Use Penny artwork inside the glossy, raised launcher bubbles. */
+#home #homeLauncher .home-launcher-grid>button .menu-icon{
+ display:grid!important;place-items:center!important;border-radius:50%!important;
+ background:radial-gradient(circle at 28% 18%,#fff 0%,rgba(255,255,255,.72) 22%,transparent 48%),linear-gradient(145deg,#fff8fd,#f7d9ee 55%,#ded6ff)!important;
+ border:1px solid rgba(255,255,255,.98)!important;
+ box-shadow:inset 0 3px 6px #fff,inset 0 -4px 7px rgba(132,91,156,.14),0 6px 13px rgba(151,101,165,.2)!important;
+}
+#home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{
+ width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important;
+ object-fit:contain!important;filter:drop-shadow(0 4px 4px rgba(91,57,88,.22))!important;
+}
+#moneyhub .hub-tabs>.hub-tab{cursor:pointer!important;touch-action:manipulation!important}
+#moneyhub .hub-tabs>.hub-tab.active{transform:translateY(1px)!important}
+#moneyhub .hub-subpanel:not(.hidden){scroll-margin-top:14px}
+</style>
 
 </body></html>');
     page.document.close();
