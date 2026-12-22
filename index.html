@@ -6909,6 +6909,8 @@ async function moveToTrash(key,index){
 function editRecord(key,index){
   let x=db[key]?.[index];
   if(!x)return;
+  /* Keep an in-memory rollback copy so linked records are restored together if saving fails. */
+  const editSnapshot=JSON.parse(JSON.stringify(db));
   const linkedBillSpend=key==='personal'&&x.hubLinkId?db.hubSpend.find(r=>(r.personalLinkId||r.id)===x.hubLinkId):null;
   if((key==='hubSpend'&&x.billPaymentId)||linkedBillSpend?.billPaymentId){alert('This entry is connected to a Bills & Debts payment. Move it to Trash and record the corrected payment again in Bills & Debts so the bill balance stays accurate.');return;}
 
@@ -7161,8 +7163,7 @@ function editRecord(key,index){
     }
   }
 
-  const previousTransfer=key==='hubTransfers'?{...x}:null;
-  Object.assign(x,changes);
+    Object.assign(x,changes);
   if(key==='savings'&&x.type==='Withdrawal'&&x.id){
     const linkedUsed=db.repay.find(r=>r.savingsId===x.id&&r.source==='savings-withdrawal');
     if(linkedUsed){
@@ -7181,7 +7182,11 @@ function editRecord(key,index){
   if(key==='hubSalary'&&x.personalLinkId){const linked=db.personal.find(r=>r.hubLinkId===x.personalLinkId);if(linked){linked.date=x.date;linked.amount=x.amount;linked.cut=x.cutoff;}}
   if(key==='hubSpend'&&x.personalLinkId){const linked=db.personal.find(r=>r.hubLinkId===x.personalLinkId);if(linked){linked.date=x.date;linked.amount=x.amount;linked.desc=x.desc;linked.cat=x.category;linked.moneySource=x.source==='Apartment'?'Rent Payment':x.source;linked.notes=x.notes||linked.notes;}}
   document.getElementById('recordActionMenu')?.remove();
-  if(!save()&&previousTransfer){Object.assign(x,previousTransfer);return;}
+  if(!save()){
+    Object.keys(db).forEach(name=>delete db[name]);
+    Object.assign(db,editSnapshot);
+    return;
+  }
   }
 let moneyCalendarSelectedDate='';
 function moneyCalendarMonthValue(){
