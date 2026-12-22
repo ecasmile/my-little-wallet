@@ -5213,11 +5213,11 @@ function historicalImportConfirm(){
 }
 function historicalCountToggle(id,value){const record=(db.historicalRecords||[]).find(x=>x.id===id);if(!record||record.category!=='personal')return;const next=value==='true';if(next&&record.moneySource==='Other (not tracked)')return alert('This source is not connected to a tracked wallet balance yet. Keep Count No for now.');const previous=!!record.counted;record.counted=next;if(!save()){record.counted=previous;return;}hubRender();if(typeof render==='function')render();}
 function historicalPersonalRow(x){const sign=x.recordType==='Income'?'+':'−';return '<article class="hub-record"><div class="hub-record-heading">'+esc(x.description||'Historical record')+'<strong>'+sign+money(x.amount)+'</strong></div><div class="hub-record-details"><span class="hub-record-field"><small>Date</small>'+esc(x.date||'')+'</span><span class="hub-record-field"><small>Type</small>'+esc(x.recordType==='Income'?'Income':'Spending')+'</span><span class="hub-record-field"><small>Source</small>'+esc(x.moneySource||'')+'</span></div><label class="muted">Count in wallet <select onchange="historicalCountToggle(\''+esc(x.id)+'\',this.value)"><option value="false" '+(!x.counted?'selected':'')+'>No · history only</option><option value="true" '+(x.counted?'selected':'')+'>Yes · count it</option></select></label></article>';}
-function hubTab(name){
+function hubTab(name,forceOpen=false){
  const groups={mymoney:['salary','personal','spending','transfers'],savings:['savings'],loans:['loans'],historical:['historical']};
  const keys=['salary','personal','spending','transfers','loans','savings','historical'];
  const clicked=document.querySelector('.hub-tab[data-hub-tab="'+name+'"]');
- const closing=!!clicked&&clicked.classList.contains('active');
+ const closing=!forceOpen&&!!clicked&&clicked.classList.contains('active');
  const openGroup=closing?'':name;
  keys.forEach(k=>{const p=k==='personal'?$('hubPersonalPanel'):$('hub'+k[0].toUpperCase()+k.slice(1)+'Panel');if(p)p.classList.toggle('hidden',!(groups[openGroup]||[]).includes(k));});
  document.querySelectorAll('#moneyhub .hub-tab').forEach(b=>{const active=!!openGroup&&b.dataset.hubTab===openGroup;b.classList.toggle('active',active);b.setAttribute('aria-expanded',active?'true':'false');});
@@ -8372,7 +8372,7 @@ function walletStartTransaction(type){
  };
  const route=routes[type];if(!route)return;
  if(type==='income'&&$('pType'))$('pType').value='Income';
- const focusFields={income:'pType',expense:'hubSpendDate',salary:'hubSalaryDate',transfer:'hubTransferDate',savings:'sType',lending:'hubLoanBorrower',repayment:'hubRepayLoan',borrowing:'hubBorrowingLender',borrowRepayment:'hubBorrowingRepayLoan'};
+ const focusFields={income:'pDesc',expense:'hubSpendDate',salary:'hubSalaryDate',transfer:'hubTransferDate',savings:'sType',lending:'hubLoanBorrower',repayment:'hubRepayLoan',borrowing:'hubBorrowingLender',borrowRepayment:'hubBorrowingRepayLoan'};
  const choices=$('centralAddChoices');if(choices)choices.classList.add('hidden');
  const button=document.querySelector('#centralAddTransaction .central-add-entry-button');if(button)button.setAttribute('aria-expanded','false');
  walletGo(route[0],route[1]);
@@ -8397,7 +8397,7 @@ function walletGo(tab,subtab){
  target.style.setProperty('display',tab==='home'?'flex':'block','important');
  if(tab==='reports'){reportsShow('main');requestAnimationFrame(()=>renderReports());}
  if(tab==='backup'){backupShow('backup');requestAnimationFrame(()=>renderWalletSafetyCenter());}
- if(tab==='moneyhub'&&typeof hubTab==='function'){hubTab(subtab||'mymoney');if(subtab==='savings'&&typeof savingsShow==='function')savingsShow(savingsSubtab);}
+ if(tab==='moneyhub'&&typeof hubTab==='function'){hubTab(subtab||'mymoney',true);if(subtab==='savings'&&typeof savingsShow==='function')savingsShow(savingsSubtab);}
  document.querySelectorAll('.nav button').forEach(button=>button.classList.toggle('active',button.dataset.tab===tab));
  if(tab==='home')requestAnimationFrame(()=>drawHomeChartIfReady());
  window.scrollTo({top:0,behavior:'auto'});
