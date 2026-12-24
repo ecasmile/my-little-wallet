@@ -11460,5 +11460,55 @@ main>#home:not(.hidden){display:flex!important}
  },true);
 })();
 </script>
+
+<!-- WALLET STARTUP FAILSAFE v417 -->
+<script id="wallet-startup-failsafe-v417">
+(function(){
+  function visible(el){return !!el && getComputedStyle(el).display!=='none';}
+  function showDashboard(){
+    document.documentElement.classList.remove('wallet-startup-pending','wallet-dashboard-preparing','wallet-session-active');
+    ['walletOpeningWelcome','walletAfterPinWelcome','walletLockScreen','walletWelcomeToast'].forEach(id=>{
+      const el=document.getElementById(id);if(el)el.style.display='none';
+    });
+    document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
+    const home=document.getElementById('home');if(home)home.classList.remove('hidden');
+    if(home)home.style.display='flex';
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab==='home'));
+  }
+  function showLock(){
+    const opening=document.getElementById('walletOpeningWelcome');
+    const lock=document.getElementById('walletLockScreen');
+    if(opening)opening.style.display='none';
+    if(lock)lock.style.display='flex';
+    if(typeof window.walletShowScreen==='function'){
+      window.walletShowScreen(localStorage.getItem('myLittleWalletPinHashV1')?'unlock':'setup');
+    }else{
+      const hasPin=!!localStorage.getItem('myLittleWalletPinHashV1');
+      const title=document.getElementById('walletLockTitle');
+      const desc=document.getElementById('walletLockDescription');
+      if(title)title.textContent=hasPin?'Welcome back!':'Create your wallet PIN';
+      if(desc)desc.textContent=hasPin?'Enter your 4-digit PIN to unlock your wallet.':'Choose a private 4-digit PIN.';
+    }
+  }
+  if(typeof window.walletContinueToPin!=='function')window.walletContinueToPin=showLock;
+  function recoverStartup(){
+    let unlocked=false;
+    try{
+      unlocked=sessionStorage.getItem('myLittleWalletSessionUnlockedV1')==='yes' &&
+        !!localStorage.getItem('myLittleWalletPinHashV1');
+    }catch(e){}
+    if(unlocked){showDashboard();return;}
+    const opening=document.getElementById('walletOpeningWelcome');
+    const after=document.getElementById('walletAfterPinWelcome');
+    const lock=document.getElementById('walletLockScreen');
+    if(visible(opening)||visible(after)||visible(lock))return;
+    if(opening)opening.style.display='flex';
+    else showLock();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',recoverStartup,{once:true});
+  else recoverStartup();
+  window.addEventListener('pageshow',function(){setTimeout(recoverStartup,0);});
+})();
+</script>
 </body>
 </html>
