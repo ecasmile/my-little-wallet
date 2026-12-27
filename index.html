@@ -6863,6 +6863,7 @@ function renderTrash(){
 function restoreRecord(index){
   let x=db.trash[index];
   if(!x)return;
+  const restoreSnapshot=JSON.parse(JSON.stringify(db));
 
   if(!Array.isArray(db[x.key])){
     alert('Cannot restore this record.');
@@ -6890,7 +6891,11 @@ function restoreRecord(index){
   const restoredBillPayment=x.key==='billPayments'?x.record:(x.linkedRecords||[]).find(link=>link.key==='billPayments')?.record;
   if(restoredBillPayment?.billId){const bill=db.bills.find(b=>b.id===restoredBillPayment.billId);if(bill)bill.paid=(Number(bill.paid)||0)+(Number(restoredBillPayment.amount)||0);}
   db.trash.splice(index,1);
-  save();
+  if(!save()){
+    Object.keys(db).forEach(name=>delete db[name]);
+    Object.assign(db,restoreSnapshot);
+    return;
+  }
 }
 async function permanentDelete(index){
   let x=db.trash[index];
@@ -6967,6 +6972,7 @@ function pennyConfirm(message,yesText){
 async function moveToTrash(key,index){
   let record=db[key]?.[index];
   if(!record)return;
+  const trashSnapshot=JSON.parse(JSON.stringify(db));
 
   if(key==='hubLoans'&&db.hubLoanRepayments.some(r=>r.loanId===record.id)){alert('This loan has linked repayments. Move its repayment records to Trash first so the history stays connected.');return;}
   if(key==='hubBorrowings'&&db.hubBorrowingRepayments.some(r=>r.borrowingId===record.id)){alert('This borrowed-money record has linked repayments. Move its repayment records to Trash first so the history stays connected.');return;}
@@ -7012,10 +7018,9 @@ async function moveToTrash(key,index){
   db[key].splice(index,1);
   linkedRecords.forEach(link=>{const j=db[link.key].indexOf(link.record);if(j>=0)db[link.key].splice(j,1);});
   document.getElementById('recordActionMenu')?.remove();
-  if(!save()&&key==='hubTransfers'){
-    const trashIndex=db.trash.indexOf(trashEntry);
-    if(trashIndex>=0)db.trash.splice(trashIndex,1);
-    db[key].splice(Math.min(index,db[key].length),0,record);
+  if(!save()){
+    Object.keys(db).forEach(name=>delete db[name]);
+    Object.assign(db,trashSnapshot);
     return;
   }
 }
