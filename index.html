@@ -7904,13 +7904,24 @@ function saveMonthlyLetter(){
 function addWalletMemory(){
   const title=$('memoryTitle')?.value.trim(),note=$('memoryNote')?.value.trim();
   if(!title)return alert('Give this memory a title first.');
-  db.walletMemories.unshift({id:'memory-'+Date.now(),title,note,date:today,kind:'personal'});
-  $('memoryTitle').value='';$('memoryNote').value='';save();
+  const memory={id:'memory-'+Date.now(),title,note,date:today,kind:'personal'};
+  db.walletMemories.unshift(memory);
+  if(!save()){
+    const index=db.walletMemories.indexOf(memory);
+    if(index!==-1)db.walletMemories.splice(index,1);
+    return;
+  }
+  $('memoryTitle').value='';$('memoryNote').value='';
 }
 function deleteWalletMemory(index){
   if(!Number.isInteger(index)||!db.walletMemories[index])return;
   if(!confirm('Remove this memory from your Memory Book?'))return;
-  db.walletMemories.splice(index,1);save();
+  const memory=db.walletMemories[index];
+  db.walletMemories.splice(index,1);
+  if(!save()){
+    db.walletMemories.splice(index,0,memory);
+    return;
+  }
 }
 function addRecurringReminder(){
   const name=$('recurringName')?.value.trim(),amount=Number($('recurringAmount')?.value),day=Number($('recurringDay')?.value);
