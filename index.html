@@ -3888,6 +3888,7 @@ input,select,textarea{
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">YOUR WALLET</span><h2>Your Spaces</h2><p>Your main areas, together in one place.</p></div><button type="button" class="home-backup-shortcut" onclick="walletGo('backup')" aria-label="Backup and Trash" title="Backup &amp; Trash"><img src="./penny_09_waving.png?v=347" alt="Penny the sunflower panda" loading="eager" decoding="async"></button></div>
   <div class="home-launcher-grid">
     <button type="button" onclick="walletGo('moneyhub')" aria-label="Money Hub"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="./money-hub.png?v=416" alt="" loading="eager" decoding="async"></span><b>Money Hub</b></button>
+    <button type="button" onclick="walletGo('family')" aria-label="Family &amp; Managed Money"><span class="menu-icon" aria-hidden="true">💗</span><b>Family Money</b></button>
     <button type="button" onclick="walletGo('apartment')" aria-label="Apartment"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="./apartment.png?v=416" alt="" loading="eager" decoding="async"></span><b>Apartment</b></button>
   </div>
 </div>
@@ -4227,6 +4228,25 @@ input,select,textarea{
   </div></details>
 
 </section>
+<section id="family" class="panel hidden">
+  <div class="family-center-head"><span>FAMILY &amp; MANAGED MONEY</span><h2>💗 Family Money Center</h2><p>Keep entrusted money and family balances separate from your Personal wallet.</p></div>
+  <div class="family-center-summary"><small>Total managed money</small><strong id="familyTotalManaged">₱0.00</strong><div class="family-summary-grid"><div><small>Currently with me</small><b id="familyCurrentlyHeld">₱0.00</b></div><div><small>Temporarily used</small><b id="familyTemporarilyUsed">₱0.00</b></div><div><small>Sent / paid</small><b id="familySentPaid">₱0.00</b></div><div><small>Still owed</small><b id="familyStillOwed">₱0.00</b></div></div></div>
+  <div class="family-account-grid">
+   <button type="button" class="family-account mother" onclick="familyOpenAccount('Mother')"><span>🌷</span><b>Mother</b><small>Open account</small><strong id="familyMotherOwed">₱0.00 owed</strong></button>
+   <button type="button" class="family-account brother" onclick="familyOpenAccount('Brother')"><span>💠</span><b>Brother</b><small>Open account</small><strong id="familyBrotherOwed">₱0.00 owed</strong></button>
+  </div>
+  <details class="family-transaction-fold"><summary>＋ Add family transaction</summary><div class="family-form">
+   <label>Family member<select id="familyPerson"><option>Mother</option><option>Brother</option></select></label>
+   <label>Transaction type<select id="familyType" onchange="familyTypeChanged()"><option value="received">Received</option><option value="held">Saved / Held</option><option value="sent">Sent</option><option value="payment">Payment Made</option><option value="used">Money I Used</option><option value="returned">Money Returned</option></select></label>
+   <div class="family-form-grid"><label>Date<input id="familyDate" type="date"></label><label>Amount (₱)<input id="familyAmount" type="number" min="0.01" step=".01" placeholder="0.00"></label></div>
+   <label>Description<input id="familyDescription" maxlength="120" placeholder="What was this transaction for?"></label>
+   <details class="family-optional"><summary>Notes / receipt details (optional)</summary><label>Notes<textarea id="familyNotes" rows="2" maxlength="500"></textarea></label></details>
+   <button type="button" class="family-save" onclick="familySaveTransaction()">Review &amp; save</button>
+   <p class="family-footnote">Only “Money I Used” creates a Personal Expense and increases the amount owed. Returning money reduces the family balance without creating another expense.</p>
+  </div></details>
+  <div id="familyAccountView" class="family-account-view hidden"></div>
+  <details class="family-history-fold"><summary>Family transaction history</summary><div id="familyHistory"></div></details>
+ </section>
 <section id="bills" class="panel hidden"><div class="card"><h2>🧾 Bills, subscriptions & debts</h2>
 <label>Name</label><input id="bName" placeholder="Netflix, Shopee, loan..."><div class="row"><div><label>Type</label><select id="bType"><option>Bill</option><option>Subscription</option><option>Installment</option><option>Debt</option></select></div><div><label>Total amount (₱)</label><input id="bTotal" type="number" min="0" step=".01"></div></div>
 <div class="row"><div><label>Due date</label><input id="bDue" type="date"></div><div><label>Already paid (₱)</label><input id="bPaid" type="number" min="0" step=".01" value="0"></div></div><label>Notes</label><input id="bNote"><button class="primary" onclick="addBill()">Add bill or debt</button></div>
@@ -4711,7 +4731,7 @@ try{
 }
 if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];
 if(!Array.isArray(db.monthlyLetters))db.monthlyLetters=[];if(!Array.isArray(db.walletMemories))db.walletMemories=[];if(!Array.isArray(db.recurringReminders))db.recurringReminders=[];if(!db.dreamHouse||typeof db.dreamHouse!=='object'||Array.isArray(db.dreamHouse))db.dreamHouse={target:0};
-const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','hubBorrowings','hubBorrowingRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance'];
+const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','hubBorrowings','hubBorrowingRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance','familyTransactions'];
 collectionKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
 db.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
 const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -4746,6 +4766,7 @@ function save(){
   if(typeof renderDreamlandTools==='function')renderDreamlandTools();
   return true;
 }
+window.walletFamilyBridge={get db(){return db;},save:function(){return save();},money:function(n){return money(n);},today:today};
 function captureAutomaticWalletMilestones(previous){
   if(!Array.isArray(db.walletMemories))db.walletMemories=[];
   const has=key=>db.walletMemories.some(x=>x.autoKey===key);
