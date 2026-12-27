@@ -1,10 +1,11 @@
-const CACHE = 'my-little-wallet-v418';
+const CACHE = 'my-little-wallet-v419';
 
 const CORE_FILES = [
   './',
   './index.html',
   './manifest.json',
-  './dashboard-section1.js'
+  './dashboard-section1.js',
+  './moneyhub-section2.js'
 ];
 
 const OPTIONAL_ASSETS = [
