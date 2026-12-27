@@ -5534,7 +5534,7 @@ function addTenantExpense(){
   if(!t)return alert('Open a tenant sheet first.');
   if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter an expense description and a valid amount.');
 
-  db.tenantExpenses.unshift({
+  const expense={
     tenant:t.name,
     desc,
     date:val('teDate'),
@@ -5544,9 +5544,14 @@ function addTenantExpense(){
     deductFromApartmentCash:val('teDeductCash')==='yes',
     eligibleForRentDeduction:val('teEligible')==='yes',
     note:val('teNote')
-  });
+  };
+  db.tenantExpenses.unshift(expense);
 
-  save();
+  if(!save()){
+    const index=db.tenantExpenses.indexOf(expense);
+    if(index!==-1)db.tenantExpenses.splice(index,1);
+    return;
+  }
   ['teDesc','teAmount','teNote'].forEach(id=>$(id).value='');
 }
 
@@ -5556,7 +5561,7 @@ function addOwnerExpense(){
 
   if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter a description and a valid amount.');
 
-  db.ownerExpenses.unshift({
+  const expense={
     desc,
     date:val('oeDate'),
     amount,
@@ -5564,12 +5569,16 @@ function addOwnerExpense(){
     paidBy:val('oePaidBy'),
     deductFromApartmentCash:val('oeDeductCash')==='yes',
     note:val('oeNote')
-  });
+  };
+  db.ownerExpenses.unshift(expense);
 
-  save();
+  if(!save()){
+    const index=db.ownerExpenses.indexOf(expense);
+    if(index!==-1)db.ownerExpenses.splice(index,1);
+    return;
+  }
   ['oeDesc','oeAmount','oeNote'].forEach(id=>$(id).value='');
 }
-
 function applyAdvance(){
   let t=db.tenants[selectedTenantIndex];
   let month=val('advMonth');
