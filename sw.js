@@ -5,6 +5,7 @@ const CORE_FILES=[
  './',
  './index.html',
  './manifest.json',
+ './dashboard-section1.js',
 ];
 
 /* Penny's welcome art and app icons are small enough to cache early.
