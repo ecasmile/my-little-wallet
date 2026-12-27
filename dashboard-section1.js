@@ -245,6 +245,20 @@
     window.render = wrappedRender;
   }
 
+  // Keep the Apartment figure in both its card and the expanded detail list in sync.
+  if (typeof window.renderMoneyOverview === 'function' && !window.renderMoneyOverview.__dashboardRentSync) {
+    const originalMoneyOverview = window.renderMoneyOverview;
+    const wrappedMoneyOverview = function () {
+      const result = originalMoneyOverview.apply(this, arguments);
+      const tileValue = $('moRentDue');
+      const detailValue = $('moRentDueDetail');
+      if (tileValue && detailValue) detailValue.textContent = tileValue.textContent;
+      return result;
+    };
+    wrappedMoneyOverview.__dashboardRentSync = true;
+    window.renderMoneyOverview = wrappedMoneyOverview;
+  }
+
   window.walletOpenDashboardSettings = settingsMenu;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyDashboard, { once: true });
   else applyDashboard();
