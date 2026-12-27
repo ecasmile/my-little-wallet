@@ -53,7 +53,7 @@
       #moneyhub .hub-history-import>summary{cursor:pointer;list-style:none;font-weight:800;color:#87547d;padding:5px}
       #moneyhub .hub-history-import>summary::-webkit-details-marker{display:none}
       #moneyhub .hub-history-import[open]>summary{padding-bottom:10px}
-      #moneyhub .hub-add-transaction img{width:42px!important;height:42px!important}
+      #moneyhub .hub-add-transaction .hub-add-plus{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font-size:38px;line-height:1;color:#fff;background:linear-gradient(145deg,#ef9ac4,#a98be3);box-shadow:inset 0 3px 6px #ffffffb8,0 6px 12px #9f679f38}
       @media(max-width:360px){#moneyhub .hub-tabs{gap:8px!important}#moneyhub .hub-tabs>.hub-tab{min-height:102px!important}#moneyhub .hub-tabs>.hub-tab>img{width:51px!important;height:51px!important}}
       @media(prefers-reduced-motion:reduce){#moneyhub .hub-tabs>.hub-tab{transition:none!important}}
     `;
@@ -93,7 +93,7 @@
       add.type = 'button';
       add.className = 'hub-tab hub-add-transaction';
       add.setAttribute('aria-label', 'Add Transaction');
-      add.innerHTML = '<img src="./icons/transaction.png?v=1" alt=""><span class="hub-tab-label">Add Transaction</span><span class="hub-tab-chevron" aria-hidden="true">＋</span>';
+      add.innerHTML = '<span class="hub-add-plus" aria-hidden="true">＋</span><span class="hub-tab-label">Add Transaction</span><span class="hub-tab-chevron" aria-hidden="true">＋</span>';
       add.addEventListener('click', () => {
         if (typeof window.walletGo === 'function') window.walletGo('home');
         window.setTimeout(() => { if (typeof window.walletToggleAddTransaction === 'function') window.walletToggleAddTransaction(); }, 80);
