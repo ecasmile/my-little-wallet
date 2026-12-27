@@ -7854,11 +7854,18 @@ function dreamHouseGoalName(){return 'Dream House & Lot'}
 function saveDreamHouseTarget(){
   const target=Number($('dreamHouseTargetInput')?.value);
   if(!Number.isFinite(target)||target<=0)return alert('Enter a house and lot target greater than zero.');
+  const hadDreamHouse=Object.prototype.hasOwnProperty.call(db,'dreamHouse');
+  const previousDreamHouse=hadDreamHouse?JSON.parse(JSON.stringify(db.dreamHouse)):null;
+  const previousGoals=JSON.parse(JSON.stringify(db.goals||[]));
   db.dreamHouse={...(db.dreamHouse||{}),target};
   const existing=db.goals.find(g=>g.name===dreamHouseGoalName());
   if(!existing)db.goals.push({id:'goal-dream-house-'+Date.now(),name:dreamHouseGoalName(),target,deadline:'',theme:'dreamland',dreamHouse:true});
   else existing.target=target;
-  save();
+  if(!save()){
+    if(hadDreamHouse)db.dreamHouse=previousDreamHouse;else delete db.dreamHouse;
+    db.goals=previousGoals;
+    return;
+  }
 }
 function monthlyLetterData(month){
   const rows=hubMoneyRows().filter(x=>(x.date||'').startsWith(month));
@@ -7883,11 +7890,16 @@ function renderMonthlyLetter(){
 }
 function saveMonthlyLetter(){
   const month=$('monthlyLetterMonth')?.value;if(!month)return alert('Choose a month first.');
+  const previousLetters=JSON.parse(JSON.stringify(db.monthlyLetters||[]));
   const data=monthlyLetterData(month);
   const old=db.monthlyLetters.findIndex(x=>x.month===month);
   const entry={...data,savedAt:new Date().toISOString()};
   if(old>=0)db.monthlyLetters[old]=entry;else db.monthlyLetters.unshift(entry);
-  save();alert('Penny’s monthly letter has been saved in your wallet.');
+  if(!save()){
+    db.monthlyLetters=previousLetters;
+    return;
+  }
+  alert('Penny’s monthly letter has been saved in your wallet.');
 }
 function addWalletMemory(){
   const title=$('memoryTitle')?.value.trim(),note=$('memoryNote')?.value.trim();
