@@ -7062,6 +7062,10 @@ function editRecord(key,index){
   }[key];
 
   if(!fields)return;
+  if(key==='personal'&&x.type==='Income'&&x.moneySource==='Extra Money'){
+    fields=fields.filter(field=>field!=='type'&&field!=='moneySource');
+    alert('Extra Money entries stay as income assigned to the Extra Money fund so balances remain accurate. You can still edit the date, description, source label, amount, method, and notes.');
+  }
   if(key==='personal'&&linkedBillSpend&&fields.includes('moneySource')){
     fields=fields.filter(field=>field!=='moneySource');
     alert('This expense is linked to a Money Hub deduction. To change its funding source or savings account, edit it from Money Hub so the correct balance can be checked.');
