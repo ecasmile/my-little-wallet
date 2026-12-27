@@ -8090,7 +8090,14 @@ async function requestWalletPersistence(){
 function addApartmentMaintenance(){
  const unit=$('aptMaintUnit')?.value.trim()||'',task=$('aptMaintTask')?.value.trim()||'',date=$('aptMaintDate')?.value||today,cost=Number($('aptMaintCost')?.value||0),status=$('aptMaintStatus')?.value||'Planned';
  if(!unit||!task)return alert('Enter the tenant/unit and maintenance description.');if(!Number.isFinite(cost)||cost<0)return alert('Enter a valid cost of zero or more.');
- db.apartmentMaintenance.unshift({unit,task,date,cost,status});save();['aptMaintUnit','aptMaintTask','aptMaintCost'].forEach(id=>$(id).value='');
+ const maintenance={unit,task,date,cost,status};
+ db.apartmentMaintenance.unshift(maintenance);
+ if(!save()){
+   const index=db.apartmentMaintenance.indexOf(maintenance);
+   if(index!==-1)db.apartmentMaintenance.splice(index,1);
+   return;
+ }
+ ['aptMaintUnit','aptMaintTask','aptMaintCost'].forEach(id=>$(id).value='');
 }
 function renderApartmentMaintenance(){
  const host=$('apartmentMaintenanceList');if(!host)return;
