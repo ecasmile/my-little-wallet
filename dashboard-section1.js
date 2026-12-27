@@ -34,7 +34,12 @@
       #homeLauncher{order:4;margin:0!important;padding:13px!important;border:1px solid #ffffff!important;border-radius:23px!important;background:linear-gradient(135deg,#ffffffd1,#ece5ffc7,#ffe8f4c7)!important;box-shadow:0 8px 22px #a970a61f,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
       #homeLauncher .home-launcher-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
       #homeLauncher .home-launcher-heading h2{margin:2px 0;font-size:17px}#homeLauncher .home-launcher-heading p{margin:0;font-size:11px}
-      #homeLauncher .home-backup-shortcut{display:none!important}
+      #homeLauncher .home-backup-shortcut{display:grid!important;place-items:center;flex:0 0 38px;width:38px;height:38px;min-height:38px!important;padding:3px!important;border:1px solid #ffffff!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#f5e8ff,#ffe8f4)!important;box-shadow:inset 0 2px 5px #fff,0 4px 10px #a068a033!important}
+      #homeLauncher .home-backup-shortcut img{width:29px;height:29px;object-fit:contain;filter:drop-shadow(0 3px 3px #76508045)}
+      #homeLauncher .home-launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:100%}
+      #homeLauncher .home-launcher-grid>button{min-height:112px!important}
+      #homeLauncher .home-launcher-grid>button .launcher-art{width:68px;height:68px}
+      .dashboard-more-tools-content .dashboard-family-shortcut{display:block;width:100%;min-height:48px;margin:8px 0;padding:10px 14px;border:1px solid #ffffff;border-radius:15px;color:#80517f;font-weight:750;background:linear-gradient(145deg,#fff,#f3e9ff,#ffe8f4);box-shadow:inset 0 2px 5px #fff,0 4px 10px #a068a022}
       #homeLauncher .home-launcher-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:10px}
       #homeLauncher .home-launcher-grid>button{min-width:0;min-height:128px!important;border-radius:24px!important;border:1px solid #ffffff!important;background:linear-gradient(145deg,#ffffffeB,#f6e9ffb3,#ffe8f4c2)!important;box-shadow:inset 0 2px 8px #fff,0 8px 18px #9f679f26!important;color:#80517f!important}
       #homeLauncher .home-launcher-grid>button .menu-icon{display:grid;place-items:center}
@@ -178,6 +183,12 @@
     more.className = 'dashboard-more-tools';
     more.innerHTML = '<summary>More wallet tools</summary><div class="dashboard-more-tools-content"></div>';
     const moreContent = more.querySelector('.dashboard-more-tools-content');
+    // Keep the two primary dashboard destinations uncluttered; retain Family Money in More tools.
+    const familyShortcut = launcher?.querySelector('button[onclick*="walletGo(\'family\')"]');
+    if (familyShortcut) {
+      familyShortcut.classList.add('dashboard-family-shortcut');
+      moreContent.appendChild(familyShortcut);
+    }
     const keep = new Set([header, add, reminders, launcher, overview, recent, more]);
     [...home.children].filter(node => !keep.has(node)).forEach(node => moreContent.appendChild(node));
 
