@@ -8043,7 +8043,15 @@ function renderPaydayPlan(){
 function savePaydayPlan(){
  const month=$('payPlanMonth')?.value||today.slice(0,7),cutoff=$('payPlanCutoff')?.value||'15th';if(!/^\d{4}-\d{2}$/.test(month))return alert('Choose a valid planning month.');
  const plan={month,cutoff};for(const key of ['income','bills','essentials','savings','personal']){const n=Number($('payPlan'+key[0].toUpperCase()+key.slice(1))?.value||0);if(!Number.isFinite(n)||n<0)return alert('Planned amounts must be zero or more.');plan[key]=n;}
- const index=db.paydayPlans.findIndex(x=>x.month===month&&x.cutoff===cutoff);if(index>=0)db.paydayPlans[index]=plan;else db.paydayPlans.unshift(plan);save();renderPaydayPlan();
+ const index=db.paydayPlans.findIndex(x=>x.month===month&&x.cutoff===cutoff);
+ const previous=index>=0?db.paydayPlans[index]:null;
+ if(index>=0)db.paydayPlans[index]=plan;else db.paydayPlans.unshift(plan);
+ if(!save()){
+   if(index>=0)db.paydayPlans[index]=previous;
+   else{const addedIndex=db.paydayPlans.indexOf(plan);if(addedIndex!==-1)db.paydayPlans.splice(addedIndex,1);}
+   return;
+ }
+ renderPaydayPlan();
 }
 function renderSmartSpendingInsights(){
  const host=$('smartSpendingInsights');if(!host)return;const now=new Date(today+'T12:00:00'),month=today.slice(0,7),prevDate=new Date(now.getFullYear(),now.getMonth()-1,1),prevMonth=prevDate.getFullYear()+'-'+String(prevDate.getMonth()+1).padStart(2,'0');
