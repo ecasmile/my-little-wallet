@@ -5344,7 +5344,7 @@ mIncome.textContent=money(inc);mSpend.textContent=money(sp);mSavings.textContent
 const salaryLinkedIds=new Set((db.hubSalary||[]).map(x=>x.personalLinkId||x.id).filter(Boolean));
 const salaryReceived=(db.hubSalary||[]).reduce((n,x)=>n+(Number(x.amount)||0),0)
   +(db.personal||[]).filter(x=>x.type==='Income'&&x.moneySource==='Salary'&&(!x.hubLinkId||!salaryLinkedIds.has(x.hubLinkId))).reduce((n,x)=>n+(Number(x.amount)||0),0);
-const extraReceived=(db.personal||[]).filter(x=>x.type==='Income'&&x.moneySource==='Extra Money').reduce((n,x)=>n+(Number(x.amount)||0),0);
+const extraReceived=(db.personal||[]).filter(x=>x.type==='Income'&&x.moneySource==='Extra Money').reduce((n,x)=>n+(Number(x.amount)||0),0)+(db.historicalRecords||[]).filter(x=>x.category==='personal'&&x.counted&&x.recordType==='Income'&&x.moneySource==='Extra Money').reduce((n,x)=>n+(Number(x.amount)||0),0);
 const homeFundPut=(id,value)=>{const el=$(id);if(el)el.textContent=money(value);};
 homeFundPut('homeSalaryReceived',salaryReceived);
 homeFundPut('homeSalaryBalance',hubFundBalance('Salary'));
