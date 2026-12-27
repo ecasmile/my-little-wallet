@@ -23,7 +23,9 @@ function build(){
  myAccounts.body.appendChild(snapshot);myAccounts.body.appendChild(accounts);if(emergency)myAccounts.body.appendChild(emergency);
  summary.body.appendChild(activity);summary.body.appendChild(history);
  goalsFold.body.appendChild(envelopes);
- [...goals.children].filter(x=>!x.classList.contains('hidden')).forEach(x=>garden.body.appendChild(x));
+ const goalForm=goals.querySelector('.race-create-card'),goalList=$('gList'),gardenIntro=goals.querySelector('.panda-race-intro'),collection=goals.querySelector('#dreamlandCollection')?.closest('.card');
+ if(goalForm)goalsFold.body.appendChild(goalForm);if(goalList)goalsFold.body.appendChild(goalList);
+ if(gardenIntro)garden.body.appendChild(gardenIntro);if(collection)garden.body.appendChild(collection);
  goals.classList.add('hidden');goals.style.setProperty('display','none','important');
  const flowerHost=document.createElement('div');flowerHost.id='s5FlowerOverall';garden.body.insertBefore(flowerHost,garden.body.firstChild);
  main.replaceChildren(myAccounts.node,contrib.node,withdraw.node,goalsFold.node,garden.node,summary.node);
