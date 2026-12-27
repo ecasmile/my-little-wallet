@@ -4938,6 +4938,7 @@ function addPayment(){
     note:val('payNote')
   };
 
+  const snapshot=JSON.parse(JSON.stringify(db));
   if(purpose==='Old balance'){
     record.appliedOldAmount=Math.min(t.old,a);
     t.old=Math.max(0,t.old-a);
@@ -4948,7 +4949,7 @@ function addPayment(){
   }
 
   db.payments.unshift(record);
-  save();
+  if(!save()){Object.keys(db).forEach(name=>delete db[name]);Object.assign(db,snapshot);return;}
   $('payAmount').value='';
   $('payNote').value='';
 }
@@ -4958,15 +4959,9 @@ function addRentalExpense(){
 
   if(!desc||!Number.isFinite(a)||a<=0)return alert('Enter an expense description and a valid positive amount.');
 
-  db.rentalExpenses.unshift({
-    desc,
-    date:val('eDate'),
-    amount:a,
-    paidBy:val('ePaidBy'),
-    deductFromApartmentCash:val('eDeductCash')==='yes'
-  });
-
-  save();
+  const expense={desc,date:val('eDate'),amount:a,paidBy:val('ePaidBy'),deductFromApartmentCash:val('eDeductCash')==='yes'};
+  db.rentalExpenses.unshift(expense);
+  if(!save()){const index=db.rentalExpenses.indexOf(expense);if(index>=0)db.rentalExpenses.splice(index,1);return;}
   $('eDesc').value='';
   $('eAmount').value='';
 }
@@ -6713,8 +6708,9 @@ function addBill(){
   let name=val('bName').trim(),total=Number(val('bTotal')),paid=Number(val('bPaid'))||0;
   if(!name||!Number.isFinite(total)||total<=0)return alert('Enter a bill name and a valid total amount.');
   if(paid<0||paid>total)return alert('Already paid must be between ₱0 and the total amount.');
-  db.bills.push({name,type:val('bType'),total,paid,due:val('bDue'),note:val('bNote')});
-  save();$('bName').value='';$('bTotal').value='';$('bPaid').value='0';
+  const bill={name,type:val('bType'),total,paid,due:val('bDue'),note:val('bNote')};
+  db.bills.push(bill);
+  if(!save()){const index=db.bills.indexOf(bill);if(index>=0)db.bills.splice(index,1);return;}$('bName').value='';$('bTotal').value='';$('bPaid').value='0';
 }
 function payBill(){let b=db.bills[+val('bSelect')],a=Number(val('bpAmount')),source=val('bpSource')||'Salary',account=val('bpAccount').trim(),date=val('bpDate')||today;if(!b||!Number.isFinite(a)||a<=0)return alert('Choose a bill and enter a valid positive payment.');let remaining=Math.max(0,(Number(b.total)||0)-(Number(b.paid)||0));if(a>remaining+.001)return alert('Payment is greater than the remaining balance.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(a>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money. Choose another source or update its balance first.');const snapshot=JSON.parse(JSON.stringify(db));if(!b.id)b.id='bill-'+Date.now()+'-'+Math.floor(Math.random()*100000);const id='billpay-'+Date.now()+'-'+Math.floor(Math.random()*100000);b.paid=(Number(b.paid)||0)+a;db.billPayments.unshift({id,billId:b.id,name:b.name,date,amount:a,source,account:source==='Savings'?account:'',hubLinkId:id});db.hubSpend.unshift({id,personalLinkId:source==='Apartment'?'':id,billPaymentId:id,billId:b.id,date,desc:'Payment: '+b.name,category:'Bills / subscriptions',source,account:source==='Savings'?account:'',amount:a,notes:'Added from Bills & Debts'});if(source!=='Apartment')db.personal.unshift({id,hubLinkId:id,type:'Expense',date,desc:'Payment: '+b.name,cat:'Bills / subscriptions',cut:'Other',moneySource:source,amount:a,method:'',notes:'Added from Bills & Debts'});if(!save()){Object.keys(db).forEach(name=>delete db[name]);Object.assign(db,snapshot);return;}$('bpAmount').value='';$('bpAccount').value='';}
 function renderV2(){
