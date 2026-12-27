@@ -5205,6 +5205,7 @@ function historicalImportConfirm(){
   if(x.category==='rent'&&!String(x.tenant||'').trim())return alert('Choose a tenant for: '+x.description);
   if(x.category==='debt'&&(!x.debtType||x.debtType==='unclear'))return alert('Choose the debt activity for: '+x.description);
  }
+ const previousHistoricalRecords=Array.isArray(db.historicalRecords)?db.historicalRecords.slice():null;
  if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];
  const batchId='history-'+Date.now();
  chosen.forEach(x=>{
@@ -5222,7 +5223,11 @@ function historicalImportConfirm(){
   });
  });
  const count=chosen.length;
- if(!save())return;
+ if(!save()){
+  if(previousHistoricalRecords)db.historicalRecords=previousHistoricalRecords;
+  else delete db.historicalRecords;
+  return;
+ }
  historicalImportCandidates=[];historicalImportRenderReview();
  if($('historicalImportStatus'))$('historicalImportStatus').textContent='Saved '+count+' historical record(s). Current balances and rent calculations were not changed.';
  alert('Saved '+count+' historical record(s). They remain history-only and do not change current balances.');
