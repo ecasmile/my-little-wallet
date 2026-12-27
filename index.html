@@ -5070,7 +5070,7 @@ async function importData(){
    if(extras.sinkingFunds!==undefined)sinkingFunds=extras.sinkingFunds;
    if(extras.categoryBudgets!==undefined)categoryBudgets=extras.categoryBudgets;
   }
-  delete d.receiptPhotos;delete d.walletExtras;delete d.walletBackupMeta;db=d;save();
+  delete d.receiptPhotos;delete d.walletExtras;delete d.walletBackupMeta;db=d;if(!save())throw new Error('The restored wallet could not be saved on this device. Your previous wallet has been kept.');
   alert('Backup restored successfully, including '+photos.length+' receipt photo(s)'+(extras?' and supported extra wallet data.':'.'));
  }catch(e){
   db=previousDb;
