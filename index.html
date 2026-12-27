@@ -4731,7 +4731,7 @@ try{
 }
 if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];
 if(!Array.isArray(db.monthlyLetters))db.monthlyLetters=[];if(!Array.isArray(db.walletMemories))db.walletMemories=[];if(!Array.isArray(db.recurringReminders))db.recurringReminders=[];if(!db.dreamHouse||typeof db.dreamHouse!=='object'||Array.isArray(db.dreamHouse))db.dreamHouse={target:0};
-const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','hubBorrowings','hubBorrowingRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance','familyTransactions'];
+const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','hubBorrowings','hubBorrowingRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance','familyTransactions','familyCardTransactions'];
 collectionKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
 db.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
 const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
