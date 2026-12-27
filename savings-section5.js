@@ -47,7 +47,7 @@ function saveWithdrawal(){
  const entry={id:'saving-'+Date.now()+'-'+Math.floor(Math.random()*10000),account,type:'Withdrawal',date,amount,goal,note};
  const linked={id:'saving-debt-'+entry.id,savingsId:entry.id,account,ref:'Savings used · '+account+' · '+note,type:'Amount used',date,amount,source:'savings-withdrawal'};
  d.savings.unshift(entry);d.repay.unshift(linked);
- if(typeof window.save==='function'&&!window.save()){d.savings.shift();d.repay.shift();return;}
+ const bridge=window.walletFamilyBridge;if(!bridge||typeof bridge.save!=='function'){d.savings.shift();d.repay.shift();return alert('Wallet saving is not ready. Your withdrawal was not saved. Please try again.');}if(!bridge.save()){d.savings.shift();d.repay.shift();return;}
  ['s5WithdrawAmount','s5WithdrawGoal','s5WithdrawNote'].forEach(id=>$(id).value='');renderFlower();
 }
 function wrapSavingsShow(){if(typeof window.savingsShow!=='function'||window.savingsShow.__s5)return;const old=window.savingsShow;window.savingsShow=function(which){if(which==='garden'){const a=$('savingsMainPanel'),r=$('savingsRepayPanel');if(a)a.classList.remove('hidden');if(r)r.classList.add('hidden');const fold=document.querySelector('#savingsMainPanel .s5-garden');if(fold){fold.open=true;fold.scrollIntoView({behavior:'smooth',block:'start'});}return;}old(which);};window.savingsShow.__s5=true;}
