@@ -1,0 +1,219 @@
+/* Dashboard Section 1 — safe layout layer.
+   Keeps the existing data model and transaction handlers intact. */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+
+  function installStyles() {
+    if ($('dashboardSection1Styles')) return;
+    const style = document.createElement('style');
+    style.id = 'dashboardSection1Styles';
+    style.textContent = `
+      #home.wallet-dashboard-v1{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%}
+      .dashboard-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 8px}
+      .dashboard-topbar h1{margin:0;color:#9d3979;font-size:clamp(21px,5.5vw,27px);letter-spacing:-.5px;text-shadow:0 1px #fff}
+      .dashboard-settings-button{width:40px;height:40px;flex:0 0 40px;padding:0!important;display:grid;place-items:center;border-radius:50%!important;border:1px solid #ffffff!important;color:#855b9e!important;font-size:19px!important;background:linear-gradient(145deg,#ffffffed,#eee2ffcc)!important;box-shadow:inset 0 2px 5px #fff,0 5px 14px #8e60a42e!important}
+      #centralAddTransaction{order:1;margin:0!important;padding:10px!important;border:1px solid #ffffff!important;border-radius:23px!important;background:linear-gradient(135deg,#ffffffd1,#ffe2f2b8,#e7deffb8)!important;box-shadow:0 9px 24px #b1689e24,inset 0 2px 8px #ffffff!important;backdrop-filter:blur(14px)}
+      .central-add-entry-button{width:100%;min-height:66px;display:flex!important;align-items:center;gap:12px;padding:11px 14px!important;border:1px solid #ffffff!important;border-radius:18px!important;color:#873d78!important;text-align:left;background:linear-gradient(135deg,#fffaff,#ffe8f4 55%,#eee5ff)!important;box-shadow:inset 0 2px 5px #fff,0 5px 14px #b5679d29!important}
+      .central-add-entry-button strong{display:block;font-size:16px;line-height:1.25}.central-add-entry-button small{display:block;margin-top:3px;color:#936e91;font-size:11px}
+      .central-add-entry-plus{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:50%;font-size:25px;color:#fff;background:linear-gradient(145deg,#ed91c1,#a98be3);box-shadow:inset 0 2px 4px #ffffff88,0 4px 10px #a66a9d66}
+      .central-add-entry-chevron{margin-left:auto;font-size:19px}.central-add-entry-choices{padding:8px 4px 4px}
+      .central-add-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .central-add-entry-grid button{min-height:56px!important;border-radius:17px!important;border:1px solid #ffffff!important;color:#80547f!important;font-weight:750!important;background:linear-gradient(145deg,#fffffff2,#f5e8ffd6,#ffe7f4dc)!important;box-shadow:inset 0 2px 5px #fff,0 5px 12px #a068a026!important}
+      #homeReminders{order:2;margin:0!important;padding:12px!important;overflow:hidden;border:1px solid #ffffff!important;border-radius:24px!important;background:linear-gradient(135deg,#fff4fade,#efe8ffd1,#e1f5f4c2)!important;box-shadow:0 8px 22px #a970a621,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
+      #homeReminders .penny-orbit-stage{margin:0 0 10px!important}
+      #homeReminders .penny-hero{display:flex!important;flex-direction:row!important;align-items:center!important;text-align:left!important;gap:12px!important;margin:0!important;padding:8px!important;border:0!important;border-radius:18px!important;background:#ffffff61!important;box-shadow:none!important}
+      #homeReminders .penny-welcome-picture{width:90px;min-height:90px;flex:0 0 90px}
+      #homeReminders .penny-welcome-picture img{width:88px!important;height:88px!important;max-width:100%!important}
+      #homeReminders .penny-welcome-message{min-width:0;flex:1}
+      #homeReminders .penny-welcome-message h2{font-size:clamp(14px,3.8vw,17px)!important;line-height:1.3;margin:0 0 4px!important}
+      #homeReminders .penny-welcome-message p{font-size:11px!important;line-height:1.4}
+      #homeReminders .home-section-heading h2{font-size:16px;margin:2px 0 4px}#homeReminders .home-section-heading p{margin:0 0 8px}
+      #homeReminders .money-overview-watchlist{padding:8px 10px;border-radius:16px;background:#ffffff7a;border:1px solid #ffffffd1}
+      #homeReminders .home-penny-tip,#homeReminders .penny-home-cheer{margin-top:9px}
+      #homeLauncher{order:3;margin:0!important;padding:13px!important;border:1px solid #ffffff!important;border-radius:23px!important;background:linear-gradient(135deg,#ffffffd1,#ece5ffc7,#ffe8f4c7)!important;box-shadow:0 8px 22px #a970a61f,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
+      #homeLauncher .home-launcher-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+      #homeLauncher .home-launcher-heading h2{margin:2px 0;font-size:17px}#homeLauncher .home-launcher-heading p{margin:0;font-size:11px}
+      #homeLauncher .home-backup-shortcut{display:none!important}
+      #homeLauncher .home-launcher-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:10px}
+      #homeLauncher .home-launcher-grid>button{min-width:0;min-height:128px!important;border-radius:24px!important;border:1px solid #ffffff!important;background:linear-gradient(145deg,#ffffffeB,#f6e9ffb3,#ffe8f4c2)!important;box-shadow:inset 0 2px 8px #fff,0 8px 18px #9f679f26!important;color:#80517f!important}
+      #homeLauncher .home-launcher-grid>button .menu-icon{display:grid;place-items:center}
+      #homeLauncher .home-launcher-grid>button .launcher-art{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 7px 8px #754b832e)}
+      #homeLauncher .home-launcher-grid>button b{font-size:13px;line-height:1.25}
+      #moneyOverview{order:4;margin:0!important;padding:13px!important;border:1px solid #ffffff!important;border-radius:24px!important;background:linear-gradient(135deg,#ffffffd6,#eee7ffc5,#ffebf5c7)!important;box-shadow:0 8px 22px #a970a61f,inset 0 2px 8px #fff!important;backdrop-filter:blur(14px)}
+      #moneyOverview .money-overview-heading{display:flex;align-items:center;gap:8px}
+      #moneyOverview .money-overview-heading h2{font-size:17px;margin:2px 0}#moneyOverview .money-overview-heading p{font-size:11px;margin:0}
+      #moneyOverview .money-overview-heading img{width:54px;height:54px;object-fit:contain}
+      #moneyOverview .money-overview-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:12px}
+      #moneyOverview .money-overview-tile{position:relative;min-width:0;min-height:116px;padding:12px 10px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;overflow:hidden;cursor:pointer;transform-style:preserve-3d;transition:transform .32s ease,opacity .25s ease,box-shadow .25s ease;border:1px solid #ffffff!important;border-radius:22px!important;background:linear-gradient(145deg,#ffffffe8,#f4e9ffbf,#ffe6f5c2)!important;box-shadow:inset 0 2px 8px #fff,0 6px 15px #9f679f24!important;-webkit-tap-highlight-color:transparent}
+      #moneyOverview .money-overview-tile:before{content:"";position:absolute;inset:5px;border-radius:17px;border:1px solid #ffffff9e;pointer-events:none}
+      #moneyOverview .money-overview-tile .overview-tile-icon{width:31px;height:31px;object-fit:contain}
+      #moneyOverview .money-overview-tile small{font-size:11px;line-height:1.25;color:#875f85}
+      #moneyOverview .money-overview-tile strong{font-size:clamp(15px,4vw,19px);line-height:1.2;overflow-wrap:anywhere;color:#9b397b}
+      #moneyOverview .money-overview-tile span{font-size:10px;line-height:1.25;color:#977c99}
+      #moneyOverview .money-overview-tile:after{content:attr(data-back);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;white-space:normal;line-height:1.45;font-size:11px;font-weight:700;color:#80547f;border-radius:22px;background:linear-gradient(145deg,#fffffff7,#ece0fff5,#ffe5f3f5);border:1px solid #fff;box-shadow:inset 0 2px 8px #fff;transform:rotateY(180deg);backface-visibility:hidden}
+      #moneyOverview .money-overview-tile.is-flipped{transform:rotateY(180deg)}
+      #moneyOverview .money-overview-tile.spotlight{grid-column:1/-1;min-height:150px;transform:scale(1.015);z-index:2;box-shadow:inset 0 2px 9px #fff,0 10px 22px #9f679f38!important}
+      #moneyOverview.spotlight-mode .money-overview-tile:not(.spotlight){transform:scale(.88);opacity:.62}
+      #moneyOverview .money-overview-detail,#moneyOverview .money-overview-progress,#moneyOverview .money-overview-actions{margin-top:10px}
+      #homeRecent{order:5;margin:0!important;padding:12px!important;border:1px solid #ffffff!important;border-radius:22px!important;background:linear-gradient(135deg,#ffffffdc,#efe7ffc7,#ffebf5c7)!important;box-shadow:0 7px 19px #a970a61f,inset 0 2px 7px #fff!important;backdrop-filter:blur(12px)}
+      #homeRecent .home-recent-collapse>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
+      #homeRecent .home-recent-collapse>summary::-webkit-details-marker{display:none}
+      #homeRecent .home-recent-summary-copy strong{display:block;color:#9d3979;font-size:15px}
+      #homeRecent .home-recent-summary-copy small{display:block;color:#987c96;font-size:10px}
+      #homeRecent #recent{margin-top:10px}
+      .dashboard-more-tools{order:6;margin:0 0 10px;padding:10px 12px;border:1px solid #ffffffd9;border-radius:18px;background:#ffffff75;color:#865b80}
+      .dashboard-more-tools>summary{cursor:pointer;font-weight:750;list-style:none}
+      .dashboard-more-tools>summary::-webkit-details-marker{display:none}
+      .dashboard-more-tools[open]>summary{padding-bottom:8px;border-bottom:1px solid #efd9e9}
+      .dashboard-more-tools-content>*{margin-top:10px}
+      .dashboard-settings-popover{position:fixed;inset:0;z-index:1000000;display:flex;align-items:flex-start;justify-content:flex-end;padding:68px 14px 14px;background:#472c4b2e}
+      .dashboard-settings-menu{width:min(260px,90vw);padding:14px;border:1px solid #fff;border-radius:20px;background:linear-gradient(145deg,#fffaff,#f0e7ff,#ffeaf4);box-shadow:0 12px 35px #53355c38}
+      .dashboard-settings-menu h3{margin:0 0 10px;color:#934477}.dashboard-settings-menu button{width:100%;margin:5px 0!important;border-radius:14px!important}
+      @media(max-width:390px){#homeReminders .penny-welcome-picture{width:76px;min-height:76px;flex-basis:76px}#homeReminders .penny-welcome-picture img{width:74px!important;height:74px!important}#homeLauncher .home-launcher-grid>button{min-height:112px!important}#homeLauncher .home-launcher-grid>button .launcher-art{width:66px;height:66px}#moneyOverview .money-overview-tile{min-height:108px;padding:9px 7px!important}}
+      @media(prefers-reduced-motion:reduce){#moneyOverview .money-overview-tile{transition:none!important}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  function settingsMenu() {
+    const old = $('dashboardSettingsPopover');
+    if (old) { old.remove(); return; }
+    const overlay = document.createElement('div');
+    overlay.id = 'dashboardSettingsPopover';
+    overlay.className = 'dashboard-settings-popover';
+    overlay.innerHTML = '<div class="dashboard-settings-menu" role="dialog" aria-label="Dashboard settings"><h3>Settings</h3><button type="button" data-settings-backup>Backup &amp; Trash</button><button type="button" data-settings-close>Close</button></div>';
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay || event.target.closest('[data-settings-close]')) overlay.remove();
+      if (event.target.closest('[data-settings-backup]')) {
+        overlay.remove();
+        if (typeof window.walletGo === 'function') window.walletGo('backup');
+      }
+    });
+    document.body.appendChild(overlay);
+  }
+
+  function addOverviewInteractions() {
+    const overview = $('moneyOverview');
+    if (!overview || overview.dataset.dashboardInteractions === 'yes') return;
+    overview.dataset.dashboardInteractions = 'yes';
+    const tiles = [...overview.querySelectorAll('.money-overview-tile')];
+    const copy = [
+      'Personal available balance from tracked Salary and Extra Money funds. Tap again to return.',
+      'Current total across tracked savings accounts. Tap again to return.',
+      'Outstanding bills and debts, with repayment progress and reminders below. Tap again to return.',
+      'Apartment rent still due for the current month. Open Apartment for the full rent tracker.'
+    ];
+    tiles.forEach((tile, index) => {
+      tile.dataset.back = copy[index] || 'Open this section for more details.';
+      tile.setAttribute('role', 'button');
+      tile.setAttribute('tabindex', '0');
+      tile.setAttribute('aria-label', 'Show details for ' + (tile.querySelector('small')?.textContent || 'financial category'));
+      let lastTap = 0;
+      let pending = null;
+      const activate = () => {
+        const now = Date.now();
+        if (now - lastTap < 340) {
+          clearTimeout(pending); lastTap = 0;
+          overview.classList.add('spotlight-mode');
+          tiles.forEach(item => { item.classList.remove('spotlight'); item.classList.remove('is-flipped'); });
+          tile.classList.add('spotlight');
+          return;
+        }
+        lastTap = now;
+        pending = setTimeout(() => {
+          if (overview.classList.contains('spotlight-mode')) {
+            overview.classList.remove('spotlight-mode');
+            tiles.forEach(item => item.classList.remove('spotlight'));
+          } else tile.classList.toggle('is-flipped');
+        }, 350);
+      };
+      tile.addEventListener('click', activate);
+      tile.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); }
+      });
+    });
+  }
+
+  function applyDashboard() {
+    const home = $('home');
+    if (!home || home.dataset.dashboardSection1 === 'yes') return;
+    home.dataset.dashboardSection1 = 'yes';
+    home.classList.add('wallet-dashboard-v1');
+    installStyles();
+
+    const header = document.createElement('div');
+    header.className = 'dashboard-topbar';
+    header.innerHTML = '<h1>My Little Wallet 🐼</h1><button type="button" class="dashboard-settings-button" aria-label="Settings" title="Settings">⚙</button>';
+    header.querySelector('button').addEventListener('click', settingsMenu);
+
+    const add = $('centralAddTransaction');
+    const reminders = $('homeReminders');
+    const launcher = $('homeLauncher');
+    const overview = $('moneyOverview');
+    const recent = $('homeRecent');
+    const pennyStage = home.querySelector('.penny-orbit-stage');
+    const pennyTip = home.querySelector('.home-penny-tip');
+    const pennyCheer = home.querySelector('.penny-home-cheer');
+
+    if (reminders && pennyStage) reminders.insertBefore(pennyStage, reminders.firstChild);
+    if (reminders && pennyTip) reminders.appendChild(pennyTip);
+    if (reminders && pennyCheer) reminders.appendChild(pennyCheer);
+
+    // Keep older tools and their IDs intact in one collapsed area.
+    const more = document.createElement('details');
+    more.className = 'dashboard-more-tools';
+    more.innerHTML = '<summary>More wallet tools</summary><div class="dashboard-more-tools-content"></div>';
+    const moreContent = more.querySelector('.dashboard-more-tools-content');
+    const keep = new Set([header, add, reminders, launcher, overview, recent, more]);
+    [...home.children].filter(node => !keep.has(node)).forEach(node => moreContent.appendChild(node));
+
+    if (add) home.appendChild(add);
+    if (reminders) home.appendChild(reminders);
+    if (launcher) home.appendChild(launcher);
+    if (overview) home.appendChild(overview);
+    if (recent) home.appendChild(recent);
+    home.appendChild(more);
+    home.insertBefore(header, home.firstChild);
+
+    // The approved Financial Overview order is Personal, Savings, Debt, Apartment.
+    if (overview) {
+      const heading = overview.querySelector('.money-overview-heading h2');
+      const description = overview.querySelector('.money-overview-heading p');
+      if (heading) heading.textContent = 'Financial Overview';
+      if (description) description.textContent = 'A quick view of your four main areas.';
+      const tiles = [...overview.querySelectorAll('.money-overview-tile')];
+      const funds = tiles.find(tile => tile.querySelector('#moFunds'));
+      const savings = tiles.find(tile => tile.querySelector('#moSavings'));
+      const debt = tiles.find(tile => tile.querySelector('#moDebt'));
+      const lent = tiles.find(tile => tile.querySelector('#moLent'));
+      if (funds) {
+        const small = funds.querySelector('small'); if (small) small.textContent = 'Personal available balance';
+        const span = funds.querySelector('span'); if (span) span.textContent = 'Salary + Extra Money';
+      }
+      if (savings) {
+        const small = savings.querySelector('small'); if (small) small.textContent = 'Total savings';
+        const span = savings.querySelector('span'); if (span) span.textContent = 'Across tracked accounts';
+      }
+      if (debt) {
+        const small = debt.querySelector('small'); if (small) small.textContent = 'Debt remaining';
+        const span = debt.querySelector('span'); if (span) span.textContent = 'Bills and debts still unpaid';
+      }
+      if (lent) {
+        const small = lent.querySelector('small'); if (small) small.textContent = 'Apartment rent due';
+        const amount = lent.querySelector('#moLent'); if (amount) amount.id = 'moRentDue';
+        const span = lent.querySelector('span'); if (span) span.textContent = 'Outstanding this month';
+        lent.classList.remove('lent'); lent.classList.add('apartment');
+      }
+      const detailRent = overview.querySelector('.money-overview-detail #moRentDue');
+      if (detailRent) detailRent.id = 'moRentDueDetail';
+      const grid = overview.querySelector('.money-overview-grid');
+      if (grid) [funds, savings, debt, lent].filter(Boolean).forEach(tile => grid.appendChild(tile));
+      addOverviewInteractions();
+    }
+  }
+
+  window.walletOpenDashboardSettings = settingsMenu;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyDashboard, { once: true });
+  else applyDashboard();
+})();
