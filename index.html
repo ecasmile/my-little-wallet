@@ -7124,7 +7124,19 @@ function editRecord(key,index){
     changes[field]=value;
   }
 
-  if(key==='hubLoanRepayments'){let loan=db.hubLoans.find(l=>l.id===x.loanId);let otherPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.loanId&&r!==x).reduce((n,r)=>n+(+r.amount||0),0);if(!loan||changes.amount>loan.amount-otherPaid){alert('Repayment cannot exceed the linked loan balance.');return;}}
+  if(key==='hubLoanRepayments'){
+    const loan=db.hubLoans.find(l=>l.id===x.loanId);
+    const otherPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.loanId&&r!==x).reduce((n,r)=>n+(Number(r.amount)||0),0);
+    const nextAmount=Number(changes.amount??x.amount);
+    const nextDestination=String(changes.destination??x.destination??'').trim();
+    const nextAccount=nextDestination==='Savings'?String(changes.account??x.account??'').trim():'';
+    if(!loan||!Number.isFinite(nextAmount)||nextAmount<=0||nextAmount>Number(loan.amount||0)-otherPaid+.00001){alert('Repayment must be valid and cannot exceed the linked loan balance.');return;}
+    if(!['Salary','Extra Money','Savings'].includes(nextDestination)){alert('Choose a valid repayment destination.');return;}
+    if(nextDestination==='Savings'&&!nextAccount){alert('Enter the exact savings account name.');return;}
+    changes.amount=nextAmount;
+    changes.destination=nextDestination;
+    changes.account=nextDestination==='Savings'?nextAccount:'';
+  }
   if(key==='hubLoans'){let alreadyPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.id).reduce((n,r)=>n+(+r.amount||0),0);if(changes.amount<alreadyPaid){alert('Loan principal cannot be lower than repayments already recorded.');return;}}
   if(key==='hubLoans'){
     const nextSource=String(changes.source??x.source??'').trim();
