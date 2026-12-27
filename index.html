@@ -5389,8 +5389,9 @@ tList.innerHTML=db.tenants.map((t,i)=>{
 eList.innerHTML=db.rentalExpenses.map((x,i)=>
   line(x.desc,x.date,x.amount,'rentalExpenses',i)
 ).join('')||'<span class="muted">No rental expenses yet.</span>';
+const recentLinkedMoneyHubIds=new Set([...(db.hubSalary||[]),...(db.hubSpend||[])].map(x=>x.personalLinkId||x.id).filter(Boolean));
 const recentRows=[
- ...db.personal.map(x=>({date:x.date,title:x.desc||'Personal record',detail:'Personal · '+(x.cat||x.type||'Entry'),amount:(x.type==='Expense'?-1:1)*(+x.amount||0)})),
+ ...db.personal.filter(x=>!x.hubLinkId||!recentLinkedMoneyHubIds.has(x.hubLinkId)).map(x=>({date:x.date,title:x.desc||'Personal record',detail:'Personal · '+(x.cat||x.type||'Entry'),amount:(x.type==='Expense'?-1:1)*(+x.amount||0)})),
  ...db.savings.map(x=>({date:x.date,title:x.account||'Savings',detail:'Savings · '+(x.type||'Transaction'),amount:(x.type==='Deposit'||x.type==='Transfer in'?1:-1)*(+x.amount||0)})),
  ...db.hubSalary.map(x=>({date:x.date,title:'Salary received',detail:'Money Hub · '+(x.cutoff||'Salary'),amount:+x.amount||0})),
  ...db.hubSpend.map(x=>({date:x.date,title:x.desc||'Spending',detail:'Money Hub · '+(x.category||'Spending'),amount:-(+x.amount||0)})),
