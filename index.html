@@ -5594,15 +5594,13 @@ function applyAdvance(){
   if(amount>available+0.001)return alert('The amount is greater than the available advance credit.');
   if(amount>due+0.001)return alert('The amount is greater than the rent still due for that month.');
 
-  db.advanceApplications.unshift({
-    tenant:t.name,
-    date:today,
-    month,
-    amount,
-    note:val('advApplyNote')
-  });
-
-  save();
+  const application={tenant:t.name,date:today,month,amount,note:val('advApplyNote')};
+  db.advanceApplications.unshift(application);
+  if(!save()){
+    const index=db.advanceApplications.indexOf(application);
+    if(index!==-1)db.advanceApplications.splice(index,1);
+    return;
+  }
   $('advApplyAmount').value='';
   $('advApplyNote').value='';
 }
@@ -5622,15 +5620,13 @@ function applyTenantExpenseCredit(){
   if(amount>available+0.001)return alert('The amount is greater than the available tenant expense credit.');
   if(amount>due+0.001)return alert('The amount is greater than the rent still due for that month.');
 
-  db.tenantExpenseApplications.unshift({
-    tenant:t.name,
-    date:today,
-    month,
-    amount,
-    note:val('teApplyNote')
-  });
-
-  save();
+  const application={tenant:t.name,date:today,month,amount,note:val('teApplyNote')};
+  db.tenantExpenseApplications.unshift(application);
+  if(!save()){
+    const index=db.tenantExpenseApplications.indexOf(application);
+    if(index!==-1)db.tenantExpenseApplications.splice(index,1);
+    return;
+  }
   $('teApplyAmount').value='';
   $('teApplyNote').value='';
 }
