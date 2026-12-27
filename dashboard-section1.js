@@ -20,7 +20,7 @@
       .central-add-entry-chevron{margin-left:auto;font-size:19px}.central-add-entry-choices{padding:8px 4px 4px}
       .central-add-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
       .central-add-entry-grid button{min-height:56px!important;border-radius:17px!important;border:1px solid #ffffff!important;color:#80547f!important;font-weight:750!important;background:linear-gradient(145deg,#fffffff2,#f5e8ffd6,#ffe7f4dc)!important;box-shadow:inset 0 2px 5px #fff,0 5px 12px #a068a026!important}
-      #homeReminders{order:2;margin:0!important;padding:12px!important;overflow:hidden;border:1px solid #ffffff!important;border-radius:24px!important;background:linear-gradient(135deg,#fff4fade,#efe8ffd1,#e1f5f4c2)!important;box-shadow:0 8px 22px #a970a621,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
+      #homeReminders{order:3;margin:0!important;padding:12px!important;overflow:hidden;border:1px solid #ffffff!important;border-radius:24px!important;background:linear-gradient(135deg,#fff4fade,#efe8ffd1,#e1f5f4c2)!important;box-shadow:0 8px 22px #a970a621,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
       #homeReminders .penny-orbit-stage{margin:0 0 10px!important}
       #homeReminders .penny-hero{display:flex!important;flex-direction:row!important;align-items:center!important;text-align:left!important;gap:12px!important;margin:0!important;padding:8px!important;border:0!important;border-radius:18px!important;background:#ffffff61!important;box-shadow:none!important}
       #homeReminders .penny-welcome-picture{width:90px;min-height:90px;flex:0 0 90px}
@@ -31,7 +31,7 @@
       #homeReminders .home-section-heading h2{font-size:16px;margin:2px 0 4px}#homeReminders .home-section-heading p{margin:0 0 8px}
       #homeReminders .money-overview-watchlist{padding:8px 10px;border-radius:16px;background:#ffffff7a;border:1px solid #ffffffd1}
       #homeReminders .home-penny-tip,#homeReminders .penny-home-cheer{margin-top:9px}
-      #homeLauncher{order:3;margin:0!important;padding:13px!important;border:1px solid #ffffff!important;border-radius:23px!important;background:linear-gradient(135deg,#ffffffd1,#ece5ffc7,#ffe8f4c7)!important;box-shadow:0 8px 22px #a970a61f,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
+      #homeLauncher{order:4;margin:0!important;padding:13px!important;border:1px solid #ffffff!important;border-radius:23px!important;background:linear-gradient(135deg,#ffffffd1,#ece5ffc7,#ffe8f4c7)!important;box-shadow:0 8px 22px #a970a61f,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
       #homeLauncher .home-launcher-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
       #homeLauncher .home-launcher-heading h2{margin:2px 0;font-size:17px}#homeLauncher .home-launcher-heading p{margin:0;font-size:11px}
       #homeLauncher .home-backup-shortcut{display:none!important}
@@ -40,7 +40,7 @@
       #homeLauncher .home-launcher-grid>button .menu-icon{display:grid;place-items:center}
       #homeLauncher .home-launcher-grid>button .launcher-art{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 7px 8px #754b832e)}
       #homeLauncher .home-launcher-grid>button b{font-size:13px;line-height:1.25}
-      #moneyOverview{order:4;margin:0!important;padding:13px!important;border:1px solid #ffffff!important;border-radius:24px!important;background:linear-gradient(135deg,#ffffffd6,#eee7ffc5,#ffebf5c7)!important;box-shadow:0 8px 22px #a970a61f,inset 0 2px 8px #fff!important;backdrop-filter:blur(14px)}
+      #moneyOverview{order:5;margin:0!important;padding:13px!important;border:1px solid #ffffff!important;border-radius:24px!important;background:linear-gradient(135deg,#ffffffd6,#eee7ffc5,#ffebf5c7)!important;box-shadow:0 8px 22px #a970a61f,inset 0 2px 8px #fff!important;backdrop-filter:blur(14px)}
       #moneyOverview .money-overview-heading{display:flex;align-items:center;gap:8px}
       #moneyOverview .money-overview-heading h2{font-size:17px;margin:2px 0}#moneyOverview .money-overview-heading p{font-size:11px;margin:0}
       #moneyOverview .money-overview-heading img{width:54px;height:54px;object-fit:contain}
@@ -57,7 +57,7 @@
       #moneyOverview .money-overview-tile.spotlight{grid-column:1/-1;min-height:150px;transform:scale(1.015);z-index:2;box-shadow:inset 0 2px 9px #fff,0 10px 22px #9f679f38!important}
       #moneyOverview.spotlight-mode .money-overview-tile:not(.spotlight){transform:scale(.88);opacity:.62}
       #moneyOverview .money-overview-detail,#moneyOverview .money-overview-progress,#moneyOverview .money-overview-actions{margin-top:10px}
-      #homeRecent{order:5;margin:0!important;padding:12px!important;border:1px solid #ffffff!important;border-radius:22px!important;background:linear-gradient(135deg,#ffffffdc,#efe7ffc7,#ffebf5c7)!important;box-shadow:0 7px 19px #a970a61f,inset 0 2px 7px #fff!important;backdrop-filter:blur(12px)}
+      #homeRecent{order:2;margin:0!important;padding:12px!important;border:1px solid #ffffff!important;border-radius:22px!important;background:linear-gradient(135deg,#ffffffdc,#efe7ffc7,#ffebf5c7)!important;box-shadow:0 7px 19px #a970a61f,inset 0 2px 7px #fff!important;backdrop-filter:blur(12px)}
       #homeRecent .home-recent-collapse>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
       #homeRecent .home-recent-collapse>summary::-webkit-details-marker{display:none}
       #homeRecent .home-recent-summary-copy strong{display:block;color:#9d3979;font-size:15px}
