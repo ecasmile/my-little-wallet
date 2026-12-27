@@ -6893,7 +6893,7 @@ function restoreRecord(index){
     return;
   }
 }
-async async function permanentDelete(index){
+async function permanentDelete(index){
   const x=db.trash[index];
   if(!x)return;
   if(!await pennyConfirm(
