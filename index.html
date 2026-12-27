@@ -7928,16 +7928,26 @@ function addRecurringReminder(){
   if(!name)return alert('Enter a payment name.');
   if(!Number.isFinite(amount)||amount<0)return alert('Enter a valid amount.');
   if(!Number.isInteger(day)||day<1||day>31)return alert('Enter a due day from 1 to 31.');
-  db.recurringReminders.unshift({id:'reminder-'+Date.now(),name,amount,day,notes:$('recurringNotes').value.trim(),active:true});
-  ['recurringName','recurringAmount','recurringDay','recurringNotes'].forEach(id=>$(id).value='');save();
+  const reminder={id:'reminder-'+Date.now(),name,amount,day,notes:$('recurringNotes').value.trim(),active:true};
+  db.recurringReminders.unshift(reminder);
+  if(!save()){
+    const index=db.recurringReminders.indexOf(reminder);
+    if(index!==-1)db.recurringReminders.splice(index,1);
+    return;
+  }
+  ['recurringName','recurringAmount','recurringDay','recurringNotes'].forEach(id=>$(id).value='');
 }
 function toggleRecurringReminder(index){
-  const item=db.recurringReminders[index];if(!item)return;item.active=!item.active;save();
+  const item=db.recurringReminders[index];if(!item)return;
+  const previous=item.active;item.active=!previous;
+  if(!save()){item.active=previous;return;}
 }
 function removeRecurringReminder(index){
   if(!db.recurringReminders[index])return;
   if(!confirm('Delete this reminder template?'))return;
-  db.recurringReminders.splice(index,1);save();
+  const reminder=db.recurringReminders[index];
+  db.recurringReminders.splice(index,1);
+  if(!save()){db.recurringReminders.splice(index,0,reminder);return;}
 }
 function walletSearchRows(){
   const out=[];
