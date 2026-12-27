@@ -1,0 +1,149 @@
+/* Money Hub Section 2 — navigation and expandable-card polish.
+   Existing records, calculations, and save handlers are deliberately untouched. */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+
+  function styles() {
+    if ($('moneyHubSection2Styles')) return;
+    const style = document.createElement('style');
+    style.id = 'moneyHubSection2Styles';
+    style.textContent = `
+      #moneyhub>.card:first-child{margin-bottom:12px!important}
+      #moneyhub>.card:first-child .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+      #moneyhub>.card:first-child .metric{min-height:76px;padding:11px!important;border-radius:18px!important}
+      #moneyhub .hub-tabs{
+        display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+        gap:11px!important;margin:12px 0 14px!important;
+      }
+      #moneyhub .hub-tabs>.hub-tab{
+        position:relative!important;display:flex!important;flex-direction:column!important;
+        align-items:center!important;justify-content:center!important;gap:5px!important;
+        min-width:0!important;min-height:112px!important;padding:12px 8px!important;
+        overflow:hidden!important;border:1px solid rgba(255,255,255,.98)!important;
+        border-radius:24px!important;color:#80547f!important;
+        background:
+          radial-gradient(ellipse at 25% 8%,rgba(255,255,255,1),rgba(255,255,255,.35) 30%,transparent 55%),
+          linear-gradient(145deg,rgba(255,255,255,.9),rgba(255,220,239,.76) 54%,rgba(225,215,255,.82))!important;
+        box-shadow:inset 0 3px 7px rgba(255,255,255,1),inset 0 -5px 9px rgba(165,127,199,.13),0 7px 16px rgba(154,96,151,.16),0 0 17px rgba(255,158,211,.18)!important;
+        -webkit-backdrop-filter:blur(12px) saturate(1.55)!important;backdrop-filter:blur(12px) saturate(1.55)!important;
+        transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important;
+      }
+      #moneyhub .hub-tabs>.hub-tab:before{
+        content:"";position:absolute;left:12%;right:12%;top:5px;height:35%;
+        border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.78),transparent);pointer-events:none;
+      }
+      #moneyhub .hub-tabs>.hub-tab>img{width:58px!important;height:58px!important;object-fit:contain!important;filter:drop-shadow(0 5px 6px rgba(113,74,122,.25))!important}
+      #moneyhub .hub-tabs>.hub-tab .hub-tab-label{font-size:12px!important;font-weight:800!important;line-height:1.2!important;text-align:center!important;color:#80547f!important}
+      #moneyhub .hub-tabs>.hub-tab .hub-tab-chevron{position:absolute;right:10px;bottom:8px;font-size:14px;color:#b17ca8}
+      #moneyhub .hub-tabs>.hub-tab.active{transform:translateY(-2px) scale(1.015)!important;box-shadow:inset 0 3px 8px #fff,0 9px 19px rgba(165,91,154,.22),0 0 22px rgba(244,143,203,.34)!important;outline:2px solid rgba(235,174,215,.55)}
+      #moneyhub .hub-tabs>.hub-tab:active{transform:scale(.96)!important;filter:saturate(1.12)}
+      #moneyhub .hub-tabs>.hub-tab.hub-tab-wide{grid-column:auto!important}
+      #moneyhub .hub-subpanel{margin:8px 0 14px!important}
+      #moneyhub .hub-content-fold{display:block;margin:10px 0!important;padding:0!important;overflow:hidden;border:1px solid rgba(255,255,255,.98)!important;border-radius:21px!important;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,239,248,.9) 55%,rgba(239,232,255,.92))!important;box-shadow:inset 0 2px 5px #fff,0 6px 15px rgba(157,104,159,.12)!important}
+      #moneyhub .hub-content-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:13px 15px;list-style:none;cursor:pointer;color:#87547d;font-weight:800}
+      #moneyhub .hub-content-fold>summary::-webkit-details-marker{display:none}
+      #moneyhub .hub-content-fold>summary:after{content:"＋";font-size:18px;color:#bd83aa}
+      #moneyhub .hub-content-fold[open]>summary:after{content:"－"}
+      #moneyhub .hub-content-fold .hub-fold-inner{padding:0 10px 10px}
+      #moneyhub .hub-content-fold .hub-fold-inner>.card{margin:0!important;padding:12px!important;border:0!important;border-radius:14px!important;box-shadow:none!important;background:transparent!important}
+      #moneyhub .hub-content-fold .hub-fold-inner>.card>h2:first-child,
+      #moneyhub .hub-content-fold .hub-fold-inner>.card>h3:first-child{display:none!important}
+      #moneyhub .hub-history-import{margin:14px 0;padding:11px;border:1px solid rgba(255,255,255,.95);border-radius:20px;background:rgba(255,255,255,.55)}
+      #moneyhub .hub-history-import>summary{cursor:pointer;list-style:none;font-weight:800;color:#87547d;padding:5px}
+      #moneyhub .hub-history-import>summary::-webkit-details-marker{display:none}
+      #moneyhub .hub-history-import[open]>summary{padding-bottom:10px}
+      #moneyhub .hub-add-transaction img{width:42px!important;height:42px!important}
+      @media(max-width:360px){#moneyhub .hub-tabs{gap:8px!important}#moneyhub .hub-tabs>.hub-tab{min-height:102px!important}#moneyhub .hub-tabs>.hub-tab>img{width:51px!important;height:51px!important}}
+      @media(prefers-reduced-motion:reduce){#moneyhub .hub-tabs>.hub-tab{transition:none!important}}
+    `;
+    document.head.appendChild(style);
+  }
+
+  function foldPanelCards(panel) {
+    if (!panel) return;
+    [...panel.children].forEach(card => {
+      if (!card.classList.contains('card') || card.parentElement.classList.contains('hub-fold-inner')) return;
+      const heading = card.querySelector(':scope > h2,:scope > h3');
+      const title = heading?.textContent?.trim() || 'Wallet details';
+      const details = document.createElement('details');
+      details.className = 'hub-content-fold';
+      const summary = document.createElement('summary');
+      summary.textContent = title;
+      const inner = document.createElement('div');
+      inner.className = 'hub-fold-inner';
+      card.parentNode.insertBefore(details, card);
+      details.append(summary, inner);
+      inner.appendChild(card);
+    });
+  }
+
+  function install() {
+    const hub = $('moneyhub');
+    if (!hub || hub.dataset.moneyHubSection2 === 'yes') return;
+    hub.dataset.moneyHubSection2 = 'yes';
+    styles();
+
+    // Six agreed destinations: three expandable areas, two linked sections, and Add Transaction.
+    const tabs = hub.querySelector('.hub-tabs');
+    if (tabs) {
+      const historicalTab = tabs.querySelector('[data-hub-tab="historical"]');
+      if (historicalTab) historicalTab.remove();
+      const add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'hub-tab hub-add-transaction';
+      add.setAttribute('aria-label', 'Add Transaction');
+      add.innerHTML = '<img src="./icons/transaction.png?v=1" alt=""><span class="hub-tab-label">Add Transaction</span><span class="hub-tab-chevron" aria-hidden="true">＋</span>';
+      add.addEventListener('click', () => {
+        if (typeof window.walletGo === 'function') window.walletGo('home');
+        window.setTimeout(() => { if (typeof window.walletToggleAddTransaction === 'function') window.walletToggleAddTransaction(); }, 80);
+      });
+      tabs.appendChild(add);
+    }
+
+    // Group existing My Money forms into individually expandable cards.
+    ['hubSalaryPanel','hubPersonalPanel','hubSpendingPanel','hubTransfersPanel','hubLoansPanel','hubSavingsPanel'].forEach(id => foldPanelCards($(id)));
+
+    // Keep the historical Notes importer available without making it a main shortcut.
+    const historical = $('hubHistoricalPanel');
+    if (historical && historical.parentElement === hub) {
+      const fold = document.createElement('details');
+      fold.className = 'hub-history-import';
+      fold.innerHTML = '<summary>Notes Import · Historical records (review first)</summary>';
+      hub.insertBefore(fold, historical);
+      fold.appendChild(historical);
+      historical.classList.remove('hidden');
+      historical.hidden = true;
+      fold.addEventListener('toggle', () => {
+        if (fold.open) {
+          historical.hidden = false;
+          if (typeof window.hubTab === 'function') window.hubTab('historical', true);
+        } else {
+          historical.hidden = true;
+          historical.classList.add('hidden');
+        }
+      });
+    }
+
+    // Savings content is rendered lazily; fold each newly-rendered card as it appears.
+    const savings = $('hubSavingsPanel');
+    if (savings) {
+      const observer = new MutationObserver(() => foldPanelCards(savings));
+      observer.observe(savings, { childList: true });
+    }
+    const originalHubTab = window.hubTab;
+    if (typeof originalHubTab === 'function' && !originalHubTab.__section2Wrapped) {
+      const wrapped = function () {
+        const result = originalHubTab.apply(this, arguments);
+        if (arguments[0] === 'savings') foldPanelCards(savings);
+        if (arguments[0] === 'mymoney') ['hubSalaryPanel','hubPersonalPanel','hubSpendingPanel','hubTransfersPanel'].forEach(id => foldPanelCards($(id)));
+        return result;
+      };
+      wrapped.__section2Wrapped = true;
+      window.hubTab = wrapped;
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true });
+  else install();
+})();
