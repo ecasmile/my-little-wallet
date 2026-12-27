@@ -6893,22 +6893,27 @@ function restoreRecord(index){
     return;
   }
 }
-async function permanentDelete(index){
-  let x=db.trash[index];
+async async function permanentDelete(index){
+  const x=db.trash[index];
   if(!x)return;
   if(!await pennyConfirm(
     'This record will be permanently deleted and cannot be restored. Are you sure?',
     'Delete Forever'
   ))return;
   const receiptIds=[...new Set([x.record,...(x.linkedRecords||[]).map(link=>link.record)].filter(Boolean).map(record=>record.receiptId).filter(Boolean))];
-  try{
-    for(const receiptId of receiptIds)await hubReceiptDelete(receiptId);
-  }catch(error){
-    alert('The record is still in Trash because its receipt photo could not be removed safely. Please try again. '+(error.message||''));
+  const snapshot=JSON.parse(JSON.stringify(db));
+  db.trash.splice(index,1);
+  if(!save()){
+    Object.keys(db).forEach(name=>delete db[name]);
+    Object.assign(db,snapshot);
     return;
   }
-  db.trash.splice(index,1);
-  save();
+  const failed=[];
+  for(const receiptId of receiptIds){
+    try{await hubReceiptDelete(receiptId);}
+    catch(error){failed.push(receiptId);}
+  }
+  if(failed.length)alert('The record was permanently deleted, but '+failed.length+' receipt photo(s) could not be removed from this device. You can still use the wallet; the unused photo data may remain in local storage.');
 }
 function closeStuckOverlays(){
   document.getElementById('recordActionMenu')?.remove();
