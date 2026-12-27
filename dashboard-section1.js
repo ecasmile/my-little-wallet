@@ -39,6 +39,18 @@
       #homeLauncher .home-launcher-grid>button{min-width:0;min-height:128px!important;border-radius:24px!important;border:1px solid #ffffff!important;background:linear-gradient(145deg,#ffffffeB,#f6e9ffb3,#ffe8f4c2)!important;box-shadow:inset 0 2px 8px #fff,0 8px 18px #9f679f26!important;color:#80517f!important}
       #homeLauncher .home-launcher-grid>button .menu-icon{display:grid;place-items:center}
       #homeLauncher .home-launcher-grid>button .launcher-art{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 7px 8px #754b832e)}
+      /* Crystal-glass depth: layered highlights, bevels, and dimensional icon shadows. */
+      #homeLauncher .home-launcher-grid>button{position:relative;isolation:isolate;overflow:hidden;transform:perspective(700px) translateZ(0);transition:transform .2s ease,box-shadow .2s ease}
+      #homeLauncher .home-launcher-grid>button:before{content:"";position:absolute;inset:2px 2px 48% 2px;border-radius:21px 21px 48% 48%;background:linear-gradient(155deg,#ffffffc9,#ffffff38 58%,transparent);pointer-events:none;z-index:0}
+      #homeLauncher .home-launcher-grid>button:after{content:"";position:absolute;inset:5px;border-radius:19px;border:1px solid #ffffffa8;box-shadow:inset 0 1px 5px #fff9,inset 0 -5px 12px #a783bd12;pointer-events:none;z-index:0}
+      #homeLauncher .home-launcher-grid>button .menu-icon,#homeLauncher .home-launcher-grid>button b{position:relative;z-index:1}
+      #homeLauncher .home-launcher-grid>button .launcher-art{transform:perspective(420px) translateZ(15px) rotateX(2deg);filter:drop-shadow(0 3px 1px #ffffffb8) drop-shadow(0 8px 7px #74508055) drop-shadow(0 1px 0 #fff);transition:transform .2s ease,filter .2s ease}
+      #homeLauncher .home-launcher-grid>button:active{transform:perspective(700px) translateY(2px) scale(.985);box-shadow:inset 0 3px 9px #a77ab044,0 2px 6px #9f679f20!important}
+      #homeLauncher .home-launcher-grid>button:active .launcher-art{transform:perspective(420px) translateZ(5px) scale(.96);filter:drop-shadow(0 2px 3px #74508044)}
+      #moneyOverview .money-overview-tile{background:radial-gradient(ellipse at 18% 8%,#fffffffa 0%,#ffffff8c 24%,transparent 54%),linear-gradient(145deg,#ffffffed 0%,#eee5ffd6 48%,#ffe6f4df 100%)!important;box-shadow:inset 0 2px 0 #fff,inset 0 -5px 12px #a77ab01c,0 7px 16px #91639c2e!important}
+      #moneyOverview .money-overview-tile:before{inset:4px;border:1px solid #ffffffc9;box-shadow:inset 0 1px 5px #fff9,inset 0 -4px 8px #a783bd12}
+      #moneyOverview .money-overview-tile .overview-tile-icon{filter:drop-shadow(0 2px 1px #ffffffd9) drop-shadow(0 5px 4px #79548a44);transform:translateZ(12px)}
+      #moneyOverview .money-overview-tile:active{box-shadow:inset 0 3px 10px #a77ab044,0 2px 5px #91639c20!important}
       #homeLauncher .home-launcher-grid>button b{font-size:13px;line-height:1.25}
       #moneyOverview{order:5;margin:0!important;padding:13px!important;border:1px solid #ffffff!important;border-radius:24px!important;background:linear-gradient(135deg,#ffffffd6,#eee7ffc5,#ffebf5c7)!important;box-shadow:0 8px 22px #a970a61f,inset 0 2px 8px #fff!important;backdrop-filter:blur(14px)}
       #moneyOverview .money-overview-heading{display:flex;align-items:center;gap:8px}
