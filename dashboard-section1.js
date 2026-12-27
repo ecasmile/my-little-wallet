@@ -47,6 +47,7 @@
       #moneyOverview .money-overview-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:12px}
       #moneyOverview .money-overview-tile{position:relative;min-width:0;min-height:116px;padding:12px 10px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;overflow:hidden;cursor:pointer;transform-style:preserve-3d;transition:transform .32s ease,opacity .25s ease,box-shadow .25s ease;border:1px solid #ffffff!important;border-radius:22px!important;background:linear-gradient(145deg,#ffffffe8,#f4e9ffbf,#ffe6f5c2)!important;box-shadow:inset 0 2px 8px #fff,0 6px 15px #9f679f24!important;-webkit-tap-highlight-color:transparent}
       #moneyOverview .money-overview-tile:before{content:"";position:absolute;inset:5px;border-radius:17px;border:1px solid #ffffff9e;pointer-events:none}
+      #moneyOverview .money-overview-tile>*{backface-visibility:hidden}
       #moneyOverview .money-overview-tile .overview-tile-icon{width:31px;height:31px;object-fit:contain}
       #moneyOverview .money-overview-tile small{font-size:11px;line-height:1.25;color:#875f85}
       #moneyOverview .money-overview-tile strong{font-size:clamp(15px,4vw,19px);line-height:1.2;overflow-wrap:anywhere;color:#9b397b}
@@ -211,6 +212,37 @@
       if (grid) [funds, savings, debt, lent].filter(Boolean).forEach(tile => grid.appendChild(tile));
       addOverviewInteractions();
     }
+  }
+
+  function renderRecentPersonalOnly() {
+    const host = $('recent');
+    if (!host || typeof db === 'undefined') return;
+    const rows = (db.personal || []).filter(item => item && item.date).map(item => ({
+      date: item.date,
+      title: item.desc || 'Personal record',
+      detail: 'Personal · ' + (item.cat || item.type || 'Entry'),
+      amount: (item.type === 'Expense' ? -1 : 1) * (Number(item.amount) || 0)
+    })).sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0,8);
+    host.innerHTML = rows.map(item =>
+      '<div class="item"><div><b>' + (typeof esc === 'function' ? esc(item.title) : item.title) +
+      '</b><div class="muted">' + (typeof esc === 'function' ? esc(item.date) : item.date) +
+      ' · ' + (typeof esc === 'function' ? esc(item.detail) : item.detail) +
+      '</div></div><b>' + (item.amount > 0 ? '+' : item.amount < 0 ? '−' : '') +
+      (typeof money === 'function' ? money(Math.abs(item.amount)) : Math.abs(item.amount).toFixed(2)) +
+      '</b></div>'
+    ).join('') || '<span class="muted">No personal transactions yet.</span>';
+  }
+
+  // Keep the Dashboard's Recent Activity limited to the user's own Personal records.
+  if (typeof window.render === 'function' && !window.render.__dashboardPersonalOnly) {
+    const originalRender = window.render;
+    const wrappedRender = function () {
+      const result = originalRender.apply(this, arguments);
+      renderRecentPersonalOnly();
+      return result;
+    };
+    wrappedRender.__dashboardPersonalOnly = true;
+    window.render = wrappedRender;
   }
 
   window.walletOpenDashboardSettings = settingsMenu;
