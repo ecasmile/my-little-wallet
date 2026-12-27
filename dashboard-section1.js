@@ -70,9 +70,11 @@
       #moneyOverview .money-overview-tile strong{font-size:clamp(15px,4vw,19px);line-height:1.2;overflow-wrap:anywhere;color:#9b397b}
       #moneyOverview .money-overview-tile span{font-size:10px;line-height:1.25;color:#977c99}
       #moneyOverview .money-overview-tile:after{content:attr(data-back);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;white-space:normal;line-height:1.45;font-size:11px;font-weight:700;color:#80547f;border-radius:22px;background:linear-gradient(145deg,#fffffff7,#ece0fff5,#ffe5f3f5);border:1px solid #fff;box-shadow:inset 0 2px 8px #fff;transform:rotateY(180deg);backface-visibility:hidden}
-      #moneyOverview .money-overview-tile.is-flipped{transform:rotateY(180deg)}
-      #moneyOverview .money-overview-tile.spotlight{grid-column:1/-1;min-height:150px;transform:scale(1.015);z-index:2;box-shadow:inset 0 2px 9px #fff,0 10px 22px #9f679f38!important}
-      #moneyOverview.spotlight-mode .money-overview-tile:not(.spotlight){transform:scale(.88);opacity:.62}
+      #moneyOverview .money-overview-tile{perspective:900px;transform:perspective(900px) rotateY(0deg) translateZ(0);transition:transform .38s cubic-bezier(.2,.75,.25,1),opacity .28s ease,box-shadow .28s ease}
+      #moneyOverview .money-overview-tile.is-flipped{transform:perspective(900px) rotateY(180deg) translateZ(0)}
+      #moneyOverview .money-overview-tile.spotlight{grid-column:1/-1;min-height:150px;transform:perspective(900px) scale(1.015) translateZ(12px);z-index:2;box-shadow:inset 0 2px 9px #fff,0 12px 25px #9f679f40!important}
+      #moneyOverview.spotlight-mode .money-overview-tile:not(.spotlight){transform:perspective(900px) scale(.88) translateZ(-8px);opacity:.58}
+      @media(prefers-reduced-motion:reduce){#moneyOverview .money-overview-tile{transition:none!important}}
       #moneyOverview .money-overview-detail,#moneyOverview .money-overview-progress,#moneyOverview .money-overview-actions{margin-top:10px}
       #homeRecent{order:2;margin:0!important;padding:12px!important;border:1px solid #ffffff!important;border-radius:22px!important;background:linear-gradient(135deg,#ffffffdc,#efe7ffc7,#ffebf5c7)!important;box-shadow:0 7px 19px #a970a61f,inset 0 2px 7px #fff!important;backdrop-filter:blur(12px)}
       #homeRecent .home-recent-collapse>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
@@ -117,9 +119,9 @@
     overview.dataset.dashboardInteractions = 'yes';
     const tiles = [...overview.querySelectorAll('.money-overview-tile')];
     const copy = [
-      'Personal available balance from tracked Salary and Extra Money funds. Tap again to return.',
-      'Current total across tracked savings accounts. Tap again to return.',
-      'Outstanding bills and debts, with repayment progress and reminders below. Tap again to return.',
+      'Personal available balance from tracked Salary and Extra Money funds.',
+      'Current total across tracked savings accounts.',
+      'Outstanding bills and debts, with repayment progress and reminders below.',
       'Apartment rent still due for the current month. Open Apartment for the full rent tracker.'
     ];
     tiles.forEach((tile, index) => {
@@ -129,26 +131,49 @@
       tile.setAttribute('aria-label', 'Show details for ' + (tile.querySelector('small')?.textContent || 'financial category'));
       let lastTap = 0;
       let pending = null;
-      const activate = () => {
-        const now = Date.now();
-        if (now - lastTap < 340) {
-          clearTimeout(pending); lastTap = 0;
-          overview.classList.add('spotlight-mode');
-          tiles.forEach(item => { item.classList.remove('spotlight'); item.classList.remove('is-flipped'); });
+      const enterSpotlight = () => {
+        const alreadySelected = overview.classList.contains('spotlight-mode') && tile.classList.contains('spotlight');
+        overview.classList.add('spotlight-mode');
+        tiles.forEach(item => {
+          item.classList.remove('spotlight');
+          item.classList.remove('is-flipped');
+        });
+        if (alreadySelected) {
+          overview.classList.remove('spotlight-mode');
+        } else {
           tile.classList.add('spotlight');
+        }
+      };
+      tile.addEventListener('click', event => {
+        // Keyboard-generated clicks should act immediately, not be interpreted as double taps.
+        if (event.detail === 0) {
+          if (overview.classList.contains('spotlight-mode')) {
+            overview.classList.remove('spotlight-mode');
+            tiles.forEach(item => item.classList.remove('spotlight'));
+          } else {
+            tile.classList.toggle('is-flipped');
+          }
+          return;
+        }
+        const now = Date.now();
+        if (lastTap && now - lastTap <= 340) {
+          clearTimeout(pending);
+          pending = null;
+          lastTap = 0;
+          enterSpotlight();
           return;
         }
         lastTap = now;
         pending = setTimeout(() => {
+          pending = null;
+          lastTap = 0;
           if (overview.classList.contains('spotlight-mode')) {
             overview.classList.remove('spotlight-mode');
             tiles.forEach(item => item.classList.remove('spotlight'));
-          } else tile.classList.toggle('is-flipped');
+          } else {
+            tile.classList.toggle('is-flipped');
+          }
         }, 350);
-      };
-      tile.addEventListener('click', activate);
-      tile.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activate(); }
       });
     });
   }
