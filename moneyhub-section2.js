@@ -38,7 +38,7 @@
       #moneyhub .hub-tabs>.hub-tab .hub-tab-chevron{position:absolute;right:10px;bottom:8px;font-size:14px;color:#b17ca8}
       #moneyhub .hub-tabs>.hub-tab.active{transform:translateY(-2px) scale(1.015)!important;box-shadow:inset 0 3px 8px #fff,0 9px 19px rgba(165,91,154,.22),0 0 22px rgba(244,143,203,.34)!important;outline:2px solid rgba(235,174,215,.55)}
       #moneyhub .hub-tabs>.hub-tab:active{transform:scale(.96)!important;filter:saturate(1.12)}
-      #moneyhub .hub-tabs>.hub-tab.hub-tab-wide{grid-column:auto!important}
+      #moneyhub .hub-tabs>.hub-tab.hub-tab-wide{grid-column:auto!important;min-height:112px!important}
       #moneyhub .hub-subpanel{margin:8px 0 14px!important}
       #moneyhub .hub-content-fold{display:block;margin:10px 0!important;padding:0!important;overflow:hidden;border:1px solid rgba(255,255,255,.98)!important;border-radius:21px!important;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,239,248,.9) 55%,rgba(239,232,255,.92))!important;box-shadow:inset 0 2px 5px #fff,0 6px 15px rgba(157,104,159,.12)!important}
       #moneyhub .hub-content-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:13px 15px;list-style:none;cursor:pointer;color:#87547d;font-weight:800}
