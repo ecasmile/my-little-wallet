@@ -7020,8 +7020,9 @@ async function moveToTrash(key,index){
 
   const linkedRecords=[];
   if(key==='savings'&&record.type==='Withdrawal'&&record.id){const j=db.repay.findIndex(x=>x.savingsId===record.id&&x.source==='savings-withdrawal');if(j>=0)linkedRecords.push({key:'repay',record:db.repay[j],index:j});}
-  if(key==='personal'&&record.hubLinkId){const j=db.hubSpend.findIndex(x=>(x.personalLinkId||x.id)===record.hubLinkId);if(j>=0)linkedRecords.push({key:'hubSpend',record:db.hubSpend[j],index:j});}
+  if(key==='personal'&&record.hubLinkId){const spendIndex=db.hubSpend.findIndex(x=>(x.personalLinkId||x.id)===record.hubLinkId);if(spendIndex>=0)linkedRecords.push({key:'hubSpend',record:db.hubSpend[spendIndex],index:spendIndex});const salaryIndex=db.hubSalary.findIndex(x=>(x.personalLinkId||x.id)===record.hubLinkId);if(salaryIndex>=0)linkedRecords.push({key:'hubSalary',record:db.hubSalary[salaryIndex],index:salaryIndex});}
   if(key==='hubSpend'&&(record.personalLinkId||record.id)){const j=db.personal.findIndex(x=>x.hubLinkId===(record.personalLinkId||record.id));if(j>=0)linkedRecords.push({key:'personal',record:db.personal[j],index:j});}
+  if(key==='hubSalary'&&(record.personalLinkId||record.id)){const j=db.personal.findIndex(x=>x.hubLinkId===(record.personalLinkId||record.id));if(j>=0)linkedRecords.push({key:'personal',record:db.personal[j],index:j});}
   const spendRecord=key==='hubSpend'?record:linkedRecords.find(x=>x.key==='hubSpend')?.record;
   if(spendRecord?.billPaymentId){const j=db.billPayments.findIndex(x=>x.id===spendRecord.billPaymentId);if(j>=0){const payment=db.billPayments[j];linkedRecords.push({key:'billPayments',record:payment,index:j});const bill=db.bills.find(x=>x.id===payment.billId);if(bill)bill.paid=Math.max(0,(Number(bill.paid)||0)-(Number(payment.amount)||0));}}
   const trashEntry={key:key,record:record,index:index,linkedRecords,title:record.desc||record.account||record.ref||record.name||record.tenant||record.borrower||'Deleted record',section:key};
