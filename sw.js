@@ -8,7 +8,12 @@ const CORE_FILES = [
   './moneyhub-section2.js',
   './apartment-section3.js',
   './family-section4.js',
-  './savings-section5.js'
+  './savings-section5.js',
+  './dashboard-section1.js?v=2',
+  './moneyhub-section2.js?v=2',
+  './apartment-section3.js?v=2',
+  './family-section4.js?v=2',
+  './savings-section5.js?v=3'
 ];
 
 const OPTIONAL_ASSETS = [
