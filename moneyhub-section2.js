@@ -117,12 +117,14 @@
   }
 
 
+  function walletData() { return window.walletFamilyBridge?.db || window.db; }
+
   function groupDebtRecords(containerId, collectionName, getGroup, getTitle, getBalance) {
-    const host = $(containerId);
-    if (!host || !Array.isArray(window.db?.[collectionName])) return;
+    const host = $(containerId), data = walletData();
+    if (!host || !Array.isArray(data?.[collectionName])) return;
     const list = host.querySelector('.hub-record-list');
     if (!list || list.dataset.lenderGrouped === 'yes') return;
-    const records = window.db[collectionName];
+    const records = data[collectionName];
     const groups = new Map();
     [...list.querySelectorAll(':scope > .hub-record')].forEach(article => {
       const match = (article.getAttribute('onclick') || '').match(/recordMenu\('[^']+',\s*(\d+)\)/);
@@ -139,7 +141,7 @@
     [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name, entries]) => {
       const fold = document.createElement('details');
       fold.className = 'hub-debt-lender-fold';
-      const total = entries.reduce((sum, item) => sum + Math.max(0, Number(getBalance(item.record)) || 0), 0);
+      const total = getBalance ? entries.reduce((sum, item) => sum + Math.max(0, Number(getBalance(item.record)) || 0), 0) : 0;
       const summary = document.createElement('summary');
       summary.innerHTML = '<span class="hub-debt-lender-name"></span><span class="hub-debt-lender-meta"></span>';
       summary.querySelector('.hub-debt-lender-name').textContent = name;
@@ -163,10 +165,10 @@
   }
 
   function organizeDebtLedgers() {
-    groupDebtRecords('hubBorrowingsTable','hubBorrowings',x=>x.lender,x=>x.reason||'Borrowed money',x=>typeof window.hubBorrowingOutstanding==='function'?window.hubBorrowingOutstanding(x):Math.max(0,(+x.amount||0)-(window.db?.hubBorrowingRepayments||[]).filter(r=>r.borrowingId===x.id).reduce((n,r)=>n+(+r.amount||0),0)));
-    groupDebtRecords('hubBorrowingRepaymentsTable','hubBorrowingRepayments',x=>window.db?.hubBorrowings?.find(d=>d.id===x.borrowingId)?.lender||'Unmatched lender',x=>window.db?.hubBorrowings?.find(d=>d.id===x.borrowingId)?.reason||'Repayment',null);
-    groupDebtRecords('hubLoansTable','hubLoans',x=>x.borrower,x=>x.reason||'Personal loan',x=>typeof window.hubLoanOutstanding==='function'?window.hubLoanOutstanding(x):Math.max(0,(+x.amount||0)-(window.db?.hubLoanRepayments||[]).filter(r=>r.loanId===x.id).reduce((n,r)=>n+(+r.amount||0),0)));
-    groupDebtRecords('hubLoanRepaymentsTable','hubLoanRepayments',x=>window.db?.hubLoans?.find(d=>d.id===x.loanId)?.borrower||'Unmatched borrower',x=>window.db?.hubLoans?.find(d=>d.id===x.loanId)?.reason||'Repayment',null);
+    groupDebtRecords('hubBorrowingsTable','hubBorrowings',x=>x.lender,x=>x.reason||'Borrowed money',x=>typeof window.hubBorrowingOutstanding==='function'?window.hubBorrowingOutstanding(x):Math.max(0,(+x.amount||0)-(walletData()?.hubBorrowingRepayments||[]).filter(r=>r.borrowingId===x.id).reduce((n,r)=>n+(+r.amount||0),0)));
+    groupDebtRecords('hubBorrowingRepaymentsTable','hubBorrowingRepayments',x=>walletData()?.hubBorrowings?.find(d=>d.id===x.borrowingId)?.lender||'Unmatched lender',x=>walletData()?.hubBorrowings?.find(d=>d.id===x.borrowingId)?.reason||'Repayment',null);
+    groupDebtRecords('hubLoansTable','hubLoans',x=>x.borrower,x=>x.reason||'Personal loan',x=>typeof window.hubLoanOutstanding==='function'?window.hubLoanOutstanding(x):Math.max(0,(+x.amount||0)-(walletData()?.hubLoanRepayments||[]).filter(r=>r.loanId===x.id).reduce((n,r)=>n+(+r.amount||0),0)));
+    groupDebtRecords('hubLoanRepaymentsTable','hubLoanRepayments',x=>walletData()?.hubLoans?.find(d=>d.id===x.loanId)?.borrower||'Unmatched borrower',x=>walletData()?.hubLoans?.find(d=>d.id===x.loanId)?.reason||'Repayment',null);
   }
 
   function observeDebtLedgers() {
