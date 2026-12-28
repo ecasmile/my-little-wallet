@@ -3893,7 +3893,7 @@ input,select,textarea{
   </div>
 </div>
 <div class="card home-recent-card" id="homeRecent"><details class="home-recent-collapse"><summary><span class="home-recent-summary-copy"><strong>Recent activity</strong><small>Tap to view your latest records</small></span><span class="home-recent-chevron" aria-hidden="true">⌄</span></summary><div id="recent" class="muted">No entries yet. Add your first record in a section above.</div></details></div>
-<div class="card home-reminders-card" id="homeReminders"><div class="home-section-heading"><span class="money-overview-kicker">STAY ON TRACK</span><h2>Upcoming &amp; Overdue Reminders</h2><p class="muted">Payments that need your attention will appear here.</p></div><div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div></div>
+<div class="card home-reminders-card" id="homeReminders"><div class="home-section-heading"><span class="money-overview-kicker">STAY ON TRACK</span><h2>Upcoming &amp; Overdue Reminders</h2><p class="muted">Payments that need your attention will appear here.</p></div><button type="button" class="soft" id="walletDebtNotificationsButton" onclick="walletEnableDebtNotifications()">Enable phone reminders</button><small id="walletDebtNotificationsStatus" class="muted" aria-live="polite">Optional alerts for dated debts when they become due. Open the wallet for updates.</small><div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div></div>
 <div class="money-overview card" id="moneyOverview">
   <div class="money-overview-heading">
     <div><span class="money-overview-kicker">YOUR FINANCIAL OVERVIEW</span><h2>Your Financial Overview</h2><p>A clearer picture of balances, bills, debts, rent, and savings progress.</p></div>
@@ -6790,6 +6790,45 @@ function calculateDebtCountdown(){
   const label=date.toLocaleDateString('en-PH',{month:'long',year:'numeric'});
   output.textContent='Based on '+money(monthly)+' per month toward '+money(remaining)+' currently outstanding, your estimated debt-free month is '+label+' ('+months+' month'+(months===1?'':'s')+'). This is a simple estimate, not a lender payoff quote.';
 }
+function walletDebtNotificationStatus(){
+  const button=$('walletDebtNotificationsButton'),status=$('walletDebtNotificationsStatus');
+  if(!button||!status)return;
+  if(!('Notification' in window)){button.disabled=true;button.textContent='Phone alerts unavailable';status.textContent='This browser does not support notifications.';return;}
+  if(Notification.permission==='granted'&&localStorage.getItem('walletDebtNotificationsEnabled')==='yes'){button.textContent='Phone reminders enabled';status.textContent='Penny will alert you when a dated debt is due while the wallet is opened.';}
+  else if(Notification.permission==='denied'){button.disabled=true;button.textContent='Notifications blocked';status.textContent='Allow notifications for this site in your browser settings to enable alerts.';}
+  else{button.disabled=false;button.textContent='Enable phone reminders';status.textContent='Optional alerts for dated debts when they become due. Open the wallet for updates.';}
+}
+async function walletEnableDebtNotifications(){
+  if(!('Notification' in window)){walletDebtNotificationStatus();return;}
+  try{
+    const permission=await Notification.requestPermission();
+    if(permission==='granted'){localStorage.setItem('walletDebtNotificationsEnabled','yes');walletDebtNotificationStatus();renderMoneyOverview();}
+    else{walletDebtNotificationStatus();const status=$('walletDebtNotificationsStatus');if(status)status.textContent='Permission was not granted. You can change it in browser site settings.';}
+  }catch(error){const status=$('walletDebtNotificationsStatus');if(status)status.textContent='Notifications could not be enabled in this browser.';}
+}
+async function walletSendDueDebtNotifications(){
+  if(!('Notification' in window)||Notification.permission!=='granted'||localStorage.getItem('walletDebtNotificationsEnabled')!=='yes')return;
+  const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const debts=[
+    ...(db.hubBorrowings||[]).map(debt=>({id:debt.id,due:debt.dueDate,name:debt.lender||'Lender',kind:'You owe',remaining:hubBorrowingOutstanding(debt)})),
+    ...(db.hubLoans||[]).map(loan=>({id:loan.id,due:loan.dueDate,name:loan.borrower||'Borrower',kind:'To collect',remaining:hubLoanOutstanding(loan)}))
+  ].filter(item=>item.id&&item.due&&item.due<=today&&item.remaining>0);
+  let sent={};try{sent=JSON.parse(localStorage.getItem('walletDebtNotificationsSent')||'{}')||{};}catch(error){}
+  let registration=null;
+  try{if('serviceWorker' in navigator)registration=await navigator.serviceWorker.getRegistration();}
+  catch(error){}
+  for(const debt of debts){
+    const key=debt.id+'|'+debt.due;
+    if(sent[key])continue;
+    const title=debt.kind==='You owe'?'Debt repayment due':'Loan repayment due';
+    const options={body:debt.kind+' · '+debt.name+' · '+money(debt.remaining)+' remaining. Open My Little Wallet to review.',tag:'wallet-debt-'+key,renotify:false};
+    try{
+      if(registration&&typeof registration.showNotification==='function')await registration.showNotification(title,options);
+      else new Notification(title,options);
+      sent[key]=today;localStorage.setItem('walletDebtNotificationsSent',JSON.stringify(sent));
+    }catch(error){}
+  }
+}
 function renderMoneyOverview(){
   const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
   const savingsBalances=hubSavingsBalances();
@@ -6830,7 +6869,7 @@ function renderMoneyOverview(){
   put('moDueCount',allOverdue.length+' overdue · '+allUpcoming.length+' due in 30 days');
   put('moOverdueAmount',money(overdue.reduce((sum,b)=>sum+b.remaining,0)+debtOverdue.filter(item=>item.kind==='You owe').reduce((sum,item)=>sum+item.remaining,0)));
   put('moUpcomingAmount',money(upcoming.reduce((sum,b)=>sum+b.remaining,0)+debtUpcoming.filter(item=>item.kind==='You owe').reduce((sum,item)=>sum+item.remaining,0)));
-  const watch=$('moDueList');
+  walletDebtNotificationStatus();\n  walletSendDueDebtNotifications();\n  const watch=$('moDueList');
   if(watch){
     const watchItems=[...overdue.map(b=>({...b,status:'Overdue'})),...debtOverdue.map(b=>({...b,status:'Overdue'})),...upcoming.map(b=>({...b,status:'Due soon'})),...debtUpcoming.map(b=>({...b,status:'Due soon'}))].sort((a,b)=>a.due.localeCompare(b.due)).slice(0,8);
     watch.innerHTML=watchItems.length?watchItems.map(b=>'<div class="money-watch-row '+(b.status==='Overdue'?'overdue':'')+'"><div><b>'+esc(b.name)+'</b><small>'+(b.kind?esc(b.kind)+' · ':'')+(b.status==='Overdue'?'Overdue · ':'Due ')+esc(b.due)+'</small></div><strong>'+money(b.remaining)+'</strong></div>').join(''):'<p class="money-overview-note">'+(unpaid>0?'No dated payments due in the next 30 days. '+money(unpaid)+' remains on records without an upcoming due date.':'No unpaid bills or debts with a due date in the next 30 days.')+'</p>';
