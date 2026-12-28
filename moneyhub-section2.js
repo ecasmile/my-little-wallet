@@ -153,6 +153,12 @@
     if (typeof originalHubTab === 'function' && !originalHubTab.__section2Wrapped) {
       const wrapped = function () {
         const result = originalHubTab.apply(this, arguments);
+        const incomeFold = $('hubIncomeFold');
+        const salaryPanel = $('hubSalaryPanel');
+        const extraPanel = $('hubPersonalPanel');
+        if (incomeFold && salaryPanel && extraPanel) {
+          incomeFold.hidden = salaryPanel.classList.contains('hidden') && extraPanel.classList.contains('hidden');
+        }
         if (arguments[0] === 'savings') foldPanelCards(savings);
         if (arguments[0] === 'mymoney') ['hubSpendingPanel','hubTransfersPanel'].forEach(id => foldPanelCards($(id)));
         return result;
