@@ -8585,7 +8585,7 @@ function walletGoToDashboard() {
   function walletContinueToPin() {
     const opening = document.getElementById('walletOpeningWelcome');
     const afterPin = document.getElementById('walletAfterPinWelcome');
-    if (opening) opening.style.display = 'none';
+    walletSetScreenVisibility(opening, false);
 
     // Do not ask for the PIN again when this tab has already been unlocked.
     let alreadyUnlocked = false;
@@ -8612,8 +8612,8 @@ function walletGoToDashboard() {
     const afterPin = document.getElementById('walletAfterPinWelcome');
     const lock = document.getElementById('walletLockScreen');
 
-    if (lock) lock.style.display = 'none';
-    if (afterPin) afterPin.style.display = 'none';
+    walletSetScreenVisibility(lock, false);
+    walletSetScreenVisibility(afterPin, false);
     if (typeof walletEnsureHomeButtons === 'function') walletEnsureHomeButtons();
 
     // A refresh in an already-unlocked tab should return directly to the dashboard.
@@ -8626,10 +8626,10 @@ function walletGoToDashboard() {
     } catch (error) {}
 
     if (sessionAlreadyUnlocked) {
-      if (opening) opening.style.display = 'none';
+      walletSetScreenVisibility(opening, false);
       if (typeof walletGoToDashboard === 'function') walletGoToDashboard();
     } else {
-      if (opening) opening.style.display = 'flex';
+      walletSetScreenVisibility(opening, true);
     }
   });
   
