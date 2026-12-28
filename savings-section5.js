@@ -83,9 +83,60 @@ document.head.appendChild(style);
 @media(max-width:380px){#savingsMainPanel[data-section5=yes] .s5-flower-scene{flex-basis:88px;transform:scale(.9);transform-origin:center left;margin-right:-7px}#savingsMainPanel[data-section5=yes] .s5-flower-progress{gap:8px;padding:10px}}
 @media(prefers-reduced-motion:reduce){#savingsMainPanel[data-section5=yes] .s5-flower-bloom{transition:none}}
 `;document.head.appendChild(flowerStyle);
+ const debtStyle=document.createElement('style');debtStyle.textContent=`
+#s5DebtFlower{margin:0 0 12px}
+#s5DebtFlower .s5-debt-blossom{display:flex;align-items:center;gap:12px;min-height:142px;padding:10px 13px;border:1px solid rgba(255,255,255,.96);border-radius:22px;overflow:hidden;color:#805f83;background:radial-gradient(ellipse at 24% 0%,#fff,transparent 52%),linear-gradient(130deg,rgba(255,229,244,.96),rgba(235,228,255,.96) 58%,rgba(222,247,238,.92));box-shadow:inset 0 3px 8px #ffffff,0 8px 18px rgba(157,111,164,.13)}
+#s5DebtFlower .s5-debt-scene{position:relative;flex:0 0 112px;height:126px}
+#s5DebtFlower .s5-debt-stem{position:absolute;left:54px;bottom:8px;width:7px;height:56px;border-radius:9px;background:linear-gradient(90deg,#72ad91,#c2e7c2,#6ca88a);box-shadow:inset 1px 0 2px #fff}
+#s5DebtFlower .s5-debt-leaf{position:absolute;bottom:31px;width:30px;height:15px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#e0f7d5,#80bd9d);border:1px solid #ffffffc9;box-shadow:inset 1px 1px 4px #fff,0 3px 5px #759b7a35}
+#s5DebtFlower .leaf-one{left:25px;transform:rotate(15deg)}#s5DebtFlower .leaf-two{right:17px;bottom:48px;transform:rotate(80deg) scale(.8)}
+#s5DebtFlower .s5-debt-bloom{position:absolute;left:55px;top:7px;width:72px;height:72px;transform:translateX(-50%) scale(var(--bloom));transform-origin:50% 70%;transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:2}
+#s5DebtFlower .s5-debt-petal{position:absolute;left:50%;top:50%;width:24px;height:39px;margin:-19px 0 0 -12px;border-radius:58% 58% 48% 48%;transform:rotate(calc(var(--petal)*36deg)) translateY(-15px);background:radial-gradient(ellipse at 32% 20%,#fff 0%,#fff0fa 22%,#d8c0fa 62%,#ad91d8 100%);border:1px solid #ffffffd9;box-shadow:inset 2px 3px 5px #ffffffc9,inset -2px -3px 5px #876ba52e,0 3px 7px #9275aa38}
+#s5DebtFlower .s5-debt-heart{position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff8fc,#f3b7d8 50%,#c57ba9);border:1px solid #fff;box-shadow:inset 0 2px 4px #fff,0 3px 6px #a76b9d55}
+#s5DebtFlower .s5-debt-orbit{position:absolute;left:55px;top:43px;width:88px;height:42px;border:1px solid rgba(255,255,255,.7);border-radius:50%;transform:rotate(-28deg);z-index:1}
+#s5DebtFlower .orbit-two{width:94px;height:54px;transform:rotate(38deg);border-color:rgba(190,157,221,.34)}
+#s5DebtFlower .s5-debt-spark{position:absolute;color:#fff;font-style:normal;text-shadow:0 1px 5px #c28fce;animation:s5DebtFloat 3.2s ease-in-out infinite}
+#s5DebtFlower .spark-one{left:9px;top:22px}.spark-two{right:3px;top:43px;animation-delay:.8s}.spark-three{left:18px;bottom:20px;animation-delay:1.4s}
+@keyframes s5DebtFloat{0%,100%{transform:translateY(0) scale(.9);opacity:.65}50%{transform:translateY(-6px) scale(1.12);opacity:1}}
+#s5DebtFlower .s5-debt-copy{flex:1;min-width:0}
+#s5DebtFlower .s5-debt-copy>b{display:block;font-size:12px;color:#855d88}
+#s5DebtFlower .s5-debt-copy>strong{display:block;margin:5px 0 1px;font-size:18px;color:#80547f}
+#s5DebtFlower .s5-debt-copy>strong small{font-size:10px;font-weight:700}
+#s5DebtFlower .s5-debt-remaining{font-size:11px;font-weight:800;color:#9c7295}
+#s5DebtFlower .s5-debt-caption{font-size:10px;color:#9b849e;margin-top:4px}
+#s5DebtFlower .s5-debt-milestones{display:flex;gap:4px;margin-top:8px}
+#s5DebtFlower .s5-debt-milestones span{flex:1;padding:4px 2px;text-align:center;border:1px solid #ffffffc9;border-radius:99px;background:#ffffff80;color:#aa96aa;font-size:9px;font-weight:800}
+#s5DebtFlower .s5-debt-milestones .reached{background:linear-gradient(120deg,#f8dced,#e5ddfa);color:#805d88;box-shadow:inset 0 1px 3px #fff}
+@media(max-width:380px){#s5DebtFlower .s5-debt-blossom{gap:5px;padding:8px}#s5DebtFlower .s5-debt-scene{flex-basis:94px;transform:scale(.9);transform-origin:center left;margin-right:-7px}}
+@media(prefers-reduced-motion:reduce){#s5DebtFlower .s5-debt-spark{animation:none}#s5DebtFlower .s5-debt-bloom{transition:none}}
+`;document.head.appendChild(debtStyle);
  return true;
 }
 function renderFlower(){const host=$('s5FlowerOverall');if(host)host.innerHTML=flower();}
+
+function repaymentFlower(){
+ const d=db(),rows=Array.isArray(d?.repay)?d.repay:[];
+ const used=rows.filter(x=>x.type==='Amount used').reduce((n,x)=>n+(Number(x.amount)||0),0);
+ const paid=rows.filter(x=>x.type==='Repayment').reduce((n,x)=>n+(Number(x.amount)||0),0);
+ const pct=used?Math.max(0,Math.min(100,paid/used*100)):0;
+ const remaining=Math.max(0,used-paid),stage=pct>=100?'Debt fully replenished':pct>=65?'Almost restored':pct>=30?'Growing stronger':'A fresh start';
+ const petals=Array.from({length:10},(_,i)=>'<i class="s5-debt-petal" style="--petal:'+i+'"></i>').join('');
+ return '<section class="s5-debt-blossom" aria-label="Savings used repayment progress"><div class="s5-debt-scene"><i class="s5-debt-orbit orbit-one"></i><i class="s5-debt-orbit orbit-two"></i><div class="s5-debt-stem"></div><div class="s5-debt-leaf leaf-one"></div><div class="s5-debt-leaf leaf-two"></div><div class="s5-debt-bloom" style="--bloom:'+Math.max(.42,Math.min(1,.42+pct/172)).toFixed(2)+'">'+petals+'<i class="s5-debt-heart"></i></div><i class="s5-debt-spark spark-one">✦</i><i class="s5-debt-spark spark-two">✧</i><i class="s5-debt-spark spark-three">✦</i></div><div class="s5-debt-copy"><b>Penny’s Replenishment Blossom</b><strong>'+money(paid)+' <small>repaid</small></strong><div class="s5-debt-remaining">'+money(remaining)+' still to replenish</div><div class="s5-debt-caption">'+pct.toFixed(0)+'% restored · '+stage+'</div><div class="s5-debt-milestones"><span class="'+(pct>=30?'reached':'')+'">Started</span><span class="'+(pct>=65?'reached':'')+'">Growing</span><span class="'+(pct>=100?'reached':'')+'">Restored</span></div></div></section>';
+}
+function renderRepaymentFlower(){
+ const panel=$('savingsRepayPanel'),list=$('rList');
+ if(!panel||!list)return;
+ let host=$('s5DebtFlower');
+ if(!host){host=document.createElement('div');host.id='s5DebtFlower';host.className='s5-debt-flower-host';panel.insertBefore(host,panel.firstChild);}
+ host.innerHTML=repaymentFlower();
+}
+function observeRepaymentUpdates(){
+ const list=$('rList');if(!list||list.dataset.s5Observed==='yes')return;
+ list.dataset.s5Observed='yes';
+ new MutationObserver(renderRepaymentFlower).observe(list,{childList:true,subtree:true,characterData:true});
+ renderRepaymentFlower();
+}
+
 function saveWithdrawal(){
  const d=db();if(!d||!Array.isArray(d.savings)||!Array.isArray(d.repay))return alert('Savings records are not ready yet.');
  const account=$('s5WithdrawAccount').value.trim(),date=$('s5WithdrawDate').value,amount=Number($('s5WithdrawAmount').value),goal=$('s5WithdrawGoal').value.trim(),note=$('s5WithdrawNote').value.trim();
@@ -101,7 +152,7 @@ function saveWithdrawal(){
 }
 function wrapSavingsShow(){if(typeof window.savingsShow!=='function'||window.savingsShow.__s5)return;const old=window.savingsShow;window.savingsShow=function(which){if(which==='garden'){const a=$('savingsMainPanel'),r=$('savingsRepayPanel');if(a)a.classList.remove('hidden');if(r)r.classList.add('hidden');const fold=document.querySelector('#savingsMainPanel .s5-garden');if(fold){fold.open=true;fold.scrollIntoView({behavior:'smooth',block:'start'});}return;}old(which);};window.savingsShow.__s5=true;}
 function wrapWalletGo(){if(typeof window.walletGo!=='function'||window.walletGo.__s5)return;const old=window.walletGo;window.walletGo=function(tab,subtab){if(tab==='goals'){old('moneyhub','savings');window.savingsShow('garden');return;}return old(tab,subtab);};window.walletGo.__s5=true;}
-function init(){if(!build())return;wrapSavingsShow();wrapWalletGo();const oldSave=window.save;if(typeof oldSave==='function'&&!oldSave.__s5){window.save=function(){const result=oldSave.apply(this,arguments);if(result)renderFlower();return result;};window.save.__s5=true;}}
+function init(){if(!build())return;wrapSavingsShow();wrapWalletGo();observeRepaymentUpdates();const oldSave=window.save;if(typeof oldSave==='function'&&!oldSave.__s5){window.save=function(){const result=oldSave.apply(this,arguments);if(result){renderFlower();renderRepaymentFlower();}return result;};window.save.__s5=true;}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 window.savingsSection5Refresh=renderFlower;
 })();
