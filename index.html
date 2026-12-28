@@ -6803,6 +6803,15 @@ function renderMoneyOverview(){
   const now=new Date();now.setHours(0,0,0,0);
   const soon=new Date(now);soon.setDate(soon.getDate()+30);
   const dueSoon=bills.filter(b=>b.remaining>0&&b.due&&new Date(b.due+'T00:00:00')<=soon);
+  const datedDebts=[
+    ...(db.hubBorrowings||[]).map(debt=>({name:(debt.lender||'Lender')+' · '+(debt.reason||'Borrowed money'),due:debt.dueDate||'',remaining:typeof hubBorrowingOutstanding==='function'?hubBorrowingOutstanding(debt):Math.max(0,(+debt.amount||0)-(db.hubBorrowingRepayments||[]).filter(r=>r.borrowingId===debt.id).reduce((n,r)=>n+(+r.amount||0),0)),kind:'You owe'})),
+    ...(db.hubLoans||[]).map(loan=>({name:(loan.borrower||'Borrower')+' · '+(loan.reason||'Money lent'),due:loan.dueDate||'',remaining:typeof hubLoanOutstanding==='function'?hubLoanOutstanding(loan):Math.max(0,(+loan.amount||0)-(db.hubLoanRepayments||[]).filter(r=>r.loanId===loan.id).reduce((n,r)=>n+(+r.amount||0),0)),kind:'To collect'}))
+  ].filter(item=>item.remaining>0&&item.due&&/^\\d{4}-\\d{2}-\\d{2}$/.test(item.due)&&!Number.isNaN(new Date(item.due+'T00:00:00').getTime())&&new Date(item.due+'T00:00:00')<=soon);
+  const debtOverdue=datedDebts.filter(item=>new Date(item.due+'T00:00:00')<now);
+  const debtUpcoming=datedDebts.filter(item=>new Date(item.due+'T00:00:00')>=now);
+  const allOverdue=[...overdue,...debtOverdue];
+  const allUpcoming=[...upcoming,...debtUpcoming];
+
   const overdue=dueSoon.filter(b=>new Date(b.due+'T00:00:00')<now);
   const upcoming=dueSoon.filter(b=>new Date(b.due+'T00:00:00')>=now);
   const month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
@@ -6818,13 +6827,13 @@ function renderMoneyOverview(){
   put('moLent',money(lent));
   put('moSafe',money(safe));
   put('moRentDue',money(apartmentDue));
-  put('moDueCount',overdue.length+' overdue · '+upcoming.length+' due in 30 days');
-  put('moOverdueAmount',money(overdue.reduce((sum,b)=>sum+b.remaining,0)));
-  put('moUpcomingAmount',money(upcoming.reduce((sum,b)=>sum+b.remaining,0)));
+  put('moDueCount',allOverdue.length+' overdue · '+allUpcoming.length+' due in 30 days');
+  put('moOverdueAmount',money(overdue.reduce((sum,b)=>sum+b.remaining,0)+debtOverdue.filter(item=>item.kind==='You owe').reduce((sum,item)=>sum+item.remaining,0)));
+  put('moUpcomingAmount',money(upcoming.reduce((sum,b)=>sum+b.remaining,0)+debtUpcoming.filter(item=>item.kind==='You owe').reduce((sum,item)=>sum+item.remaining,0)));
   const watch=$('moDueList');
   if(watch){
-    const watchItems=[...overdue.map(b=>({...b,status:'Overdue'})),...upcoming.sort((a,b)=>a.due.localeCompare(b.due)).map(b=>({...b,status:'Due soon'}))].slice(0,5);
-    watch.innerHTML=watchItems.length?watchItems.map(b=>'<div class="money-watch-row '+(b.status==='Overdue'?'overdue':'')+'"><div><b>'+esc(b.name)+'</b><small>'+(b.status==='Overdue'?'Overdue · ':'Due ')+esc(b.due)+'</small></div><strong>'+money(b.remaining)+'</strong></div>').join(''):'<p class="money-overview-note">'+(unpaid>0?'No dated payments due in the next 30 days. '+money(unpaid)+' remains on records without an upcoming due date.':'No unpaid bills or debts with a due date in the next 30 days.')+'</p>';
+    const watchItems=[...overdue.map(b=>({...b,status:'Overdue'})),...debtOverdue.map(b=>({...b,status:'Overdue'})),...upcoming.map(b=>({...b,status:'Due soon'})),...debtUpcoming.map(b=>({...b,status:'Due soon'}))].sort((a,b)=>a.due.localeCompare(b.due)).slice(0,8);
+    watch.innerHTML=watchItems.length?watchItems.map(b=>'<div class="money-watch-row '+(b.status==='Overdue'?'overdue':'')+'"><div><b>'+esc(b.name)+'</b><small>'+(b.kind?esc(b.kind)+' · ':'')+(b.status==='Overdue'?'Overdue · ':'Due ')+esc(b.due)+'</small></div><strong>'+money(b.remaining)+'</strong></div>').join(''):'<p class="money-overview-note">'+(unpaid>0?'No dated payments due in the next 30 days. '+money(unpaid)+' remains on records without an upcoming due date.':'No unpaid bills or debts with a due date in the next 30 days.')+'</p>';
   }
   put('moGoalsLeft',money(goals));
   put('moDebtPercent',pct+'%');
