@@ -6803,17 +6803,17 @@ function renderMoneyOverview(){
   const now=new Date();now.setHours(0,0,0,0);
   const soon=new Date(now);soon.setDate(soon.getDate()+30);
   const dueSoon=bills.filter(b=>b.remaining>0&&b.due&&new Date(b.due+'T00:00:00')<=soon);
+
+  const overdue=dueSoon.filter(b=>new Date(b.due+'T00:00:00')<now);
+  const upcoming=dueSoon.filter(b=>new Date(b.due+'T00:00:00')>=now);
   const datedDebts=[
     ...(db.hubBorrowings||[]).map(debt=>({name:(debt.lender||'Lender')+' · '+(debt.reason||'Borrowed money'),due:debt.dueDate||'',remaining:typeof hubBorrowingOutstanding==='function'?hubBorrowingOutstanding(debt):Math.max(0,(+debt.amount||0)-(db.hubBorrowingRepayments||[]).filter(r=>r.borrowingId===debt.id).reduce((n,r)=>n+(+r.amount||0),0)),kind:'You owe'})),
     ...(db.hubLoans||[]).map(loan=>({name:(loan.borrower||'Borrower')+' · '+(loan.reason||'Money lent'),due:loan.dueDate||'',remaining:typeof hubLoanOutstanding==='function'?hubLoanOutstanding(loan):Math.max(0,(+loan.amount||0)-(db.hubLoanRepayments||[]).filter(r=>r.loanId===loan.id).reduce((n,r)=>n+(+r.amount||0),0)),kind:'To collect'}))
-  ].filter(item=>item.remaining>0&&item.due&&/^\\d{4}-\\d{2}-\\d{2}$/.test(item.due)&&!Number.isNaN(new Date(item.due+'T00:00:00').getTime())&&new Date(item.due+'T00:00:00')<=soon);
+  ].filter(item=>item.remaining>0&&item.due&&/^\d{4}-\d{2}-\d{2}$/.test(item.due)&&!Number.isNaN(new Date(item.due+'T00:00:00').getTime())&&new Date(item.due+'T00:00:00')<=soon);
   const debtOverdue=datedDebts.filter(item=>new Date(item.due+'T00:00:00')<now);
   const debtUpcoming=datedDebts.filter(item=>new Date(item.due+'T00:00:00')>=now);
   const allOverdue=[...overdue,...debtOverdue];
   const allUpcoming=[...upcoming,...debtUpcoming];
-
-  const overdue=dueSoon.filter(b=>new Date(b.due+'T00:00:00')<now);
-  const upcoming=dueSoon.filter(b=>new Date(b.due+'T00:00:00')>=now);
   const month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
   let apartmentDue=0;
   (db.tenants||[]).forEach(t=>{try{apartmentDue+=Math.max(0,+t.old||0)+tenantRentFigures(t,month).due;}catch(e){}});
