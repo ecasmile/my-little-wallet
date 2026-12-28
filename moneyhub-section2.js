@@ -60,6 +60,20 @@
     document.head.appendChild(style);
   }
 
+  function groupIncomePanels(hub) {
+    const salary = $('hubSalaryPanel');
+    const extra = $('hubPersonalPanel');
+    if (!hub || !salary || !extra || $('hubIncomeFold')) return;
+    const fold = document.createElement('details');
+    fold.id = 'hubIncomeFold';
+    fold.className = 'hub-content-fold hub-income-fold';
+    fold.innerHTML = '<summary>Income · Salary &amp; Extra Money</summary><div class="hub-fold-inner"></div>';
+    const inner = fold.querySelector('.hub-fold-inner');
+    // Keep the original panel IDs and form controls intact for existing handlers.
+    hub.insertBefore(fold, extra);
+    inner.append(salary, extra);
+  }
+
   function foldPanelCards(panel) {
     if (!panel) return;
     [...panel.children].forEach(card => {
@@ -101,8 +115,12 @@
       tabs.appendChild(add);
     }
 
-    // Group existing My Money forms into individually expandable cards.
-    ['hubSalaryPanel','hubPersonalPanel','hubSpendingPanel','hubTransfersPanel','hubLoansPanel','hubSavingsPanel'].forEach(id => foldPanelCards($(id)));
+    // Salary and Extra Money share one expandable Income section.
+    groupIncomePanels(hub);
+    // Keep Expenses, Transfers, Lending, and Savings as separate expandable areas.
+    ['hubSpendingPanel','hubTransfersPanel','hubLoansPanel','hubSavingsPanel'].forEach(id => foldPanelCards($(id)));
+    // Preserve the original My Money tab behavior after grouping its two income panels.
+    if (typeof window.hubTab === 'function') window.hubTab('mymoney', true);
 
     // Keep the historical Notes importer available without making it a main shortcut.
     const historical = $('hubHistoricalPanel');
@@ -136,7 +154,7 @@
       const wrapped = function () {
         const result = originalHubTab.apply(this, arguments);
         if (arguments[0] === 'savings') foldPanelCards(savings);
-        if (arguments[0] === 'mymoney') ['hubSalaryPanel','hubPersonalPanel','hubSpendingPanel','hubTransfersPanel'].forEach(id => foldPanelCards($(id)));
+        if (arguments[0] === 'mymoney') ['hubSpendingPanel','hubTransfersPanel'].forEach(id => foldPanelCards($(id)));
         return result;
       };
       wrapped.__section2Wrapped = true;
