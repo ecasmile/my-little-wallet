@@ -8538,10 +8538,24 @@ function walletUnlock() {
   const opening = document.getElementById('walletOpeningWelcome');
   const toast = document.getElementById('walletWelcomeToast');
   const afterPin = document.getElementById('walletAfterPinWelcome');
-  if (lock) lock.style.display = 'none';
-  if (opening) opening.style.display = 'none';
-  if (toast) toast.style.display = 'none';
-  if (afterPin) afterPin.style.display = 'flex';
+
+  // Force the successful-unlock transition above legacy !important rules
+  // and any stale hidden class left by earlier startup handlers.
+  if (lock) {
+    lock.classList.add('hidden');
+    lock.style.setProperty('display', 'none', 'important');
+    lock.style.setProperty('pointer-events', 'none', 'important');
+  }
+  if (opening) {
+    opening.classList.add('hidden');
+    opening.style.setProperty('display', 'none', 'important');
+  }
+  if (toast) toast.style.setProperty('display', 'none', 'important');
+  if (afterPin) {
+    afterPin.classList.remove('hidden');
+    afterPin.style.setProperty('display', 'flex', 'important');
+    afterPin.style.setProperty('pointer-events', 'auto', 'important');
+  }
 }
 
 function walletContinueAfterPinWelcome() {
