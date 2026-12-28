@@ -33,7 +33,38 @@ function build(){
  $('s5WithdrawSave').addEventListener('click',saveWithdrawal);
  const date=$('s5WithdrawDate');if(date)date.value=window.walletFamilyBridge?.today||new Date().toLocaleDateString('en-CA');
  renderFlower();
- const style=document.createElement('style');style.textContent='#moneyhub #hubSavingsPanel .s5-fold,#savings .s5-fold{border:1px solid #f0ddeb;border-radius:20px;background:linear-gradient(145deg,#fff,#fff7fc 55%,#f6f1ff);box-shadow:inset 0 1px 5px #fff,0 5px 15px #a97d9b12;margin:11px 0;overflow:hidden}.s5-fold>summary{padding:15px 16px;cursor:pointer;list-style:none;color:#92658d;font-weight:800;font-size:14px}.s5-fold>summary::-webkit-details-marker{display:none}.s5-fold>summary:after{content:"＋";float:right;color:#bd88ae}.s5-fold[open]>summary:after{content:"－"}.s5-fold-body{padding:0 12px 13px}.s5-fold-body>.card{margin:8px 0;box-shadow:none;border:1px solid #f2e7f1;border-radius:15px}.s5-fold-body>.card h3{font-size:14px}.s5-withdraw-form{display:grid;gap:10px}.s5-withdraw-form label{display:grid;gap:5px;font-size:12px;color:#846c85;font-weight:700}.s5-withdraw-form input{box-sizing:border-box;width:100%;padding:11px;border:1px solid #eaddea;border-radius:12px;background:#fff}.s5-flower-progress{display:flex;align-items:center;gap:13px;padding:14px;border-radius:18px;background:linear-gradient(125deg,#fff0f7,#f1eaff,#eaf9f5);margin:0 0 13px;color:#806283}.s5-flower{font-size:48px;line-height:1;transform:scale(var(--bloom));transform-origin:center;filter:drop-shadow(0 5px 5px #b889a933);transition:transform .35s}.s5-flower-progress>div:last-child{flex:1;min-width:0}.s5-flower-progress b,.s5-flower-progress strong,.s5-flower-progress small{display:block}.s5-flower-progress strong{font-size:14px;margin:3px 0}.s5-flower-progress small{font-size:10px;color:#9a829b}.s5-flower-track{height:7px;background:#ffffffb8;border-radius:99px;overflow:hidden;margin-top:8px}.s5-flower-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d99abc,#a994d7,#8dcab2)}#savingsMainPanel[data-section5=yes]>.s5-fold{width:100%;box-sizing:border-box}';document.head.appendChild(style);
+ const style=document.createElement('style');style.textContent='#moneyhub #hubSavingsPanel .s5-fold,#savings .s5-fold{border:1px solid #f0ddeb;border-radius:20px;background:linear-gradient(145deg,#fff,#fff7fc 55%,#f6f1ff);box-shadow:inset 0 1px 5px #fff,0 5px 15px #a97d9b12;margin:11px 0;overflow:hidden}.s5-fold>summary{padding:15px 16px;cursor:pointer;list-style:none;color:#92658d;font-weight:800;font-size:14px}.s5-fold>summary::-webkit-details-marker{display:none}.s5-fold>summary:after{content:"＋";float:right;color:#bd88ae}.s5-fold[open]>summary:after{content:"－"}.s5-fold-body{padding:0 12px 13px}.s5-fold-body>.card{margin:8px 0;box-shadow:none;border:1px solid #f2e7f1;border-radius:15px}.s5-fold-body>.card h3{font-size:14px}.s5-withdraw-form{display:grid;gap:10px}.s5-withdraw-form label{display:grid;gap:5px;font-size:12px;color:#846c85;font-weight:700}.s5-withdraw-form input{box-sizing:border-box;width:100%;padding:11px;border:1px solid #eaddea;border-radius:12px;background:#fff}.s5-flower-progress{display:flex;align-items:center;gap:13px;padding:14px;border-radius:18px;background:linear-gradient(125deg,#fff0f7,#f1eaff,#eaf9f5);margin:0 0 13px;color:#806283}.s5-flower{font-size:48px;line-height:1;transform:scale(var(--bloom));transform-origin:center;filter:drop-shadow(0 5px 5px #b889a933);transition:transform .35s}.s5-flower-progress>div:last-child{flex:1;min-width:0}.s5-flower-progress b,.s5-flower-progress strong,.s5-flower-progress small{display:block}.s5-flower-progress strong{font-size:14px;margin:3px 0}.s5-flower-progress small{font-size:10px;color:#9a829b}.s5-flower-track{height:7px;background:#ffffffb8;border-radius:99px;overflow:hidden;margin-top:8px}.s5-flower-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d99abc,#a994d7,#8dcab2)}#savingsMainPanel[data-section5=yes]>.s5-fold{width:100%;box-sizing:border-box}';
+style.textContent += `
+#savingsMainPanel[data-section5=yes]>.s5-fold{
+ position:relative;border:1px solid rgba(255,255,255,.98);
+ background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.98),transparent 48%),linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,231,244,.84) 54%,rgba(231,225,255,.9));
+ box-shadow:inset 0 3px 8px rgba(255,255,255,.98),inset 0 -4px 8px rgba(161,119,181,.08),0 7px 17px rgba(154,104,159,.12);
+ -webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+#savingsMainPanel[data-section5=yes]>.s5-fold>summary{
+ position:relative;min-height:24px;padding:16px 17px;color:#87577f;
+ text-shadow:0 1px 0 rgba(255,255,255,.9);font-weight:850;
+}
+#savingsMainPanel[data-section5=yes]>.s5-fold>summary:before{
+ content:"";position:absolute;left:12px;right:12px;top:4px;height:35%;
+ border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.66),transparent);pointer-events:none;
+}
+#savingsMainPanel[data-section5=yes]>.s5-fold[open]{
+ border-color:rgba(224,183,218,.9);
+ box-shadow:inset 0 3px 8px #ffffff,0 9px 20px rgba(154,104,159,.16),0 0 18px rgba(238,174,214,.18);
+}
+#savingsMainPanel[data-section5=yes]>.s5-fold>summary:active{transform:scale(.99)}
+#savingsMainPanel[data-section5=yes]>.s5-fold .s5-fold-body{padding:2px 13px 14px}
+#savingsMainPanel[data-section5=yes] .s5-flower-progress{
+ border:1px solid rgba(255,255,255,.92);
+ background:radial-gradient(ellipse at 20% 0%,#fff,transparent 52%),linear-gradient(125deg,rgba(255,232,245,.94),rgba(237,230,255,.94) 58%,rgba(225,247,239,.92));
+ box-shadow:inset 0 2px 6px #ffffff,0 6px 14px rgba(157,111,164,.1);
+}
+#savingsMainPanel[data-section5=yes] .s5-flower{filter:drop-shadow(0 5px 7px rgba(167,111,158,.24))}
+@media(prefers-reduced-motion:reduce){#savingsMainPanel[data-section5=yes]>.s5-fold{transition:none}}
+`;
+document.head.appendChild(style);
  return true;
 }
 function renderFlower(){const host=$('s5FlowerOverall');if(host)host.innerHTML=flower();}
