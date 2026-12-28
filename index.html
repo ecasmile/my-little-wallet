@@ -3888,11 +3888,12 @@ input,select,textarea{
   <div class="home-launcher-heading"><div><span class="money-overview-kicker">YOUR WALLET</span><h2>Your Spaces</h2><p>Your main areas, together in one place.</p></div><button type="button" class="home-backup-shortcut" onclick="walletGo('backup')" aria-label="Backup and Trash" title="Backup &amp; Trash"><img src="./penny_09_waving.png?v=347" alt="Penny the sunflower panda" loading="eager" decoding="async"></button></div>
   <div class="home-launcher-grid">
     <button type="button" onclick="walletGo('moneyhub')" aria-label="Money Hub"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="./money-hub.png?v=416" alt="" loading="eager" decoding="async"></span><b>Money Hub</b></button>
+    <button type="button" onclick="walletGo('family')" aria-label="Family &amp; Managed Money"><span class="menu-icon" aria-hidden="true">💗</span><b>Family Money</b></button>
     <button type="button" onclick="walletGo('apartment')" aria-label="Apartment"><span class="menu-icon" aria-hidden="true"><img class="launcher-art" src="./apartment.png?v=416" alt="" loading="eager" decoding="async"></span><b>Apartment</b></button>
   </div>
 </div>
 <div class="card home-recent-card" id="homeRecent"><details class="home-recent-collapse"><summary><span class="home-recent-summary-copy"><strong>Recent activity</strong><small>Tap to view your latest records</small></span><span class="home-recent-chevron" aria-hidden="true">⌄</span></summary><div id="recent" class="muted">No entries yet. Add your first record in a section above.</div></details></div>
-<div class="card home-reminders-card" id="homeReminders"><div class="home-section-heading"><span class="money-overview-kicker">STAY ON TRACK</span><h2>Upcoming &amp; Overdue Reminders</h2><p class="muted">Payments that need your attention will appear here.</p></div><div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div></div>
+<div class="card home-reminders-card" id="homeReminders"><div class="home-section-heading"><span class="money-overview-kicker">STAY ON TRACK</span><h2>Upcoming &amp; Overdue Reminders</h2><p class="muted">Payments that need your attention will appear here.</p></div><button type="button" class="soft" id="walletDebtNotificationsButton" onclick="walletEnableDebtNotifications()">Enable phone reminders</button><small id="walletDebtNotificationsStatus" class="muted" aria-live="polite">Optional alerts for dated debts when they become due. Open the wallet for updates.</small><div class="money-overview-watchlist" id="moDueList" aria-live="polite"><p class="money-overview-note">Your upcoming payments will appear here.</p></div></div>
 <div class="money-overview card" id="moneyOverview">
   <div class="money-overview-heading">
     <div><span class="money-overview-kicker">YOUR FINANCIAL OVERVIEW</span><h2>Your Financial Overview</h2><p>A clearer picture of balances, bills, debts, rent, and savings progress.</p></div>
@@ -4227,6 +4228,25 @@ input,select,textarea{
   </div></details>
 
 </section>
+<section id="family" class="panel hidden">
+  <div class="family-center-head"><span>FAMILY &amp; MANAGED MONEY</span><h2>💗 Family Money Center</h2><p>Keep entrusted money and family balances separate from your Personal wallet.</p></div>
+  <div class="family-center-summary"><small>Total managed money</small><strong id="familyTotalManaged">₱0.00</strong><div class="family-summary-grid"><div><small>Currently with me</small><b id="familyCurrentlyHeld">₱0.00</b></div><div><small>Temporarily used</small><b id="familyTemporarilyUsed">₱0.00</b></div><div><small>Sent / paid</small><b id="familySentPaid">₱0.00</b></div><div><small>Still owed</small><b id="familyStillOwed">₱0.00</b></div></div></div>
+  <div class="family-account-grid">
+   <button type="button" class="family-account mother" onclick="familyOpenAccount('Mother')"><span>🌷</span><b>Mother</b><small>Open account</small><strong id="familyMotherOwed">₱0.00 owed</strong></button>
+   <button type="button" class="family-account brother" onclick="familyOpenAccount('Brother')"><span>💠</span><b>Brother</b><small>Open account</small><strong id="familyBrotherOwed">₱0.00 owed</strong></button>
+  </div>
+  <details class="family-transaction-fold"><summary>＋ Add family transaction</summary><div class="family-form">
+   <label>Family member<select id="familyPerson"><option>Mother</option><option>Brother</option></select></label>
+   <label>Transaction type<select id="familyType" onchange="familyTypeChanged()"><option value="received">Received</option><option value="held">Saved / Held</option><option value="sent">Sent</option><option value="payment">Payment Made</option><option value="used">Money I Used</option><option value="returned">Money Returned</option></select></label>
+   <div class="family-form-grid"><label>Date<input id="familyDate" type="date"></label><label>Amount (₱)<input id="familyAmount" type="number" min="0.01" step=".01" placeholder="0.00"></label></div>
+   <label>Description<input id="familyDescription" maxlength="120" placeholder="What was this transaction for?"></label>
+   <details class="family-optional"><summary>Notes / receipt details (optional)</summary><label>Notes<textarea id="familyNotes" rows="2" maxlength="500"></textarea></label></details>
+   <button type="button" class="family-save" onclick="familySaveTransaction()">Review &amp; save</button>
+   <p class="family-footnote">Only “Money I Used” creates a Personal Expense and increases the amount owed. Returning money reduces the family balance without creating another expense.</p>
+  </div></details>
+  <div id="familyAccountView" class="family-account-view hidden"></div>
+  <details class="family-history-fold"><summary>Family transaction history</summary><div id="familyHistory"></div></details>
+ </section>
 <section id="bills" class="panel hidden"><div class="card"><h2>🧾 Bills, subscriptions & debts</h2>
 <label>Name</label><input id="bName" placeholder="Netflix, Shopee, loan..."><div class="row"><div><label>Type</label><select id="bType"><option>Bill</option><option>Subscription</option><option>Installment</option><option>Debt</option></select></div><div><label>Total amount (₱)</label><input id="bTotal" type="number" min="0" step=".01"></div></div>
 <div class="row"><div><label>Due date</label><input id="bDue" type="date"></div><div><label>Already paid (₱)</label><input id="bPaid" type="number" min="0" step=".01" value="0"></div></div><label>Notes</label><input id="bNote"><button class="primary" onclick="addBill()">Add bill or debt</button></div>
@@ -4506,7 +4526,7 @@ input,select,textarea{
 <div id="hubSalaryPanel" class="hub-subpanel"><div class="card"><h3>Salary Register</h3><p class="muted">Enter the amount actually received, date, and cutoff only. Coverage is calculated automatically.</p><div class="form-grid"><label>Date received<input id="hubSalaryDate" type="date"></label><label>Cutoff<select id="hubSalaryCutoff"><option value="15th">15th salary · covers 16th–month end</option><option value="end">End-month salary · covers 1st–15th next month</option></select></label><label>Amount received (₱)<input id="hubSalaryAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label></div><button class="primary" onclick="hubAddSalary()">Add salary</button></div><div class="card"><div class="hub-filter-row"><h3>Salary history</h3><label>Month received<input id="hubMonthFilter" type="month" onchange="hubRender()"></label><label>Cutoff<select id="hubSalaryFilter" onchange="hubRender()"><option value="">All cutoffs</option><option value="15th">15th</option><option value="end">End-month</option></select></label></div><div id="hubSalaryTable" class="hub-table-wrap"></div></div></div>
 <div id="hubSpendingPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Spending</h3><p class="muted">Choose the fund used. Apartment spending reduces apartment cash only once.</p><div class="form-grid"><label>Date<input id="hubSpendDate" type="date"></label><label>Description<input id="hubSpendDesc" placeholder="What did you spend on?"></label><label>Category<select id="hubSpendCategory" onchange="hubSpendOtherCategoryChanged()"><option>Groceries</option><option>Bills / subscriptions</option><option>Motorcycle</option><option>Shopping</option><option>Personal spending</option><option>Date money</option><option>Gifts</option><option>Debt / installments</option><option>Transport</option><option>Healthcare</option><option>Household</option><option value="Others">Others</option></select><input id="hubSpendCategoryOther" class="hidden" type="text" placeholder="Type your specific spending category" style="margin-top:7px"></label><label>Money source<select id="hubSpendSource" onchange="hubRender()"><option>Salary</option><option>Apartment</option><option>Savings</option><option>Extra Money</option><option>Other (not tracked in a fund)</option></select></label><label id="hubSpendAccountWrap" class="hidden">Savings account<input id="hubSpendAccount" placeholder="Exact savings account name"></label><label>Amount (₱)<input id="hubSpendAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubSpendNotes" placeholder="Optional"></label></div><div class="hub-receipt-attach"><label for="hubSpendReceipt">Receipt photo (stored offline on this device)</label><input id="hubSpendReceipt" type="file" accept="image/*" capture="environment"><div id="hubSpendReceiptPreview" class="muted" aria-live="polite">No receipt attached.</div></div><button class="primary" id="hubSpendSaveButton" onclick="hubAddSpend()">Save spending</button></div><div class="card"><h3>Spending history</h3><div id="hubSpendTable" class="hub-table-wrap"></div></div></div>
 <div id="hubTransfersPanel" class="hub-subpanel hidden"><div class="card"><h3>Transfer / Allocate Money</h3><p class="muted">Move money between Salary, Extra Money, and Savings. Transfers do not count as income or expenses.</p><div class="form-grid"><label>Date<input id="hubTransferDate" type="date"></label><label>From<select id="hubTransferFrom" onchange="hubToggleTransferAccountWrap()"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label>To<select id="hubTransferTo" onchange="hubToggleTransferAccountWrap()"><option>Extra Money</option><option>Savings</option><option>Salary</option></select></label><label id="hubTransferAccountWrap" class="hidden">Savings account<select id="hubTransferAccount" onchange="hubToggleTransferOther()"><option value="">Choose a savings account</option><option value="__other__">Other / enter account name</option></select></label><label id="hubTransferOtherWrap" class="hidden">New savings account name<input id="hubTransferOther" type="text" maxlength="60" placeholder="Enter savings account name"></label><label>Amount (₱)<input id="hubTransferAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Notes<input id="hubTransferNotes" placeholder="e.g. Savings allocation"></label></div><button class="primary" onclick="hubAddTransfer()">Save transfer</button></div><div class="card"><h3>Transfer history</h3><div id="hubTransferTable" class="hub-table-wrap"></div></div></div>
-<div id="hubLoansPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Money Lent</h3><div class="form-grid"><label>Borrower<input id="hubLoanBorrower" placeholder="Borrower's name"></label><label>Date lent<input id="hubLoanDate" type="date"></label><label>Reason<input id="hubLoanReason" placeholder="Reason / description"></label><label>Amount lent (₱)<input id="hubLoanAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Money source<select id="hubLoanSource"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubLoanAccountWrap" class="hidden">Savings account<input id="hubLoanAccount" placeholder="Exact savings account name"></label><label>Repayment arrangement<select id="hubLoanPlan"><option>One-time</option><option>Installments</option></select></label><label>Expected installments<input id="hubLoanInstallments" type="number" min="1" step="1" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoan()">Save money lent</button></div><div class="card"><h3>Record a Repayment</h3><div class="form-grid"><label>Loan / borrower<select id="hubRepayLoan"></select></label><label>Date received<input id="hubRepayDate" type="date"></label><label>Amount received (₱)<input id="hubRepayAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Put repayment into<select id="hubRepayDestination"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubRepayAccountWrap" class="hidden">Savings account<input id="hubRepayAccount" placeholder="Exact savings account name"></label><label>Notes<input id="hubRepayNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoanRepayment()">Save repayment</button></div><div class="card" id="hubBorrowingDebtSummary"><h3>Borrowed Money Still Owed</h3><strong id="hubBorrowingDebtBalance">₱0.00</strong></div><div class="card" id="hubBorrowedMoneyEntry"><h3>Record Borrowed Money</h3><p class="muted">Money you receive from someone else. This adds to the selected fund and creates a separate debt you owe.</p><div class="form-grid"><label>Lender<input id="hubBorrowingLender" placeholder="Who lent you the money?"></label><label>Date received<input id="hubBorrowingDate" type="date"></label><label>Reason / description<input id="hubBorrowingReason" placeholder="What was it for?"></label><label>Amount received (₱)<input id="hubBorrowingAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Put money into<select id="hubBorrowingDestination" onchange="hubRender()"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubBorrowingAccountWrap" class="hidden">Savings account<input id="hubBorrowingAccount" placeholder="Exact savings account name"></label></div><button class="primary" onclick="hubAddBorrowing()">Save borrowed money</button></div><div class="card" id="hubBorrowingRepaymentEntry"><h3>Record Repayment of Borrowed Money</h3><p class="muted">Record money you pay back. This reduces the fund you choose and the amount you still owe.</p><div class="form-grid"><label>Debt / lender<select id="hubBorrowingRepayLoan"></select></label><label>Date paid<input id="hubBorrowingRepayDate" type="date"></label><label>Amount paid (₱)<input id="hubBorrowingRepayAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Paid from<select id="hubBorrowingRepaySource" onchange="hubRender()"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubBorrowingRepayAccountWrap" class="hidden">Savings account<input id="hubBorrowingRepayAccount" placeholder="Exact savings account name"></label><label>Notes<input id="hubBorrowingRepayNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddBorrowingRepayment()">Save debt repayment</button></div><div class="card"><h3>Borrowed Money Ledger</h3><div id="hubBorrowingsTable" class="hub-table-wrap"></div></div><div class="card"><h3>Borrowed Money Repayment History</h3><div id="hubBorrowingRepaymentsTable" class="hub-table-wrap"></div></div><div class="card"><h3>Borrower ledger</h3><label>Filter borrower<input id="hubBorrowerFilter" placeholder="Type a borrower's name" oninput="hubRender()"></label><div id="hubLoansTable" class="hub-table-wrap"></div></div><div class="card"><h3>Repayment history</h3><div id="hubLoanRepaymentsTable" class="hub-table-wrap"></div></div></div>
+<div id="hubLoansPanel" class="hub-subpanel hidden"><div class="card"><h3>Record Money Lent</h3><div class="form-grid"><label>Borrower<input id="hubLoanBorrower" placeholder="Borrower's name"></label><label>Date lent<input id="hubLoanDate" type="date"></label><label>Due date (optional)<input id="hubLoanDueDate" type="date"></label><label>Reason<input id="hubLoanReason" placeholder="Reason / description"></label><label>Amount lent (₱)<input id="hubLoanAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Money source<select id="hubLoanSource"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubLoanAccountWrap" class="hidden">Savings account<input id="hubLoanAccount" placeholder="Exact savings account name"></label><label>Repayment arrangement<select id="hubLoanPlan"><option>One-time</option><option>Installments</option></select></label><label>Expected installments<input id="hubLoanInstallments" type="number" min="1" step="1" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoan()">Save money lent</button></div><div class="card"><h3>Record a Repayment</h3><div class="form-grid"><label>Loan / borrower<select id="hubRepayLoan"></select></label><label>Date received<input id="hubRepayDate" type="date"></label><label>Amount received (₱)<input id="hubRepayAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Put repayment into<select id="hubRepayDestination"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubRepayAccountWrap" class="hidden">Savings account<input id="hubRepayAccount" placeholder="Exact savings account name"></label><label>Notes<input id="hubRepayNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddLoanRepayment()">Save repayment</button></div><div class="card" id="hubBorrowingDebtSummary"><h3>Borrowed Money Still Owed</h3><strong id="hubBorrowingDebtBalance">₱0.00</strong></div><div class="card" id="hubBorrowedMoneyEntry"><h3>Record Borrowed Money</h3><p class="muted">Money you receive from someone else. This adds to the selected fund and creates a separate debt you owe.</p><div class="form-grid"><label>Lender<input id="hubBorrowingLender" placeholder="Who lent you the money?"></label><label>Date received<input id="hubBorrowingDate" type="date"></label><label>Repayment due date (optional)<input id="hubBorrowingDueDate" type="date"></label><label>Reason / description<input id="hubBorrowingReason" placeholder="What was it for?"></label><label>Amount received (₱)<input id="hubBorrowingAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Put money into<select id="hubBorrowingDestination" onchange="hubRender()"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubBorrowingAccountWrap" class="hidden">Savings account<input id="hubBorrowingAccount" placeholder="Exact savings account name"></label></div><button class="primary" onclick="hubAddBorrowing()">Save borrowed money</button></div><div class="card" id="hubBorrowingRepaymentEntry"><h3>Record Repayment of Borrowed Money</h3><p class="muted">Record money you pay back. This reduces the fund you choose and the amount you still owe.</p><div class="form-grid"><label>Debt / lender<select id="hubBorrowingRepayLoan"></select></label><label>Date paid<input id="hubBorrowingRepayDate" type="date"></label><label>Amount paid (₱)<input id="hubBorrowingRepayAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><label>Paid from<select id="hubBorrowingRepaySource" onchange="hubRender()"><option>Salary</option><option>Extra Money</option><option>Savings</option></select></label><label id="hubBorrowingRepayAccountWrap" class="hidden">Savings account<input id="hubBorrowingRepayAccount" placeholder="Exact savings account name"></label><label>Notes<input id="hubBorrowingRepayNotes" placeholder="Optional"></label></div><button class="primary" onclick="hubAddBorrowingRepayment()">Save debt repayment</button></div><div class="card"><h3>Borrowed Money Ledger</h3><div id="hubBorrowingsTable" class="hub-table-wrap"></div></div><div class="card"><h3>Borrowed Money Repayment History</h3><div id="hubBorrowingRepaymentsTable" class="hub-table-wrap"></div></div><div class="card"><h3>Borrower ledger</h3><label>Filter borrower<input id="hubBorrowerFilter" placeholder="Type a borrower's name" oninput="hubRender()"></label><div id="hubLoansTable" class="hub-table-wrap"></div></div><div class="card"><h3>Repayment history</h3><div id="hubLoanRepaymentsTable" class="hub-table-wrap"></div></div></div>
 
 </section><section id="backup" class="panel hidden">
 <div class="backup-switcher"><button type="button" class="active" onclick="backupShow('backup')">Backup & Restore</button><button type="button" onclick="backupShow('trash')">Trash Bin</button></div>
@@ -4711,7 +4731,7 @@ try{
 }
 if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];
 if(!Array.isArray(db.monthlyLetters))db.monthlyLetters=[];if(!Array.isArray(db.walletMemories))db.walletMemories=[];if(!Array.isArray(db.recurringReminders))db.recurringReminders=[];if(!db.dreamHouse||typeof db.dreamHouse!=='object'||Array.isArray(db.dreamHouse))db.dreamHouse={target:0};
-const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','hubBorrowings','hubBorrowingRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance'];
+const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','hubBorrowings','hubBorrowingRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance','familyTransactions','familyCardTransactions'];
 collectionKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
 db.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
 const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -4746,6 +4766,7 @@ function save(){
   if(typeof renderDreamlandTools==='function')renderDreamlandTools();
   return true;
 }
+window.walletFamilyBridge={get db(){return db;},save:function(){return save();},money:function(n){return money(n);},today:today};
 function captureAutomaticWalletMilestones(previous){
   if(!Array.isArray(db.walletMemories))db.walletMemories=[];
   const has=key=>db.walletMemories.some(x=>x.autoKey===key);
@@ -4851,7 +4872,7 @@ function renderSinkingFunds(){
   }).join('');
 }
 function addSaving(){let a=Number(val('sAmount')),n=val('sAccount').trim(),type=val('sType');if(!Number.isFinite(a)||a<=0||!n)return alert('Enter an account name and an amount greater than zero.');if((type==='Withdrawal'||type==='Transfer out')&&a>(hubSavingsBalances()[n]||0)+.00001)return alert('This transaction is greater than the available balance in '+n+'.');if((type==='Withdrawal'||type==='Transfer out')&&!val('sNote').trim())return alert('Please enter a reason or note for this outgoing transaction.');const entry={id:'saving-'+Date.now()+'-'+Math.floor(Math.random()*10000),account:n,type,date:val('sDate'),amount:a,goal:val('sGoal'),note:val('sNote')};db.savings.unshift(entry);let linkedUsed=null;if(type==='Withdrawal'){linkedUsed={id:'saving-debt-'+entry.id,savingsId:entry.id,account:n,ref:'Savings used · '+n+' · '+(entry.note||'Withdrawal'),type:'Amount used',date:entry.date,amount:a,source:'savings-withdrawal'};db.repay.unshift(linkedUsed);}if(!save()){db.savings.shift();if(linkedUsed)db.repay.shift();return;}['sAmount','sGoal','sNote'].forEach(x=>document.getElementById(x).value='')}
-function addGoal(){let n=val('gName').trim(),t=+val('gTarget');if(!n||!Number.isFinite(t)||t<=0)return alert('Enter a goal name and a target greater than zero.');db.goals.push({id:'goal-'+Date.now()+'-'+Math.floor(Math.random()*10000),name:n,target:t,deadline:val('gDate'),theme:val('gTheme')||'dreamland'});save();['gName','gTarget','gDate'].forEach(id=>$(id).value='');}
+function addGoal(){let n=val('gName').trim(),t=+val('gTarget');if(!n||!Number.isFinite(t)||t<=0)return alert('Enter a goal name and a target greater than zero.');const goal={id:'goal-'+Date.now()+'-'+Math.floor(Math.random()*10000),name:n,target:t,deadline:val('gDate'),theme:val('gTheme')||'dreamland'};db.goals.push(goal);if(!save()){const index=db.goals.indexOf(goal);if(index>=0)db.goals.splice(index,1);return;}['gName','gTarget','gDate'].forEach(id=>$(id).value='');}
 function goalAmount(name){return db.savings.filter(x=>x.goal===name).reduce((s,x)=>s+((x.type==='Deposit'||x.type==='Transfer in')?+x.amount:-(+x.amount||0)),0)}
 function pandaRaceReact(button){
   let face=button.querySelector('.race-panda-face');if(!face)return;
@@ -4894,11 +4915,11 @@ function pandaRaceMilestone(button,milestone,progress){
   let score=card.querySelector('.race-game-score strong');if(score)score.textContent=String(state.stars+(Number(goal.gameStars)||0));
   bubble.textContent=milestone+'% milestone reward claimed! Penny earned a dream star!';
 }
-function pandaRaceMoney(index,type){let goal=db.goals[index];if(!goal)return;let amount=+$('raceAmount'+index).value,account=$('raceAccount'+index).value,reason=$('raceReason'+index).value.trim();if(!Number.isFinite(amount)||amount<=0)return alert('Enter an amount greater than zero.');if(!account)return alert('Please choose a savings account.');let balances=hubSavingsBalances(),available=balances[account]||0,progress=goalAmount(goal.name);if(type==='Withdrawal'&&amount>available+.00001)return alert('That savings account does not have enough available money.');if(type==='Withdrawal'&&amount>progress+.00001)return alert('You cannot withdraw more than the amount saved toward this goal.');if(type==='Withdrawal'&&!reason)return alert('Please add a short note for this withdrawal.');db.savings.unshift({account,type,date:today,amount,goal:goal.name,note:reason||(type==='Deposit'?'Panda Race deposit':'Panda Race withdrawal')});save();}
+function pandaRaceMoney(index,type){let goal=db.goals[index];if(!goal)return;let amount=+$('raceAmount'+index).value,account=$('raceAccount'+index).value,reason=$('raceReason'+index).value.trim();if(!Number.isFinite(amount)||amount<=0)return alert('Enter an amount greater than zero.');if(!account)return alert('Please choose a savings account.');let balances=hubSavingsBalances(),available=balances[account]||0,progress=goalAmount(goal.name);if(type==='Withdrawal'&&amount>available+.00001)return alert('That savings account does not have enough available money.');if(type==='Withdrawal'&&amount>progress+.00001)return alert('You cannot withdraw more than the amount saved toward this goal.');if(type==='Withdrawal'&&!reason)return alert('Please add a short note for this withdrawal.');const entry={account,type,date:today,amount,goal:goal.name,note:reason||(type==='Deposit'?'Panda Race deposit':'Panda Race withdrawal')};db.savings.unshift(entry);if(!save()){const at=db.savings.indexOf(entry);if(at>=0)db.savings.splice(at,1);return;}}
 function repayTypeChanged(){const isRepayment=val('rType')==='Repayment';$('repayDestinationWrap')?.classList.toggle('hidden',!isRepayment);repayDestinationChanged();}
 function repayDestinationChanged(){const isSavings=val('rDestination')==='Savings';$('rAccountWrap')?.classList.toggle('hidden',!isSavings);}
 function addRepay(){let a=+val('rAmount'),type=val('rType');if(!Number.isFinite(a)||a<=0||!val('rRef'))return alert('Enter a reference and an amount greater than zero.');let destination=type==='Repayment'?val('rDestination'):'',account=type==='Repayment'&&destination==='Savings'?val('rAccount').trim():'';if(type==='Repayment'){let used=db.repay.filter(x=>x.type==='Amount used').reduce((n,x)=>n+(Number(x.amount)||0),0),paid=db.repay.filter(x=>x.type==='Repayment').reduce((n,x)=>n+(Number(x.amount)||0),0),remaining=Math.max(0,used-paid);if(a>remaining+.00001)return alert('This repayment is greater than your remaining savings debt of '+money(remaining)+'.');if(destination==='Savings'&&!account)return alert('Enter the exact Savings account name.');}const record={ref:val('rRef'),type,date:val('rDate'),amount:a,destination,account};db.repay.unshift(record);if(!save()){const index=db.repay.indexOf(record);if(index>=0)db.repay.splice(index,1);return;}document.getElementById('rAmount').value='';if($('rAccount'))$('rAccount').value='';}
-function addTenant(){let n=val('tName').trim();if(!n)return alert('Enter a tenant name or unit.');const leaseStart=$('tLeaseStart')?.value||'',leaseEnd=$('tLeaseEnd')?.value||'',trackingStart=$('tTrackingStart')?.value||'';if(leaseStart&&leaseEnd&&leaseEnd<leaseStart)return alert('Lease end date cannot be earlier than lease start date.');db.tenants.push({name:n,rent:+val('tRent')||0,old:+val('tOld')||0,advance:0,leaseStart,leaseEnd,trackingStart});save();['tName','tRent','tOld','tLeaseStart','tLeaseEnd','tTrackingStart'].forEach(id=>{if($(id))$(id).value='';});}
+function addTenant(){let n=val('tName').trim();if(!n)return alert('Enter a tenant name or unit.');const leaseStart=$('tLeaseStart')?.value||'',leaseEnd=$('tLeaseEnd')?.value||'',trackingStart=$('tTrackingStart')?.value||'';if(leaseStart&&leaseEnd&&leaseEnd<leaseStart)return alert('Lease end date cannot be earlier than lease start date.');const tenant={name:n,rent:+val('tRent')||0,old:+val('tOld')||0,advance:0,leaseStart,leaseEnd,trackingStart};db.tenants.push(tenant);if(!save()){const index=db.tenants.indexOf(tenant);if(index>=0)db.tenants.splice(index,1);return;}['tName','tRent','tOld','tLeaseStart','tLeaseEnd','tTrackingStart'].forEach(id=>{if($(id))$(id).value='';});}
 function addPayment(){
   let t=db.tenants[+val('payTenant')];
   let a=Number(val('payAmount'));
@@ -4917,6 +4938,7 @@ function addPayment(){
     note:val('payNote')
   };
 
+  const snapshot=JSON.parse(JSON.stringify(db));
   if(purpose==='Old balance'){
     record.appliedOldAmount=Math.min(t.old,a);
     t.old=Math.max(0,t.old-a);
@@ -4927,7 +4949,7 @@ function addPayment(){
   }
 
   db.payments.unshift(record);
-  save();
+  if(!save()){Object.keys(db).forEach(name=>delete db[name]);Object.assign(db,snapshot);return;}
   $('payAmount').value='';
   $('payNote').value='';
 }
@@ -4937,15 +4959,9 @@ function addRentalExpense(){
 
   if(!desc||!Number.isFinite(a)||a<=0)return alert('Enter an expense description and a valid positive amount.');
 
-  db.rentalExpenses.unshift({
-    desc,
-    date:val('eDate'),
-    amount:a,
-    paidBy:val('ePaidBy'),
-    deductFromApartmentCash:val('eDeductCash')==='yes'
-  });
-
-  save();
+  const expense={desc,date:val('eDate'),amount:a,paidBy:val('ePaidBy'),deductFromApartmentCash:val('eDeductCash')==='yes'};
+  db.rentalExpenses.unshift(expense);
+  if(!save()){const index=db.rentalExpenses.indexOf(expense);if(index>=0)db.rentalExpenses.splice(index,1);return;}
   $('eDesc').value='';
   $('eAmount').value='';
 }
@@ -5054,7 +5070,7 @@ async function importData(){
    if(extras.sinkingFunds!==undefined)sinkingFunds=extras.sinkingFunds;
    if(extras.categoryBudgets!==undefined)categoryBudgets=extras.categoryBudgets;
   }
-  delete d.receiptPhotos;delete d.walletExtras;delete d.walletBackupMeta;db=d;save();
+  delete d.receiptPhotos;delete d.walletExtras;delete d.walletBackupMeta;db=d;if(!save())throw new Error('The restored wallet could not be saved on this device. Your previous wallet has been kept.');
   alert('Backup restored successfully, including '+photos.length+' receipt photo(s)'+(extras?' and supported extra wallet data.':'.'));
  }catch(e){
   db=previousDb;
@@ -5074,7 +5090,7 @@ function hubSavingsBalances(){let b={};db.savings.forEach(x=>{let k=x.account||'
 function hubFundBalance(fund,account){if(fund==='Savings')return hubSavingsBalances()[account]||0;if(fund==='Apartment')return apartmentCashFigures().cash;let n=0;if(fund==='Salary')db.hubSalary.forEach(x=>n+=+x.amount||0);if(fund==='Salary'||fund==='Extra Money'){(db.historicalRecords||[]).filter(x=>x.category==='personal'&&x.counted&&x.moneySource===fund).forEach(x=>{if(x.recordType==='Income')n+=+x.amount||0;else n-=+x.amount||0;});const salaryIds=new Set(db.hubSalary.map(x=>x.personalLinkId||x.id).filter(Boolean));db.personal.filter(x=>x.type==='Income'&&x.moneySource===fund&&(!x.hubLinkId||!salaryIds.has(x.hubLinkId))).forEach(x=>n+=+x.amount||0);}db.hubTransfers.forEach(x=>{if(x.to===fund)n+=+x.amount||0;if(x.from===fund)n-=+x.amount||0;});db.hubSpend.filter(x=>x.source===fund).forEach(x=>n-=+x.amount||0);db.hubLoans.filter(x=>x.source===fund).forEach(x=>n-=+x.amount||0);db.hubLoanRepayments.filter(x=>x.destination===fund).forEach(x=>n+=+x.amount||0);db.hubBorrowings.filter(x=>x.destination===fund).forEach(x=>n+=+x.amount||0);db.hubBorrowingRepayments.filter(x=>x.source===fund).forEach(x=>n-=+x.amount||0);if(fund==='Salary'||fund==='Extra Money')db.repay.filter(x=>x.type==='Repayment'&&x.destination===fund).forEach(x=>n+=+x.amount||0);return n;}
 function hubLoanOutstanding(loan){return Math.max(0,(+loan.amount||0)-db.hubLoanRepayments.filter(x=>x.loanId===loan.id).reduce((n,x)=>n+(+x.amount||0),0));}
 function hubTable(headers,rows){return rows.length?'<div class="hub-record-list">'+rows.join('')+'</div>':'<div class="hub-empty">No records yet.</div>';}
-function hubTr(key,i,cells){let labels={hubSalary:['Date received','Cutoff','Coverage','Amount'],hubSpend:['Date','Description','Category','Source','Amount'],hubTransfers:['Date','From','To','Notes','Amount'],hubLoans:['Borrower','Reason','Date lent','Source','Plan','Principal','Outstanding'],hubLoanRepayments:['Date','Borrower / loan','Destination','Notes','Amount']}[key]||[];let titleIndex=key==='hubLoans'?0:(key==='hubSpend'?1:0);let amountIndex=key==='hubSpend'?4:cells.length-1;return '<article class="hub-record" role="button" tabindex="0" onclick="recordMenu(\''+key+'\','+i+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();recordMenu(\''+key+'\','+i+')}"><div class="hub-record-heading">'+(cells[titleIndex]||'Record')+(cells[amountIndex]&&amountIndex!==titleIndex?'<strong>'+cells[amountIndex]+'</strong>':'')+'</div><div class="hub-record-details">'+cells.map((v,n)=>n===titleIndex||n===amountIndex?(n===amountIndex&&n!==titleIndex?'<span class="hub-record-field hub-record-amount"><small>'+esc(labels[n]||'Amount')+'</small>'+v+'</span>':''):'<span class="hub-record-field"><small>'+esc(labels[n]||'Details')+'</small>'+v+'</span>').join('')+'</div><div class="hub-record-hint">Tap to edit or delete</div></article>';}
+function hubTr(key,i,cells){let labels={hubSalary:['Date received','Cutoff','Coverage','Amount'],hubSpend:['Date','Description','Category','Source','Amount'],hubTransfers:['Date','From','To','Notes','Amount'],hubLoans:['Borrower','Reason','Date lent','Due date','Source','Plan','Principal','Outstanding'],hubBorrowings:['Lender','Reason','Date received','Due date','Destination','Principal','Outstanding'],hubLoanRepayments:['Date','Borrower / loan','Destination','Notes','Amount'],hubBorrowingRepayments:['Date','Lender','Paid from','Notes','Amount']}[key]||[];let titleIndex=key==='hubLoans'?0:(key==='hubSpend'?1:0);let amountIndex=key==='hubSpend'?4:cells.length-1;return '<article class="hub-record" role="button" tabindex="0" onclick="recordMenu(\''+key+'\','+i+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();recordMenu(\''+key+'\','+i+')}"><div class="hub-record-heading">'+(cells[titleIndex]||'Record')+(cells[amountIndex]&&amountIndex!==titleIndex?'<strong>'+cells[amountIndex]+'</strong>':'')+'</div><div class="hub-record-details">'+cells.map((v,n)=>n===titleIndex||n===amountIndex?(n===amountIndex&&n!==titleIndex?'<span class="hub-record-field hub-record-amount"><small>'+esc(labels[n]||'Amount')+'</small>'+v+'</span>':''):'<span class="hub-record-field"><small>'+esc(labels[n]||'Details')+'</small>'+v+'</span>').join('')+'</div><div class="hub-record-hint">Tap to edit or delete</div></article>';}
 let historicalImportDrafts=[];
 function historicalImportCategoryChanged(){
  const category=$('historicalImportCategory')?.value||'personal';
@@ -5189,6 +5205,7 @@ function historicalImportConfirm(){
   if(x.category==='rent'&&!String(x.tenant||'').trim())return alert('Choose a tenant for: '+x.description);
   if(x.category==='debt'&&(!x.debtType||x.debtType==='unclear'))return alert('Choose the debt activity for: '+x.description);
  }
+ const previousHistoricalRecords=Array.isArray(db.historicalRecords)?db.historicalRecords.slice():null;
  if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];
  const batchId='history-'+Date.now();
  chosen.forEach(x=>{
@@ -5206,7 +5223,11 @@ function historicalImportConfirm(){
   });
  });
  const count=chosen.length;
- if(!save())return;
+ if(!save()){
+  if(previousHistoricalRecords)db.historicalRecords=previousHistoricalRecords;
+  else delete db.historicalRecords;
+  return;
+ }
  historicalImportCandidates=[];historicalImportRenderReview();
  if($('historicalImportStatus'))$('historicalImportStatus').textContent='Saved '+count+' historical record(s). Current balances and rent calculations were not changed.';
  alert('Saved '+count+' historical record(s). They remain history-only and do not change current balances.');
@@ -5230,9 +5251,9 @@ const histPersonal=(db.historicalRecords||[]).filter(x=>x.category==='personal'&
 $('hubSalaryTable').insertAdjacentHTML('beforeend',histPersonal.filter(x=>x.recordType==='Income'&&x.moneySource==='Salary').map(historicalPersonalRow).join(''));
 $('hubSpendTable').insertAdjacentHTML('beforeend',histPersonal.filter(x=>x.recordType!=='Income').map(historicalPersonalRow).join(''));
 $('hubTransferTable').innerHTML=hubTable(['Date','From','To','Notes','Amount'],db.hubTransfers.map((x,i)=>({x,i})).filter(o=>ok(o.x)).map(({x,i})=>hubTr('hubTransfers',i,[esc(x.date),esc(x.from+(x.fromAccount?' · '+x.fromAccount:'')),esc(x.to+(x.toAccount?' · '+x.toAccount:'')),esc(x.notes||''),money(x.amount)])));
-let q=($('hubBorrowerFilter')?.value||'').toLowerCase();$('hubLoansTable').innerHTML=hubTable(['Borrower','Reason','Date lent','Source','Plan','Principal','Outstanding'],db.hubLoans.map((x,i)=>({x,i})).filter(o=>!q||(o.x.borrower||'').toLowerCase().includes(q)).map(({x,i})=>hubTr('hubLoans',i,[esc(x.borrower),esc(x.reason||''),esc(x.date),esc(x.source+(x.account?' · '+x.account:'')),esc(x.plan+(x.installments?' · '+x.installments+' installments':'')),money(x.amount),money(hubLoanOutstanding(x))])));
+let q=($('hubBorrowerFilter')?.value||'').toLowerCase();$('hubLoansTable').innerHTML=hubTable(['Borrower','Reason','Date lent','Source','Plan','Principal','Outstanding'],db.hubLoans.map((x,i)=>({x,i})).filter(o=>!q||(o.x.borrower||'').toLowerCase().includes(q)).map(({x,i})=>hubTr('hubLoans',i,[esc(x.borrower),esc(x.reason||''),esc(x.date),esc(x.dueDate||'Not set'),esc(x.source+(x.account?' · '+x.account:'')),esc(x.plan+(x.installments?' · '+x.installments+' installments':'')),money(x.amount),money(hubLoanOutstanding(x))])));
 $('hubLoanRepaymentsTable').innerHTML=hubTable(['Date','Borrower / loan','Destination','Notes','Amount'],db.hubLoanRepayments.map((x,i)=>({x,i,loan:db.hubLoans.find(l=>l.id===x.loanId)})).filter(o=>o.loan&&ok(o.x)).map(({x,i,loan})=>hubTr('hubLoanRepayments',i,[esc(x.date),esc(loan.borrower+' · '+loan.reason),esc(x.destination+(x.account?' · '+x.account:'')),esc(x.notes||''),money(x.amount)])));
-$('hubBorrowingsTable').innerHTML=hubTable(['Lender','Reason','Date received','Destination','Principal','Outstanding'],db.hubBorrowings.map((x,i)=>({x,i})).map(({x,i})=>hubTr('hubBorrowings',i,[esc(x.lender),esc(x.reason||''),esc(x.date),esc(x.destination+(x.account?' · '+x.account:'')),money(x.amount),money(hubBorrowingOutstanding(x))])));
+$('hubBorrowingsTable').innerHTML=hubTable(['Lender','Reason','Date received','Destination','Principal','Outstanding'],db.hubBorrowings.map((x,i)=>({x,i})).map(({x,i})=>hubTr('hubBorrowings',i,[esc(x.lender),esc(x.reason||''),esc(x.date),esc(x.dueDate||'Not set'),esc(x.destination+(x.account?' · '+x.account:'')),money(x.amount),money(hubBorrowingOutstanding(x))])));
 $('hubBorrowingRepaymentsTable').innerHTML=hubTable(['Date','Lender','Paid from','Notes','Amount'],db.hubBorrowingRepayments.map((x,i)=>({x,i,debt:db.hubBorrowings.find(l=>l.id===x.borrowingId)})).filter(o=>o.debt).map(({x,i,debt})=>hubTr('hubBorrowingRepayments',i,[esc(x.date),esc(debt.lender),esc(x.source+(x.account?' · '+x.account:'')),esc(x.notes||''),money(x.amount)])));
 let borrowingSel=$('hubBorrowingRepayLoan'),oldBorrowingSel=borrowingSel?.value;if(borrowingSel){borrowingSel.innerHTML=db.hubBorrowings.filter(x=>hubBorrowingOutstanding(x)>0).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.lender+' — '+money(hubBorrowingOutstanding(x))+' remaining')+'</option>').join('')||'<option value="">No outstanding borrowed money</option>';if([...borrowingSel.options].some(o=>o.value===oldBorrowingSel))borrowingSel.value=oldBorrowingSel;}
 $('hubBorrowingAccountWrap')?.classList.toggle('hidden',$('hubBorrowingDestination').value!=='Savings');$('hubBorrowingRepayAccountWrap')?.classList.toggle('hidden',$('hubBorrowingRepaySource').value!=='Savings');
@@ -5241,7 +5262,7 @@ let sel=$('hubRepayLoan'),old=sel?.value;if(sel){sel.innerHTML=db.hubLoans.filte
 $('hubSpendAccountWrap')?.classList.toggle('hidden',$('hubSpendSource').value!=='Savings');$('hubLoanAccountWrap')?.classList.toggle('hidden',$('hubLoanSource').value!=='Savings');$('hubRepayAccountWrap')?.classList.toggle('hidden',$('hubRepayDestination').value!=='Savings');$('hubTransferAccountWrap')?.classList.toggle('hidden',$('hubTransferFrom').value!=='Savings'&&$('hubTransferTo').value!=='Savings');
 }
 function hubBorrowingOutstanding(debt){return Math.max(0,(+debt.amount||0)-db.hubBorrowingRepayments.filter(x=>x.borrowingId===debt.id).reduce((n,x)=>n+(+x.amount||0),0));}
-function hubAddBorrowing(){let lender=$('hubBorrowingLender').value.trim(),reason=$('hubBorrowingReason').value.trim(),destination=$('hubBorrowingDestination').value,account=$('hubBorrowingAccount').value.trim(),amount=+$('hubBorrowingAmount').value,date=$('hubBorrowingDate').value;if(!lender||!date||!Number.isFinite(amount)||amount<=0)return alert('Enter the lender, date received, and a valid amount.');if(destination==='Savings'&&!account)return alert('Enter the exact savings account name.');const borrowing={id:'borrow-'+Date.now()+'-'+Math.floor(Math.random()*100000),lender,reason,date,destination,account:destination==='Savings'?account:'',amount};db.hubBorrowings.unshift(borrowing);if(!save()){const index=db.hubBorrowings.indexOf(borrowing);if(index>=0)db.hubBorrowings.splice(index,1);return;}['hubBorrowingLender','hubBorrowingReason','hubBorrowingAccount','hubBorrowingAmount'].forEach(id=>$(id).value='');}
+function hubAddBorrowing(){let lender=$('hubBorrowingLender').value.trim(),reason=$('hubBorrowingReason').value.trim(),destination=$('hubBorrowingDestination').value,account=$('hubBorrowingAccount').value.trim(),amount=+$('hubBorrowingAmount').value,date=$('hubBorrowingDate').value,dueDate=$('hubBorrowingDueDate').value;if(!lender||!date||!Number.isFinite(amount)||amount<=0)return alert('Enter the lender, date received, and a valid amount.');if(destination==='Savings'&&!account)return alert('Enter the exact savings account name.');const borrowing={id:'borrow-'+Date.now()+'-'+Math.floor(Math.random()*100000),lender,reason,date,dueDate,destination,account:destination==='Savings'?account:'',amount};db.hubBorrowings.unshift(borrowing);if(!save()){const index=db.hubBorrowings.indexOf(borrowing);if(index>=0)db.hubBorrowings.splice(index,1);return;}['hubBorrowingLender','hubBorrowingReason','hubBorrowingAccount','hubBorrowingAmount'].forEach(id=>$(id).value='');}
 function hubAddBorrowingRepayment(){let debt=db.hubBorrowings.find(x=>x.id===$('hubBorrowingRepayLoan').value),source=$('hubBorrowingRepaySource').value,account=$('hubBorrowingRepayAccount').value.trim(),amount=+$('hubBorrowingRepayAmount').value,date=$('hubBorrowingRepayDate').value,notes=$('hubBorrowingRepayNotes').value.trim();if(!debt)return alert('Choose an outstanding borrowed-money record.');if(!date||!Number.isFinite(amount)||amount<=0)return alert('Enter the payment date and a valid amount.');if(amount>hubBorrowingOutstanding(debt)+.00001)return alert('Payment cannot exceed the outstanding borrowed amount.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(amount>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money.');const repayment={id:'borrow-repay-'+Date.now()+'-'+Math.floor(Math.random()*100000),borrowingId:debt.id,date,amount,source,account:source==='Savings'?account:'',notes};db.hubBorrowingRepayments.unshift(repayment);if(!save()){const index=db.hubBorrowingRepayments.indexOf(repayment);if(index>=0)db.hubBorrowingRepayments.splice(index,1);return;}['hubBorrowingRepayAmount','hubBorrowingRepayAccount','hubBorrowingRepayNotes'].forEach(id=>$(id).value='');}
 function hubAddSalary(){let amount=+$('hubSalaryAmount').value,date=$('hubSalaryDate').value;if(!date||!Number.isFinite(amount)||amount<=0)return alert('Enter the date received and a valid salary amount.');const linkId='salary-'+Date.now()+'-'+Math.floor(Math.random()*100000);const cutoff=$('hubSalaryCutoff').value;db.hubSalary.unshift({id:linkId,personalLinkId:linkId,date,cutoff,amount});db.personal.unshift({id:linkId,hubLinkId:linkId,type:'Income',date,desc:'Salary received',cat:'Salary',cut:cutoff,moneySource:'Salary',amount,method:'',notes:'Added from Salary Register'});if(!save()){db.hubSalary.shift();db.personal.shift();return;}$('hubSalaryAmount').value='';}
 let hubPendingReceiptFile=null;
@@ -5282,11 +5303,11 @@ if(hubReceiptInput)hubReceiptInput.addEventListener('change',()=>{
  const reader=new FileReader();reader.onload=()=>{preview.innerHTML='<img alt="Receipt preview" style="display:block;max-width:180px;max-height:180px;object-fit:contain;border:1px solid #f0c6df;border-radius:12px;margin-top:8px" src="'+reader.result+'">';};reader.readAsDataURL(hubPendingReceiptFile);
 });
 function hubSpendOtherCategoryChanged(){const other=$('hubSpendCategory')?.value==='Others',field=$('hubSpendCategoryOther');if(field){field.classList.toggle('hidden',!other);if(!other)field.value='';}}
-async function hubAddSpend(){let source=$('hubSpendSource').value,account=$('hubSpendAccount').value.trim(),amount=+$('hubSpendAmount').value,desc=$('hubSpendDesc').value.trim(),button=$('hubSpendSaveButton'),selectedCat=$('hubSpendCategory').value,customCat=$('hubSpendCategoryOther').value.trim(),category=selectedCat==='Others'?customCat:selectedCat;if(selectedCat==='Others'&&!customCat)return alert('Please type the specific spending category.');if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter a description and a valid amount.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(source!=='Other (not tracked in a fund)'&&amount>hubFundBalance(source,account)+.00001)return alert('This fund does not have enough available money.');if(button)button.disabled=true;try{let receiptId='';if(hubPendingReceiptFile){receiptId='receipt-'+Date.now()+'-'+Math.floor(Math.random()*100000);await hubReceiptSave(receiptId,hubPendingReceiptFile);}const spendId='spend-'+Date.now()+'-'+Math.floor(Math.random()*100000);const spendRecord={id:spendId,personalLinkId:source==='Apartment'?'':spendId,date:$('hubSpendDate').value,desc,category,categoryGroup:selectedCat==='Others'?'Others':'',source,account:source==='Savings'?account:'',amount,notes:$('hubSpendNotes').value.trim(),receiptId};db.hubSpend.unshift(spendRecord);let personalRecord=null;if(source!=='Apartment'){personalRecord={id:spendId,hubLinkId:spendId,type:'Expense',date:$('hubSpendDate').value,desc,cat:category,categoryGroup:selectedCat==='Others'?'Others':'',cut:'Other',moneySource:source,amount,method:'',notes:$('hubSpendNotes').value.trim()+(receiptId?' · Receipt attached':'')};db.personal.unshift(personalRecord);}if(!save()){let si=db.hubSpend.indexOf(spendRecord);if(si>=0)db.hubSpend.splice(si,1);if(personalRecord){let pi=db.personal.indexOf(personalRecord);if(pi>=0)db.personal.splice(pi,1);}return;}['hubSpendDesc','hubSpendAccount','hubSpendAmount','hubSpendNotes','hubSpendCategoryOther'].forEach(id=>$(id).value='');hubSpendOtherCategoryChanged();if($('hubSpendReceipt'))$('hubSpendReceipt').value='';if($('hubSpendReceiptPreview'))$('hubSpendReceiptPreview').textContent='No receipt attached.';hubPendingReceiptFile=null;}catch(error){alert('The spending record was not saved because the receipt could not be stored: '+(error.message||'storage error'));}finally{if(button)button.disabled=false;}}
+async function hubAddSpend(){let source=$('hubSpendSource').value,account=$('hubSpendAccount').value.trim(),amount=+$('hubSpendAmount').value,desc=$('hubSpendDesc').value.trim(),button=$('hubSpendSaveButton'),selectedCat=$('hubSpendCategory').value,customCat=$('hubSpendCategoryOther').value.trim(),category=selectedCat==='Others'?customCat:selectedCat;if(selectedCat==='Others'&&!customCat)return alert('Please type the specific spending category.');if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter a description and a valid amount.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(source!=='Other (not tracked in a fund)'&&amount>hubFundBalance(source,account)+.00001)return alert('This fund does not have enough available money.');if(button)button.disabled=true;try{let receiptId='';if(hubPendingReceiptFile){receiptId='receipt-'+Date.now()+'-'+Math.floor(Math.random()*100000);await hubReceiptSave(receiptId,hubPendingReceiptFile);}const spendId='spend-'+Date.now()+'-'+Math.floor(Math.random()*100000);const spendRecord={id:spendId,personalLinkId:source==='Apartment'?'':spendId,date:$('hubSpendDate').value,desc,category,categoryGroup:selectedCat==='Others'?'Others':'',source,account:source==='Savings'?account:'',amount,notes:$('hubSpendNotes').value.trim(),receiptId};db.hubSpend.unshift(spendRecord);let personalRecord=null;if(source!=='Apartment'){personalRecord={id:spendId,hubLinkId:spendId,type:'Expense',date:$('hubSpendDate').value,desc,cat:category,categoryGroup:selectedCat==='Others'?'Others':'',cut:'Other',moneySource:source,amount,method:'',notes:$('hubSpendNotes').value.trim()+(receiptId?' · Receipt attached':'')};db.personal.unshift(personalRecord);}if(!save()){let si=db.hubSpend.indexOf(spendRecord);if(si>=0)db.hubSpend.splice(si,1);if(personalRecord){let pi=db.personal.indexOf(personalRecord);if(pi>=0)db.personal.splice(pi,1);}if(receiptId){try{await hubReceiptDelete(receiptId);}catch(cleanupError){alert('The spending record was not saved, and its receipt photo could not be cleaned up from this device.');}}return;}['hubSpendDesc','hubSpendAccount','hubSpendAmount','hubSpendNotes','hubSpendCategoryOther'].forEach(id=>$(id).value='');hubSpendOtherCategoryChanged();if($('hubSpendReceipt'))$('hubSpendReceipt').value='';if($('hubSpendReceiptPreview'))$('hubSpendReceiptPreview').textContent='No receipt attached.';hubPendingReceiptFile=null;}catch(error){alert('The spending record was not saved because the receipt could not be stored: '+(error.message||'storage error'));}finally{if(button)button.disabled=false;}}
 function hubToggleTransferAccountWrap(){let needsAccount=$('hubTransferFrom').value==='Savings'||$('hubTransferTo').value==='Savings';$('hubTransferAccountWrap')?.classList.toggle('hidden',!needsAccount);if(!needsAccount){$('hubTransferAccount').value='';$('hubTransferOther').value='';$('hubTransferOtherWrap')?.classList.add('hidden');}}
 function hubToggleTransferOther(){let other=$('hubTransferAccount').value==='__other__';$('hubTransferOtherWrap')?.classList.toggle('hidden',!other);}
 function hubAddTransfer(){let from=$('hubTransferFrom').value,to=$('hubTransferTo').value,selectedAccount=$('hubTransferAccount').value,account=selectedAccount==='__other__'?$('hubTransferOther').value.trim():selectedAccount.trim(),amount=+$('hubTransferAmount').value;if(from===to)return alert('Choose two different funds.');if(!Number.isFinite(amount)||amount<=0)return alert('Enter a valid transfer amount.');if((from==='Savings'||to==='Savings')&&!account)return alert('Enter the exact savings account name.');if(amount>hubFundBalance(from,from==='Savings'?account:'')+.00001)return alert('The source fund does not have enough available money.');const transfer={date:$('hubTransferDate').value,from,to,fromAccount:from==='Savings'?account:'',toAccount:to==='Savings'?account:'',amount,notes:$('hubTransferNotes').value.trim()};db.hubTransfers.unshift(transfer);if(!save()){const index=db.hubTransfers.indexOf(transfer);if(index>=0)db.hubTransfers.splice(index,1);return;}['hubTransferAccount','hubTransferOther','hubTransferAmount','hubTransferNotes'].forEach(id=>$(id).value='');hubToggleTransferOther();}
-function hubAddLoan(){let borrower=$('hubLoanBorrower').value.trim(),reason=$('hubLoanReason').value.trim(),source=$('hubLoanSource').value,account=$('hubLoanAccount').value.trim(),amount=+$('hubLoanAmount').value;if(!borrower||!Number.isFinite(amount)||amount<=0)return alert('Enter the borrower and a valid amount.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(amount>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money.');let plan=$('hubLoanPlan').value,installments=plan==='Installments'?Math.max(0,parseInt($('hubLoanInstallments').value,10)||0):0;const loan={id:'loan-'+Date.now()+'-'+Math.floor(Math.random()*100000),borrower,reason,date:$('hubLoanDate').value,source,account:source==='Savings'?account:'',amount,plan,installments};db.hubLoans.unshift(loan);if(!save()){const index=db.hubLoans.indexOf(loan);if(index>=0)db.hubLoans.splice(index,1);return;}['hubLoanBorrower','hubLoanReason','hubLoanAccount','hubLoanAmount','hubLoanInstallments'].forEach(id=>$(id).value='');}
+function hubAddLoan(){let borrower=$('hubLoanBorrower').value.trim(),reason=$('hubLoanReason').value.trim(),source=$('hubLoanSource').value,account=$('hubLoanAccount').value.trim(),amount=+$('hubLoanAmount').value;if(!borrower||!Number.isFinite(amount)||amount<=0)return alert('Enter the borrower and a valid amount.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(amount>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money.');let plan=$('hubLoanPlan').value,installments=plan==='Installments'?Math.max(0,parseInt($('hubLoanInstallments').value,10)||0):0;const loan={id:'loan-'+Date.now()+'-'+Math.floor(Math.random()*100000),borrower,reason,date:$('hubLoanDate').value,dueDate:$('hubLoanDueDate').value,source,account:source==='Savings'?account:'',amount,plan,installments};db.hubLoans.unshift(loan);if(!save()){const index=db.hubLoans.indexOf(loan);if(index>=0)db.hubLoans.splice(index,1);return;}['hubLoanBorrower','hubLoanReason','hubLoanAccount','hubLoanAmount','hubLoanInstallments'].forEach(id=>$(id).value='');}
 function hubAddLoanRepayment(){let loan=db.hubLoans.find(x=>x.id===$('hubRepayLoan').value),destination=$('hubRepayDestination').value,account=$('hubRepayAccount').value.trim(),amount=+$('hubRepayAmount').value;if(!loan)return alert('Choose an outstanding loan.');if(!Number.isFinite(amount)||amount<=0)return alert('Enter a valid repayment amount.');if(amount>hubLoanOutstanding(loan)+.00001)return alert('Repayment cannot exceed this loan outstanding balance.');if(destination==='Savings'&&!account)return alert('Enter the exact savings account name.');const repayment={loanId:loan.id,date:$('hubRepayDate').value,amount,destination,account:destination==='Savings'?account:'',notes:$('hubRepayNotes').value.trim()};db.hubLoanRepayments.unshift(repayment);if(!save()){const index=db.hubLoanRepayments.indexOf(repayment);if(index>=0)db.hubLoanRepayments.splice(index,1);return;}['hubRepayAmount','hubRepayAccount','hubRepayNotes'].forEach(id=>$(id).value='');}
 
 
@@ -5323,7 +5344,7 @@ mIncome.textContent=money(inc);mSpend.textContent=money(sp);mSavings.textContent
 const salaryLinkedIds=new Set((db.hubSalary||[]).map(x=>x.personalLinkId||x.id).filter(Boolean));
 const salaryReceived=(db.hubSalary||[]).reduce((n,x)=>n+(Number(x.amount)||0),0)
   +(db.personal||[]).filter(x=>x.type==='Income'&&x.moneySource==='Salary'&&(!x.hubLinkId||!salaryLinkedIds.has(x.hubLinkId))).reduce((n,x)=>n+(Number(x.amount)||0),0);
-const extraReceived=(db.personal||[]).filter(x=>x.type==='Income'&&x.moneySource==='Extra Money').reduce((n,x)=>n+(Number(x.amount)||0),0);
+const extraReceived=(db.personal||[]).filter(x=>x.type==='Income'&&x.moneySource==='Extra Money').reduce((n,x)=>n+(Number(x.amount)||0),0)+(db.historicalRecords||[]).filter(x=>x.category==='personal'&&x.counted&&x.recordType==='Income'&&x.moneySource==='Extra Money').reduce((n,x)=>n+(Number(x.amount)||0),0);
 const homeFundPut=(id,value)=>{const el=$(id);if(el)el.textContent=money(value);};
 homeFundPut('homeSalaryReceived',salaryReceived);
 homeFundPut('homeSalaryBalance',hubFundBalance('Salary'));
@@ -5368,8 +5389,9 @@ tList.innerHTML=db.tenants.map((t,i)=>{
 eList.innerHTML=db.rentalExpenses.map((x,i)=>
   line(x.desc,x.date,x.amount,'rentalExpenses',i)
 ).join('')||'<span class="muted">No rental expenses yet.</span>';
+const recentLinkedMoneyHubIds=new Set([...(db.hubSalary||[]),...(db.hubSpend||[])].map(x=>x.personalLinkId||x.id).filter(Boolean));
 const recentRows=[
- ...db.personal.map(x=>({date:x.date,title:x.desc||'Personal record',detail:'Personal · '+(x.cat||x.type||'Entry'),amount:(x.type==='Expense'?-1:1)*(+x.amount||0)})),
+ ...db.personal.filter(x=>!x.hubLinkId||!recentLinkedMoneyHubIds.has(x.hubLinkId)).map(x=>({date:x.date,title:x.desc||'Personal record',detail:'Personal · '+(x.cat||x.type||'Entry'),amount:(x.type==='Expense'?-1:1)*(+x.amount||0)})),
  ...db.savings.map(x=>({date:x.date,title:x.account||'Savings',detail:'Savings · '+(x.type||'Transaction'),amount:(x.type==='Deposit'||x.type==='Transfer in'?1:-1)*(+x.amount||0)})),
  ...db.hubSalary.map(x=>({date:x.date,title:'Salary received',detail:'Money Hub · '+(x.cutoff||'Salary'),amount:+x.amount||0})),
  ...db.hubSpend.map(x=>({date:x.date,title:x.desc||'Spending',detail:'Money Hub · '+(x.category||'Spending'),amount:-(+x.amount||0)})),
@@ -5518,7 +5540,7 @@ function addTenantExpense(){
   if(!t)return alert('Open a tenant sheet first.');
   if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter an expense description and a valid amount.');
 
-  db.tenantExpenses.unshift({
+  const expense={
     tenant:t.name,
     desc,
     date:val('teDate'),
@@ -5528,9 +5550,14 @@ function addTenantExpense(){
     deductFromApartmentCash:val('teDeductCash')==='yes',
     eligibleForRentDeduction:val('teEligible')==='yes',
     note:val('teNote')
-  });
+  };
+  db.tenantExpenses.unshift(expense);
 
-  save();
+  if(!save()){
+    const index=db.tenantExpenses.indexOf(expense);
+    if(index!==-1)db.tenantExpenses.splice(index,1);
+    return;
+  }
   ['teDesc','teAmount','teNote'].forEach(id=>$(id).value='');
 }
 
@@ -5540,7 +5567,7 @@ function addOwnerExpense(){
 
   if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter a description and a valid amount.');
 
-  db.ownerExpenses.unshift({
+  const expense={
     desc,
     date:val('oeDate'),
     amount,
@@ -5548,12 +5575,16 @@ function addOwnerExpense(){
     paidBy:val('oePaidBy'),
     deductFromApartmentCash:val('oeDeductCash')==='yes',
     note:val('oeNote')
-  });
+  };
+  db.ownerExpenses.unshift(expense);
 
-  save();
+  if(!save()){
+    const index=db.ownerExpenses.indexOf(expense);
+    if(index!==-1)db.ownerExpenses.splice(index,1);
+    return;
+  }
   ['oeDesc','oeAmount','oeNote'].forEach(id=>$(id).value='');
 }
-
 function applyAdvance(){
   let t=db.tenants[selectedTenantIndex];
   let month=val('advMonth');
@@ -5569,15 +5600,13 @@ function applyAdvance(){
   if(amount>available+0.001)return alert('The amount is greater than the available advance credit.');
   if(amount>due+0.001)return alert('The amount is greater than the rent still due for that month.');
 
-  db.advanceApplications.unshift({
-    tenant:t.name,
-    date:today,
-    month,
-    amount,
-    note:val('advApplyNote')
-  });
-
-  save();
+  const application={tenant:t.name,date:today,month,amount,note:val('advApplyNote')};
+  db.advanceApplications.unshift(application);
+  if(!save()){
+    const index=db.advanceApplications.indexOf(application);
+    if(index!==-1)db.advanceApplications.splice(index,1);
+    return;
+  }
   $('advApplyAmount').value='';
   $('advApplyNote').value='';
 }
@@ -5597,15 +5626,13 @@ function applyTenantExpenseCredit(){
   if(amount>available+0.001)return alert('The amount is greater than the available tenant expense credit.');
   if(amount>due+0.001)return alert('The amount is greater than the rent still due for that month.');
 
-  db.tenantExpenseApplications.unshift({
-    tenant:t.name,
-    date:today,
-    month,
-    amount,
-    note:val('teApplyNote')
-  });
-
-  save();
+  const application={tenant:t.name,date:today,month,amount,note:val('teApplyNote')};
+  db.tenantExpenseApplications.unshift(application);
+  if(!save()){
+    const index=db.tenantExpenseApplications.indexOf(application);
+    if(index!==-1)db.tenantExpenseApplications.splice(index,1);
+    return;
+  }
   $('teApplyAmount').value='';
   $('teApplyNote').value='';
 }
@@ -6549,7 +6576,7 @@ a.button:focus-visible,
 document.addEventListener("DOMContentLoaded",function(){
  const $=id=>document.getElementById(id),A=x=>Array.isArray(x)?x:[],M=n=>money(Number(n)||0);
  function cfg(){if(!db.walletEmergency||typeof db.walletEmergency!=='object')db.walletEmergency={goalName:'Emergency Fund',months:3,monthlyEssentials:0};return db.walletEmergency;}
- window.walletSaveEmergencySettings=function(){const goal=($('emergencyGoalName').value||'').trim()||'Emergency Fund',months=Number($('emergencyTargetMonths').value)||3,ess=Number($('emergencyEssentialOverride').value)||0;if(ess<0)return alert('Enter a valid monthly amount.');db.walletEmergency={goalName:goal,months,monthlyEssentials:ess};save();renderWalletNextImprovements();};
+ window.walletSaveEmergencySettings=function(){const goal=($('emergencyGoalName').value||'').trim()||'Emergency Fund',months=Number($('emergencyTargetMonths').value)||3,ess=Number($('emergencyEssentialOverride').value)||0;if(ess<0)return alert('Enter a valid monthly amount.');const hadPrevious=Object.prototype.hasOwnProperty.call(db,'walletEmergency');const previous=hadPrevious?JSON.parse(JSON.stringify(db.walletEmergency)):null;db.walletEmergency={goalName:goal,months,monthlyEssentials:ess};if(!save()){if(hadPrevious)db.walletEmergency=previous;else delete db.walletEmergency;return;}renderWalletNextImprovements();};
  function emergency(){const h=$('emergencyFundSummary');if(!h)return;const c=cfg(),goal=c.goalName||'Emergency Fund',tx=A(db.savings).filter(x=>(x.goal||'').trim().toLowerCase()===goal.toLowerCase()),saved=tx.reduce((n,x)=>n+((x.type==='Deposit'||x.type==='Transfer in'?1:-1)*(Number(x.amount)||0)),0),essential=A(hubMoneyRows()).filter(x=>x.type==='Expense'&&/^(groceries|bills \/ subscriptions|transport|healthcare|household)$/i.test(x.cat||'')),months=[...new Set(essential.map(x=>(x.date||'').slice(0,7)).filter(Boolean))].sort().slice(-3),monthly=Number(c.monthlyEssentials)>0?Number(c.monthlyEssentials):(months.length?months.reduce((n,m)=>n+essential.filter(x=>(x.date||'').startsWith(m)).reduce((v,x)=>v+(Number(x.amount)||0),0),0)/months.length:0),target=monthly*Number(c.months||3),pct=target?Math.max(0,Math.min(100,saved/target*100)):0;h.innerHTML='<div class="grid"><div class="metric"><small>Tagged emergency savings</small><strong>'+M(saved)+'</strong></div><div class="metric"><small>Monthly essentials</small><strong>'+M(monthly)+'</strong></div><div class="metric"><small>Target · '+c.months+' month(s)</small><strong>'+M(target)+'</strong></div><div class="metric"><small>Still needed</small><strong>'+M(Math.max(0,target-saved))+'</strong></div></div><div class="progress"><span style="width:'+pct+'%"></span></div><p class="muted">'+(monthly?(pct.toFixed(0)+'% complete · '+(saved/monthly).toFixed(1)+' month(s) covered.'):'Add essential spending records or enter a monthly estimate to calculate coverage.')+'</p><p class="muted">Use the exact goal name “'+esc(goal)+'” on savings deposits. This tracker does not reserve or transfer money.</p>';if($('emergencyGoalName')&&!$('emergencyGoalName').value)$('emergencyGoalName').value=goal;$('emergencyTargetMonths').value=String(c.months||3);if(c.monthlyEssentials)$('emergencyEssentialOverride').value=c.monthlyEssentials;}
  function weekly(){const h=$('weeklyMoneyReview');if(!h)return;const end=new Date(today+'T12:00:00'),start=new Date(end);start.setDate(start.getDate()-6);const pe=new Date(start);pe.setDate(pe.getDate()-1);const ps=new Date(pe);ps.setDate(ps.getDate()-6);const k=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),rows=hubMoneyRows(),sum=(r,t)=>r.filter(x=>x.type===t).reduce((n,x)=>n+(Number(x.amount)||0),0),cur=rows.filter(x=>(x.date||'')>=k(start)&&(x.date||'')<=k(end)),prev=rows.filter(x=>(x.date||'')>=k(ps)&&(x.date||'')<=k(pe)),ci=sum(cur,'Income'),ce=sum(cur,'Expense'),pi=sum(prev,'Income'),px=sum(prev,'Expense');h.innerHTML='<div class="grid"><div class="metric"><small>Income · last 7 days</small><strong>'+M(ci)+'</strong></div><div class="metric"><small>Spending · last 7 days</small><strong>'+M(ce)+'</strong></div><div class="metric"><small>Net · last 7 days</small><strong>'+M(ci-ce)+'</strong></div><div class="metric"><small>Previous 7-day net</small><strong>'+M(pi-px)+'</strong></div></div><p class="muted">'+(cur.length?cur.length+' recorded item(s) in the last 7 days. ':'No records in the last 7 days. ')+(ce>px?'Spending was higher':ce<px?'Spending was lower':'Spending matched')+' the previous 7-day period. This is a comparison, not a target.</p>';}
  function net(){const savings=Object.values(hubSavingsBalances()).reduce((n,x)=>n+(Number(x)||0),0),salary=hubFundBalance('Salary'),extra=hubFundBalance('Extra Money'),apt=apartmentCashFigures().cash,loans=A(db.hubLoans).reduce((n,x)=>n+hubLoanOutstanding(x),0),bills=A(db.bills).reduce((n,x)=>n+Math.max(0,(Number(x.total)||0)-(Number(x.paid)||0)),0),used=A(db.repay).filter(x=>x.type==='Amount used').reduce((n,x)=>n+(Number(x.amount)||0),0),repaid=A(db.repay).filter(x=>x.type==='Repayment').reduce((n,x)=>n+(Number(x.amount)||0),0);return savings+salary+extra+apt+loans-bills-Math.max(0,used-repaid);}
@@ -6560,9 +6587,9 @@ document.addEventListener("DOMContentLoaded",function(){
  async function readFile(id){const d=await openDB();return new Promise((res,rej)=>{const r=d.transaction('files').objectStore('files').get(id);r.onsuccess=()=>{d.close();res(r.result||null);};r.onerror=()=>{d.close();rej(r.error);};});}
  async function eraseFile(id){const d=await openDB();return new Promise((res,rej)=>{const t=d.transaction('files','readwrite');t.objectStore('files').delete(id);t.oncomplete=()=>{d.close();res();};t.onerror=()=>{d.close();rej(t.error);};});}
  function documents(){const h=$('walletDocumentList');if(!h)return;if(!Array.isArray(db.walletDocuments))db.walletDocuments=[];h.innerHTML=db.walletDocuments.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>'<div class="wallet-document"><b>'+esc(x.name)+'</b><div class="muted">'+esc(x.category)+' · '+esc(x.date||'No date')+(x.fileName?' · '+esc(x.fileName):' · No file attached')+'</div>'+(x.notes?'<p class="muted">'+esc(x.notes)+'</p>':'')+'<div class="wallet-document-actions">'+(x.fileKey?'<button class="secondary" type="button" onclick="walletDownloadDocument(\''+x.id+'\')">Download file</button>':'')+'<button class="secondary" type="button" onclick="walletDeleteDocument(\''+x.id+'\')">Delete entry</button></div></div>').join('')||'<p class="dream-muted">Your document shelf is empty.</p>';}
- window.walletAddDocument=async function(){const name=$('walletDocumentName').value.trim();if(!name)return alert('Enter a document name.');const file=$('walletDocumentFile').files[0]||null,id='doc-'+Date.now()+'-'+Math.floor(Math.random()*100000);try{if(file)await storeFile(id,file);if(!Array.isArray(db.walletDocuments))db.walletDocuments=[];db.walletDocuments.unshift({id,name,category:$('walletDocumentCategory').value,date:$('walletDocumentDate').value||today,notes:$('walletDocumentNotes').value.trim(),fileKey:file?id:'',fileName:file?file.name:''});save();$('walletDocumentName').value='';$('walletDocumentNotes').value='';$('walletDocumentFile').value='';documents();}catch(e){alert('Could not save the file on this device. Please keep another copy.');}};
+ window.walletAddDocument=async function(){const name=$('walletDocumentName').value.trim();if(!name)return alert('Enter a document name.');const file=$('walletDocumentFile').files[0]||null,id='doc-'+Date.now()+'-'+Math.floor(Math.random()*100000);const hadList=Array.isArray(db.walletDocuments);if(!hadList)db.walletDocuments=[];let stored=false;try{if(file){await storeFile(id,file);stored=true;}const entry={id,name,category:$('walletDocumentCategory').value,date:$('walletDocumentDate').value||today,notes:$('walletDocumentNotes').value.trim(),fileKey:file?id:'',fileName:file?file.name:''};db.walletDocuments.unshift(entry);if(!save()){const index=db.walletDocuments.indexOf(entry);if(index!==-1)db.walletDocuments.splice(index,1);if(!hadList)delete db.walletDocuments;if(stored){try{await eraseFile(id);}catch(e){alert('The document entry was not saved, but its attachment could not be cleaned up.');}}return;}$('walletDocumentName').value='';$('walletDocumentNotes').value='';$('walletDocumentFile').value='';documents();}catch(e){if(stored){try{await eraseFile(id);}catch(cleanupError){}}if(!hadList&&!db.walletDocuments.length)delete db.walletDocuments;alert('Could not save the file on this device. Please keep another copy.');}};
  window.walletDownloadDocument=async function(id){try{const f=await readFile(id);if(!f)return alert('This attachment is no longer available in this browser.');const u=URL.createObjectURL(f.blob),a=document.createElement('a');a.href=u;a.download=f.name||'wallet-document';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}catch(e){alert('Could not open this attachment.');}};
- window.walletDeleteDocument=async function(id){const x=A(db.walletDocuments).find(y=>y.id===id);if(!x||!confirm('Delete this document entry and its attached file from this device?'))return;try{if(x.fileKey)await eraseFile(x.fileKey);db.walletDocuments=db.walletDocuments.filter(y=>y.id!==id);save();documents();}catch(e){alert('Could not delete this document.');}};
+ window.walletDeleteDocument=async function(id){const previous=Array.isArray(db.walletDocuments)?db.walletDocuments:null;const x=A(previous).find(y=>y.id===id);if(!x||!confirm('Delete this document entry and its attached file from this device?'))return;db.walletDocuments=previous.filter(y=>y.id!==id);if(!save()){db.walletDocuments=previous;return;}documents();if(x.fileKey){try{await eraseFile(x.fileKey);}catch(e){alert('The document entry was deleted, but its attachment could not be removed from this device.');}}};
  window.renderWalletNextImprovements=function(){emergency();weekly();score();history();documents();};
  const oldRender=render;render=function(){oldRender();try{renderWalletNextImprovements();}catch(e){}};
  const oldReports=renderReports;renderReports=function(){oldReports();try{renderWalletNextImprovements();}catch(e){}};
@@ -6692,10 +6719,11 @@ function addBill(){
   let name=val('bName').trim(),total=Number(val('bTotal')),paid=Number(val('bPaid'))||0;
   if(!name||!Number.isFinite(total)||total<=0)return alert('Enter a bill name and a valid total amount.');
   if(paid<0||paid>total)return alert('Already paid must be between ₱0 and the total amount.');
-  db.bills.push({name,type:val('bType'),total,paid,due:val('bDue'),note:val('bNote')});
-  save();$('bName').value='';$('bTotal').value='';$('bPaid').value='0';
+  const bill={name,type:val('bType'),total,paid,due:val('bDue'),note:val('bNote')};
+  db.bills.push(bill);
+  if(!save()){const index=db.bills.indexOf(bill);if(index>=0)db.bills.splice(index,1);return;}$('bName').value='';$('bTotal').value='';$('bPaid').value='0';
 }
-function payBill(){let b=db.bills[+val('bSelect')],a=Number(val('bpAmount')),source=val('bpSource')||'Salary',account=val('bpAccount').trim(),date=val('bpDate')||today;if(!b||!Number.isFinite(a)||a<=0)return alert('Choose a bill and enter a valid positive payment.');let remaining=Math.max(0,(Number(b.total)||0)-(Number(b.paid)||0));if(a>remaining+.001)return alert('Payment is greater than the remaining balance.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(a>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money. Choose another source or update its balance first.');if(!b.id)b.id='bill-'+Date.now()+'-'+Math.floor(Math.random()*100000);const id='billpay-'+Date.now()+'-'+Math.floor(Math.random()*100000);b.paid=(Number(b.paid)||0)+a;db.billPayments.unshift({id,billId:b.id,name:b.name,date,amount:a,source,account:source==='Savings'?account:'',hubLinkId:id});db.hubSpend.unshift({id,personalLinkId:source==='Apartment'?'':id,billPaymentId:id,billId:b.id,date,desc:'Payment: '+b.name,category:'Bills / subscriptions',source,account:source==='Savings'?account:'',amount:a,notes:'Added from Bills & Debts'});if(source!=='Apartment')db.personal.unshift({id,hubLinkId:id,type:'Expense',date,desc:'Payment: '+b.name,cat:'Bills / subscriptions',cut:'Other',moneySource:source,amount:a,method:'',notes:'Added from Bills & Debts'});save();$('bpAmount').value='';$('bpAccount').value='';}
+function payBill(){let b=db.bills[+val('bSelect')],a=Number(val('bpAmount')),source=val('bpSource')||'Salary',account=val('bpAccount').trim(),date=val('bpDate')||today;if(!b||!Number.isFinite(a)||a<=0)return alert('Choose a bill and enter a valid positive payment.');let remaining=Math.max(0,(Number(b.total)||0)-(Number(b.paid)||0));if(a>remaining+.001)return alert('Payment is greater than the remaining balance.');if(source==='Savings'&&!account)return alert('Enter the exact savings account name.');if(a>hubFundBalance(source,account)+.00001)return alert('The selected fund does not have enough available money. Choose another source or update its balance first.');const snapshot=JSON.parse(JSON.stringify(db));if(!b.id)b.id='bill-'+Date.now()+'-'+Math.floor(Math.random()*100000);const id='billpay-'+Date.now()+'-'+Math.floor(Math.random()*100000);b.paid=(Number(b.paid)||0)+a;db.billPayments.unshift({id,billId:b.id,name:b.name,date,amount:a,source,account:source==='Savings'?account:'',hubLinkId:id});db.hubSpend.unshift({id,personalLinkId:source==='Apartment'?'':id,billPaymentId:id,billId:b.id,date,desc:'Payment: '+b.name,category:'Bills / subscriptions',source,account:source==='Savings'?account:'',amount:a,notes:'Added from Bills & Debts'});if(source!=='Apartment')db.personal.unshift({id,hubLinkId:id,type:'Expense',date,desc:'Payment: '+b.name,cat:'Bills / subscriptions',cut:'Other',moneySource:source,amount:a,method:'',notes:'Added from Bills & Debts'});if(!save()){Object.keys(db).forEach(name=>delete db[name]);Object.assign(db,snapshot);return;}$('bpAmount').value='';$('bpAccount').value='';}
 function renderV2(){
   if($('bSelect')){
     const billRows=(db.bills||[]).map((b,i)=>{
@@ -6762,6 +6790,49 @@ function calculateDebtCountdown(){
   const label=date.toLocaleDateString('en-PH',{month:'long',year:'numeric'});
   output.textContent='Based on '+money(monthly)+' per month toward '+money(remaining)+' currently outstanding, your estimated debt-free month is '+label+' ('+months+' month'+(months===1?'':'s')+'). This is a simple estimate, not a lender payoff quote.';
 }
+function walletDebtNotificationStatus(){
+  const button=$('walletDebtNotificationsButton'),status=$('walletDebtNotificationsStatus');
+  if(!button||!status)return;
+  if(!('Notification' in window)){button.disabled=true;button.textContent='Phone alerts unavailable';status.textContent='This browser does not support notifications.';return;}
+  if(Notification.permission==='granted'&&localStorage.getItem('walletDebtNotificationsEnabled')==='yes'){button.textContent='Phone reminders enabled';status.textContent='Penny will alert you when a dated debt is due while the wallet is opened.';}
+  else if(Notification.permission==='denied'){button.disabled=true;button.textContent='Notifications blocked';status.textContent='Allow notifications for this site in your browser settings to enable alerts.';}
+  else{button.disabled=false;button.textContent='Enable phone reminders';status.textContent='Optional alerts for dated debts when they become due. Open the wallet for updates.';}
+}
+async function walletEnableDebtNotifications(){
+  if(!('Notification' in window)){walletDebtNotificationStatus();return;}
+  try{
+    const permission=await Notification.requestPermission();
+    if(permission==='granted'){localStorage.setItem('walletDebtNotificationsEnabled','yes');walletDebtNotificationStatus();renderMoneyOverview();}
+    else{walletDebtNotificationStatus();const status=$('walletDebtNotificationsStatus');if(status)status.textContent='Permission was not granted. You can change it in browser site settings.';}
+  }catch(error){const status=$('walletDebtNotificationsStatus');if(status)status.textContent='Notifications could not be enabled in this browser.';}
+}
+async function walletSendDueDebtNotifications(){
+  if(window.walletDebtNotificationRun)return;
+  window.walletDebtNotificationRun=true;
+  try{
+  if(!('Notification' in window)||Notification.permission!=='granted'||localStorage.getItem('walletDebtNotificationsEnabled')!=='yes')return;
+  const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const debts=[
+    ...(db.hubBorrowings||[]).map(debt=>({id:debt.id,due:debt.dueDate,name:debt.lender||'Lender',kind:'You owe',remaining:hubBorrowingOutstanding(debt)})),
+    ...(db.hubLoans||[]).map(loan=>({id:loan.id,due:loan.dueDate,name:loan.borrower||'Borrower',kind:'To collect',remaining:hubLoanOutstanding(loan)}))
+  ].filter(item=>item.id&&item.due&&item.due<=today&&item.remaining>0);
+  let sent={};try{sent=JSON.parse(localStorage.getItem('walletDebtNotificationsSent')||'{}')||{};}catch(error){}
+  let registration=null;
+  try{if('serviceWorker' in navigator)registration=await navigator.serviceWorker.getRegistration();}
+  catch(error){}
+  for(const debt of debts){
+    const key=debt.id+'|'+debt.due;
+    if(sent[key])continue;
+    const title=debt.kind==='You owe'?'Debt repayment due':'Loan repayment due';
+    const options={body:debt.kind+' · '+debt.name+' · '+money(debt.remaining)+' remaining. Open My Little Wallet to review.',tag:'wallet-debt-'+key,renotify:false};
+    try{
+      if(registration&&typeof registration.showNotification==='function')await registration.showNotification(title,options);
+      else new Notification(title,options);
+      sent[key]=today;localStorage.setItem('walletDebtNotificationsSent',JSON.stringify(sent));
+    }catch(error){}
+  }
+  }finally{window.walletDebtNotificationRun=false;}
+}
 function renderMoneyOverview(){
   const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
   const savingsBalances=hubSavingsBalances();
@@ -6775,8 +6846,17 @@ function renderMoneyOverview(){
   const now=new Date();now.setHours(0,0,0,0);
   const soon=new Date(now);soon.setDate(soon.getDate()+30);
   const dueSoon=bills.filter(b=>b.remaining>0&&b.due&&new Date(b.due+'T00:00:00')<=soon);
+
   const overdue=dueSoon.filter(b=>new Date(b.due+'T00:00:00')<now);
   const upcoming=dueSoon.filter(b=>new Date(b.due+'T00:00:00')>=now);
+  const datedDebts=[
+    ...(db.hubBorrowings||[]).map(debt=>({name:(debt.lender||'Lender')+' · '+(debt.reason||'Borrowed money'),due:debt.dueDate||'',remaining:typeof hubBorrowingOutstanding==='function'?hubBorrowingOutstanding(debt):Math.max(0,(+debt.amount||0)-(db.hubBorrowingRepayments||[]).filter(r=>r.borrowingId===debt.id).reduce((n,r)=>n+(+r.amount||0),0)),kind:'You owe'})),
+    ...(db.hubLoans||[]).map(loan=>({name:(loan.borrower||'Borrower')+' · '+(loan.reason||'Money lent'),due:loan.dueDate||'',remaining:typeof hubLoanOutstanding==='function'?hubLoanOutstanding(loan):Math.max(0,(+loan.amount||0)-(db.hubLoanRepayments||[]).filter(r=>r.loanId===loan.id).reduce((n,r)=>n+(+r.amount||0),0)),kind:'To collect'}))
+  ].filter(item=>item.remaining>0&&item.due&&/^\d{4}-\d{2}-\d{2}$/.test(item.due)&&!Number.isNaN(new Date(item.due+'T00:00:00').getTime())&&new Date(item.due+'T00:00:00')<=soon);
+  const debtOverdue=datedDebts.filter(item=>new Date(item.due+'T00:00:00')<now);
+  const debtUpcoming=datedDebts.filter(item=>new Date(item.due+'T00:00:00')>=now);
+  const allOverdue=[...overdue,...debtOverdue];
+  const allUpcoming=[...upcoming,...debtUpcoming];
   const month=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
   let apartmentDue=0;
   (db.tenants||[]).forEach(t=>{try{apartmentDue+=Math.max(0,+t.old||0)+tenantRentFigures(t,month).due;}catch(e){}});
@@ -6790,13 +6870,13 @@ function renderMoneyOverview(){
   put('moLent',money(lent));
   put('moSafe',money(safe));
   put('moRentDue',money(apartmentDue));
-  put('moDueCount',overdue.length+' overdue · '+upcoming.length+' due in 30 days');
-  put('moOverdueAmount',money(overdue.reduce((sum,b)=>sum+b.remaining,0)));
-  put('moUpcomingAmount',money(upcoming.reduce((sum,b)=>sum+b.remaining,0)));
-  const watch=$('moDueList');
+  put('moDueCount',allOverdue.length+' overdue · '+allUpcoming.length+' due in 30 days');
+  put('moOverdueAmount',money(overdue.reduce((sum,b)=>sum+b.remaining,0)+debtOverdue.filter(item=>item.kind==='You owe').reduce((sum,item)=>sum+item.remaining,0)));
+  put('moUpcomingAmount',money(upcoming.reduce((sum,b)=>sum+b.remaining,0)+debtUpcoming.filter(item=>item.kind==='You owe').reduce((sum,item)=>sum+item.remaining,0)));
+  walletDebtNotificationStatus();\n  walletSendDueDebtNotifications();\n  const watch=$('moDueList');
   if(watch){
-    const watchItems=[...overdue.map(b=>({...b,status:'Overdue'})),...upcoming.sort((a,b)=>a.due.localeCompare(b.due)).map(b=>({...b,status:'Due soon'}))].slice(0,5);
-    watch.innerHTML=watchItems.length?watchItems.map(b=>'<div class="money-watch-row '+(b.status==='Overdue'?'overdue':'')+'"><div><b>'+esc(b.name)+'</b><small>'+(b.status==='Overdue'?'Overdue · ':'Due ')+esc(b.due)+'</small></div><strong>'+money(b.remaining)+'</strong></div>').join(''):'<p class="money-overview-note">'+(unpaid>0?'No dated payments due in the next 30 days. '+money(unpaid)+' remains on records without an upcoming due date.':'No unpaid bills or debts with a due date in the next 30 days.')+'</p>';
+    const watchItems=[...overdue.map(b=>({...b,status:'Overdue'})),...debtOverdue.map(b=>({...b,status:'Overdue'})),...upcoming.map(b=>({...b,status:'Due soon'})),...debtUpcoming.map(b=>({...b,status:'Due soon'}))].sort((a,b)=>a.due.localeCompare(b.due)).slice(0,8);
+    watch.innerHTML=watchItems.length?watchItems.map(b=>'<div class="money-watch-row '+(b.status==='Overdue'?'overdue':'')+'"><div><b>'+esc(b.name)+'</b><small>'+(b.kind?esc(b.kind)+' · ':'')+(b.status==='Overdue'?'Overdue · ':'Due ')+esc(b.due)+'</small></div><strong>'+money(b.remaining)+'</strong></div>').join(''):'<p class="money-overview-note">'+(unpaid>0?'No dated payments due in the next 30 days. '+money(unpaid)+' remains on records without an upcoming due date.':'No unpaid bills or debts with a due date in the next 30 days.')+'</p>';
   }
   put('moGoalsLeft',money(goals));
   put('moDebtPercent',pct+'%');
@@ -6842,6 +6922,7 @@ function renderTrash(){
 function restoreRecord(index){
   let x=db.trash[index];
   if(!x)return;
+  const restoreSnapshot=JSON.parse(JSON.stringify(db));
 
   if(!Array.isArray(db[x.key])){
     alert('Cannot restore this record.');
@@ -6869,24 +6950,33 @@ function restoreRecord(index){
   const restoredBillPayment=x.key==='billPayments'?x.record:(x.linkedRecords||[]).find(link=>link.key==='billPayments')?.record;
   if(restoredBillPayment?.billId){const bill=db.bills.find(b=>b.id===restoredBillPayment.billId);if(bill)bill.paid=(Number(bill.paid)||0)+(Number(restoredBillPayment.amount)||0);}
   db.trash.splice(index,1);
-  save();
+  if(!save()){
+    Object.keys(db).forEach(name=>delete db[name]);
+    Object.assign(db,restoreSnapshot);
+    return;
+  }
 }
 async function permanentDelete(index){
-  let x=db.trash[index];
+  const x=db.trash[index];
   if(!x)return;
   if(!await pennyConfirm(
     'This record will be permanently deleted and cannot be restored. Are you sure?',
     'Delete Forever'
   ))return;
   const receiptIds=[...new Set([x.record,...(x.linkedRecords||[]).map(link=>link.record)].filter(Boolean).map(record=>record.receiptId).filter(Boolean))];
-  try{
-    for(const receiptId of receiptIds)await hubReceiptDelete(receiptId);
-  }catch(error){
-    alert('The record is still in Trash because its receipt photo could not be removed safely. Please try again. '+(error.message||''));
+  const snapshot=JSON.parse(JSON.stringify(db));
+  db.trash.splice(index,1);
+  if(!save()){
+    Object.keys(db).forEach(name=>delete db[name]);
+    Object.assign(db,snapshot);
     return;
   }
-  db.trash.splice(index,1);
-  save();
+  const failed=[];
+  for(const receiptId of receiptIds){
+    try{await hubReceiptDelete(receiptId);}
+    catch(error){failed.push(receiptId);}
+  }
+  if(failed.length)alert('The record was permanently deleted, but '+failed.length+' receipt photo(s) could not be removed from this device. You can still use the wallet; the unused photo data may remain in local storage.');
 }
 function closeStuckOverlays(){
   document.getElementById('recordActionMenu')?.remove();
@@ -6946,6 +7036,7 @@ function pennyConfirm(message,yesText){
 async function moveToTrash(key,index){
   let record=db[key]?.[index];
   if(!record)return;
+  const trashSnapshot=JSON.parse(JSON.stringify(db));
 
   if(key==='hubLoans'&&db.hubLoanRepayments.some(r=>r.loanId===record.id)){alert('This loan has linked repayments. Move its repayment records to Trash first so the history stays connected.');return;}
   if(key==='hubBorrowings'&&db.hubBorrowingRepayments.some(r=>r.borrowingId===record.id)){alert('This borrowed-money record has linked repayments. Move its repayment records to Trash first so the history stays connected.');return;}
@@ -6982,8 +7073,9 @@ async function moveToTrash(key,index){
 
   const linkedRecords=[];
   if(key==='savings'&&record.type==='Withdrawal'&&record.id){const j=db.repay.findIndex(x=>x.savingsId===record.id&&x.source==='savings-withdrawal');if(j>=0)linkedRecords.push({key:'repay',record:db.repay[j],index:j});}
-  if(key==='personal'&&record.hubLinkId){const j=db.hubSpend.findIndex(x=>(x.personalLinkId||x.id)===record.hubLinkId);if(j>=0)linkedRecords.push({key:'hubSpend',record:db.hubSpend[j],index:j});}
+  if(key==='personal'&&record.hubLinkId){const spendIndex=db.hubSpend.findIndex(x=>(x.personalLinkId||x.id)===record.hubLinkId);if(spendIndex>=0)linkedRecords.push({key:'hubSpend',record:db.hubSpend[spendIndex],index:spendIndex});const salaryIndex=db.hubSalary.findIndex(x=>(x.personalLinkId||x.id)===record.hubLinkId);if(salaryIndex>=0)linkedRecords.push({key:'hubSalary',record:db.hubSalary[salaryIndex],index:salaryIndex});}
   if(key==='hubSpend'&&(record.personalLinkId||record.id)){const j=db.personal.findIndex(x=>x.hubLinkId===(record.personalLinkId||record.id));if(j>=0)linkedRecords.push({key:'personal',record:db.personal[j],index:j});}
+  if(key==='hubSalary'&&(record.personalLinkId||record.id)){const j=db.personal.findIndex(x=>x.hubLinkId===(record.personalLinkId||record.id));if(j>=0)linkedRecords.push({key:'personal',record:db.personal[j],index:j});}
   const spendRecord=key==='hubSpend'?record:linkedRecords.find(x=>x.key==='hubSpend')?.record;
   if(spendRecord?.billPaymentId){const j=db.billPayments.findIndex(x=>x.id===spendRecord.billPaymentId);if(j>=0){const payment=db.billPayments[j];linkedRecords.push({key:'billPayments',record:payment,index:j});const bill=db.bills.find(x=>x.id===payment.billId);if(bill)bill.paid=Math.max(0,(Number(bill.paid)||0)-(Number(payment.amount)||0));}}
   const trashEntry={key:key,record:record,index:index,linkedRecords,title:record.desc||record.account||record.ref||record.name||record.tenant||record.borrower||'Deleted record',section:key};
@@ -6991,10 +7083,9 @@ async function moveToTrash(key,index){
   db[key].splice(index,1);
   linkedRecords.forEach(link=>{const j=db[link.key].indexOf(link.record);if(j>=0)db[link.key].splice(j,1);});
   document.getElementById('recordActionMenu')?.remove();
-  if(!save()&&key==='hubTransfers'){
-    const trashIndex=db.trash.indexOf(trashEntry);
-    if(trashIndex>=0)db.trash.splice(trashIndex,1);
-    db[key].splice(Math.min(index,db[key].length),0,record);
+  if(!save()){
+    Object.keys(db).forEach(name=>delete db[name]);
+    Object.assign(db,trashSnapshot);
     return;
   }
 }
@@ -7008,7 +7099,7 @@ function editRecord(key,index){
 
   let fields={
     personal:['desc','date','type','cat','moneySource','amount','method','notes'],
-    hubSalary:['date','cutoff','amount'],hubSpend:['date','desc','category','source','account','amount','notes'],hubTransfers:['date','from','to','fromAccount','toAccount','amount','notes'],hubLoans:['borrower','reason','date','source','account','amount','plan','installments'],hubLoanRepayments:['date','amount','destination','account','notes'],hubBorrowings:['lender','reason','date','destination','account','amount'],hubBorrowingRepayments:['date','amount','source','account','notes'],
+    hubSalary:['date','cutoff','amount'],hubSpend:['date','desc','category','source','account','amount','notes'],hubTransfers:['date','from','to','fromAccount','toAccount','amount','notes'],hubLoans:['borrower','reason','date','dueDate','source','account','amount','plan','installments'],hubLoanRepayments:['date','amount','destination','account','notes'],hubBorrowings:['lender','reason','date','dueDate','destination','account','amount'],hubBorrowingRepayments:['date','amount','source','account','notes'],
     savings:['account','date','type','amount','goal','note'],
     repay:['ref','date','type','amount','destination','account'],
     rentalExpenses:['desc','date','amount','paidBy','deductFromApartmentCash'],
@@ -7023,7 +7114,11 @@ function editRecord(key,index){
   }[key];
 
   if(!fields)return;
-  if(key==='personal'&&linkedSpend&&fields.includes('moneySource')){
+  if(key==='personal'&&x.type==='Income'&&x.moneySource==='Extra Money'){
+    fields=fields.filter(field=>field!=='type'&&field!=='moneySource');
+    alert('Extra Money entries stay as income assigned to the Extra Money fund so balances remain accurate. You can still edit the date, description, source label, amount, method, and notes.');
+  }
+  if(key==='personal'&&linkedBillSpend&&fields.includes('moneySource')){
     fields=fields.filter(field=>field!=='moneySource');
     alert('This expense is linked to a Money Hub deduction. To change its funding source or savings account, edit it from Money Hub so the correct balance can be checked.');
   }
@@ -7081,8 +7176,34 @@ function editRecord(key,index){
     changes[field]=value;
   }
 
-  if(key==='hubLoanRepayments'){let loan=db.hubLoans.find(l=>l.id===x.loanId);let otherPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.loanId&&r!==x).reduce((n,r)=>n+(+r.amount||0),0);if(!loan||changes.amount>loan.amount-otherPaid){alert('Repayment cannot exceed the linked loan balance.');return;}}
+  if(key==='hubLoanRepayments'){
+    const loan=db.hubLoans.find(l=>l.id===x.loanId);
+    const otherPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.loanId&&r!==x).reduce((n,r)=>n+(Number(r.amount)||0),0);
+    const nextAmount=Number(changes.amount??x.amount);
+    const nextDestination=String(changes.destination??x.destination??'').trim();
+    const nextAccount=nextDestination==='Savings'?String(changes.account??x.account??'').trim():'';
+    if(!loan||!Number.isFinite(nextAmount)||nextAmount<=0||nextAmount>Number(loan.amount||0)-otherPaid+.00001){alert('Repayment must be valid and cannot exceed the linked loan balance.');return;}
+    if(!['Salary','Extra Money','Savings'].includes(nextDestination)){alert('Choose a valid repayment destination.');return;}
+    if(nextDestination==='Savings'&&!nextAccount){alert('Enter the exact savings account name.');return;}
+    changes.amount=nextAmount;
+    changes.destination=nextDestination;
+    changes.account=nextDestination==='Savings'?nextAccount:'';
+  }
   if(key==='hubLoans'){let alreadyPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.id).reduce((n,r)=>n+(+r.amount||0),0);if(changes.amount<alreadyPaid){alert('Loan principal cannot be lower than repayments already recorded.');return;}}
+  if(key==='hubLoans'){
+    const nextSource=String(changes.source??x.source??'').trim();
+    const nextAccount=nextSource==='Savings'?String(changes.account??x.account??'').trim():'';
+    const nextAmount=Number(changes.amount??x.amount);
+    if(!['Salary','Extra Money','Savings'].includes(nextSource)){alert('Choose a valid funding source for this loan.');return;}
+    if(nextSource==='Savings'&&!nextAccount){alert('Enter the exact savings account name.');return;}
+    if(!Number.isFinite(nextAmount)||nextAmount<=0){alert('Enter a valid loan amount greater than zero.');return;}
+    let available=hubFundBalance(nextSource,nextAccount);
+    if(x.source===nextSource&&(nextSource!=='Savings'||String(x.account||'')===nextAccount))available+=(Number(x.amount)||0);
+    if(nextAmount>available+.00001){alert('This edit would exceed the available balance in the selected fund. The original loan was left unchanged.');return;}
+    changes.source=nextSource;
+    changes.account=nextSource==='Savings'?nextAccount:'';
+    changes.amount=nextAmount;
+  }
   if(key==='bills'&&changes.total<x.paid){
     alert('Total cannot be lower than the amount already paid.');
     return;
@@ -7187,13 +7308,18 @@ function editRecord(key,index){
   if(key==='hubBorrowingRepayments'){
     const debt=db.hubBorrowings.find(r=>r.id===x.borrowingId);
     if(!debt){alert('The linked borrowed-money record was not found.');return;}
-    const nextAmount=Number(changes.amount??x.amount)||0,nextSource=changes.source||x.source,nextAccount=nextSource==='Savings'?String(changes.account??x.account??'').trim():'';
+    const nextAmount=Number(changes.amount??x.amount),nextSource=String(changes.source??x.source??'').trim();
+    const nextAccount=nextSource==='Savings'?String(changes.account??x.account??'').trim():'';
     const outstanding=hubBorrowingOutstanding(debt)+(Number(x.amount)||0);
-    if(nextAmount<=0||nextAmount>outstanding+.00001){alert('The edited payment cannot exceed the remaining borrowed amount.');return;}
+    if(!Number.isFinite(nextAmount)||nextAmount<=0||nextAmount>outstanding+.00001){alert('The edited payment must be valid and cannot exceed the remaining borrowed amount.');return;}
+    if(!['Salary','Extra Money','Savings'].includes(nextSource)){alert('Choose a valid repayment source.');return;}
     if(nextSource==='Savings'&&!nextAccount){alert('Enter the exact savings account name.');return;}
     let available=hubFundBalance(nextSource,nextAccount);
     if(x.source===nextSource&&(nextSource!=='Savings'||String(x.account||'')===nextAccount))available+=(Number(x.amount)||0);
     if(nextAmount>available+.00001){alert('This edit would exceed the available balance in the selected fund. The original repayment was left unchanged.');return;}
+    changes.amount=nextAmount;
+    changes.source=nextSource;
+    changes.account=nextSource==='Savings'?nextAccount:'';
   }
 
   if(key==='personal'&&linkedSpend&&changes.amount!==undefined){
@@ -7822,11 +7948,18 @@ function dreamHouseGoalName(){return 'Dream House & Lot'}
 function saveDreamHouseTarget(){
   const target=Number($('dreamHouseTargetInput')?.value);
   if(!Number.isFinite(target)||target<=0)return alert('Enter a house and lot target greater than zero.');
+  const hadDreamHouse=Object.prototype.hasOwnProperty.call(db,'dreamHouse');
+  const previousDreamHouse=hadDreamHouse?JSON.parse(JSON.stringify(db.dreamHouse)):null;
+  const previousGoals=JSON.parse(JSON.stringify(db.goals||[]));
   db.dreamHouse={...(db.dreamHouse||{}),target};
   const existing=db.goals.find(g=>g.name===dreamHouseGoalName());
   if(!existing)db.goals.push({id:'goal-dream-house-'+Date.now(),name:dreamHouseGoalName(),target,deadline:'',theme:'dreamland',dreamHouse:true});
   else existing.target=target;
-  save();
+  if(!save()){
+    if(hadDreamHouse)db.dreamHouse=previousDreamHouse;else delete db.dreamHouse;
+    db.goals=previousGoals;
+    return;
+  }
 }
 function monthlyLetterData(month){
   const rows=hubMoneyRows().filter(x=>(x.date||'').startsWith(month));
@@ -7851,38 +7984,64 @@ function renderMonthlyLetter(){
 }
 function saveMonthlyLetter(){
   const month=$('monthlyLetterMonth')?.value;if(!month)return alert('Choose a month first.');
+  const previousLetters=JSON.parse(JSON.stringify(db.monthlyLetters||[]));
   const data=monthlyLetterData(month);
   const old=db.monthlyLetters.findIndex(x=>x.month===month);
   const entry={...data,savedAt:new Date().toISOString()};
   if(old>=0)db.monthlyLetters[old]=entry;else db.monthlyLetters.unshift(entry);
-  save();alert('Penny’s monthly letter has been saved in your wallet.');
+  if(!save()){
+    db.monthlyLetters=previousLetters;
+    return;
+  }
+  alert('Penny’s monthly letter has been saved in your wallet.');
 }
 function addWalletMemory(){
   const title=$('memoryTitle')?.value.trim(),note=$('memoryNote')?.value.trim();
   if(!title)return alert('Give this memory a title first.');
-  db.walletMemories.unshift({id:'memory-'+Date.now(),title,note,date:today,kind:'personal'});
-  $('memoryTitle').value='';$('memoryNote').value='';save();
+  const memory={id:'memory-'+Date.now(),title,note,date:today,kind:'personal'};
+  db.walletMemories.unshift(memory);
+  if(!save()){
+    const index=db.walletMemories.indexOf(memory);
+    if(index!==-1)db.walletMemories.splice(index,1);
+    return;
+  }
+  $('memoryTitle').value='';$('memoryNote').value='';
 }
 function deleteWalletMemory(index){
   if(!Number.isInteger(index)||!db.walletMemories[index])return;
   if(!confirm('Remove this memory from your Memory Book?'))return;
-  db.walletMemories.splice(index,1);save();
+  const memory=db.walletMemories[index];
+  db.walletMemories.splice(index,1);
+  if(!save()){
+    db.walletMemories.splice(index,0,memory);
+    return;
+  }
 }
 function addRecurringReminder(){
   const name=$('recurringName')?.value.trim(),amount=Number($('recurringAmount')?.value),day=Number($('recurringDay')?.value);
   if(!name)return alert('Enter a payment name.');
   if(!Number.isFinite(amount)||amount<0)return alert('Enter a valid amount.');
   if(!Number.isInteger(day)||day<1||day>31)return alert('Enter a due day from 1 to 31.');
-  db.recurringReminders.unshift({id:'reminder-'+Date.now(),name,amount,day,notes:$('recurringNotes').value.trim(),active:true});
-  ['recurringName','recurringAmount','recurringDay','recurringNotes'].forEach(id=>$(id).value='');save();
+  const reminder={id:'reminder-'+Date.now(),name,amount,day,notes:$('recurringNotes').value.trim(),active:true};
+  db.recurringReminders.unshift(reminder);
+  if(!save()){
+    const index=db.recurringReminders.indexOf(reminder);
+    if(index!==-1)db.recurringReminders.splice(index,1);
+    return;
+  }
+  ['recurringName','recurringAmount','recurringDay','recurringNotes'].forEach(id=>$(id).value='');
 }
 function toggleRecurringReminder(index){
-  const item=db.recurringReminders[index];if(!item)return;item.active=!item.active;save();
+  const item=db.recurringReminders[index];if(!item)return;
+  const previous=item.active;item.active=!previous;
+  if(!save()){item.active=previous;return;}
 }
 function removeRecurringReminder(index){
   if(!db.recurringReminders[index])return;
   if(!confirm('Delete this reminder template?'))return;
-  db.recurringReminders.splice(index,1);save();
+  const reminder=db.recurringReminders[index];
+  db.recurringReminders.splice(index,1);
+  if(!save()){db.recurringReminders.splice(index,0,reminder);return;}
 }
 function walletSearchRows(){
   const out=[];
@@ -7978,7 +8137,15 @@ function renderPaydayPlan(){
 function savePaydayPlan(){
  const month=$('payPlanMonth')?.value||today.slice(0,7),cutoff=$('payPlanCutoff')?.value||'15th';if(!/^\d{4}-\d{2}$/.test(month))return alert('Choose a valid planning month.');
  const plan={month,cutoff};for(const key of ['income','bills','essentials','savings','personal']){const n=Number($('payPlan'+key[0].toUpperCase()+key.slice(1))?.value||0);if(!Number.isFinite(n)||n<0)return alert('Planned amounts must be zero or more.');plan[key]=n;}
- const index=db.paydayPlans.findIndex(x=>x.month===month&&x.cutoff===cutoff);if(index>=0)db.paydayPlans[index]=plan;else db.paydayPlans.unshift(plan);save();renderPaydayPlan();
+ const index=db.paydayPlans.findIndex(x=>x.month===month&&x.cutoff===cutoff);
+ const previous=index>=0?db.paydayPlans[index]:null;
+ if(index>=0)db.paydayPlans[index]=plan;else db.paydayPlans.unshift(plan);
+ if(!save()){
+   if(index>=0)db.paydayPlans[index]=previous;
+   else{const addedIndex=db.paydayPlans.indexOf(plan);if(addedIndex!==-1)db.paydayPlans.splice(addedIndex,1);}
+   return;
+ }
+ renderPaydayPlan();
 }
 function renderSmartSpendingInsights(){
  const host=$('smartSpendingInsights');if(!host)return;const now=new Date(today+'T12:00:00'),month=today.slice(0,7),prevDate=new Date(now.getFullYear(),now.getMonth()-1,1),prevMonth=prevDate.getFullYear()+'-'+String(prevDate.getMonth()+1).padStart(2,'0');
@@ -8017,7 +8184,14 @@ async function requestWalletPersistence(){
 function addApartmentMaintenance(){
  const unit=$('aptMaintUnit')?.value.trim()||'',task=$('aptMaintTask')?.value.trim()||'',date=$('aptMaintDate')?.value||today,cost=Number($('aptMaintCost')?.value||0),status=$('aptMaintStatus')?.value||'Planned';
  if(!unit||!task)return alert('Enter the tenant/unit and maintenance description.');if(!Number.isFinite(cost)||cost<0)return alert('Enter a valid cost of zero or more.');
- db.apartmentMaintenance.unshift({unit,task,date,cost,status});save();['aptMaintUnit','aptMaintTask','aptMaintCost'].forEach(id=>$(id).value='');
+ const maintenance={unit,task,date,cost,status};
+ db.apartmentMaintenance.unshift(maintenance);
+ if(!save()){
+   const index=db.apartmentMaintenance.indexOf(maintenance);
+   if(index!==-1)db.apartmentMaintenance.splice(index,1);
+   return;
+ }
+ ['aptMaintUnit','aptMaintTask','aptMaintCost'].forEach(id=>$(id).value='');
 }
 function renderApartmentMaintenance(){
  const host=$('apartmentMaintenanceList');if(!host)return;
@@ -8364,10 +8538,24 @@ function walletUnlock() {
   const opening = document.getElementById('walletOpeningWelcome');
   const toast = document.getElementById('walletWelcomeToast');
   const afterPin = document.getElementById('walletAfterPinWelcome');
-  if (lock) lock.style.display = 'none';
-  if (opening) opening.style.display = 'none';
-  if (toast) toast.style.display = 'none';
-  if (afterPin) afterPin.style.display = 'flex';
+
+  // Force the successful-unlock transition above legacy !important rules
+  // and any stale hidden class left by earlier startup handlers.
+  if (lock) {
+    lock.classList.add('hidden');
+    lock.style.setProperty('display', 'none', 'important');
+    lock.style.setProperty('pointer-events', 'none', 'important');
+  }
+  if (opening) {
+    opening.classList.add('hidden');
+    opening.style.setProperty('display', 'none', 'important');
+  }
+  if (toast) toast.style.setProperty('display', 'none', 'important');
+  if (afterPin) {
+    afterPin.classList.remove('hidden');
+    afterPin.style.setProperty('display', 'flex', 'important');
+    afterPin.style.setProperty('pointer-events', 'auto', 'important');
+  }
 }
 
 function walletContinueAfterPinWelcome() {
@@ -8388,8 +8576,16 @@ function walletGoToDashboard() {
   document.documentElement.classList.remove('wallet-dashboard-preparing');
   document.documentElement.classList.remove('wallet-session-active');
   document.documentElement.classList.remove('wallet-startup-pending');
-  document.querySelectorAll('.panel').forEach(panel => panel.classList.add('hidden'));
-  if (home) home.classList.remove('hidden');
+  document.querySelectorAll('.panel').forEach(panel => {
+    panel.classList.add('hidden');
+    panel.style.setProperty('display', 'none', 'important');
+  });
+  if (home) {
+    home.classList.remove('hidden');
+    // walletGo() hides every panel with an inline !important display rule.
+    // Removing only the hidden class is not enough to reveal the Dashboard.
+    home.style.setProperty('display', 'flex', 'important');
+  }
   document.querySelectorAll('.nav button').forEach(button => button.classList.remove('active'));
   const homeButton = document.querySelector('.nav button[data-tab="home"]');
   if (homeButton) homeButton.classList.add('active');
@@ -11461,6 +11657,44 @@ main>#home:not(.hidden){display:flex!important}
 })();
 </script>
 
+<!-- WALLET PIN BUTTON BRIDGE v468 -->
+<script id="wallet-pin-button-bridge-v468">
+(function(){
+  // Explicit window exports keep inline controls callable across browser startup paths.
+  try {
+    if(typeof walletShowScreen === 'function') window.walletShowScreen = walletShowScreen;
+    if(typeof walletLockSubmit === 'function') window.walletLockSubmit = walletLockSubmit;
+    if(typeof walletContinueAfterPinWelcome === 'function') window.walletContinueAfterPinWelcome = walletContinueAfterPinWelcome;
+    if(typeof walletContinueToPin === 'function') window.walletContinueToPin = walletContinueToPin;
+    if(typeof walletGoToDashboard === 'function') window.walletGoToDashboard = walletGoToDashboard;
+  } catch(e) { console.error('Wallet PIN function export:',e); }
+  // Capture the two PIN/welcome actions so a stale or unavailable inline handler
+  // cannot leave the user stranded on either screen.
+  document.addEventListener('click', function(event){
+    const button = event.target && event.target.closest ? event.target.closest('#walletLockScreen button[onclick*="walletLockSubmit"], #walletAfterPinWelcome button[onclick*="walletContinueAfterPinWelcome"], #walletOpeningWelcome button[onclick*="walletContinueToPin"]') : null;
+    if(!button) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const action = button.getAttribute('onclick') || '';
+    try {
+      if(action.includes('walletLockSubmit') && typeof window.walletLockSubmit === 'function') {
+        Promise.resolve(window.walletLockSubmit()).catch(function(error){
+          const message=document.getElementById('walletLockMessage');
+          if(message) message.textContent='PIN action could not finish. Please try again. Your saved data was not changed.';
+          console.error('Wallet PIN button bridge:',error);
+        });
+      } else if(action.includes('walletContinueAfterPinWelcome') && typeof window.walletContinueAfterPinWelcome === 'function') {
+        window.walletContinueAfterPinWelcome();
+      } else if(action.includes('walletContinueToPin') && typeof window.walletContinueToPin === 'function') {
+        window.walletContinueToPin();
+      }
+    } catch(error) {
+      console.error('Wallet welcome button bridge:',error);
+    }
+  }, true);
+})();
+</script>
+
 <!-- WALLET STARTUP FAILSAFE v417 -->
 <script id="wallet-startup-failsafe-v417">
 (function(){
@@ -11510,5 +11744,10 @@ main>#home:not(.hidden){display:flex!important}
   window.addEventListener('pageshow',function(){setTimeout(recoverStartup,0);});
 })();
 </script>
+<script src="./dashboard-section1.js?v=6" defer></script>
+<script src="./moneyhub-section2.js?v=6" defer></script>
+<script src="./apartment-section3.js?v=2" defer></script>
+<script src="./family-section4.js?v=2" defer></script>
+<script src="./savings-section5.js?v=6" defer></script>
 </body>
 </html>
