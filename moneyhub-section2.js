@@ -63,6 +63,16 @@
       #moneyhub .hub-content-fold .hub-fold-inner>.card{margin:0!important;padding:12px!important;border:0!important;border-radius:14px!important;box-shadow:none!important;background:transparent!important}
       #moneyhub .hub-content-fold .hub-fold-inner>.card>h2:first-child,
       #moneyhub .hub-content-fold .hub-fold-inner>.card>h3:first-child{display:none!important}
+      #moneyhub .hub-debt-groups{display:flex;flex-direction:column;gap:9px}
+      #moneyhub .hub-debt-lender-fold{overflow:hidden;border:1px solid rgba(255,255,255,.96);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(242,232,255,.76));box-shadow:inset 0 2px 5px #fff,0 5px 12px rgba(151,105,160,.09)}
+      #moneyhub .hub-debt-lender-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;list-style:none;cursor:pointer;color:#80547f;font-weight:850}
+      #moneyhub .hub-debt-lender-fold>summary::-webkit-details-marker{display:none}
+      #moneyhub .hub-debt-lender-fold>summary:after{content:"＋";color:#b17ca8;font-size:17px}
+      #moneyhub .hub-debt-lender-fold[open]>summary:after{content:"－"}
+      #moneyhub .hub-debt-lender-meta{font-size:10px;font-weight:750;color:#a17e9c;text-align:right}
+      #moneyhub .hub-debt-lender-body{display:flex;flex-direction:column;gap:7px;padding:0 9px 10px}
+      #moneyhub .hub-debt-loan-label{padding:5px 9px 0;color:#a17a9d;font-size:10px;font-weight:800}
+      #moneyhub .hub-debt-lender-body .hub-record{margin:0}
       #moneyhub .hub-history-import{margin:14px 0;padding:11px;border:1px solid rgba(255,255,255,.95);border-radius:20px;background:rgba(255,255,255,.55)}
       #moneyhub .hub-history-import>summary{cursor:pointer;list-style:none;font-weight:800;color:#87547d;padding:5px}
       #moneyhub .hub-history-import>summary::-webkit-details-marker{display:none}
@@ -106,11 +116,75 @@
     });
   }
 
+
+  function groupDebtRecords(containerId, collectionName, getGroup, getTitle, getBalance) {
+    const host = $(containerId);
+    if (!host || !Array.isArray(window.db?.[collectionName])) return;
+    const list = host.querySelector('.hub-record-list');
+    if (!list || list.dataset.lenderGrouped === 'yes') return;
+    const records = window.db[collectionName];
+    const groups = new Map();
+    [...list.querySelectorAll(':scope > .hub-record')].forEach(article => {
+      const match = (article.getAttribute('onclick') || '').match(/recordMenu\('[^']+',\s*(\d+)\)/);
+      if (!match) return;
+      const record = records[Number(match[1])];
+      if (!record) return;
+      const groupName = String(getGroup(record) || 'Unspecified').trim() || 'Unspecified';
+      if (!groups.has(groupName)) groups.set(groupName, []);
+      groups.get(groupName).push({ article, record });
+    });
+    if (!groups.size) return;
+    const grouped = document.createElement('div');
+    grouped.className = 'hub-debt-groups';
+    [...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name, entries]) => {
+      const fold = document.createElement('details');
+      fold.className = 'hub-debt-lender-fold';
+      const total = entries.reduce((sum, item) => sum + Math.max(0, Number(getBalance(item.record)) || 0), 0);
+      const summary = document.createElement('summary');
+      summary.innerHTML = '<span class="hub-debt-lender-name"></span><span class="hub-debt-lender-meta"></span>';
+      summary.querySelector('.hub-debt-lender-name').textContent = name;
+      summary.querySelector('.hub-debt-lender-meta').textContent = entries.length + (entries.length === 1 ? ' record' : ' records') + (getBalance ? ' · ' + (typeof window.money === 'function' ? window.money(total) : total.toFixed(2)) : '');
+      const body = document.createElement('div');
+      body.className = 'hub-debt-lender-body';
+      entries.forEach(({article,record}) => {
+        if (getTitle) {
+          const title = document.createElement('div');
+          title.className = 'hub-debt-loan-label';
+          title.textContent = getTitle(record);
+          body.appendChild(title);
+        }
+        body.appendChild(article);
+      });
+      fold.append(summary, body);
+      grouped.appendChild(fold);
+    });
+    list.replaceWith(grouped);
+    grouped.dataset.lenderGrouped = 'yes';
+  }
+
+  function organizeDebtLedgers() {
+    groupDebtRecords('hubBorrowingsTable','hubBorrowings',x=>x.lender,x=>x.reason||'Borrowed money',x=>typeof window.hubBorrowingOutstanding==='function'?window.hubBorrowingOutstanding(x):Math.max(0,(+x.amount||0)-(window.db?.hubBorrowingRepayments||[]).filter(r=>r.borrowingId===x.id).reduce((n,r)=>n+(+r.amount||0),0)));
+    groupDebtRecords('hubBorrowingRepaymentsTable','hubBorrowingRepayments',x=>window.db?.hubBorrowings?.find(d=>d.id===x.borrowingId)?.lender||'Unmatched lender',x=>window.db?.hubBorrowings?.find(d=>d.id===x.borrowingId)?.reason||'Repayment',null);
+    groupDebtRecords('hubLoansTable','hubLoans',x=>x.borrower,x=>x.reason||'Personal loan',x=>typeof window.hubLoanOutstanding==='function'?window.hubLoanOutstanding(x):Math.max(0,(+x.amount||0)-(window.db?.hubLoanRepayments||[]).filter(r=>r.loanId===x.id).reduce((n,r)=>n+(+r.amount||0),0)));
+    groupDebtRecords('hubLoanRepaymentsTable','hubLoanRepayments',x=>window.db?.hubLoans?.find(d=>d.id===x.loanId)?.borrower||'Unmatched borrower',x=>window.db?.hubLoans?.find(d=>d.id===x.loanId)?.reason||'Repayment',null);
+  }
+
+  function observeDebtLedgers() {
+    ['hubBorrowingsTable','hubBorrowingRepaymentsTable','hubLoansTable','hubLoanRepaymentsTable'].forEach(id => {
+      const host = $(id);
+      if (!host || host.dataset.debtGroupObserver === 'yes') return;
+      host.dataset.debtGroupObserver = 'yes';
+      new MutationObserver(() => organizeDebtLedgers()).observe(host, { childList: true });
+    });
+    organizeDebtLedgers();
+  }
+
   function install() {
     const hub = $('moneyhub');
     if (!hub || hub.dataset.moneyHubSection2 === 'yes') return;
     hub.dataset.moneyHubSection2 = 'yes';
     styles();
+    observeDebtLedgers();
 
     // Six agreed destinations: three expandable areas, two linked sections, and Add Transaction.
     const tabs = hub.querySelector('.hub-tabs');
