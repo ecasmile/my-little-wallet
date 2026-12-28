@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const money=n=>typeof window.money==='function'?window.money(Number(n)||0):'₱'+(Number(n)||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
 function db(){return window.db||window.walletFamilyBridge?.db||null;}
 function goalProgress(){const d=db();if(!d)return{saved:0,target:0,pct:0,count:0};const goals=Array.isArray(d.goals)?d.goals:[];let saved=0,target=0;goals.forEach(g=>{const t=Math.max(0,Number(g.target)||0);const a=(d.savings||[]).filter(x=>x.goal===g.name).reduce((n,x)=>n+((x.type==='Deposit'||x.type==='Transfer in')?Number(x.amount)||0:-(Number(x.amount)||0)),0);target+=t;saved+=Math.max(0,a);});return{saved,target,pct:target?Math.max(0,Math.min(100,saved/target*100)):0,count:goals.length};}
-function flower(){const p=goalProgress(),stage=p.pct>=100?'🌸':p.pct>=65?'🌷':p.pct>=30?'🌼':p.pct>0?'🌱':'🌱';return '<div class="s5-flower-progress"><div class="s5-flower" style="--bloom:'+(0.55+p.pct/220).toFixed(2)+'">'+stage+'</div><div><b>Overall Savings Goal</b><strong>'+money(p.saved)+' / '+money(p.target)+'</strong><small>'+p.pct.toFixed(0)+'% grown · '+p.count+' goal'+(p.count===1?'':'s')+'</small><div class="s5-flower-track"><span style="width:'+p.pct+'%"></span></div></div></div>';}
+function flower(){const p=goalProgress(),level=p.pct>=100?'Fully bloomed':p.pct>=65?'Blooming':p.pct>=30?'Growing':'Just planted';const petals=Array.from({length:8},(_,i)=>'<i class="s5-petal" style="--petal:'+i+'"></i>').join('');return '<div class="s5-flower-progress"><div class="s5-flower-scene" role="img" aria-label="Savings goal flower: '+p.pct.toFixed(0)+' percent grown"><div class="s5-flower-stem"></div><div class="s5-flower-leaf s5-leaf-left"></div><div class="s5-flower-leaf s5-leaf-right"></div><div class="s5-flower-bloom" style="--bloom:'+Math.max(.22,Math.min(1,.22+p.pct/128)).toFixed(2)+'">'+petals+'<i class="s5-flower-center"></i></div><div class="s5-flower-ground"></div></div><div class="s5-flower-copy"><b>Overall Savings Goal</b><strong>'+money(p.saved)+' / '+money(p.target)+'</strong><small>'+p.pct.toFixed(0)+'% grown · '+level+' · '+p.count+' goal'+(p.count===1?'':'s')+'</small><div class="s5-flower-milestones"><span class="'+(p.pct>=30?'reached':'')+'">Plant</span><span class="'+(p.pct>=65?'reached':'')+'">Bloom</span><span class="'+(p.pct>=100?'reached':'')+'">Full bloom</span></div></div></div>';}
 function details(title,cls,open){const d=document.createElement('details');d.className='s5-fold '+(cls||'');d.open=!!open;const s=document.createElement('summary');s.textContent=title;d.appendChild(s);const body=document.createElement('div');body.className='s5-fold-body';d.appendChild(body);return{node:d,body};}
 function build(){
  const savings=$('savings'),main=$('savingsMainPanel'),repay=$('savingsRepayPanel'),goals=$('goals');if(!savings||!main||!repay||!goals||main.dataset.section5==='yes')return false;
@@ -65,6 +65,24 @@ style.textContent += `
 @media(prefers-reduced-motion:reduce){#savingsMainPanel[data-section5=yes]>.s5-fold{transition:none}}
 `;
 document.head.appendChild(style);
+ const flowerStyle=document.createElement('style');flowerStyle.textContent=`
+#savingsMainPanel[data-section5=yes] .s5-flower-progress{min-height:132px;gap:15px;overflow:hidden}
+#savingsMainPanel[data-section5=yes] .s5-flower-scene{position:relative;flex:0 0 104px;height:118px;display:flex;align-items:flex-end;justify-content:center}
+#savingsMainPanel[data-section5=yes] .s5-flower-ground{position:absolute;bottom:5px;width:76px;height:13px;border-radius:50%;background:radial-gradient(ellipse,rgba(135,112,151,.2),transparent 72%)}
+#savingsMainPanel[data-section5=yes] .s5-flower-stem{position:absolute;bottom:12px;width:7px;height:55px;border-radius:9px;background:linear-gradient(90deg,#77b99b,#b4dfbd 48%,#6da98d);box-shadow:inset 1px 0 2px #ffffffa8;transform:rotate(-3deg);transform-origin:bottom;z-index:1}
+#savingsMainPanel[data-section5=yes] .s5-flower-leaf{position:absolute;bottom:34px;width:27px;height:14px;background:linear-gradient(145deg,#d5f2ce,#70b992);border:1px solid rgba(255,255,255,.75);border-radius:100% 0 100% 0;z-index:2;box-shadow:inset 1px 1px 3px #ffffffa8,0 2px 4px #6c9b7a2a}
+#savingsMainPanel[data-section5=yes] .s5-leaf-left{left:21px;transform:rotate(18deg)}
+#savingsMainPanel[data-section5=yes] .s5-leaf-right{right:19px;bottom:49px;transform:rotate(78deg) scale(.82)}
+#savingsMainPanel[data-section5=yes] .s5-flower-bloom{position:absolute;left:50%;bottom:63px;width:70px;height:70px;transform:translateX(-50%) scale(var(--bloom));transform-origin:50% 75%;z-index:3;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#savingsMainPanel[data-section5=yes] .s5-petal{position:absolute;left:50%;top:50%;width:25px;height:38px;margin:-19px 0 0 -12.5px;border-radius:55% 55% 48% 48%;transform:rotate(calc(var(--petal)*45deg)) translateY(-16px);transform-origin:50% 50%;background:radial-gradient(ellipse at 35% 22%,#fff 0%,#ffeaf5 22%,#e9a9d1 64%,#c985bd 100%);border:1px solid rgba(255,255,255,.82);box-shadow:inset 2px 3px 5px rgba(255,255,255,.78),inset -2px -3px 5px rgba(151,83,145,.18),0 3px 6px rgba(150,93,145,.16)}
+#savingsMainPanel[data-section5=yes] .s5-flower-center{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff9d9,#f7d98b 48%,#d8a85c 100%);border:1px solid #fff4d5;box-shadow:inset 0 2px 3px #fff,0 2px 5px #a87d4c55}
+#savingsMainPanel[data-section5=yes] .s5-flower-copy{flex:1;min-width:0}
+#savingsMainPanel[data-section5=yes] .s5-flower-milestones{display:flex;gap:5px;margin-top:9px}
+#savingsMainPanel[data-section5=yes] .s5-flower-milestones span{flex:1;text-align:center;padding:4px 3px;border-radius:99px;font-size:9px;font-weight:700;color:#a58da5;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)}
+#savingsMainPanel[data-section5=yes] .s5-flower-milestones span.reached{color:#805a88;background:linear-gradient(120deg,#f9dced,#e8e0fb);box-shadow:inset 0 1px 3px #fff}
+@media(max-width:380px){#savingsMainPanel[data-section5=yes] .s5-flower-scene{flex-basis:88px;transform:scale(.9);transform-origin:center left;margin-right:-7px}#savingsMainPanel[data-section5=yes] .s5-flower-progress{gap:8px;padding:10px}}
+@media(prefers-reduced-motion:reduce){#savingsMainPanel[data-section5=yes] .s5-flower-bloom{transition:none}}
+`;document.head.appendChild(flowerStyle);
  return true;
 }
 function renderFlower(){const host=$('s5FlowerOverall');if(host)host.innerHTML=flower();}
