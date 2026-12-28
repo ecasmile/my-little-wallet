@@ -11639,9 +11639,13 @@ main>#home:not(.hidden){display:flex!important}
 <script id="wallet-pin-button-bridge-v468">
 (function(){
   // Explicit window exports keep inline controls callable across browser startup paths.
-  ['walletShowScreen','walletLockSubmit','walletContinueAfterPinWelcome','walletContinueToPin','walletGoToDashboard'].forEach(function(name){
-    try { if(typeof window[name] !== 'function' && typeof eval(name) === 'function') window[name] = eval(name); } catch(e) {}
-  });
+  try {
+    if(typeof walletShowScreen === 'function') window.walletShowScreen = walletShowScreen;
+    if(typeof walletLockSubmit === 'function') window.walletLockSubmit = walletLockSubmit;
+    if(typeof walletContinueAfterPinWelcome === 'function') window.walletContinueAfterPinWelcome = walletContinueAfterPinWelcome;
+    if(typeof walletContinueToPin === 'function') window.walletContinueToPin = walletContinueToPin;
+    if(typeof walletGoToDashboard === 'function') window.walletGoToDashboard = walletGoToDashboard;
+  } catch(e) { console.error('Wallet PIN function export:',e); }
   // Capture the two PIN/welcome actions so a stale or unavailable inline handler
   // cannot leave the user stranded on either screen.
   document.addEventListener('click', function(event){
