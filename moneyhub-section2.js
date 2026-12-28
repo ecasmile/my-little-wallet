@@ -39,6 +39,20 @@
       #moneyhub .hub-tabs>.hub-tab.active{transform:translateY(-2px) scale(1.015)!important;box-shadow:inset 0 3px 8px #fff,0 9px 19px rgba(165,91,154,.22),0 0 22px rgba(244,143,203,.34)!important;outline:2px solid rgba(235,174,215,.55)}
       #moneyhub .hub-tabs>.hub-tab:active{transform:scale(.96)!important;filter:saturate(1.12)}
       #moneyhub .hub-tabs>.hub-tab.hub-tab-wide{grid-column:auto!important;min-height:112px!important}
+      #moneyhub .hub-family-link{
+        display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;
+        min-height:76px!important;margin:0 0 14px!important;padding:11px 15px!important;
+        text-align:left!important;border:1px solid rgba(255,255,255,.98)!important;border-radius:22px!important;
+        color:#80547f!important;background:radial-gradient(ellipse at 20% 5%,rgba(255,255,255,.98),transparent 48%),linear-gradient(120deg,rgba(226,250,244,.9),rgba(237,229,255,.88) 52%,rgba(255,225,240,.9))!important;
+        box-shadow:inset 0 3px 7px #ffffffd9,0 7px 16px rgba(154,96,151,.14)!important;
+        -webkit-backdrop-filter:blur(12px) saturate(1.4)!important;backdrop-filter:blur(12px) saturate(1.4)!important;
+      }
+      #moneyhub .hub-family-link:active{transform:scale(.985)!important}
+      #moneyhub .hub-family-link .hub-family-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:50%;font-size:25px;background:linear-gradient(145deg,#fff,#f9dff0);box-shadow:inset 0 2px 5px #fff,0 4px 9px #9f679f2b}
+      #moneyhub .hub-family-link .hub-family-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+      #moneyhub .hub-family-link strong{font-size:13px;color:#80547f}
+      #moneyhub .hub-family-link small{font-size:11px;font-weight:600;color:#9b7597}
+      #moneyhub .hub-family-link .hub-family-arrow{margin-left:auto;font-size:19px;color:#b17ca8}
       #moneyhub .hub-subpanel{margin:8px 0 14px!important}
       #moneyhub .hub-content-fold{display:block;margin:10px 0!important;padding:0!important;overflow:hidden;border:1px solid rgba(255,255,255,.98)!important;border-radius:21px!important;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,239,248,.9) 55%,rgba(239,232,255,.92))!important;box-shadow:inset 0 2px 5px #fff,0 6px 15px rgba(157,104,159,.12)!important}
       #moneyhub .hub-content-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:13px 15px;list-style:none;cursor:pointer;color:#87547d;font-weight:800}
@@ -113,6 +127,19 @@
         window.setTimeout(() => { if (typeof window.walletToggleAddTransaction === 'function') window.walletToggleAddTransaction(); }, 80);
       });
       tabs.appendChild(add);
+    }
+
+    // Family & Managed Money is a separate destination, never part of Personal totals.
+    if (tabs && !$('hubFamilyManagedLink')) {
+      const familyLink = document.createElement('button');
+      familyLink.type = 'button';
+      familyLink.id = 'hubFamilyManagedLink';
+      familyLink.className = 'hub-family-link';
+      familyLink.innerHTML = '<span class="hub-family-icon" aria-hidden="true">💗</span><span class="hub-family-copy"><strong>Family &amp; Managed Money</strong><small>Separate entrusted funds and balances · not included in Personal totals</small></span><span class="hub-family-arrow" aria-hidden="true">›</span>';
+      familyLink.addEventListener('click', () => {
+        if (typeof window.walletGo === 'function') window.walletGo('family');
+      });
+      tabs.insertAdjacentElement('afterend', familyLink);
     }
 
     // Salary and Extra Money share one expandable Income section.
