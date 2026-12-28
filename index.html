@@ -8562,8 +8562,16 @@ function walletGoToDashboard() {
   document.documentElement.classList.remove('wallet-dashboard-preparing');
   document.documentElement.classList.remove('wallet-session-active');
   document.documentElement.classList.remove('wallet-startup-pending');
-  document.querySelectorAll('.panel').forEach(panel => panel.classList.add('hidden'));
-  if (home) home.classList.remove('hidden');
+  document.querySelectorAll('.panel').forEach(panel => {
+    panel.classList.add('hidden');
+    panel.style.setProperty('display', 'none', 'important');
+  });
+  if (home) {
+    home.classList.remove('hidden');
+    // walletGo() hides every panel with an inline !important display rule.
+    // Removing only the hidden class is not enough to reveal the Dashboard.
+    home.style.setProperty('display', 'flex', 'important');
+  }
   document.querySelectorAll('.nav button').forEach(button => button.classList.remove('active'));
   const homeButton = document.querySelector('.nav button[data-tab="home"]');
   if (homeButton) homeButton.classList.add('active');
