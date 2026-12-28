@@ -11723,7 +11723,7 @@ main>#home:not(.hidden){display:flex!important}
     const after=document.getElementById('walletAfterPinWelcome');
     const lock=document.getElementById('walletLockScreen');
     if(visible(opening)||visible(after)||visible(lock))return;
-    if(typeof walletSetScreenVisibility==='function')walletSetScreenVisibility(opening,true);else if(opening)opening.style.display='flex';
+    if(opening){if(typeof walletSetScreenVisibility==='function')walletSetScreenVisibility(opening,true);else opening.style.display='flex';}
     else showLock();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',recoverStartup,{once:true});
