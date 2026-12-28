@@ -11635,6 +11635,40 @@ main>#home:not(.hidden){display:flex!important}
 })();
 </script>
 
+<!-- WALLET PIN BUTTON BRIDGE v468 -->
+<script id="wallet-pin-button-bridge-v468">
+(function(){
+  // Explicit window exports keep inline controls callable across browser startup paths.
+  ['walletShowScreen','walletLockSubmit','walletContinueAfterPinWelcome','walletContinueToPin','walletGoToDashboard'].forEach(function(name){
+    try { if(typeof window[name] !== 'function' && typeof eval(name) === 'function') window[name] = eval(name); } catch(e) {}
+  });
+  // Capture the two PIN/welcome actions so a stale or unavailable inline handler
+  // cannot leave the user stranded on either screen.
+  document.addEventListener('click', function(event){
+    const button = event.target && event.target.closest ? event.target.closest('#walletLockScreen button[onclick*="walletLockSubmit"], #walletAfterPinWelcome button[onclick*="walletContinueAfterPinWelcome"], #walletOpeningWelcome button[onclick*="walletContinueToPin"]') : null;
+    if(!button) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const action = button.getAttribute('onclick') || '';
+    try {
+      if(action.includes('walletLockSubmit') && typeof window.walletLockSubmit === 'function') {
+        Promise.resolve(window.walletLockSubmit()).catch(function(error){
+          const message=document.getElementById('walletLockMessage');
+          if(message) message.textContent='PIN action could not finish. Please try again. Your saved data was not changed.';
+          console.error('Wallet PIN button bridge:',error);
+        });
+      } else if(action.includes('walletContinueAfterPinWelcome') && typeof window.walletContinueAfterPinWelcome === 'function') {
+        window.walletContinueAfterPinWelcome();
+      } else if(action.includes('walletContinueToPin') && typeof window.walletContinueToPin === 'function') {
+        window.walletContinueToPin();
+      }
+    } catch(error) {
+      console.error('Wallet welcome button bridge:',error);
+    }
+  }, true);
+})();
+</script>
+
 <!-- WALLET STARTUP FAILSAFE v417 -->
 <script id="wallet-startup-failsafe-v417">
 (function(){
