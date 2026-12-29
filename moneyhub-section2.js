@@ -184,7 +184,6 @@
   function install() {
     const hub = $('moneyhub');
     if (!hub || hub.dataset.moneyHubSection2 === 'yes') return;
-    hub.dataset.moneyHubSection2 = 'yes';
     styles();
     observeDebtLedgers();
 
@@ -269,6 +268,7 @@
       wrapped.__section2Wrapped = true;
       window.hubTab = wrapped;
     }
+    hub.dataset.moneyHubSection2 = 'yes';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true });
