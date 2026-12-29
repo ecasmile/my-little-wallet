@@ -190,8 +190,7 @@
     home.querySelectorAll('.dashboard-settings-button').forEach(node => node.remove());
     const header = document.createElement('div');
     header.className = 'dashboard-topbar';
-    header.innerHTML = '<h1>My Little Wallet 🐼</h1><button type="button" class="dashboard-settings-button" aria-label="Settings" title="Settings">⚙</button>';
-    header.querySelector('button').addEventListener('click', settingsMenu);
+    header.innerHTML = '<h1>My Little Wallet 🐼</h1>';
 
     const add = $('centralAddTransaction');
     const reminders = $('homeReminders');
