@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   const $ = (id) => document.getElementById(id);
+  let recentShowAll = false;
 
   function installStyles() {
     if ($('dashboardSection1Styles')) return;
@@ -196,6 +197,7 @@
       .recent-activity-actions{grid-column:2/-1;display:flex;gap:6px;align-items:center}
       .recent-activity-actions button{min-height:26px;padding:3px 9px!important;border:1px solid #fff!important;border-radius:10px!important;background:#ffffffa8!important;color:#8c668c!important;font-size:10px!important}
       .recent-activity-actions small{font-size:9px;color:#9a829a}
+      .recent-show-more{display:block;width:100%;min-height:34px;margin-top:8px!important;border:1px solid #fff!important;border-radius:13px!important;background:linear-gradient(145deg,#fff,#f2e7ff,#ffeaf5)!important;color:#8c668c!important;font-size:11px!important;font-weight:750!important}
       .home-recent-search-bubble{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-height:30px;padding:0!important;border:1px solid #fff!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#f3e7ff,#ffeaf5)!important;color:#98669a!important;box-shadow:inset 0 2px 4px #fff,0 3px 8px #a77ab033!important;font-size:21px!important}
       #homeRecentSearchInput{box-sizing:border-box;width:100%;height:36px;margin:8px 0;padding:8px 11px;border:1px solid #fff;border-radius:13px;background:#ffffffbd;color:#80547f;font:inherit;font-size:12px}
       #homeRecentSearchInput[hidden]{display:none!important}
@@ -555,7 +557,9 @@
   function renderRecentPersonalOnly() {
     const host=$('recent');
     if(!host||typeof db==='undefined')return;
-    const rows=(db.personal||[]).map((item,index)=>({item,index,date:String(item?.date||''),title:item?.desc||item?.description||'Personal record',detail:'Personal · '+(item?.cat||item?.category||item?.type||'Entry'),amount:(item?.type==='Expense'?-1:1)*(Number(item?.amount)||0)})).filter(row=>row.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
+    const rows=(db.personal||[]).map((item,index)=>({item,index,date:String(item?.date||''),title:item?.desc||item?.description||'Personal record',detail:'Personal · '+(item?.cat||item?.category||item?.type||'Entry'),amount:(item?.type==='Expense'?-1:1)*(Number(item?.amount)||0)})).filter(row=>row.date).sort((a,b)=>b.date.localeCompare(a.date));
+    const totalRows=rows.length;
+    if(!recentShowAll)rows.splice(8);
     const groups=new Map();
     rows.forEach(row=>{if(!groups.has(row.date))groups.set(row.date,[]);groups.get(row.date).push(row);});
     const iconFor=detail=>/family/i.test(detail)?'🌻':/food|meal|grocery/i.test(detail)?'🍓':/transport|fuel|gas/i.test(detail)?'🚗':/saving/i.test(detail)?'🌸':/salary|income/i.test(detail)?'💗':/shopping/i.test(detail)?'🛍️':'✨';
@@ -566,13 +570,15 @@
         return '<div class="item recent-activity-row" data-personal-index="'+row.index+'"><span class="recent-category-icon" aria-hidden="true">'+iconFor(row.detail)+'</span><div class="recent-activity-copy"><b>'+ (typeof esc==='function'?esc(row.title):row.title) +'</b><div class="muted">'+(typeof esc==='function'?esc(row.detail):row.detail)+'</div></div><b class="recent-activity-amount">'+(row.amount>0?'+':row.amount<0?'−':'')+(typeof money==='function'?money(Math.abs(row.amount)):Math.abs(row.amount).toFixed(2))+'</b><span class="recent-activity-actions">'+(linked?'<small>Manage in Family Money</small>':'<button type="button" data-recent-edit>Edit</button><button type="button" data-recent-delete>Delete</button>')+'</span></div>';
       }).join('')+'</section>';
     }).join('');
-    host.innerHTML=html||'<span class="muted">No personal transactions yet.</span>';
+    host.innerHTML=(html||'<span class="muted">No personal transactions yet.</span>')+(totalRows>8?'<button type="button" class="recent-show-more" data-recent-more>'+(recentShowAll?'Show less':'Show more')+'</button>':'');
     const query=$('homeRecentSearchInput')?.value.trim().toLowerCase();
     if(query)host.querySelectorAll('.recent-activity-row').forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(query);});
     host.querySelectorAll('.recent-day-group').forEach(group=>{group.hidden=!group.querySelector('.recent-activity-row:not([hidden])');});
     if(host.dataset.actionsBound!=='yes'){
       host.dataset.actionsBound='yes';
       host.addEventListener('click',event=>{
+        const more=event.target.closest('[data-recent-more]');
+        if(more){recentShowAll=!recentShowAll;renderRecentPersonalOnly();return;}
         const action=event.target.closest('[data-recent-edit],[data-recent-delete]');
         if(!action)return;
         const row=action.closest('[data-personal-index]'),index=Number(row?.dataset.personalIndex);
