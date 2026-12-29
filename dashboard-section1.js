@@ -129,7 +129,7 @@
     const overlay = document.createElement('div');
     overlay.id = 'dashboardSettingsPopover';
     overlay.className = 'dashboard-settings-popover';
-    overlay.innerHTML = '<div class="dashboard-settings-menu" role="dialog" aria-label="Dashboard settings"><h3>Settings</h3><button type="button" data-settings-backup>Backup &amp; Trash</button><button type="button" data-settings-close>Close</button></div>';
+    overlay.innerHTML = '<div class="dashboard-settings-menu" role="dialog" aria-label="Dashboard settings"><h3>Settings</h3><section class="dashboard-notification-settings"><h4>Phone reminders</h4><p class="muted">Optional alerts for dated debts when they become due while your wallet is open.</p><button type="button" class="soft" id="walletDebtNotificationsButton" onclick="walletEnableDebtNotifications()">Enable phone reminders</button><small id="walletDebtNotificationsStatus" class="muted" aria-live="polite">Checking notification availability…</small></section><button type="button" data-settings-backup>Backup &amp; Trash</button><button type="button" data-settings-close>Close</button></div>';
     overlay.addEventListener('click', (event) => {
       if (event.target === overlay || event.target.closest('[data-settings-close]')) overlay.remove();
       if (event.target.closest('[data-settings-backup]')) {
@@ -138,6 +138,7 @@
       }
     });
     document.body.appendChild(overlay);
+    if (typeof window.walletDebtNotificationStatus === 'function') window.walletDebtNotificationStatus();
   }
 
   function addOverviewInteractions() {
