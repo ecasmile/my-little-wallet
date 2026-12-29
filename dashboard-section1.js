@@ -189,7 +189,7 @@
       .home-important-date-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:9px;align-items:center}
       .home-important-date-form input{box-sizing:border-box;width:100%;min-width:0;height:36px;padding:7px 8px;border:1px solid #ffffff;border-radius:11px;background:#ffffffb8;color:#80547f;font:inherit;font-size:11px}
       .home-important-date-form button{min-height:36px;padding:6px 9px!important;border:1px solid #fff!important;border-radius:12px!important;background:linear-gradient(145deg,#fff,#f5e5f6,#fce8f3)!important;color:#865b86!important;font-size:11px!important;font-weight:750!important;white-space:nowrap}
-      .recent-activity-row{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:7px}
+      #homeRecent .recent-activity-row{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:7px}
       .recent-category-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#fff,#f6e7f4);box-shadow:inset 0 2px 4px #fff,0 3px 7px #a77ab022;font-size:14px}
       .recent-activity-copy{min-width:0}.recent-activity-copy>b{display:block;overflow-wrap:anywhere}
       .recent-activity-amount{white-space:nowrap}
