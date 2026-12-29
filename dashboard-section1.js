@@ -39,7 +39,16 @@
       .central-add-attach-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
       .central-add-attach-label{grid-column:1/-1;color:#987c99;font-size:10px;font-weight:750}
       .central-add-attach-button{min-height:38px!important;padding:7px 8px!important;border:1px solid #fff!important;border-radius:13px!important;background:linear-gradient(145deg,#fff,#f2e8ff,#ffeaf5)!important;color:#8b668d!important;font-size:10px!important;font-weight:750!important;box-shadow:inset 0 2px 4px #fff,0 3px 8px #a77ab022!important}
-      @media(max-width:340px){.central-add-primary-grid{gap:5px}.central-add-primary-grid button.central-add-category-bubble{min-height:76px!important}}
+
+      #receiptScannerModal .receipt-scan-card{display:grid!important;grid-template-columns:minmax(98px,34%) minmax(0,1fr)!important;gap:9px!important;align-content:start}
+      #receiptScannerModal .receipt-scan-heading,#receiptScannerModal>.receipt-scan-card>p,#receiptScannerModal .panda-organizer-restored-actions{grid-column:1/-1}
+      #receiptScannerModal .receipt-scan-preview{grid-column:1;grid-row:4;align-self:start;min-width:0}
+      #receiptScannerModal .receipt-scan-preview img{width:100%;max-height:260px;object-fit:contain}
+      #receiptScannerModal .receipt-scan-status{grid-column:1;grid-row:5;min-width:0;font-size:10px;line-height:1.4}
+      #receiptScannerModal .receipt-scan-review{grid-column:2;grid-row:4/span 2;min-width:0;margin:0;padding:9px;border-radius:15px;background:#ffffff9c}
+      #receiptScannerModal .receipt-scan-review h3{font-size:13px}
+      #receiptScannerModal .panda-organizer-record-top,#receiptScannerModal .panda-organizer-record-fields{grid-template-columns:1fr!important}
+      @media(max-width:350px){#receiptScannerModal .receipt-scan-card{grid-template-columns:minmax(82px,30%) minmax(0,1fr)!important;gap:6px!important}#receiptScannerModal .receipt-scan-review{padding:6px}}      @media(max-width:340px){.central-add-primary-grid{gap:5px}.central-add-primary-grid button.central-add-category-bubble{min-height:76px!important}}
       .central-add-entry-grid button{min-height:56px!important;border-radius:17px!important;border:1px solid #ffffff!important;color:#80547f!important;font-weight:750!important;background:linear-gradient(145deg,#fffffff2,#f5e8ffd6,#ffe7f4dc)!important;box-shadow:inset 0 2px 5px #fff,0 5px 12px #a068a026!important}
       #homeReminders{order:3;margin:0!important;padding:12px!important;overflow:hidden;border:1px solid #ffffff!important;border-radius:24px!important;background:linear-gradient(135deg,#fff4fade,#efe8ffd1,#e1f5f4c2)!important;box-shadow:0 8px 22px #a970a621,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
       #homeReminders .penny-orbit-stage{margin:0 0 10px!important}
