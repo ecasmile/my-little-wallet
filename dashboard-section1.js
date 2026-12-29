@@ -119,6 +119,44 @@
         #home #homeLauncher .home-launcher-grid>button .menu-icon{width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;flex-basis:68px!important}
         #home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important}
       }
+      /* AUTHORITATIVE ICON BUBBLES — remove square tile surfaces and keep the original PNG art. */
+      #home #homeLauncher .home-launcher-grid>button,
+      #home #homeLauncher .home-launcher-grid>button:hover,
+      #home #homeLauncher .home-launcher-grid>button:focus,
+      #home #homeLauncher .home-launcher-grid>button:active{
+        position:relative!important;display:flex!important;flex-direction:column!important;
+        align-items:center!important;justify-content:center!important;gap:7px!important;
+        min-height:0!important;padding:5px 2px!important;overflow:visible!important;
+        background:transparent!important;border:0!important;border-radius:0!important;
+        box-shadow:none!important;transform:none!important;
+      }
+      #home #homeLauncher .home-launcher-grid>button:before,
+      #home #homeLauncher .home-launcher-grid>button:after{display:none!important;content:none!important}
+      #home #homeLauncher .home-launcher-grid>button .menu-icon{
+        box-sizing:border-box!important;display:grid!important;place-items:center!important;
+        width:84px!important;height:84px!important;min-width:84px!important;min-height:84px!important;
+        flex:0 0 84px!important;border-radius:50%!important;overflow:hidden!important;
+        border:1px solid rgba(255,255,255,.99)!important;
+        background:
+          radial-gradient(circle at 29% 17%,rgba(255,255,255,1) 0%,rgba(255,255,255,.76) 20%,rgba(255,255,255,.20) 43%,transparent 58%),
+          linear-gradient(145deg,rgba(255,255,255,.84),rgba(250,216,241,.72) 54%,rgba(218,207,255,.78))!important;
+        box-shadow:inset 0 3px 8px rgba(255,255,255,.99),inset 0 -5px 10px rgba(147,105,177,.15),
+          0 7px 17px rgba(153,104,169,.22),0 0 13px rgba(247,184,221,.30)!important;
+      }
+      #home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{
+        display:block!important;width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;
+        max-width:62px!important;max-height:62px!important;object-fit:contain!important;
+        background:transparent!important;border:0!important;border-radius:0!important;
+        filter:drop-shadow(0 3px 2px rgba(255,255,255,.9)) drop-shadow(0 6px 6px rgba(91,58,104,.28))!important;
+      }
+      #home #homeLauncher .home-launcher-grid>button>b{
+        display:block!important;position:static!important;width:100%!important;
+        color:#805078!important;font-size:12px!important;font-weight:750!important;text-align:center!important;
+      }
+      @media(max-width:390px){
+        #home #homeLauncher .home-launcher-grid>button .menu-icon{width:76px!important;height:76px!important;min-width:76px!important;min-height:76px!important;flex-basis:76px!important}
+        #home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;max-width:56px!important;max-height:56px!important}
+      }
       /* Penny's Reminders: centered greeting and always-visible glass panel. */
       #homeReminders .penny-orbit-stage{display:flex!important;justify-content:center!important;width:100%!important;margin:0 auto 12px!important;padding:5px 4px 8px!important}
       #homeReminders .penny-hero{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:5px!important;padding:10px 8px!important;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.96),rgba(255,255,255,.42) 56%,transparent 100%)!important}
