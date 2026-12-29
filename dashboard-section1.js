@@ -255,19 +255,24 @@
     });
   }
 
+  function isolateMoneyHub() {
+    const home = $('home');
+    const panel = $('moneyhub');
+    if (!home || !panel) return;
+    if (home.contains(panel) && home.parentNode) {
+      home.parentNode.insertBefore(panel, home.nextSibling);
+    }
+    // The full Money Hub is a separate screen, never Dashboard content.
+    if (home.contains(panel)) panel.remove();
+    panel.classList.add('hidden');
+    panel.style.setProperty('display', 'none', 'important');
+  }
+
   function applyDashboard() {
     const home = $('home');
-    if (!home || home.dataset.dashboardSection1 === 'yes') return;
-
-    // Keep the full Money Hub page as a sibling panel, never inside Dashboard.
-    const moneyHubPanel = $('moneyhub');
-    if (moneyHubPanel && home.contains(moneyHubPanel)) {
-      home.parentNode.insertBefore(moneyHubPanel, home.nextSibling);
-    }
-    if (moneyHubPanel) {
-      moneyHubPanel.classList.add('hidden');
-      moneyHubPanel.style.setProperty('display', 'none', 'important');
-    }
+    if (!home) return;
+    isolateMoneyHub();
+    if (home.dataset.dashboardSection1 === 'yes') return;
     home.dataset.dashboardSection1 = 'yes';
     home.classList.add('wallet-dashboard-v1');
     installStyles();
@@ -312,9 +317,24 @@
     if (reminders) home.appendChild(reminders);
     if (launcher) home.appendChild(launcher);
     if (overview) home.appendChild(overview);
-    if (recent) home.appendChild(recent);
     home.appendChild(more);
+    // Recent Activity is the final Dashboard section, below every other tool.
+    if (recent) home.appendChild(recent);
     home.insertBefore(header, home.firstChild);
+
+    // Restore Family Money as a guaranteed Add Transaction choice.
+    const choices = $('centralAddChoices');
+    if (choices && !choices.querySelector('[data-wallet-family-choice]')) {
+      const familyChoice = document.createElement('button');
+      familyChoice.type = 'button';
+      familyChoice.dataset.walletFamilyChoice = 'yes';
+      familyChoice.textContent = 'Family Money';
+      familyChoice.addEventListener('click', () => {
+        if (typeof window.walletStartTransaction === 'function') window.walletStartTransaction('family');
+      });
+      const scanChoice = choices.querySelector('.central-scan-receipt-choice');
+      choices.querySelector('.central-add-entry-grid')?.insertBefore(familyChoice, scanChoice || null);
+    }
 
     // The approved Financial Overview order is Personal, Savings, Debt, Apartment.
     if (overview) {
@@ -399,6 +419,33 @@
   }
 
   window.walletOpenDashboardSettings = settingsMenu;
+
+  // Keep the Money Hub isolated even if a later legacy script moves DOM nodes.
+  if (!window.__walletMoneyHubIsolationObserver) {
+    const home = $('home');
+    if (home && typeof MutationObserver !== 'undefined') {
+      const observer = new MutationObserver(() => {
+        const panel = $('moneyhub');
+        if (panel && home.contains(panel)) isolateMoneyHub();
+      });
+      observer.observe(home, { childList: true, subtree: true });
+      window.__walletMoneyHubIsolationObserver = observer;
+    }
+  }
+
+  // Navigation to Dashboard must never reveal or nest the full Money Hub panel.
+  if (typeof window.walletGo === 'function' && !window.walletGo.__moneyHubIsolation) {
+    const originalWalletGo = window.walletGo;
+    const guardedWalletGo = function (tab, subtab) {
+      isolateMoneyHub();
+      const result = originalWalletGo.apply(this, arguments);
+      if (tab === 'home') isolateMoneyHub();
+      return result;
+    };
+    guardedWalletGo.__moneyHubIsolation = true;
+    window.walletGo = guardedWalletGo;
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyDashboard, { once: true });
   else applyDashboard();
 })();
