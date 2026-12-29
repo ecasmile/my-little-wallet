@@ -20,7 +20,26 @@
       .central-add-entry-button strong{display:block;font-size:16px;line-height:1.25}.central-add-entry-button small{display:block;margin-top:3px;color:#936e91;font-size:11px}
       .central-add-entry-plus{width:38px;height:38px;display:grid;place-items:center;flex:0 0 38px;border-radius:50%;font-size:25px;color:#fff;background:linear-gradient(145deg,#ed91c1,#a98be3);box-shadow:inset 0 2px 4px #ffffff88,0 4px 10px #a66a9d66}
       .central-add-entry-chevron{margin-left:auto;font-size:19px}.central-add-entry-choices{padding:8px 4px 4px}
-      .central-add-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+      .central-add-entry-grid{display:block!important}
+      .central-add-primary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+      .central-add-primary-grid button.central-add-category-bubble{min-width:0;min-height:84px!important;padding:9px 5px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;border:1px solid #ffffff!important;border-radius:23px!important;background:linear-gradient(145deg,#ffffffed,#f9e6f2d9)!important;box-shadow:inset 0 2px 6px #fff,0 6px 13px #a068a02b!important;color:#80547f!important}
+      .central-add-primary-grid button:nth-child(1){background:linear-gradient(145deg,#fff,#ffe2ef,#f8d8eb)!important}
+      .central-add-primary-grid button:nth-child(2){background:linear-gradient(145deg,#fff,#ffe8d8,#fbe3ed)!important}
+      .central-add-primary-grid button:nth-child(3){background:linear-gradient(145deg,#fff,#e1f6ed,#d8eee8)!important}
+      .central-add-primary-grid button:nth-child(4){background:linear-gradient(145deg,#fff,#e7e0ff,#dcd5f8)!important}
+      .central-add-primary-grid button:nth-child(5){background:linear-gradient(145deg,#fff,#e0f0ff,#d9e7f9)!important}
+      .central-add-primary-grid button:nth-child(6){background:linear-gradient(145deg,#fff,#fff3d7,#f8e8c6)!important}
+      .central-add-choice-icon{font-size:22px;line-height:1}
+      .central-add-primary-grid button b{font-size:11px!important;line-height:1.2!important;text-align:center}
+      .central-add-advanced-fold{margin-top:9px;padding:8px 10px;border:1px solid #ffffff;border-radius:15px;background:#ffffff72;color:#8a668a}
+      .central-add-advanced-fold>summary{cursor:pointer;list-style:none;font-size:11px;font-weight:800}
+      .central-add-advanced-fold>summary::-webkit-details-marker{display:none}
+      .central-add-advanced-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}
+      .central-add-advanced-grid button{min-height:42px!important;padding:8px!important;border:1px solid #fff!important;border-radius:14px!important;background:linear-gradient(145deg,#fff,#f3eaff)!important;color:#80547f!important;font-size:11px!important}
+      .central-add-attach-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+      .central-add-attach-label{grid-column:1/-1;color:#987c99;font-size:10px;font-weight:750}
+      .central-add-attach-button{min-height:38px!important;padding:7px 8px!important;border:1px solid #fff!important;border-radius:13px!important;background:linear-gradient(145deg,#fff,#f2e8ff,#ffeaf5)!important;color:#8b668d!important;font-size:10px!important;font-weight:750!important;box-shadow:inset 0 2px 4px #fff,0 3px 8px #a77ab022!important}
+      @media(max-width:340px){.central-add-primary-grid{gap:5px}.central-add-primary-grid button.central-add-category-bubble{min-height:76px!important}}
       .central-add-entry-grid button{min-height:56px!important;border-radius:17px!important;border:1px solid #ffffff!important;color:#80547f!important;font-weight:750!important;background:linear-gradient(145deg,#fffffff2,#f5e8ffd6,#ffe7f4dc)!important;box-shadow:inset 0 2px 5px #fff,0 5px 12px #a068a026!important}
       #homeReminders{order:3;margin:0!important;padding:12px!important;overflow:hidden;border:1px solid #ffffff!important;border-radius:24px!important;background:linear-gradient(135deg,#fff4fade,#efe8ffd1,#e1f5f4c2)!important;box-shadow:0 8px 22px #a970a621,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
       #homeReminders .penny-orbit-stage{margin:0 0 10px!important}
@@ -533,6 +552,47 @@
         choiceGrid.appendChild(familyChoice);
       }
     }
+
+    // Arrange the six everyday transaction categories as the primary glass bubbles.
+    // Keep the less-frequent transaction types available in a secondary disclosure.
+    if(choiceGrid&&!choiceGrid.dataset.organized){
+      choiceGrid.dataset.organized='yes';
+      const buttons=[...choiceGrid.querySelectorAll(':scope > button')];
+      const primaryTypes=['income','expense','savings','transfer','lending','family'];
+      const icons={income:'💗',expense:'🍓',savings:'🌸',transfer:'🔄',lending:'🤝',family:'🌻'};
+      const primary=document.createElement('div');primary.className='central-add-primary-grid';
+      const advanced=document.createElement('div');advanced.className='central-add-advanced-grid';
+      const more=document.createElement('details');more.className='central-add-advanced-fold';
+      more.innerHTML='<summary>More transaction types</summary>';
+      more.appendChild(advanced);
+      const attach=document.createElement('div');attach.className='central-add-attach-actions';
+      buttons.forEach(button=>{
+        const handler=button.getAttribute('onclick')||'';
+        const type=button.dataset.walletFamilyChoice==='yes'?'family':(handler.match(/walletStartTransaction\(['"]([^'"]+)['"]\)/)||[])[1];
+        if(button.classList.contains('central-scan-receipt-choice')){button.remove();return;}
+        const label=button.textContent.trim();
+        if(primaryTypes.includes(type)){
+          button.classList.add('central-add-category-bubble');
+          button.innerHTML='<span class="central-add-choice-icon" aria-hidden="true">'+icons[type]+'</span><b>'+label+'</b>';
+          primary.appendChild(button);
+        }else advanced.appendChild(button);
+      });
+      const camera=document.createElement('button');camera.type='button';camera.className='central-add-attach-button';camera.textContent='📸 Take Photo';
+      camera.addEventListener('click',()=>window.walletOpenReceiptPicker('camera'));
+      const gallery=document.createElement('button');gallery.type='button';gallery.className='central-add-attach-button';gallery.textContent='🖼 Upload Picture';
+      gallery.addEventListener('click',()=>window.walletOpenReceiptPicker('gallery'));
+      attach.innerHTML='<span class="central-add-attach-label">Attach a receipt</span>';
+      attach.append(camera,gallery);
+      choiceGrid.replaceChildren(primary,more,attach);
+    }
+    window.walletOpenReceiptPicker=function(source){
+      if(typeof window.receiptScannerOpen!=='function'){alert('Penny’s receipt scanner is still loading. Please try again.');return;}
+      window.receiptScannerOpen();
+      window.setTimeout(()=>{
+        const picker=document.getElementById(source==='camera'?'receiptScanCamera':'receiptScanFile');
+        if(picker)picker.click();
+      },120);
+    };
 
     // The approved Financial Overview order is Personal, Savings, Debt, Apartment.
     if (overview) {
