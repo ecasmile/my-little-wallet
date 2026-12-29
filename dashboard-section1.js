@@ -258,6 +258,16 @@
   function applyDashboard() {
     const home = $('home');
     if (!home || home.dataset.dashboardSection1 === 'yes') return;
+
+    // Keep the full Money Hub page as a sibling panel, never inside Dashboard.
+    const moneyHubPanel = $('moneyhub');
+    if (moneyHubPanel && home.contains(moneyHubPanel)) {
+      home.parentNode.insertBefore(moneyHubPanel, home.nextSibling);
+    }
+    if (moneyHubPanel) {
+      moneyHubPanel.classList.add('hidden');
+      moneyHubPanel.style.setProperty('display', 'none', 'important');
+    }
     home.dataset.dashboardSection1 = 'yes';
     home.classList.add('wallet-dashboard-v1');
     installStyles();
