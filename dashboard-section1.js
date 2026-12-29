@@ -189,6 +189,13 @@
       .home-important-date-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:9px;align-items:center}
       .home-important-date-form input{box-sizing:border-box;width:100%;min-width:0;height:36px;padding:7px 8px;border:1px solid #ffffff;border-radius:11px;background:#ffffffb8;color:#80547f;font:inherit;font-size:11px}
       .home-important-date-form button{min-height:36px;padding:6px 9px!important;border:1px solid #fff!important;border-radius:12px!important;background:linear-gradient(145deg,#fff,#f5e5f6,#fce8f3)!important;color:#865b86!important;font-size:11px!important;font-weight:750!important;white-space:nowrap}
+      .recent-activity-row{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:7px}
+      .recent-category-icon{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:linear-gradient(145deg,#fff,#f6e7f4);box-shadow:inset 0 2px 4px #fff,0 3px 7px #a77ab022;font-size:14px}
+      .recent-activity-copy{min-width:0}.recent-activity-copy>b{display:block;overflow-wrap:anywhere}
+      .recent-activity-amount{white-space:nowrap}
+      .recent-activity-actions{grid-column:2/-1;display:flex;gap:6px;align-items:center}
+      .recent-activity-actions button{min-height:26px;padding:3px 9px!important;border:1px solid #fff!important;border-radius:10px!important;background:#ffffffa8!important;color:#8c668c!important;font-size:10px!important}
+      .recent-activity-actions small{font-size:9px;color:#9a829a}
       .home-recent-search-bubble{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-height:30px;padding:0!important;border:1px solid #fff!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#f3e7ff,#ffeaf5)!important;color:#98669a!important;box-shadow:inset 0 2px 4px #fff,0 3px 8px #a77ab033!important;font-size:21px!important}
       #homeRecentSearchInput{box-sizing:border-box;width:100%;height:36px;margin:8px 0;padding:8px 11px;border:1px solid #fff;border-radius:13px;background:#ffffffbd;color:#80547f;font:inherit;font-size:12px}
       #homeRecentSearchInput[hidden]{display:none!important}
@@ -546,24 +553,52 @@
   }
 
   function renderRecentPersonalOnly() {
-    const host = $('recent');
-    if (!host || typeof db === 'undefined') return;
-    const rows = (db.personal || []).filter(item => item && item.date).map(item => ({
-      date:String(item.date),title:item.desc||'Personal record',detail:'Personal · '+(item.cat||item.type||'Entry'),
-      amount:(item.type==='Expense'?-1:1)*(Number(item.amount)||0)
-    })).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
+    const host=$('recent');
+    if(!host||typeof db==='undefined')return;
+    const rows=(db.personal||[]).map((item,index)=>({item,index,date:String(item?.date||''),title:item?.desc||item?.description||'Personal record',detail:'Personal · '+(item?.cat||item?.category||item?.type||'Entry'),amount:(item?.type==='Expense'?-1:1)*(Number(item?.amount)||0)})).filter(row=>row.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
     const groups=new Map();
-    rows.forEach(item=>{if(!groups.has(item.date))groups.set(item.date,[]);groups.get(item.date).push(item);});
+    rows.forEach(row=>{if(!groups.has(row.date))groups.set(row.date,[]);groups.get(row.date).push(row);});
+    const iconFor=detail=>/family/i.test(detail)?'🌻':/food|meal|grocery/i.test(detail)?'🍓':/transport|fuel|gas/i.test(detail)?'🚗':/saving/i.test(detail)?'🌸':/salary|income/i.test(detail)?'💗':/shopping/i.test(detail)?'🛍️':'✨';
     const html=[...groups.entries()].map(([date,items])=>{
       const label=new Date(date+'T00:00:00').toLocaleDateString('en-PH',{weekday:'long',month:'short',day:'numeric',year:'numeric'});
-      return '<section class="recent-day-group"><b class="recent-day-heading">'+label+'</b>'+items.map(item=>
-        '<div class="item recent-activity-row"><div><b>'+ (typeof esc==='function'?esc(item.title):item.title) +'</b><div class="muted">'+(typeof esc==='function'?esc(item.detail):item.detail)+'</div></div><b>'+(item.amount>0?'+':item.amount<0?'−':'')+(typeof money==='function'?money(Math.abs(item.amount)):Math.abs(item.amount).toFixed(2))+'</b></div>'
-      ).join('')+'</section>';
+      return '<section class="recent-day-group"><b class="recent-day-heading">'+label+'</b>'+items.map(row=>{
+        const linked=!!(row.item.familyLinkId||row.item.cardLinkId);
+        return '<div class="item recent-activity-row" data-personal-index="'+row.index+'"><span class="recent-category-icon" aria-hidden="true">'+iconFor(row.detail)+'</span><div class="recent-activity-copy"><b>'+ (typeof esc==='function'?esc(row.title):row.title) +'</b><div class="muted">'+(typeof esc==='function'?esc(row.detail):row.detail)+'</div></div><b class="recent-activity-amount">'+(row.amount>0?'+':row.amount<0?'−':'')+(typeof money==='function'?money(Math.abs(row.amount)):Math.abs(row.amount).toFixed(2))+'</b><span class="recent-activity-actions">'+(linked?'<small>Manage in Family Money</small>':'<button type="button" data-recent-edit>Edit</button><button type="button" data-recent-delete>Delete</button>')+'</span></div>';
+      }).join('')+'</section>';
     }).join('');
     host.innerHTML=html||'<span class="muted">No personal transactions yet.</span>';
     const query=$('homeRecentSearchInput')?.value.trim().toLowerCase();
     if(query)host.querySelectorAll('.recent-activity-row').forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(query);});
     host.querySelectorAll('.recent-day-group').forEach(group=>{group.hidden=!group.querySelector('.recent-activity-row:not([hidden])');});
+    if(host.dataset.actionsBound!=='yes'){
+      host.dataset.actionsBound='yes';
+      host.addEventListener('click',event=>{
+        const action=event.target.closest('[data-recent-edit],[data-recent-delete]');
+        if(!action)return;
+        const row=action.closest('[data-personal-index]'),index=Number(row?.dataset.personalIndex);
+        const item=db.personal?.[index];
+        if(!item)return;
+        if(item.familyLinkId||item.cardLinkId){alert('This record is linked to Family & Managed Money. Edit or delete it there so both balances stay accurate.');return;}
+        if(action.hasAttribute('data-recent-delete')){
+          if(!confirm('Delete this transaction? This cannot be undone unless you restore a wallet backup.'))return;
+          const removed=db.personal.splice(index,1)[0];
+          if(typeof window.save==='function'&&!window.save()){db.personal.splice(index,0,removed);renderRecentPersonalOnly();return;}
+          renderRecentPersonalOnly();return;
+        }
+        const before={desc:item.desc,date:item.date,amount:item.amount};
+        const desc=prompt('Edit transaction description:',item.desc||item.description||'');
+        if(desc===null)return;
+        const date=prompt('Edit transaction date (YYYY-MM-DD):',item.date||'');
+        if(date===null)return;
+        const amountText=prompt('Edit amount (₱):',String(item.amount??''));
+        if(amountText===null)return;
+        const amount=Number(amountText);
+        if(!desc.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(amount)||amount<=0){alert('Enter a description, a valid YYYY-MM-DD date, and an amount greater than zero.');return;}
+        item.desc=desc.trim();item.date=date;item.amount=amount;
+        if(typeof window.save==='function'&&!window.save()){Object.assign(item,before);renderRecentPersonalOnly();return;}
+        renderRecentPersonalOnly();
+      });
+    }
   }
 
   function installPennyClouds(stage) {
