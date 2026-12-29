@@ -24,6 +24,15 @@
       #homeReminders{order:3;margin:0!important;padding:12px!important;overflow:hidden;border:1px solid #ffffff!important;border-radius:24px!important;background:linear-gradient(135deg,#fff4fade,#efe8ffd1,#e1f5f4c2)!important;box-shadow:0 8px 22px #a970a621,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
       #homeReminders .penny-orbit-stage{margin:0 0 10px!important}
       #homeReminders .penny-hero{display:flex!important;flex-direction:row!important;align-items:center!important;text-align:left!important;gap:12px!important;margin:0!important;padding:8px!important;border:0!important;border-radius:18px!important;background:#ffffff61!important;box-shadow:none!important}
+      #homeReminders .penny-hero{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:6px!important}
+      #homeReminders .penny-welcome-picture{width:100%!important;min-height:92px!important;flex:0 0 auto!important}
+      #homeReminders .penny-welcome-message{width:100%!important;text-align:center!important}
+      .penny-cloud-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 2px 4px}
+      .penny-cloud-button{min-width:0;min-height:54px!important;padding:6px 3px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;border:1px solid #ffffffed!important;border-radius:22px 22px 18px 18px!important;background:linear-gradient(145deg,#ffffffed,#f7eaffc9,#ffeaf5d1)!important;color:#80547f!important;box-shadow:inset 0 2px 5px #fff,0 4px 10px #a77ab02b!important}
+      .penny-cloud-button span{font-size:17px;line-height:1}
+      .penny-cloud-button b{font-size:9px!important;line-height:1.15!important;text-align:center!important}
+      .penny-cloud-button:active{transform:translateY(2px) scale(.97)!important}
+      @media(max-width:350px){.penny-cloud-nav{gap:5px}.penny-cloud-button{min-height:49px!important}.penny-cloud-button b{font-size:8px!important}}
       #homeReminders .penny-welcome-picture{width:90px;min-height:90px;flex:0 0 90px}
       #homeReminders .penny-welcome-picture img{width:88px!important;height:88px!important;max-width:100%!important}
       #homeReminders .penny-welcome-message{min-width:0;flex:1}
@@ -362,6 +371,8 @@
     if (reminders && pennyStage) reminders.insertBefore(pennyStage, reminders.firstChild);
     installRecentSearch();
     installImportantDateForm();
+    renderOtherReminderDates();
+    installPennyClouds(pennyStage);
     if (reminders && pennyTip) reminders.appendChild(pennyTip);
     if (reminders && pennyCheer) reminders.appendChild(pennyCheer);
 
@@ -535,6 +546,38 @@
     const query=$('homeRecentSearchInput')?.value.trim().toLowerCase();
     if(query)host.querySelectorAll('.recent-activity-row').forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(query);});
     host.querySelectorAll('.recent-day-group').forEach(group=>{group.hidden=!group.querySelector('.recent-activity-row:not([hidden])');});
+  }
+
+  function installPennyClouds(stage) {
+    if(!stage||stage.querySelector('.penny-cloud-nav'))return;
+    const nav=document.createElement('nav');
+    nav.className='penny-cloud-nav';
+    nav.setAttribute('aria-label','Penny shortcuts');
+    const items=[
+      ['hub','💗','Money Hub'],['apartment','🏡','Apartment'],
+      ['family','🌻','Family Money'],['bills','🧾','Bills & Debts'],
+      ['garden','🌸','Savings Garden'],['reports','📊','Reports'],
+      ['planner','🐼','Payday Planner'],['history','📝','Money Notes']
+    ];
+    nav.innerHTML=items.map(x=>'<button type="button" class="penny-cloud-button" data-penny-cloud="'+x[0]+'"><span aria-hidden="true">'+x[1]+'</span><b>'+x[2]+'</b></button>').join('');
+    nav.addEventListener('click',event=>{
+      const button=event.target.closest('[data-penny-cloud]');
+      if(!button)return;
+      const route=button.dataset.pennyCloud;
+      if(route==='planner'){if(typeof window.pennyOpenChat==='function')window.pennyOpenChat();return;}
+      if(route==='garden'){
+        if(typeof window.walletGo==='function')window.walletGo('moneyhub','savings');
+        window.setTimeout(()=>{if(typeof window.savingsShow==='function')window.savingsShow('garden');},100);
+        return;
+      }
+      if(route==='history'){
+        if(typeof window.walletGo==='function')window.walletGo('moneyhub','historical');
+        return;
+      }
+      if(typeof window.walletGo==='function')window.walletGo(route==='hub'?'moneyhub':route);
+    });
+    const hero=stage.querySelector('.penny-hero');
+    if(hero)hero.insertAdjacentElement('afterend',nav);else stage.appendChild(nav);
   }
 
   function installRecentSearch() {
