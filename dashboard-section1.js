@@ -92,6 +92,14 @@
       .dashboard-settings-menu h3{margin:0 0 10px;color:#934477}.dashboard-settings-menu button{width:100%;margin:5px 0!important;border-radius:14px!important}
       @media(max-width:390px){#homeReminders .penny-welcome-picture{width:76px;min-height:76px;flex-basis:76px}#homeReminders .penny-welcome-picture img{width:74px!important;height:74px!important}#homeLauncher .home-launcher-grid>button{min-height:112px!important}#homeLauncher .home-launcher-grid>button .launcher-art{width:66px;height:66px}#moneyOverview .money-overview-tile{min-height:108px;padding:9px 7px!important}}
       @media(prefers-reduced-motion:reduce){#moneyOverview .money-overview-tile{transition:none!important}}
+      /* Approved Dashboard sequence: Add, Penny reminders, two shortcuts, overview, activity. */
+      #home>.dashboard-topbar{order:0!important}
+      #home>#centralAddTransaction{order:1!important}
+      #home>#homeReminders{order:2!important}
+      #home>#homeLauncher{order:3!important}
+      #home>#moneyOverview{order:4!important}
+      #home>#homeRecent{order:5!important}
+      #home>.dashboard-more-tools{order:6!important}
     `;
     document.head.appendChild(style);
   }
