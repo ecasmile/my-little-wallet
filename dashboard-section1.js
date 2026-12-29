@@ -185,6 +185,9 @@
     home.classList.add('wallet-dashboard-v1');
     installStyles();
 
+    // Reconcile any stale/duplicated Dashboard header before creating the single approved header.
+    home.querySelectorAll('.dashboard-topbar').forEach(node => node.remove());
+    home.querySelectorAll('.dashboard-settings-button').forEach(node => node.remove());
     const header = document.createElement('div');
     header.className = 'dashboard-topbar';
     header.innerHTML = '<h1>My Little Wallet 🐼</h1><button type="button" class="dashboard-settings-button" aria-label="Settings" title="Settings">⚙</button>';
