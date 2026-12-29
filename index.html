@@ -11616,11 +11616,15 @@ main>#home:not(.hidden){display:flex!important}
 #home>.notice,
 #home>.home-yearly-chart{display:none!important}
 #home{gap:12px!important}
-#home>#centralAddTransaction{order:3!important}
-#home>#homeLauncher{order:4!important}
-#home>#homeRecent{order:5!important}
-#home>#homeReminders{order:6!important}
-#home>#moneyOverview{order:7!important}
+/* Keep this fallback order aligned with the approved Dashboard sequence.
+   The dashboard script also sets inline order values after moving Penny's stage. */
+#home>.dashboard-topbar{order:0!important}
+#home>#centralAddTransaction{order:1!important}
+#home>#homeReminders{order:2!important}
+#home>#homeLauncher{order:3!important}
+#home>#moneyOverview{order:4!important}
+#home>#dashboardLegacyArchive{order:5!important}
+#home>#homeRecent{order:6!important}
 #home #moneyOverview{padding:13px!important}
 #home #moneyOverview .money-overview-heading img{width:54px!important;height:54px!important;object-fit:contain!important}
 
