@@ -69,7 +69,6 @@
   function install() {
     const apartment = $('apartment');
     if (!apartment || apartment.dataset.apartmentSection3 === 'yes') return;
-    apartment.dataset.apartmentSection3 = 'yes';
     styles();
 
     // Keep the financial summary and tenant list immediately visible.
@@ -92,6 +91,7 @@
       const label = note.previousElementSibling;
       if (label && label.tagName === 'LABEL') label.textContent = 'Payment note / reason (optional)';
     }
+    apartment.dataset.apartmentSection3 = 'yes';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true });
