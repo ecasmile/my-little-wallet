@@ -12,6 +12,7 @@
       #home.wallet-dashboard-v1{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%}
       .dashboard-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 8px}
       .dashboard-topbar h1{margin:0;color:#9d3979;font-size:clamp(21px,5.5vw,27px);letter-spacing:-.5px;text-shadow:0 1px #fff}
+      .dashboard-topbar .dashboard-settings-button{width:40px;height:40px;flex:0 0 40px;padding:0!important;display:grid;place-items:center;border-radius:50%!important;border:1px solid #ffffff!important;color:#855b9e!important;font-size:19px!important;background:linear-gradient(145deg,#ffffffed,#eee2ffcc)!important;box-shadow:inset 0 2px 5px #fff,0 5px 14px #8e60a42e!important}
       .dashboard-settings-button{width:40px;height:40px;flex:0 0 40px;padding:0!important;display:grid;place-items:center;border-radius:50%!important;border:1px solid #ffffff!important;color:#855b9e!important;font-size:19px!important;background:linear-gradient(145deg,#ffffffed,#eee2ffcc)!important;box-shadow:inset 0 2px 5px #fff,0 5px 14px #8e60a42e!important}
       #centralAddTransaction{order:1;margin:0!important;padding:10px!important;border:1px solid #ffffff!important;border-radius:23px!important;background:linear-gradient(135deg,#ffffffd1,#ffe2f2b8,#e7deffb8)!important;box-shadow:0 9px 24px #b1689e24,inset 0 2px 8px #ffffff!important;backdrop-filter:blur(14px)}
       .central-add-entry-button{width:100%;min-height:66px;display:flex!important;align-items:center;gap:12px;padding:11px 14px!important;border:1px solid #ffffff!important;border-radius:18px!important;color:#873d78!important;text-align:left;background:linear-gradient(135deg,#fffaff,#ffe8f4 55%,#eee5ff)!important;box-shadow:inset 0 2px 5px #fff,0 5px 14px #b5679d29!important}
@@ -31,9 +32,8 @@
       #homeReminders .home-section-heading h2{font-size:16px;margin:2px 0 4px}#homeReminders .home-section-heading p{margin:0 0 8px}
       #homeReminders .money-overview-watchlist{padding:8px 10px;border-radius:16px;background:#ffffff7a;border:1px solid #ffffffd1}
       #homeReminders .home-penny-tip,#homeReminders .penny-home-cheer{margin-top:9px}
-      #homeLauncher{order:4;margin:0!important;padding:13px!important;border:1px solid #ffffff!important;border-radius:23px!important;background:linear-gradient(135deg,#ffffffd1,#ece5ffc7,#ffe8f4c7)!important;box-shadow:0 8px 22px #a970a61f,inset 0 2px 7px #fff!important;backdrop-filter:blur(13px)}
-      #homeLauncher .home-launcher-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
-      #homeLauncher .home-launcher-heading h2{margin:2px 0;font-size:17px}#homeLauncher .home-launcher-heading p{margin:0;font-size:11px}
+      #homeLauncher{order:3;margin:0!important;padding:4px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+      #homeLauncher .home-launcher-heading{display:none!important}
       #homeLauncher .home-backup-shortcut{display:grid!important;place-items:center;flex:0 0 38px;width:38px;height:38px;min-height:38px!important;padding:3px!important;border:1px solid #ffffff!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#f5e8ff,#ffe8f4)!important;box-shadow:inset 0 2px 5px #fff,0 4px 10px #a068a033!important}
       #homeLauncher .home-backup-shortcut img{width:29px;height:29px;object-fit:contain;filter:drop-shadow(0 3px 3px #76508045)}
       #homeLauncher .home-launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:100%}
@@ -41,7 +41,7 @@
       #homeLauncher .home-launcher-grid>button .launcher-art{width:68px;height:68px}
       .dashboard-more-tools-content .dashboard-family-shortcut{display:block;width:100%;min-height:48px;margin:8px 0;padding:10px 14px;border:1px solid #ffffff;border-radius:15px;color:#80517f;font-weight:750;background:linear-gradient(145deg,#fff,#f3e9ff,#ffe8f4);box-shadow:inset 0 2px 5px #fff,0 4px 10px #a068a022}
       #homeLauncher .home-launcher-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin-top:10px}
-      #homeLauncher .home-launcher-grid>button{min-width:0;min-height:128px!important;border-radius:24px!important;border:1px solid #ffffff!important;background:linear-gradient(145deg,#ffffffeB,#f6e9ffb3,#ffe8f4c2)!important;box-shadow:inset 0 2px 8px #fff,0 8px 18px #9f679f26!important;color:#80517f!important}
+      #homeLauncher .home-launcher-grid>button{min-width:0;min-height:0!important;padding:5px 2px!important;border-radius:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#80517f!important}
       #homeLauncher .home-launcher-grid>button .menu-icon{display:grid;place-items:center}
       #homeLauncher .home-launcher-grid>button .launcher-art{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 7px 8px #754b832e)}
       /* Crystal-glass depth: layered highlights, bevels, and dimensional icon shadows. */
@@ -168,6 +168,15 @@
       #homeReminders .home-section-heading{text-align:left!important}
       #homeReminders .home-section-heading h2{font-size:17px!important}
       #homeReminders .money-overview-watchlist{display:flex!important;flex-direction:column!important;gap:7px!important}
+      #homeOtherReminders{margin-top:11px;padding:10px 11px;border:1px solid rgba(255,255,255,.96);border-radius:17px;background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(240,231,255,.58),rgba(255,231,244,.62));box-shadow:inset 0 2px 5px rgba(255,255,255,.9)}
+      #homeOtherReminders .home-other-reminders-heading strong{display:block;color:#91517f;font-size:13px}
+      #homeOtherReminders .home-other-reminders-heading small{display:block;margin:3px 0 8px;color:#927b93;font-size:10px;line-height:1.4}
+      #homeOtherDatesList{display:flex;flex-direction:column;gap:6px}
+      #homeOtherDatesList .home-other-date-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border-radius:12px;background:rgba(255,255,255,.68);color:#80547f;font-size:11px}
+      #homeOtherDatesList .home-other-date-row small{display:block;color:#987e99;font-size:10px}
+      #homeRecent{order:5!important}
+      #homeLauncher{order:3!important}
+      #homeReminders{order:2!important}
     `;
     document.head.appendChild(style);
   }
@@ -282,12 +291,19 @@
     home.querySelectorAll('.dashboard-settings-button').forEach(node => node.remove());
     const header = document.createElement('div');
     header.className = 'dashboard-topbar';
-    header.innerHTML = '<h1>My Little Wallet 🐼</h1>';
+    header.innerHTML = '<h1>My Little Wallet 🐼</h1><button type="button" class="dashboard-settings-button" aria-label="Settings" title="Settings" onclick="walletOpenDashboardSettings()">⚙</button>';
 
     const add = $('centralAddTransaction');
     const reminders = $('homeReminders');
     const reminderHeading = reminders?.querySelector('.home-section-heading h2');
     if (reminderHeading) reminderHeading.textContent = "Penny's Reminders";
+    if (reminders && !$('homeOtherReminders')) {
+      const other = document.createElement('section');
+      other.id = 'homeOtherReminders';
+      other.className = 'home-other-reminders';
+      other.innerHTML = '<div class="home-other-reminders-heading"><strong>Other Reminders · Goals · Important Dates</strong><small>Your savings-goal deadlines and other dates to keep in view.</small></div><div id="homeOtherDatesList" aria-live="polite"><p class="money-overview-note">No upcoming goal deadlines yet.</p></div>';
+      reminders.appendChild(other);
+    }
     const launcher = $('homeLauncher');
     const overview = $('moneyOverview');
     const recent = $('homeRecent');
@@ -308,12 +324,11 @@
     more.setAttribute('aria-hidden', 'true');
     more.style.setProperty('display', 'none', 'important');
     const moreContent = more.querySelector('.dashboard-more-tools-content');
-    // Keep the two primary dashboard destinations uncluttered; retain Family Money in More tools.
-    const familyShortcut = launcher?.querySelector('button[onclick*="walletGo(\'family\')"]');
-    if (familyShortcut) {
-      familyShortcut.classList.add('dashboard-family-shortcut');
-      moreContent.appendChild(familyShortcut);
-    }
+    // Family Money is available from Add Transaction, not as a third main shortcut.
+    launcher?.querySelector('button[aria-label="Family &amp; Managed Money"]')?.remove();
+    launcher?.querySelector('button[onclick*="family"]')?.remove();
+    // Backup & Trash belongs inside Settings only.
+    launcher?.querySelector('.home-backup-shortcut')?.remove();
     const keep = new Set([header, add, reminders, launcher, overview, recent, more]);
     [...home.children].filter(node => !keep.has(node)).forEach(node => moreContent.appendChild(node));
 
@@ -377,6 +392,26 @@
     }
   }
 
+  function renderOtherReminderDates() {
+    const host = $('homeOtherDatesList');
+    if (!host || typeof db === 'undefined') return;
+    const today = new Date(); today.setHours(0,0,0,0);
+    const dates = (db.goals || []).filter(goal => goal && /^\\d{4}-\\d{2}-\\d{2}$/.test(String(goal.deadline || '')))
+      .map(goal => ({name: goal.name || 'Savings goal', date: String(goal.deadline), target: Number(goal.target) || 0, saved: typeof goalAmount === 'function' ? Number(goalAmount(goal.name)) || 0 : 0}))
+      .filter(goal => !Number.isNaN(new Date(goal.date + 'T00:00:00').getTime()))
+      .sort((a,b) => a.date.localeCompare(b.date));
+    if (!dates.length) {
+      host.innerHTML = '<p class="money-overview-note">No upcoming goal deadlines yet. Personal important dates can be added here when that feature is available.</p>';
+      return;
+    }
+    host.innerHTML = dates.slice(0,6).map(goal => {
+      const due = new Date(goal.date + 'T00:00:00');
+      const dateLabel = due.toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
+      const status = due < today ? 'Deadline passed' : due.getTime() === today.getTime() ? 'Due today' : 'Goal deadline';
+      return '<div class="home-other-date-row"><div><b>' + (typeof esc === 'function' ? esc(goal.name) : goal.name) + '</b><small>' + status + ' · ' + dateLabel + '</small></div><strong>' + (typeof money === 'function' ? money(Math.max(0,goal.target-goal.saved)) : Math.max(0,goal.target-goal.saved).toFixed(2)) + ' left</strong></div>';
+    }).join('');
+  }
+
   function renderRecentPersonalOnly() {
     const host = $('recent');
     if (!host || typeof db === 'undefined') return;
@@ -402,6 +437,7 @@
     const wrappedRender = function () {
       const result = originalRender.apply(this, arguments);
       renderRecentPersonalOnly();
+      renderOtherReminderDates();
       return result;
     };
     wrappedRender.__dashboardPersonalOnly = true;
@@ -413,6 +449,7 @@
     const originalMoneyOverview = window.renderMoneyOverview;
     const wrappedMoneyOverview = function () {
       const result = originalMoneyOverview.apply(this, arguments);
+      renderOtherReminderDates();
       const tileValue = $('moRentDue');
       const detailValue = $('moRentDueDetail');
       if (tileValue && detailValue) detailValue.textContent = tileValue.textContent;
@@ -474,6 +511,7 @@
     window.walletGoToDashboard = guardedDashboardEntry;
   }
   enforceMoneyHubSeparation();
+  renderOtherReminderDates();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyDashboard, { once: true });
   else applyDashboard();
