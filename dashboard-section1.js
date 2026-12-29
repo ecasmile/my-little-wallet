@@ -372,18 +372,30 @@
     if (recent) home.appendChild(recent);
     home.insertBefore(header, home.firstChild);
 
-    // Restore Family Money as a guaranteed Add Transaction choice.
+    // Keep exactly one Family Money choice in the existing Add Transaction grid.
+    // The HTML already defines this choice; reuse it instead of appending a duplicate.
     const choices = $('centralAddChoices');
-    if (choices && !choices.querySelector('[data-wallet-family-choice]')) {
-      const familyChoice = document.createElement('button');
-      familyChoice.type = 'button';
+    const choiceGrid = choices?.querySelector('.central-add-entry-grid');
+    if (choiceGrid) {
+      let familyChoice = [...choiceGrid.querySelectorAll('button')].find(button =>
+        button.dataset.walletFamilyChoice === 'yes' ||
+        /walletStartTransaction\(['"]family['"]\)/.test(button.getAttribute('onclick') || '')
+      );
+      if (!familyChoice) {
+        familyChoice = document.createElement('button');
+        familyChoice.type = 'button';
+        familyChoice.textContent = 'Family Money';
+        familyChoice.addEventListener('click', () => {
+          if (typeof window.walletStartTransaction === 'function') window.walletStartTransaction('family');
+        });
+      }
       familyChoice.dataset.walletFamilyChoice = 'yes';
-      familyChoice.textContent = 'Family Money';
-      familyChoice.addEventListener('click', () => {
-        if (typeof window.walletStartTransaction === 'function') window.walletStartTransaction('family');
-      });
-      const scanChoice = choices.querySelector('.central-scan-receipt-choice');
-      choices.querySelector('.central-add-entry-grid')?.insertBefore(familyChoice, scanChoice || null);
+      const scanChoice = choiceGrid.querySelector('.central-scan-receipt-choice');
+      if (scanChoice && familyChoice !== scanChoice.previousElementSibling) {
+        choiceGrid.insertBefore(familyChoice, scanChoice);
+      } else if (!familyChoice.parentNode) {
+        choiceGrid.appendChild(familyChoice);
+      }
     }
 
     // The approved Financial Overview order is Personal, Savings, Debt, Apartment.
