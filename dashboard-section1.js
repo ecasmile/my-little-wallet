@@ -396,7 +396,7 @@
     const host = $('homeOtherDatesList');
     if (!host || typeof db === 'undefined') return;
     const today = new Date(); today.setHours(0,0,0,0);
-    const dates = (db.goals || []).filter(goal => goal && /^\\d{4}-\\d{2}-\\d{2}$/.test(String(goal.deadline || '')))
+    const dates = (db.goals || []).filter(goal => goal && /^\d{4}-\d{2}-\d{2}$/.test(String(goal.deadline || '')))
       .map(goal => ({name: goal.name || 'Savings goal', date: String(goal.deadline), target: Number(goal.target) || 0, saved: typeof goalAmount === 'function' ? Number(goalAmount(goal.name)) || 0 : 0}))
       .filter(goal => !Number.isNaN(new Date(goal.date + 'T00:00:00').getTime()))
       .sort((a,b) => a.date.localeCompare(b.date));
