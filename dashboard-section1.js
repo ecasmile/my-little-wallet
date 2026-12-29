@@ -254,6 +254,21 @@
     if (typeof window.walletDebtNotificationStatus === 'function') window.walletDebtNotificationStatus();
   }
 
+  function refreshOverviewBacks() {
+    const overview=$('moneyOverview');
+    if(!overview)return;
+    const copy=[
+      'Personal available balance from tracked Salary and Extra Money funds.',
+      'Current total across tracked savings accounts.',
+      'Outstanding bills and debts, with repayment progress and reminders below.',
+      'Apartment rent still due for the current month. Open Apartment for the full rent tracker.'
+    ];
+    [...overview.querySelectorAll('.money-overview-tile')].forEach((tile,index)=>{
+      const amount=tile.querySelector('strong')?.textContent?.trim()||'';
+      tile.dataset.back=(amount?amount+' · ':'')+(copy[index]||'Open this section for more details.');
+    });
+  }
+
   function addOverviewInteractions() {
     const overview = $('moneyOverview');
     if (!overview || overview.dataset.dashboardInteractions === 'yes') return;
@@ -434,6 +449,7 @@
       const description = overview.querySelector('.money-overview-heading p');
       if (heading) heading.textContent = 'Financial Overview';
       if (description) description.textContent = 'A quick view of your four main areas.';
+      overview.querySelectorAll('.money-overview-tile span').forEach(node=>node.textContent='Tap to reveal amount · double tap to focus');
       const tiles = [...overview.querySelectorAll('.money-overview-tile')];
       const funds = tiles.find(tile => tile.querySelector('#moFunds'));
       const savings = tiles.find(tile => tile.querySelector('#moSavings'));
@@ -462,6 +478,7 @@
       const grid = overview.querySelector('.money-overview-grid');
       if (grid) [funds, savings, debt, lent].filter(Boolean).forEach(tile => grid.appendChild(tile));
       addOverviewInteractions();
+      refreshOverviewBacks();
     }
     // Mark complete only after every Dashboard move and control has been installed.
     home.dataset.dashboardSection1 = 'yes';
@@ -613,6 +630,7 @@
     const wrappedMoneyOverview = function () {
       const result = originalMoneyOverview.apply(this, arguments);
       renderOtherReminderDates();
+      refreshOverviewBacks();
       const tileValue = $('moRentDue');
       const detailValue = $('moRentDueDetail');
       if (tileValue && detailValue) detailValue.textContent = tileValue.textContent;
