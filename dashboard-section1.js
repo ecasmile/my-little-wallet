@@ -425,9 +425,22 @@
     if (launcher) home.appendChild(launcher);
     if (overview) home.appendChild(overview);
     home.appendChild(legacyArchive);
-    // Recent Activity is the final Dashboard section, below every other tool.
+    // Recent Activity is the final visible Dashboard section, below every other tool.
     if (recent) home.appendChild(recent);
     home.insertBefore(header, home.firstChild);
+
+    // Set authoritative flex order inline so older stylesheet rules cannot reorder sections.
+    [
+      [header, 0],
+      [add, 1],
+      [reminders, 2],
+      [launcher, 3],
+      [overview, 4],
+      [legacyArchive, 5],
+      [recent, 6]
+    ].forEach(([node, order]) => {
+      if (node) node.style.setProperty('order', String(order), 'important');
+    });
 
     // Keep exactly one Family Money choice in the existing Add Transaction grid.
     // The HTML already defines this choice; reuse it instead of appending a duplicate.
