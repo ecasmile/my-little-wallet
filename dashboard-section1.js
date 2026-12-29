@@ -177,6 +177,38 @@
       #homeRecent{order:5!important}
       #homeLauncher{order:3!important}
       #homeReminders{order:2!important}
+
+      /* Override legacy index.html rules with matching specificity.
+         The two main shortcuts must be floating circular glass bubbles, not square cards. */
+      #home #homeLauncher .home-launcher-grid>button{
+        display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+        gap:7px!important;min-height:0!important;padding:5px 2px!important;
+        border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+      }
+      #home #homeLauncher .home-launcher-grid>button:before,
+      #home #homeLauncher .home-launcher-grid>button:after{content:none!important;display:none!important}
+      #home #homeLauncher .home-launcher-grid>button .menu-icon{
+        display:grid!important;place-items:center!important;position:relative!important;isolation:isolate!important;
+        width:94px!important;height:94px!important;min-width:94px!important;min-height:94px!important;
+        border:1px solid #ffffffed!important;border-radius:50%!important;overflow:hidden!important;
+        background:radial-gradient(circle at 28% 18%,#fffffffa 0%,#ffffff9c 23%,#f8e9ffd9 58%,#f9dff0d9 100%)!important;
+        box-shadow:inset 0 3px 8px #ffffffed,inset 0 -5px 12px #9c75b52b,0 8px 18px #92669c36!important;
+      }
+      #home #homeLauncher .home-launcher-grid>button .menu-icon:after{
+        content:"";position:absolute;inset:5px;border:1px solid #ffffffa8;border-radius:50%;
+        background:linear-gradient(145deg,#ffffff52,transparent 48%);pointer-events:none;
+      }
+      #home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{
+        width:82px!important;height:82px!important;min-width:82px!important;min-height:82px!important;
+        max-width:82px!important;max-height:82px!important;object-fit:contain!important;
+        border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+        filter:drop-shadow(0 4px 5px #74508038)!important;
+      }
+      #home #homeLauncher .home-launcher-grid>button b{
+        display:block!important;padding:0!important;border:0!important;border-radius:0!important;
+        background:transparent!important;box-shadow:none!important;color:#805078!important;
+        font-size:13px!important;font-weight:750!important;text-align:center!important;
+      }
     `;
     document.head.appendChild(style);
   }
