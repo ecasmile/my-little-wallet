@@ -758,35 +758,36 @@
   }
 
   function installPennyClouds(stage) {
-    if(!stage||stage.querySelector('.penny-cloud-nav'))return;
-    const nav=document.createElement('nav');
-    nav.className='penny-cloud-nav';
-    nav.setAttribute('aria-label','Penny shortcuts');
-    const items=[
-      ['hub','💗','Money Hub'],['apartment','🏡','Apartment'],
-      ['family','🌻','Family Money'],['bills','🧾','Bills & Debts'],
-      ['garden','🌸','Savings Garden'],['reports','📊','Reports'],
-      ['planner','🐼','Payday Planner'],['history','📝','Money Notes']
-    ];
-    nav.innerHTML=items.map(x=>'<button type="button" class="penny-cloud-button" data-penny-cloud="'+x[0]+'"><span aria-hidden="true">'+x[1]+'</span><b>'+x[2]+'</b></button>').join('');
-    nav.addEventListener('click',event=>{
-      const button=event.target.closest('[data-penny-cloud]');
-      if(!button)return;
-      const route=button.dataset.pennyCloud;
-      if(route==='planner'){if(typeof window.pennyOpenChat==='function')window.pennyOpenChat();return;}
-      if(route==='garden'){
-        if(typeof window.walletGo==='function')window.walletGo('moneyhub','savings');
-        window.setTimeout(()=>{if(typeof window.savingsShow==='function')window.savingsShow('garden');},100);
-        return;
-      }
-      if(route==='history'){
-        if(typeof window.walletGo==='function')window.walletGo('moneyhub','historical');
-        return;
-      }
-      if(typeof window.walletGo==='function')window.walletGo(route==='hub'?'moneyhub':route);
-    });
-    const hero=stage.querySelector('.penny-hero');
-    if(hero)hero.insertAdjacentElement('afterend',nav);else stage.appendChild(nav);
+    if (!stage) return;
+    // The approved reminder panel uses Penny as its centerpiece, not a second
+    // shortcut launcher. Remove the legacy eight-button cloud navigation.
+    stage.querySelectorAll('.penny-cloud-nav').forEach(nav => nav.remove());
+
+    const reminders = $('homeReminders');
+    const heading = reminders?.querySelector('.home-section-heading');
+    if (heading && !heading.querySelector('.penny-reminder-count')) {
+      const count = document.createElement('span');
+      count.className = 'penny-reminder-count';
+      count.setAttribute('role', 'status');
+      count.setAttribute('aria-live', 'polite');
+      heading.appendChild(count);
+    }
+
+    const watch = $('moDueList');
+    const updateCount = () => {
+      const count = heading?.querySelector('.penny-reminder-count');
+      if (!count || !watch) return;
+      const rows = watch.querySelectorAll('.money-watch-row');
+      const total = rows.length;
+      count.textContent = total ? total + ' item' + (total === 1 ? '' : 's') + ' need attention' : 'All clear for now';
+      count.dataset.count = String(total);
+    };
+    updateCount();
+    if (watch && !watch.dataset.pennyCountObserver) {
+      const observer = new MutationObserver(updateCount);
+      observer.observe(watch, { childList: true, subtree: true });
+      watch.dataset.pennyCountObserver = 'yes';
+    }
   }
 
   function installRecentSearch() {
