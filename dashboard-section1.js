@@ -581,7 +581,7 @@
     const html=[...groups.entries()].map(([date,items])=>{
       const label=new Date(date+'T00:00:00').toLocaleDateString('en-PH',{weekday:'long',month:'short',day:'numeric',year:'numeric'});
       return '<section class="recent-day-group"><b class="recent-day-heading">'+label+'</b>'+items.map(row=>{
-        const linked=!!(row.item.familyLinkId||row.item.cardLinkId);
+        const linked=!!(row.item.familyLinkId||row.item.cardLinkId||row.item.hubLinkId);
         return '<div class="item recent-activity-row" data-personal-index="'+row.index+'"><span class="recent-category-icon" aria-hidden="true">'+iconFor(row.detail)+'</span><div class="recent-activity-copy"><b>'+ (typeof esc==='function'?esc(row.title):row.title) +'</b><div class="muted">'+(typeof esc==='function'?esc(row.detail):row.detail)+'</div></div><b class="recent-activity-amount">'+(row.amount>0?'+':row.amount<0?'−':'')+(typeof money==='function'?money(Math.abs(row.amount)):Math.abs(row.amount).toFixed(2))+'</b><span class="recent-activity-actions">'+(linked?'<small>Manage in Family Money</small>':'<button type="button" data-recent-edit>Edit</button><button type="button" data-recent-delete>Delete</button>')+'</span></div>';
       }).join('')+'</section>';
     }).join('');
@@ -599,7 +599,7 @@
         const row=action.closest('[data-personal-index]'),index=Number(row?.dataset.personalIndex);
         const item=db.personal?.[index];
         if(!item)return;
-        if(item.familyLinkId||item.cardLinkId){alert('This record is linked to Family & Managed Money. Edit or delete it there so both balances stay accurate.');return;}
+        if(item.familyLinkId||item.cardLinkId||item.hubLinkId){alert(item.familyLinkId||item.cardLinkId?'This record is linked to Family & Managed Money. Edit or delete it there so both balances stay accurate.':'This record is linked to Money Hub. Edit or delete it in its original section so fund balances stay accurate.');return;}
         if(action.hasAttribute('data-recent-delete')){
           if(!confirm('Delete this transaction? This cannot be undone unless you restore a wallet backup.'))return;
           const removed=db.personal.splice(index,1)[0];
