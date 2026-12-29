@@ -4229,7 +4229,7 @@ input,select,textarea{
 
 </section>
 <section id="family" class="panel hidden">
-  <div class="family-center-head"><span>FAMILY &amp; MANAGED MONEY</span><h2>💗 Family Money Center</h2><p>Keep entrusted money and family balances separate from your Personal wallet.</p></div>
+  <div class="family-center-head"><span>FAMILY &amp; MANAGED MONEY</span><h2>🌻 Family Money Center</h2><p>Keep entrusted money and family balances separate from your Personal wallet.</p></div>
   <div class="family-center-summary"><small>Total managed money</small><strong id="familyTotalManaged">₱0.00</strong><div class="family-summary-grid"><div><small>Currently with me</small><b id="familyCurrentlyHeld">₱0.00</b></div><div><small>Temporarily used</small><b id="familyTemporarilyUsed">₱0.00</b></div><div><small>Sent / paid</small><b id="familySentPaid">₱0.00</b></div><div><small>Still owed</small><b id="familyStillOwed">₱0.00</b></div></div></div>
   <div class="family-account-grid">
    <button type="button" class="family-account mother" onclick="familyOpenAccount('Mother')"><span>🌷</span><b>Mother</b><small>Open account</small><strong id="familyMotherOwed">₱0.00 owed</strong></button>
@@ -4731,7 +4731,7 @@ try{
 }
 if(!Array.isArray(db.historicalRecords))db.historicalRecords=[];
 if(!Array.isArray(db.monthlyLetters))db.monthlyLetters=[];if(!Array.isArray(db.walletMemories))db.walletMemories=[];if(!Array.isArray(db.recurringReminders))db.recurringReminders=[];if(!db.dreamHouse||typeof db.dreamHouse!=='object'||Array.isArray(db.dreamHouse))db.dreamHouse={target:0};
-const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','hubBorrowings','hubBorrowingRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance','familyTransactions','familyCardTransactions','importantDates'];
+const collectionKeys=['personal','savings','goals','repay','tenants','payments','rentalExpenses','trash','bills','billPayments','ownerExpenses','tenantExpenses','advanceApplications','tenantExpenseApplications','hubSalary','hubSpend','hubTransfers','hubLoans','hubLoanRepayments','hubBorrowings','hubBorrowingRepayments','monthlyLetters','walletMemories','recurringReminders','paydayPlans','quickFavorites','apartmentMaintenance','familyTransactions','familyCardTransactions','familyPeople','importantDates'];
 collectionKeys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[];});
 db.tenants.forEach(t=>{if(!Number.isFinite(Number(t.advance)))t.advance=0;if(!Number.isFinite(Number(t.old)))t.old=0;});
 const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2});
