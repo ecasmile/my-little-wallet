@@ -6872,7 +6872,9 @@ function renderMoneyOverview(){
   put('moDueCount',allOverdue.length+' overdue · '+allUpcoming.length+' due in 30 days');
   put('moOverdueAmount',money(overdue.reduce((sum,b)=>sum+b.remaining,0)+debtOverdue.filter(item=>item.kind==='You owe').reduce((sum,item)=>sum+item.remaining,0)));
   put('moUpcomingAmount',money(upcoming.reduce((sum,b)=>sum+b.remaining,0)+debtUpcoming.filter(item=>item.kind==='You owe').reduce((sum,item)=>sum+item.remaining,0)));
-  walletDebtNotificationStatus();\n  walletSendDueDebtNotifications();\n  const watch=$('moDueList');
+  walletDebtNotificationStatus();
+  walletSendDueDebtNotifications();
+  const watch=$('moDueList');
   if(watch){
     const watchItems=[...overdue.map(b=>({...b,status:'Overdue'})),...debtOverdue.map(b=>({...b,status:'Overdue'})),...upcoming.map(b=>({...b,status:'Due soon'})),...debtUpcoming.map(b=>({...b,status:'Due soon'}))].sort((a,b)=>a.due.localeCompare(b.due)).slice(0,8);
     watch.innerHTML=watchItems.length?watchItems.map(b=>'<div class="money-watch-row '+(b.status==='Overdue'?'overdue':'')+'"><div><b>'+esc(b.name)+'</b><small>'+(b.kind?esc(b.kind)+' · ':'')+(b.status==='Overdue'?'Overdue · ':'Due ')+esc(b.due)+'</small></div><strong>'+money(b.remaining)+'</strong></div>').join(''):'<p class="money-overview-note">'+(unpaid>0?'No dated payments due in the next 30 days. '+money(unpaid)+' remains on records without an upcoming due date.':'No unpaid bills or debts with a due date in the next 30 days.')+'</p>';
