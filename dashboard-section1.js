@@ -282,7 +282,6 @@
     if (!home) return;
     isolateMoneyHub();
     if (home.dataset.dashboardSection1 === 'yes') return;
-    home.dataset.dashboardSection1 = 'yes';
     home.classList.add('wallet-dashboard-v1');
     installStyles();
 
@@ -390,6 +389,8 @@
       if (grid) [funds, savings, debt, lent].filter(Boolean).forEach(tile => grid.appendChild(tile));
       addOverviewInteractions();
     }
+    // Mark complete only after every Dashboard move and control has been installed.
+    home.dataset.dashboardSection1 = 'yes';
   }
 
   function renderOtherReminderDates() {
@@ -515,4 +516,6 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyDashboard, { once: true });
   else applyDashboard();
+  // Re-apply after a restored page if the first layout pass was interrupted.
+  window.addEventListener('pageshow', applyDashboard);
 })();
