@@ -43,4 +43,11 @@ function init(){if(!$('family'))return;cardRecords();const familyDb=bridge()?.db
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 const b=bridge();if(b&&!b.familyWrapped){const save=b.save;b.save=function(){const ok=save();if(ok)render();return ok;};b.familyWrapped=true;}
 window.renderFamilyCenter=render;
+// Keep entrusted-family repayment reminders present after every dashboard refresh.
+if(typeof window.renderMoneyOverview==='function'&&!window.renderMoneyOverview.__familyReminderSync){
+ const originalMoneyOverview=window.renderMoneyOverview;
+ const wrappedMoneyOverview=function(){const result=originalMoneyOverview.apply(this,arguments);render();return result;};
+ wrappedMoneyOverview.__familyReminderSync=true;
+ window.renderMoneyOverview=wrappedMoneyOverview;
+}
 })();
