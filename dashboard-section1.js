@@ -387,6 +387,7 @@
     installRecentSearch();
     installImportantDateForm();
     renderOtherReminderDates();
+    renderRecentPersonalOnly();
     installPennyClouds(pennyStage);
     if (reminders && pennyTip) reminders.appendChild(pennyTip);
     if (reminders && pennyCheer) reminders.appendChild(pennyCheer);
