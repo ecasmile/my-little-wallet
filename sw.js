@@ -1,4 +1,4 @@
-const CACHE = 'my-little-wallet-v483';
+const CACHE = 'my-little-wallet-v484';
 
 const CORE_FILES = [
   './',
