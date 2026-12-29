@@ -596,11 +596,11 @@
     }
     window.walletOpenReceiptPicker=function(source){
       if(typeof window.receiptScannerOpen!=='function'){alert('Penny’s receipt scanner is still loading. Please try again.');return;}
+      const picker=document.getElementById(source==='camera'?'receiptScanCamera':'receiptScanFile');
+      if(!picker){alert('The selected receipt attachment control is unavailable.');return;}
       window.receiptScannerOpen();
-      window.setTimeout(()=>{
-        const picker=document.getElementById(source==='camera'?'receiptScanCamera':'receiptScanFile');
-        if(picker)picker.click();
-      },120);
+      // Open the native camera/gallery picker synchronously inside the user's tap.
+      picker.click();
     };
 
     // The approved Financial Overview order is Personal, Savings, Debt, Apartment.
