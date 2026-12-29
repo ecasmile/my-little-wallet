@@ -420,31 +420,53 @@
 
   window.walletOpenDashboardSettings = settingsMenu;
 
-  // Keep the Money Hub isolated even if a later legacy script moves DOM nodes.
-  if (!window.__walletMoneyHubIsolationObserver) {
+  // Keep the full Money Hub outside and hidden whenever Dashboard is active.
+  function dashboardIsActive() {
     const home = $('home');
-    if (home && typeof MutationObserver !== 'undefined') {
-      const observer = new MutationObserver(() => {
-        const panel = $('moneyhub');
-        if (panel && home.contains(panel)) isolateMoneyHub();
-      });
-      observer.observe(home, { childList: true, subtree: true });
-      window.__walletMoneyHubIsolationObserver = observer;
+    return !!home && !home.classList.contains('hidden') && home.style.display !== 'none';
+  }
+  function enforceMoneyHubSeparation() {
+    const home = $('home');
+    const panel = $('moneyhub');
+    if (!home || !panel) return;
+    if (home.contains(panel) && home.parentNode) {
+      home.parentNode.insertBefore(panel, home.nextSibling);
+    }
+    if (dashboardIsActive()) {
+      panel.classList.add('hidden');
+      panel.style.setProperty('display', 'none', 'important');
     }
   }
+  if (!window.__walletMoneyHubGuardObserver && typeof MutationObserver !== 'undefined') {
+    const bodyObserver = new MutationObserver(enforceMoneyHubSeparation);
+    if (document.body) bodyObserver.observe(document.body, { childList: true, subtree: true });
+    const panel = $('moneyhub');
+    if (panel) bodyObserver.observe(panel, { attributes: true, attributeFilter: ['class', 'style'] });
+    window.__walletMoneyHubGuardObserver = bodyObserver;
+  }
 
-  // Navigation to Dashboard must never reveal or nest the full Money Hub panel.
+  // Both Dashboard entry points are used by the legacy app; guard both.
   if (typeof window.walletGo === 'function' && !window.walletGo.__moneyHubIsolation) {
     const originalWalletGo = window.walletGo;
     const guardedWalletGo = function (tab, subtab) {
-      isolateMoneyHub();
       const result = originalWalletGo.apply(this, arguments);
-      if (tab === 'home') isolateMoneyHub();
+      if (tab === 'home') enforceMoneyHubSeparation();
       return result;
     };
     guardedWalletGo.__moneyHubIsolation = true;
     window.walletGo = guardedWalletGo;
   }
+  if (typeof window.walletGoToDashboard === 'function' && !window.walletGoToDashboard.__moneyHubIsolation) {
+    const originalDashboardEntry = window.walletGoToDashboard;
+    const guardedDashboardEntry = function () {
+      const result = originalDashboardEntry.apply(this, arguments);
+      enforceMoneyHubSeparation();
+      return result;
+    };
+    guardedDashboardEntry.__moneyHubIsolation = true;
+    window.walletGoToDashboard = guardedDashboardEntry;
+  }
+  enforceMoneyHubSeparation();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyDashboard, { once: true });
   else applyDashboard();
