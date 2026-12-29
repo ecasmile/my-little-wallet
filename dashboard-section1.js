@@ -763,6 +763,28 @@
     // shortcut launcher. Remove the legacy eight-button cloud navigation.
     stage.querySelectorAll('.penny-cloud-nav').forEach(nav => nav.remove());
 
+    if (!document.getElementById('penny-reminder-finish-style')) {
+      const style = document.createElement('style');
+      style.id = 'penny-reminder-finish-style';
+      style.textContent = `
+        #homeReminders{display:block!important;visibility:visible!important}
+        #homeReminders .penny-orbit-stage{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;margin:0 auto 10px!important}
+        #homeReminders .penny-hero{width:100%!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+        #homeReminders .penny-welcome-picture,#homeReminders .penny-welcome-message{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
+        #homeReminders .home-section-heading{position:relative;display:block;padding-right:0!important}
+        #homeReminders .penny-reminder-count{display:inline-flex;align-items:center;justify-content:center;max-width:100%;margin:4px 0 8px;padding:5px 11px;border:1px solid rgba(255,255,255,.95);border-radius:999px;background:linear-gradient(145deg,#fff,#f7e9ff,#ffeaf4);box-shadow:inset 0 2px 4px #fff,0 3px 9px #9e72a322;color:#865b86;font-size:10px;font-weight:750;line-height:1.3}
+        #homeReminders .money-watch-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:9px 10px!important;border:1px solid rgba(255,255,255,.96)!important;border-radius:14px!important;background:linear-gradient(120deg,#ffffffd9,#f8efffd9,#fff0f6d9)!important;box-shadow:inset 0 1px 3px #fff,0 3px 8px #9e72a315!important}
+        #homeReminders .money-watch-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+        #homeReminders .money-watch-copy b{overflow-wrap:anywhere;color:#80547f;font-size:11px}
+        #homeReminders .money-watch-copy small{color:#967f98;font-size:9px;line-height:1.35}
+        #homeReminders .money-watch-row>strong{white-space:nowrap;color:#795477;font-size:11px}
+        #homeReminders .money-watch-open{grid-column:1/-1;justify-self:start;min-height:27px!important;margin-top:2px;padding:4px 10px!important;border:1px solid #fff!important;border-radius:999px!important;background:linear-gradient(145deg,#fff,#f2e7ff,#ffe9f3)!important;box-shadow:inset 0 1px 3px #fff,0 2px 5px #9e72a322!important;color:#80547f!important;font-size:10px!important;font-weight:750!important}
+        #homeReminders .money-watch-open:active{transform:translateY(1px) scale(.98)}
+        @media(min-width:420px){#homeReminders .money-watch-row{grid-template-columns:minmax(0,1fr) auto auto!important}#homeReminders .money-watch-open{grid-column:auto!important;justify-self:end!important;margin-top:0!important}}
+      `;
+      document.head.appendChild(style);
+    }
+
     const reminders = $('homeReminders');
     const heading = reminders?.querySelector('.home-section-heading');
     if (heading && !heading.querySelector('.penny-reminder-count')) {
