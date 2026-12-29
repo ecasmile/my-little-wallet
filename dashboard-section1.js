@@ -433,8 +433,11 @@
       home.parentNode.insertBefore(panel, home.nextSibling);
     }
     if (dashboardIsActive()) {
-      panel.classList.add('hidden');
-      panel.style.setProperty('display', 'none', 'important');
+      if (!panel.classList.contains('hidden')) panel.classList.add('hidden');
+      if (panel.style.getPropertyValue('display') !== 'none' ||
+          panel.style.getPropertyPriority('display') !== 'important') {
+        panel.style.setProperty('display', 'none', 'important');
+      }
     }
   }
   if (!window.__walletMoneyHubGuardObserver && typeof MutationObserver !== 'undefined') {
