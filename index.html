@@ -8631,7 +8631,15 @@ function walletGoToDashboard() {
       walletSetScreenVisibility(opening, true);
     }
   });
-  
+
+  // Export PIN controls from the same script scope where they are declared.
+  // The delegated button bridge runs in a later script and needs these globals.
+  window.walletShowScreen = walletShowScreen;
+  window.walletLockSubmit = walletLockSubmit;
+  window.walletContinueAfterPinWelcome = walletContinueAfterPinWelcome;
+  window.walletContinueToPin = walletContinueToPin;
+  window.walletGoToDashboard = walletGoToDashboard;
+
 </script>
 <script id="dashboard-first-navigation-logic">
 function walletOpenReceiptShortcut(){receiptScannerOpen();}
