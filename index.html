@@ -11645,41 +11645,46 @@ main>#home:not(.hidden){display:flex!important}
 })();
 </script>
 
-<!-- WALLET PIN BUTTON BRIDGE v468 -->
-<script id="wallet-pin-button-bridge-v468">
+<!-- WALLET PIN BUTTON BRIDGE v472 -->
+<script id="wallet-pin-button-bridge-v472">
 (function(){
-  // Explicit window exports keep inline controls callable across browser startup paths.
-  try {
-    if(typeof walletShowScreen === 'function') window.walletShowScreen = walletShowScreen;
-    if(typeof walletLockSubmit === 'function') window.walletLockSubmit = walletLockSubmit;
-    if(typeof walletContinueAfterPinWelcome === 'function') window.walletContinueAfterPinWelcome = walletContinueAfterPinWelcome;
-    if(typeof walletContinueToPin === 'function') window.walletContinueToPin = walletContinueToPin;
-    if(typeof walletGoToDashboard === 'function') window.walletGoToDashboard = walletGoToDashboard;
-  } catch(e) { console.error('Wallet PIN function export:',e); }
-  // Capture the two PIN/welcome actions so a stale or unavailable inline handler
-  // cannot leave the user stranded on either screen.
+  function showMessage(text){
+    const message=document.getElementById('walletLockMessage');
+    if(message) message.textContent=text;
+  }
   document.addEventListener('click', function(event){
-    const button = event.target && event.target.closest ? event.target.closest('#walletLockScreen button[onclick*="walletLockSubmit"], #walletAfterPinWelcome button[onclick*="walletContinueAfterPinWelcome"], #walletOpeningWelcome button[onclick*="walletContinueToPin"]') : null;
+    const button=event.target && event.target.closest ? event.target.closest(
+      '#walletLockScreen button[onclick*="walletLockSubmit"], #walletAfterPinWelcome button[onclick*="walletContinueAfterPinWelcome"], #walletOpeningWelcome button[onclick*="walletContinueToPin"]'
+    ) : null;
     if(!button) return;
+    const action=button.getAttribute('onclick')||'';
+    let handler=null;
+    if(action.includes('walletLockSubmit')) handler=window.walletLockSubmit;
+    else if(action.includes('walletContinueAfterPinWelcome')) handler=window.walletContinueAfterPinWelcome;
+    else if(action.includes('walletContinueToPin')) handler=window.walletContinueToPin;
+    // Never swallow a tap if the intended function did not load.
+    if(typeof handler!=='function'){
+      showMessage('The wallet PIN control did not finish loading. Please refresh once and try again. Your saved data is unchanged.');
+      console.error('Wallet PIN bridge: missing handler',action);
+      return;
+    }
     event.preventDefault();
     event.stopImmediatePropagation();
-    const action = button.getAttribute('onclick') || '';
-    try {
-      if(action.includes('walletLockSubmit') && typeof window.walletLockSubmit === 'function') {
-        Promise.resolve(window.walletLockSubmit()).catch(function(error){
-          const message=document.getElementById('walletLockMessage');
-          if(message) message.textContent='PIN action could not finish. Please try again. Your saved data was not changed.';
-          console.error('Wallet PIN button bridge:',error);
+    try{
+      if(action.includes('walletLockSubmit')){
+        showMessage('Button detected. Checking your PIN…');
+        Promise.resolve(handler.call(window)).catch(function(error){
+          showMessage('PIN action error: '+(error && error.message ? error.message : String(error)));
+          console.error('Wallet PIN submit failed:',error);
         });
-      } else if(action.includes('walletContinueAfterPinWelcome') && typeof window.walletContinueAfterPinWelcome === 'function') {
-        window.walletContinueAfterPinWelcome();
-      } else if(action.includes('walletContinueToPin') && typeof window.walletContinueToPin === 'function') {
-        window.walletContinueToPin();
+      }else{
+        handler.call(window);
       }
-    } catch(error) {
-      console.error('Wallet welcome button bridge:',error);
+    }catch(error){
+      showMessage('Wallet action error: '+(error && error.message ? error.message : String(error)));
+      console.error('Wallet PIN transition failed:',error);
     }
-  }, true);
+  },true);
 })();
 </script>
 
