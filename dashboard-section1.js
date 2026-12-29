@@ -119,6 +119,17 @@
         #home #homeLauncher .home-launcher-grid>button .menu-icon{width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;flex-basis:68px!important}
         #home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important}
       }
+      /* Penny's Reminders: centered greeting and always-visible glass panel. */
+      #homeReminders .penny-orbit-stage{display:flex!important;justify-content:center!important;width:100%!important;margin:0 auto 12px!important;padding:5px 4px 8px!important}
+      #homeReminders .penny-hero{width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:5px!important;padding:10px 8px!important;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.96),rgba(255,255,255,.42) 56%,transparent 100%)!important}
+      #homeReminders .penny-welcome-picture{width:112px!important;height:112px!important;min-height:112px!important;flex:0 0 112px!important;margin:0 auto!important}
+      #homeReminders .penny-welcome-picture img{display:block!important;width:108px!important;height:108px!important;max-width:108px!important;margin:0 auto!important}
+      #homeReminders .penny-welcome-message{width:100%!important;max-width:360px!important;flex:0 1 auto!important;text-align:center!important;margin:0 auto!important}
+      #homeReminders .penny-welcome-message h2{margin:2px auto 5px!important;text-align:center!important}
+      #homeReminders .penny-welcome-message p{margin:0 auto!important;text-align:center!important}
+      #homeReminders .home-section-heading{text-align:left!important}
+      #homeReminders .home-section-heading h2{font-size:17px!important}
+      #homeReminders .money-overview-watchlist{display:flex!important;flex-direction:column!important;gap:7px!important}
     `;
     document.head.appendChild(style);
   }
@@ -222,6 +233,8 @@
 
     const add = $('centralAddTransaction');
     const reminders = $('homeReminders');
+    const reminderHeading = reminders?.querySelector('.home-section-heading h2');
+    if (reminderHeading) reminderHeading.textContent = "Penny's Reminders";
     const launcher = $('homeLauncher');
     const overview = $('moneyOverview');
     const recent = $('homeRecent');
