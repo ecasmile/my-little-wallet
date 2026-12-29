@@ -302,7 +302,11 @@
     // Keep older tools and their IDs intact in one collapsed area.
     const more = document.createElement('details');
     more.className = 'dashboard-more-tools';
-    more.innerHTML = '<summary>More wallet tools</summary><div class="dashboard-more-tools-content"></div>';
+    more.innerHTML = '<div class="dashboard-more-tools-content"></div>';
+    // Legacy tools remain preserved in the DOM, but are not shown as an unapproved Dashboard option.
+    more.hidden = true;
+    more.setAttribute('aria-hidden', 'true');
+    more.style.setProperty('display', 'none', 'important');
     const moreContent = more.querySelector('.dashboard-more-tools-content');
     // Keep the two primary dashboard destinations uncluttered; retain Family Money in More tools.
     const familyShortcut = launcher?.querySelector('button[onclick*="walletGo(\'family\')"]');
