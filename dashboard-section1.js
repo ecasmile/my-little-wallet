@@ -98,8 +98,8 @@
       #home>#homeReminders{order:2!important}
       #home>#homeLauncher{order:3!important}
       #home>#moneyOverview{order:4!important}
-      #home>#homeRecent{order:5!important}
-      #home>.dashboard-more-tools{order:6!important}
+      #home>#homeRecent{order:6!important}
+      #home>.dashboard-more-tools{order:5!important}
       /* Final cascade guard: circular crystal-glass holders around the original launcher artwork. */
       #home #homeLauncher .home-launcher-grid>button .menu-icon{
         box-sizing:border-box!important;display:grid!important;place-items:center!important;
