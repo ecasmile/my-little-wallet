@@ -476,7 +476,7 @@
       const other = document.createElement('section');
       other.id = 'homeOtherReminders';
       other.className = 'home-other-reminders';
-      other.innerHTML = '<div class="home-other-reminders-heading"><strong>Other Reminders · Goals · Important Dates</strong><small>Keep important dates and savings goals in view.</small></div><div id="homeOtherDatesList" aria-live="polite"><p class="money-overview-note">No upcoming dates yet.</p></div><form id="homeImportantDateForm" class="home-important-date-form"><input id="homeImportantDateName" type="text" maxlength="80" placeholder="Reminder or important date" aria-label="Reminder name" required><input id="homeImportantDateDate" type="date" aria-label="Reminder date" required><button type="submit" aria-label="Add important date">＋ Add date</button></form>';
+      other.innerHTML = '<div class="home-other-reminders-heading"><strong>Other Reminders &amp; Important Dates</strong><small>Keep important dates and savings goals in view.</small></div><div id="homeOtherDatesList" aria-live="polite"><p class="money-overview-note">No upcoming dates yet.</p></div><form id="homeImportantDateForm" class="home-important-date-form"><input id="homeImportantDateName" type="text" maxlength="80" placeholder="Reminder or important date" aria-label="Reminder name" required><input id="homeImportantDateDate" type="date" aria-label="Reminder date" required><button type="submit" aria-label="Add important date">＋ Add date</button></form>';
       reminders.appendChild(other);
     }
     const launcher = $('homeLauncher');
@@ -780,6 +780,20 @@
         #homeReminders .money-watch-row>strong{white-space:nowrap;color:#795477;font-size:11px}
         #homeReminders .money-watch-open{grid-column:1/-1;justify-self:start;min-height:27px!important;margin-top:2px;padding:4px 10px!important;border:1px solid #fff!important;border-radius:999px!important;background:linear-gradient(145deg,#fff,#f2e7ff,#ffe9f3)!important;box-shadow:inset 0 1px 3px #fff,0 2px 5px #9e72a322!important;color:#80547f!important;font-size:10px!important;font-weight:750!important}
         #homeReminders .money-watch-open:active{transform:translateY(1px) scale(.98)}
+        #homeOtherReminders{display:block!important;margin-top:12px!important;padding:12px!important;border:1px solid #ffffffed!important;border-radius:18px!important;background:linear-gradient(135deg,#ffffffb8,#f0e8ffd1,#ffeaf4c7)!important;box-shadow:inset 0 2px 6px #fff,0 5px 13px #a77ab01c!important}
+        #homeOtherReminders .home-other-reminders-heading strong{font-size:12px!important;color:#80547f!important}
+        #homeOtherReminders .home-other-reminders-heading small{font-size:10px!important;line-height:1.45!important}
+        #homeOtherDatesList{display:flex!important;flex-direction:column!important;gap:7px!important}
+        #homeOtherDatesList .home-other-date-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;align-items:center!important;gap:7px!important;padding:9px 10px!important;border:1px solid #ffffffd9!important;border-radius:13px!important;background:#ffffffb8!important;box-shadow:inset 0 1px 3px #fff!important}
+        #homeOtherDatesList .home-other-date-row>div{min-width:0!important}
+        #homeOtherDatesList .home-other-date-row b{display:block;overflow-wrap:anywhere;color:#80547f!important;font-size:11px!important}
+        #homeOtherDatesList .home-other-date-row small{display:block;margin-top:3px;color:#927b93!important;font-size:9px!important;line-height:1.35!important}
+        #homeOtherDatesList .home-other-date-row>strong{white-space:nowrap;color:#8b6689!important;font-size:10px!important}
+        #homeOtherDatesList .home-other-date-row button{width:25px!important;height:25px!important;min-height:25px!important;flex:0 0 25px!important;border:1px solid #fff!important;background:linear-gradient(145deg,#fff,#f7eaff)!important;box-shadow:0 2px 6px #9e72a322!important}
+        .home-important-date-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto!important;gap:7px!important;margin-top:10px!important}
+        .home-important-date-form input{min-width:0!important;height:38px!important;border:1px solid #ffffffed!important;border-radius:12px!important;background:#ffffffd1!important;box-shadow:inset 0 1px 3px #fff!important;color:#80547f!important;font-size:10px!important}
+        .home-important-date-form button{min-height:38px!important;padding:6px 10px!important;border-radius:12px!important;white-space:nowrap!important}
+        @media(max-width:420px){.home-important-date-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.home-important-date-form button{grid-column:1/-1!important}#homeOtherDatesList .home-other-date-row{grid-template-columns:minmax(0,1fr) auto auto!important}}
         @media(min-width:420px){#homeReminders .money-watch-row{grid-template-columns:minmax(0,1fr) auto auto!important}#homeReminders .money-watch-open{grid-column:auto!important;justify-self:end!important;margin-top:0!important}}
       `;
       document.head.appendChild(style);
