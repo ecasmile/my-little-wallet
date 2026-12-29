@@ -401,28 +401,30 @@
     if (reminders && pennyTip) reminders.appendChild(pennyTip);
     if (reminders && pennyCheer) reminders.appendChild(pennyCheer);
 
-    // Keep older tools and their IDs intact in one collapsed area.
-    const more = document.createElement('details');
-    more.className = 'dashboard-more-tools';
-    more.innerHTML = '<div class="dashboard-more-tools-content"></div>';
-    // Legacy tools remain preserved in the DOM, but are not shown as an unapproved Dashboard option.
-    more.hidden = true;
-    more.setAttribute('aria-hidden', 'true');
-    more.style.setProperty('display', 'none', 'important');
-    const moreContent = more.querySelector('.dashboard-more-tools-content');
+    // Preserve legacy dashboard tools off-screen without creating a visible or clickable "More" control.
+    let legacyArchive = $('dashboardLegacyArchive');
+    if (!legacyArchive) {
+      legacyArchive = document.createElement('div');
+      legacyArchive.id = 'dashboardLegacyArchive';
+      legacyArchive.hidden = true;
+      legacyArchive.setAttribute('aria-hidden', 'true');
+      legacyArchive.setAttribute('inert', '');
+      legacyArchive.style.setProperty('display', 'none', 'important');
+    }
+    const moreContent = legacyArchive;
     // Family Money is available from Add Transaction, not as a third main shortcut.
     launcher?.querySelector('button[aria-label="Family &amp; Managed Money"]')?.remove();
     launcher?.querySelector('button[onclick*="family"]')?.remove();
     // Backup & Trash belongs inside Settings only.
     launcher?.querySelector('.home-backup-shortcut')?.remove();
-    const keep = new Set([header, add, reminders, launcher, overview, recent, more]);
+    const keep = new Set([header, add, reminders, launcher, overview, recent, legacyArchive]);
     [...home.children].filter(node => !keep.has(node)).forEach(node => moreContent.appendChild(node));
 
     if (add) home.appendChild(add);
     if (reminders) home.appendChild(reminders);
     if (launcher) home.appendChild(launcher);
     if (overview) home.appendChild(overview);
-    home.appendChild(more);
+    home.appendChild(legacyArchive);
     // Recent Activity is the final Dashboard section, below every other tool.
     if (recent) home.appendChild(recent);
     home.insertBefore(header, home.firstChild);
