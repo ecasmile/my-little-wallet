@@ -3877,6 +3877,7 @@ input,select,textarea{
       <button type="button" onclick="walletStartTransaction('repayment')">Repayment Received</button>
       <button type="button" onclick="walletStartTransaction('borrowing')">Borrowed Money</button>
       <button type="button" onclick="walletStartTransaction('borrowRepayment')">Pay Back Borrowed Money</button>
+      <button type="button" onclick="walletStartTransaction('family')">Family Money</button>
       <button type="button" class="central-scan-receipt-choice" onclick="walletOpenReceiptShortcut()"><span aria-hidden="true">✧</span> Scan Receipt <small>Read a receipt photo</small></button>
     </div>
     <small class="central-add-entry-note">Choose a transaction type or scan a receipt. Penny will let you review and edit scanned details before saving.</small>
@@ -8659,14 +8660,15 @@ function walletStartTransaction(type){
   salary:['moneyhub','mymoney'],transfer:['moneyhub','mymoney'],
   savings:['moneyhub','savings'],
   lending:['moneyhub','loans'],repayment:['moneyhub','loans'],
-  borrowing:['moneyhub','loans'],borrowRepayment:['moneyhub','loans']
+  borrowing:['moneyhub','loans'],borrowRepayment:['moneyhub','loans'],family:['family',null]
  };
  const route=routes[type];if(!route)return;
  if(type==='income'&&$('pType'))$('pType').value='Income';
- const focusFields={income:'pDesc',expense:'hubSpendDate',salary:'hubSalaryDate',transfer:'hubTransferDate',savings:'sType',lending:'hubLoanBorrower',repayment:'hubRepayLoan',borrowing:'hubBorrowingLender',borrowRepayment:'hubBorrowingRepayLoan'};
+ const focusFields={income:'pDesc',expense:'hubSpendDate',salary:'hubSalaryDate',transfer:'hubTransferDate',savings:'sType',lending:'hubLoanBorrower',repayment:'hubRepayLoan',borrowing:'hubBorrowingLender',borrowRepayment:'hubBorrowingRepayLoan',family:'familyPerson'};
  const choices=$('centralAddChoices');if(choices)choices.classList.add('hidden');
  const button=document.querySelector('#centralAddTransaction .central-add-entry-button');if(button)button.setAttribute('aria-expanded','false');
  walletGo(route[0],route[1]);
+ if(type==='family'){const fold=document.querySelector('#family .family-transaction-fold');if(fold)fold.open=true;}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   const field=document.getElementById(focusFields[type]);if(!field)return;
   const section=field.closest('.card')||field;
@@ -11385,11 +11387,11 @@ main>.panel:not(#home)>.card,
  display:flex!important;flex-direction:column!important;gap:16px!important;
 }
 #home>.penny-orbit-stage{order:1!important;margin:0!important;padding:8px 4px 2px!important}
-#home>#centralAddTransaction{order:2!important;margin:0!important}
-#home>#homeRecent{order:3!important;margin:0!important}
-#home>#homeReminders{order:4!important;margin:0!important}
-#home>#homeLauncher{order:5!important;margin:0!important}
-#home>#moneyOverview{order:6!important;margin:0!important}
+#home>#centralAddTransaction{margin:0!important}
+#home>#homeRecent{margin:0!important}
+#home>#homeReminders{margin:0!important}
+#home>#homeLauncher{margin:0!important}
+#home>#moneyOverview{margin:0!important}
 #home>.home-money-snapshot{order:7!important;margin:0!important}
 #home>#homeFundSummaries{order:8!important;margin:0!important}
 #home>.tracked-networth-card{order:9!important;margin:0!important}
@@ -11746,7 +11748,7 @@ main>#home:not(.hidden){display:flex!important}
   window.addEventListener('pageshow',function(){setTimeout(recoverStartup,0);});
 })();
 </script>
-<script src="./dashboard-section1.js?v=14" defer></script>
+<script src="./dashboard-section1.js?v=15" defer></script>
 <script src="./moneyhub-section2.js?v=6" defer></script>
 <script src="./apartment-section3.js?v=2" defer></script>
 <script src="./family-section4.js?v=2" defer></script>
