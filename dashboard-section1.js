@@ -68,6 +68,8 @@
       #moneyOverview .money-overview-tile .overview-tile-icon{width:31px;height:31px;object-fit:contain}
       #moneyOverview .money-overview-tile small{font-size:11px;line-height:1.25;color:#875f85}
       #moneyOverview .money-overview-tile strong{font-size:clamp(15px,4vw,19px);line-height:1.2;overflow-wrap:anywhere;color:#9b397b}
+      #moneyOverview .money-overview-tile>strong{opacity:0;transition:opacity .2s ease}
+      #moneyOverview .money-overview-tile.spotlight>strong{opacity:1}
       #moneyOverview .money-overview-tile span{font-size:10px;line-height:1.25;color:#977c99}
       #moneyOverview .money-overview-tile:after{content:attr(data-back);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;white-space:normal;line-height:1.45;font-size:11px;font-weight:700;color:#80547f;border-radius:22px;background:linear-gradient(145deg,#fffffff7,#ece0fff5,#ffe5f3f5);border:1px solid #fff;box-shadow:inset 0 2px 8px #fff;transform:rotateY(180deg);backface-visibility:hidden}
       #moneyOverview .money-overview-tile{perspective:900px;transform:perspective(900px) rotateY(0deg) translateZ(0);transition:transform .38s cubic-bezier(.2,.75,.25,1),opacity .28s ease,box-shadow .28s ease}
@@ -174,6 +176,18 @@
       #homeOtherDatesList{display:flex;flex-direction:column;gap:6px}
       #homeOtherDatesList .home-other-date-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border-radius:12px;background:rgba(255,255,255,.68);color:#80547f;font-size:11px}
       #homeOtherDatesList .home-other-date-row small{display:block;color:#987e99;font-size:10px}
+      #homeOtherDatesList .home-other-date-row button{flex:0 0 26px;width:26px;height:26px;min-height:26px;padding:0!important;border:0!important;border-radius:50%!important;background:#ffffffaa!important;color:#9b6b91!important;font-size:18px!important}
+      .home-important-date-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin-top:9px;align-items:center}
+      .home-important-date-form input{box-sizing:border-box;width:100%;min-width:0;height:36px;padding:7px 8px;border:1px solid #ffffff;border-radius:11px;background:#ffffffb8;color:#80547f;font:inherit;font-size:11px}
+      .home-important-date-form button{min-height:36px;padding:6px 9px!important;border:1px solid #fff!important;border-radius:12px!important;background:linear-gradient(145deg,#fff,#f5e5f6,#fce8f3)!important;color:#865b86!important;font-size:11px!important;font-weight:750!important;white-space:nowrap}
+      .home-recent-search-bubble{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-height:30px;padding:0!important;border:1px solid #fff!important;border-radius:50%!important;background:linear-gradient(145deg,#fff,#f3e7ff,#ffeaf5)!important;color:#98669a!important;box-shadow:inset 0 2px 4px #fff,0 3px 8px #a77ab033!important;font-size:21px!important}
+      #homeRecentSearchInput{box-sizing:border-box;width:100%;height:36px;margin:8px 0;padding:8px 11px;border:1px solid #fff;border-radius:13px;background:#ffffffbd;color:#80547f;font:inherit;font-size:12px}
+      #homeRecentSearchInput[hidden]{display:none!important}
+      #homeRecent .recent-day-group{padding:6px 0;border-top:1px solid #f1dfed}
+      #homeRecent .recent-day-heading{display:block;padding:4px 2px;color:#a16f98;font-size:11px}
+      #homeRecent .recent-activity-row{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;border:0!important;background:transparent!important}
+      #homeRecent .recent-activity-row[hidden],#homeRecent .recent-day-group[hidden]{display:none!important}
+      @media(max-width:420px){.home-important-date-form{grid-template-columns:1fr 1fr}.home-important-date-form button{grid-column:1/-1}}
       #homeRecent{order:5!important}
       #homeLauncher{order:3!important}
       #homeReminders{order:2!important}
