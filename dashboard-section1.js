@@ -243,7 +243,10 @@
       'Apartment rent still due for the current month. Open Apartment for the full rent tracker.'
     ];
     tiles.forEach((tile, index) => {
-      tile.dataset.back = copy[index] || 'Open this section for more details.';
+      const amount=tile.querySelector('strong')?.textContent?.trim()||'';
+      tile.dataset.back = (amount ? amount+' · ' : '')+(copy[index] || 'Open this section for more details.');
+      const amountNode=tile.querySelector('strong');
+      if(amountNode)amountNode.setAttribute('aria-label','Amount revealed when card is flipped');
       tile.setAttribute('role', 'button');
       tile.setAttribute('tabindex', '0');
       tile.setAttribute('aria-label', 'Show details for ' + (tile.querySelector('small')?.textContent || 'financial category'));
@@ -332,7 +335,7 @@
       const other = document.createElement('section');
       other.id = 'homeOtherReminders';
       other.className = 'home-other-reminders';
-      other.innerHTML = '<div class="home-other-reminders-heading"><strong>Other Reminders · Goals · Important Dates</strong><small>Your savings-goal deadlines and other dates to keep in view.</small></div><div id="homeOtherDatesList" aria-live="polite"><p class="money-overview-note">No upcoming goal deadlines yet.</p></div>';
+      other.innerHTML = '<div class="home-other-reminders-heading"><strong>Other Reminders · Goals · Important Dates</strong><small>Keep important dates and savings goals in view.</small></div><div id="homeOtherDatesList" aria-live="polite"><p class="money-overview-note">No upcoming dates yet.</p></div><form id="homeImportantDateForm" class="home-important-date-form"><input id="homeImportantDateName" type="text" maxlength="80" placeholder="Reminder or important date" aria-label="Reminder name" required><input id="homeImportantDateDate" type="date" aria-label="Reminder date" required><button type="submit" aria-label="Add important date">＋ Add date</button></form>';
       reminders.appendChild(other);
     }
     const launcher = $('homeLauncher');
@@ -343,6 +346,8 @@
     const pennyCheer = home.querySelector('.penny-home-cheer');
 
     if (reminders && pennyStage) reminders.insertBefore(pennyStage, reminders.firstChild);
+    installRecentSearch();
+    installImportantDateForm();
     if (reminders && pennyTip) reminders.appendChild(pennyTip);
     if (reminders && pennyCheer) reminders.appendChild(pennyCheer);
 
@@ -440,40 +445,96 @@
   function renderOtherReminderDates() {
     const host = $('homeOtherDatesList');
     if (!host || typeof db === 'undefined') return;
+    if (!Array.isArray(db.importantDates)) db.importantDates = [];
     const today = new Date(); today.setHours(0,0,0,0);
-    const dates = (db.goals || []).filter(goal => goal && /^\d{4}-\d{2}-\d{2}$/.test(String(goal.deadline || '')))
-      .map(goal => ({name: goal.name || 'Savings goal', date: String(goal.deadline), target: Number(goal.target) || 0, saved: typeof goalAmount === 'function' ? Number(goalAmount(goal.name)) || 0 : 0}))
-      .filter(goal => !Number.isNaN(new Date(goal.date + 'T00:00:00').getTime()))
+    const goals = (db.goals || []).filter(goal => goal && /^\d{4}-\d{2}-\d{2}$/.test(String(goal.deadline || '')))
+      .map(goal => ({id:'goal-'+String(goal.name||''),name:goal.name||'Savings goal',date:String(goal.deadline),kind:'goal',target:Number(goal.target)||0,saved:typeof goalAmount==='function'?Number(goalAmount(goal.name))||0:0}));
+    const personalDates = db.importantDates.filter(item => item && item.name && /^\d{4}-\d{2}-\d{2}$/.test(String(item.date||'')))
+      .map(item => ({id:String(item.id||''),name:String(item.name),date:String(item.date),kind:'date',category:String(item.category||'Important date')}));
+    const dates = [...personalDates,...goals]
+      .filter(item => !Number.isNaN(new Date(item.date+'T00:00:00').getTime()))
       .sort((a,b) => a.date.localeCompare(b.date));
     if (!dates.length) {
-      host.innerHTML = '<p class="money-overview-note">No upcoming goal deadlines yet. Personal important dates can be added here when that feature is available.</p>';
+      host.innerHTML = '<p class="money-overview-note">No upcoming dates or goal deadlines yet. Add a date above to keep it visible here.</p>';
       return;
     }
-    host.innerHTML = dates.slice(0,6).map(goal => {
-      const due = new Date(goal.date + 'T00:00:00');
+    host.innerHTML = dates.slice(0,10).map(item => {
+      const due = new Date(item.date+'T00:00:00');
       const dateLabel = due.toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
-      const status = due < today ? 'Deadline passed' : due.getTime() === today.getTime() ? 'Due today' : 'Goal deadline';
-      return '<div class="home-other-date-row"><div><b>' + (typeof esc === 'function' ? esc(goal.name) : goal.name) + '</b><small>' + status + ' · ' + dateLabel + '</small></div><strong>' + (typeof money === 'function' ? money(Math.max(0,goal.target-goal.saved)) : Math.max(0,goal.target-goal.saved).toFixed(2)) + ' left</strong></div>';
+      const status = due < today ? 'Past date' : due.getTime()===today.getTime() ? 'Today' : 'Upcoming';
+      const detail = item.kind==='goal' ? 'Savings goal · '+status : (item.category+' · '+status);
+      const trailing = item.kind==='goal' ? (typeof money==='function'?money(Math.max(0,item.target-item.saved)):Math.max(0,item.target-item.saved).toFixed(2))+' left' : '';
+      return '<div class="home-other-date-row" data-important-date="'+(item.kind==='date'?'yes':'no')+'"><div><b>'+ (typeof esc==='function'?esc(item.name):item.name) +'</b><small>'+ (typeof esc==='function'?esc(detail):detail) +' · '+dateLabel+'</small></div><strong>'+trailing+'</strong>'+(item.kind==='date'?'<button type="button" data-remove-important-date="'+(typeof esc==='function'?esc(item.id):item.id)+'" aria-label="Remove '+(typeof esc==='function'?esc(item.name):item.name)+'">×</button>':'')+'</div>';
     }).join('');
+  }
+
+  function installImportantDateForm() {
+    const form=$('homeImportantDateForm');
+    if(!form||form.dataset.ready==='yes')return;
+    form.dataset.ready='yes';
+    const date=$('homeImportantDateDate');
+    if(date&&!date.value){const now=new Date();date.value=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');}
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      if(typeof db==='undefined')return;
+      if(!Array.isArray(db.importantDates))db.importantDates=[];
+      const name=$('homeImportantDateName')?.value.trim(),value=$('homeImportantDateDate')?.value;
+      if(!name||!value)return;
+      const entry={id:'important-date-'+Date.now(),name,date:value,category:'Important date'};
+      db.importantDates.unshift(entry);
+      if(typeof window.save==='function'&&!window.save()){db.importantDates.shift();return;}
+      $('homeImportantDateName').value='';
+      renderOtherReminderDates();
+    });
+    const host=$('homeOtherDatesList');
+    if(host&&!host.dataset.removeReady){
+      host.dataset.removeReady='yes';
+      host.addEventListener('click',event=>{
+        const button=event.target.closest('[data-remove-important-date]');
+        if(!button||typeof db==='undefined')return;
+        const id=button.getAttribute('data-remove-important-date');
+        const index=(db.importantDates||[]).findIndex(item=>String(item.id)===id);
+        if(index<0||!confirm('Remove this important date?'))return;
+        const removed=db.importantDates.splice(index,1)[0];
+        if(typeof window.save==='function'&&!window.save()){db.importantDates.splice(index,0,removed);return;}
+        renderOtherReminderDates();
+      });
+    }
   }
 
   function renderRecentPersonalOnly() {
     const host = $('recent');
     if (!host || typeof db === 'undefined') return;
     const rows = (db.personal || []).filter(item => item && item.date).map(item => ({
-      date: item.date,
-      title: item.desc || 'Personal record',
-      detail: 'Personal · ' + (item.cat || item.type || 'Entry'),
-      amount: (item.type === 'Expense' ? -1 : 1) * (Number(item.amount) || 0)
-    })).sort((a,b) => String(b.date).localeCompare(String(a.date))).slice(0,8);
-    host.innerHTML = rows.map(item =>
-      '<div class="item"><div><b>' + (typeof esc === 'function' ? esc(item.title) : item.title) +
-      '</b><div class="muted">' + (typeof esc === 'function' ? esc(item.date) : item.date) +
-      ' · ' + (typeof esc === 'function' ? esc(item.detail) : item.detail) +
-      '</div></div><b>' + (item.amount > 0 ? '+' : item.amount < 0 ? '−' : '') +
-      (typeof money === 'function' ? money(Math.abs(item.amount)) : Math.abs(item.amount).toFixed(2)) +
-      '</b></div>'
-    ).join('') || '<span class="muted">No personal transactions yet.</span>';
+      date:String(item.date),title:item.desc||'Personal record',detail:'Personal · '+(item.cat||item.type||'Entry'),
+      amount:(item.type==='Expense'?-1:1)*(Number(item.amount)||0)
+    })).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
+    const groups=new Map();
+    rows.forEach(item=>{if(!groups.has(item.date))groups.set(item.date,[]);groups.get(item.date).push(item);});
+    const html=[...groups.entries()].map(([date,items])=>{
+      const label=new Date(date+'T00:00:00').toLocaleDateString('en-PH',{weekday:'long',month:'short',day:'numeric',year:'numeric'});
+      return '<section class="recent-day-group"><b class="recent-day-heading">'+label+'</b>'+items.map(item=>
+        '<div class="item recent-activity-row"><div><b>'+ (typeof esc==='function'?esc(item.title):item.title) +'</b><div class="muted">'+(typeof esc==='function'?esc(item.detail):item.detail)+'</div></div><b>'+(item.amount>0?'+':item.amount<0?'−':'')+(typeof money==='function'?money(Math.abs(item.amount)):Math.abs(item.amount).toFixed(2))+'</b></div>'
+      ).join('')+'</section>';
+    }).join('');
+    host.innerHTML=html||'<span class="muted">No personal transactions yet.</span>';
+    const query=$('homeRecentSearchInput')?.value.trim().toLowerCase();
+    if(query)host.querySelectorAll('.recent-activity-row').forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(query);});
+    host.querySelectorAll('.recent-day-group').forEach(group=>{group.hidden=!group.querySelector('.recent-activity-row:not([hidden])');});
+  }
+
+  function installRecentSearch() {
+    const recent=$('homeRecent');
+    const summary=recent?.querySelector('.home-recent-collapse>summary');
+    if(!summary||$('homeRecentSearchInput'))return;
+    const button=document.createElement('button');
+    button.type='button';button.className='home-recent-search-bubble';button.setAttribute('aria-label','Search recent activity');button.title='Search recent activity';button.textContent='⌕';
+    const input=document.createElement('input');
+    input.type='search';input.id='homeRecentSearchInput';input.placeholder='Search your activity';input.setAttribute('aria-label','Search recent activity');input.hidden=true;
+    button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();input.hidden=!input.hidden;if(!input.hidden){recent.querySelector('.home-recent-collapse').open=true;input.focus();}else{input.value='';renderRecentPersonalOnly();}});
+    input.addEventListener('input',renderRecentPersonalOnly);
+    summary.append(button);
+    recent.querySelector('.home-recent-collapse').insertBefore(input,recent.querySelector('#recent'));
   }
 
   // Keep the Dashboard's Recent Activity limited to the user's own Personal records.
