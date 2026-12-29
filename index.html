@@ -6879,7 +6879,7 @@ function renderMoneyOverview(){
   if(watch){
     const watchItems=[...overdue.map(b=>({...b,status:'Overdue'})),...debtOverdue.map(b=>({...b,status:'Overdue'})),...upcoming.map(b=>({...b,status:'Due soon'})),...debtUpcoming.map(b=>({...b,status:'Due soon'}))];
     if(apartmentDue>0)watchItems.push({name:'Apartment rent',due:'This month',remaining:apartmentDue,status:'Outstanding',kind:'Apartment rent'});
-    const priority=item=>/electric|meralco|power bill/i.test(item.name||'')?0:(item.kind==='You owe'||/debt|loan repayment/i.test(item.name||'')?1:(item.kind==='Apartment rent'?2:3));
+    const priority=item=>/electric|meralco|power bill/i.test(item.name||'')?0:(item.kind==='You owe'||/^(debt|installment)$/i.test(item.type||'')||/debt|loan repayment/i.test(item.name||'')?1:(item.kind==='Apartment rent'?2:3));
     watchItems.sort((a,b)=>priority(a)-priority(b)||String(a.due).localeCompare(String(b.due)));
     watchItems.splice(8);
     watch.innerHTML=watchItems.length?watchItems.map(b=>'<div class="money-watch-row '+(b.status==='Overdue'?'overdue':'')+'"><div><b>'+esc(b.name)+'</b><small>'+(b.kind?esc(b.kind)+' · ':'')+(b.status==='Overdue'?'Overdue · ':b.status==='Outstanding'?'Outstanding · ':'Due ')+esc(b.due)+'</small></div><strong>'+money(b.remaining)+'</strong></div>').join(''):'<p class="money-overview-note">'+(unpaid>0?'No dated payments due in the next 30 days. '+money(unpaid)+' remains on records without an upcoming due date.':'No unpaid bills or debts with a due date in the next 30 days.')+'</p>';
