@@ -100,6 +100,25 @@
       #home>#moneyOverview{order:4!important}
       #home>#homeRecent{order:5!important}
       #home>.dashboard-more-tools{order:6!important}
+      /* Final cascade guard: circular crystal-glass holders around the original launcher artwork. */
+      #home #homeLauncher .home-launcher-grid>button .menu-icon{
+        box-sizing:border-box!important;display:grid!important;place-items:center!important;
+        width:76px!important;height:76px!important;min-width:76px!important;min-height:76px!important;flex:0 0 76px!important;
+        border-radius:50%!important;border:1px solid rgba(255,255,255,.98)!important;
+        background:radial-gradient(circle at 28% 18%,#fff 0%,#ffffffed 22%,#fbe5f4dc 57%,#e5dcffed 100%)!important;
+        box-shadow:inset 0 3px 7px #fff,inset 0 -5px 10px rgba(167,126,184,.16),0 7px 16px rgba(155,105,166,.22)!important;
+        overflow:hidden!important;
+      }
+      #home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{
+        position:relative!important;z-index:1!important;width:58px!important;height:58px!important;
+        min-width:58px!important;min-height:58px!important;max-width:58px!important;max-height:58px!important;
+        object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;
+        filter:drop-shadow(0 3px 2px #ffffffc9) drop-shadow(0 6px 6px rgba(91,58,104,.34))!important;
+      }
+      @media(max-width:390px){
+        #home #homeLauncher .home-launcher-grid>button .menu-icon{width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;flex-basis:68px!important}
+        #home #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important}
+      }
     `;
     document.head.appendChild(style);
   }
