@@ -812,6 +812,28 @@
         #homeReminders::before,#homeOtherReminders::before,#moneyOverview::before,#centralAddTransaction::before,#homeLauncher::before{content:"✧";position:absolute;z-index:4;left:13px;bottom:12px;pointer-events:none;color:#fff;text-shadow:0 0 4px #fff,0 0 9px #eeb5e8,0 0 14px #bca8ff;font-size:14px;line-height:1;animation:walletDreamlandTwinkle 3.6s ease-in-out .7s infinite}
         #homeReminders .home-section-heading,#homeReminders .penny-orbit-stage,#homeReminders .money-overview-watchlist,#homeReminders #homeOtherReminders,#homeOtherReminders>* ,#moneyOverview>* ,#centralAddTransaction>* ,#homeLauncher>*{position:relative;z-index:1}
         @media(prefers-reduced-motion:reduce){#homeReminders::before,#homeReminders::after,#homeOtherReminders::before,#homeOtherReminders::after,#moneyOverview::before,#moneyOverview::after,#centralAddTransaction::before,#centralAddTransaction::after,#homeLauncher::before,#homeLauncher::after{animation:none;opacity:.75}}
+
+        /* Dreamland pastel rainbow: richer pink, lavender, peach, aqua and lilac glass. */
+        #homeReminders{background:linear-gradient(128deg,rgba(255,218,239,.94),rgba(231,220,255,.94) 52%,rgba(213,246,244,.88))!important;border-color:#fff!important;box-shadow:inset 0 2px 10px #fff,0 9px 25px rgba(190,117,174,.22)!important}
+        #homeReminders .penny-hero{background:linear-gradient(120deg,rgba(255,255,255,.72),rgba(255,231,246,.58),rgba(232,224,255,.62))!important;border:1px solid rgba(255,255,255,.86)!important}
+        #homeReminders .money-overview-watchlist{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,235,247,.72),rgba(236,230,255,.72))!important}
+        #homeOtherReminders{background:linear-gradient(135deg,rgba(255,226,241,.92),rgba(235,226,255,.94),rgba(224,246,245,.88))!important}
+        #centralAddTransaction{background:linear-gradient(130deg,rgba(255,207,232,.88),rgba(226,211,255,.92),rgba(255,230,218,.82))!important;box-shadow:inset 0 2px 9px #fff,0 9px 25px rgba(181,111,169,.24)!important}
+        .central-add-entry-button{background:linear-gradient(125deg,#fff0f8,#f0e7ff 58%,#ffe9e1)!important;border-color:#fff!important;color:#854575!important}
+        .central-add-entry-plus{background:linear-gradient(145deg,#f28fbd,#b18be9 58%,#80cfc9)!important}
+        .central-add-primary-grid button.central-add-category-bubble:nth-child(1){background:linear-gradient(145deg,#fff1f5,#ffd6e7,#f5e4ff)!important}
+        .central-add-primary-grid button.central-add-category-bubble:nth-child(2){background:linear-gradient(145deg,#f3edff,#dcd1ff,#e9e4ff)!important}
+        .central-add-primary-grid button.central-add-category-bubble:nth-child(3){background:linear-gradient(145deg,#fff5e9,#ffdfc5,#ffe9ef)!important}
+        .central-add-primary-grid button.central-add-category-bubble:nth-child(4){background:linear-gradient(145deg,#e9fbf7,#c9f0e9,#e6f5ff)!important}
+        .central-add-primary-grid button.central-add-category-bubble:nth-child(5){background:linear-gradient(145deg,#f4f0ff,#e4d9ff,#fce8ff)!important}
+        .central-add-primary-grid button.central-add-category-bubble:nth-child(6){background:linear-gradient(145deg,#fff8e9,#ffebc9,#ffe5ed)!important}
+        #homeLauncher .home-launcher-grid>button{color:#825078!important}
+        #homeLauncher .home-launcher-grid>button:after{background:radial-gradient(ellipse at 28% 12%,rgba(255,255,255,.96),rgba(255,255,255,.34) 32%,transparent 60%),linear-gradient(145deg,rgba(255,220,239,.46),rgba(222,211,255,.48),rgba(210,244,241,.38))!important;border:1px solid rgba(255,255,255,.96)!important;box-shadow:inset 0 2px 8px #fff,inset 0 -5px 12px rgba(161,121,190,.16),0 7px 18px rgba(151,103,166,.2)!important}
+        #moneyOverview{background:linear-gradient(130deg,rgba(255,218,239,.94),rgba(228,219,255,.94),rgba(220,246,244,.9))!important;box-shadow:inset 0 2px 10px #fff,0 9px 24px rgba(169,112,166,.22)!important}
+        #moneyOverview .money-overview-tile:nth-child(1){background:radial-gradient(ellipse at 22% 12%,#fff 0%,#ffffff7a 28%,transparent 56%),linear-gradient(145deg,#ffd9eb,#f2dfff 62%,#fff0f7)!important}
+        #moneyOverview .money-overview-tile:nth-child(2){background:radial-gradient(ellipse at 22% 12%,#fff 0%,#ffffff7a 28%,transparent 56%),linear-gradient(145deg,#d9f4ee,#d9eaff 58%,#eee5ff)!important}
+        #moneyOverview .money-overview-tile:nth-child(3){background:radial-gradient(ellipse at 22% 12%,#fff 0%,#ffffff7a 28%,transparent 56%),linear-gradient(145deg,#ffe4d4,#ffe8c9 58%,#ffdced)!important}
+        #moneyOverview .money-overview-tile:nth-child(4){background:radial-gradient(ellipse at 22% 12%,#fff 0%,#ffffff7a 28%,transparent 56%),linear-gradient(145deg,#e3ddff,#e9e0ff 58%,#d9efff)!important}
       `;
       document.head.appendChild(style);
     }
