@@ -737,6 +737,21 @@
         @media(prefers-reduced-motion:reduce){#homeReminders::before,#homeReminders::after,#homeOtherReminders::before,#homeOtherReminders::after,#moneyOverview::before,#moneyOverview::after,#centralAddTransaction::before,#centralAddTransaction::after,#homeLauncher::before,#homeLauncher::after{animation:none;opacity:.75}}
 
         /* Financial Overview stays static: no flip, spotlight, or double-tap behavior. */
+
+         /* Final approved behavior: Financial Overview cards are always static. */
+         #moneyOverview .money-overview-tile,
+         #moneyOverview .money-overview-tile:hover,
+         #moneyOverview .money-overview-tile:focus,
+         #moneyOverview .money-overview-tile:active{
+           perspective:none!important;transform:none!important;transform-style:flat!important;
+           backface-visibility:visible!important;cursor:default!important;
+           transition:box-shadow .18s ease!important;
+         }
+         #moneyOverview .money-overview-tile:before{transform:none!important}
+         #moneyOverview .money-overview-tile:after{content:none!important;display:none!important}
+         #moneyOverview .money-overview-tile.spotlight{grid-column:auto!important;min-height:116px!important;z-index:auto!important}
+         #moneyOverview.spotlight-mode .money-overview-tile{opacity:1!important}
+
         #moneyOverview .money-overview-tile{perspective:none!important;transform:none!important;transform-style:flat!important;transition:box-shadow .2s ease!important;cursor:default!important}
         #moneyOverview .money-overview-tile:after{content:none!important;display:none!important;transform:none!important}
         #moneyOverview .money-overview-tile>*{backface-visibility:visible!important}
