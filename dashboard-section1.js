@@ -14,6 +14,10 @@
       .dashboard-topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 8px}
       .dashboard-topbar h1{margin:0;color:#9d3979;font-size:clamp(21px,5.5vw,27px);letter-spacing:-.5px;text-shadow:0 1px #fff}
       .dashboard-topbar .dashboard-settings-button{width:40px;height:40px;flex:0 0 40px;padding:0!important;display:grid;place-items:center;border-radius:50%!important;border:1px solid #ffffff!important;color:#855b9e!important;font-size:19px!important;background:linear-gradient(145deg,#ffffffed,#eee2ffcc)!important;box-shadow:inset 0 2px 5px #fff,0 5px 14px #8e60a42e!important}
+      .dashboard-topbar-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+      .dashboard-topbar .dashboard-backup-button{width:40px;height:40px;flex:0 0 40px;padding:5px!important;display:grid;place-items:center;border-radius:50%!important;border:1px solid #ffffff!important;background:linear-gradient(145deg,#ffffffed,#f7e5f5cc,#e8e0ffcc)!important;box-shadow:inset 0 2px 5px #fff,0 5px 14px #8e60a42e!important}
+      .dashboard-topbar .dashboard-backup-button img{display:block;width:27px;height:27px;object-fit:contain}
+      .dashboard-topbar .dashboard-settings-button:focus-visible,.dashboard-topbar .dashboard-backup-button:focus-visible{outline:2px solid #bd8dc5;outline-offset:3px}
       .dashboard-settings-button{width:40px;height:40px;flex:0 0 40px;padding:0!important;display:grid;place-items:center;border-radius:50%!important;border:1px solid #ffffff!important;color:#855b9e!important;font-size:19px!important;background:linear-gradient(145deg,#ffffffed,#eee2ffcc)!important;box-shadow:inset 0 2px 5px #fff,0 5px 14px #8e60a42e!important}
       #centralAddTransaction{order:1;margin:0!important;padding:10px!important;border:1px solid #ffffff!important;border-radius:23px!important;background:linear-gradient(135deg,#ffffffd1,#ffe2f2b8,#e7deffb8)!important;box-shadow:0 9px 24px #b1689e24,inset 0 2px 8px #ffffff!important;backdrop-filter:blur(14px)}
       .central-add-entry-button{width:100%;min-height:66px;display:flex!important;align-items:center;gap:12px;padding:11px 14px!important;border:1px solid #ffffff!important;border-radius:18px!important;color:#873d78!important;text-align:left;background:linear-gradient(135deg,#fffaff,#ffe8f4 55%,#eee5ff)!important;box-shadow:inset 0 2px 5px #fff,0 5px 14px #b5679d29!important}
@@ -466,7 +470,7 @@
     home.querySelectorAll('.dashboard-settings-button').forEach(node => node.remove());
     const header = document.createElement('div');
     header.className = 'dashboard-topbar';
-    header.innerHTML = '<h1>My Little Wallet 🐼</h1><button type="button" class="dashboard-settings-button" aria-label="Settings" title="Settings" onclick="walletOpenDashboardSettings()">⚙</button>';
+    header.innerHTML = '<h1>My Little Wallet 🐼</h1><div class="dashboard-topbar-actions"><button type="button" class="dashboard-backup-button" aria-label="Backup and Trash" title="Backup &amp; Trash" onclick="walletGo(\'backup\')"><img src="./backup-trash.png" alt="" aria-hidden="true"></button><button type="button" class="dashboard-settings-button" aria-label="Settings" title="Settings" onclick="walletOpenDashboardSettings()">⚙</button></div>';
 
     const add = $('centralAddTransaction');
     const reminders = $('homeReminders');
