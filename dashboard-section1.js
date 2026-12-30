@@ -115,14 +115,7 @@
       #moneyOverview .money-overview-tile .overview-tile-icon{width:31px;height:31px;object-fit:contain}
       #moneyOverview .money-overview-tile small{font-size:11px;line-height:1.25;color:#875f85}
       #moneyOverview .money-overview-tile strong{font-size:clamp(15px,4vw,19px);line-height:1.2;overflow-wrap:anywhere;color:#9b397b}
-      #moneyOverview .money-overview-tile>strong{opacity:0;transition:opacity .2s ease}
-      #moneyOverview .money-overview-tile.spotlight>strong{opacity:1}
       #moneyOverview .money-overview-tile span{font-size:10px;line-height:1.25;color:#977c99}
-      #moneyOverview .money-overview-tile:after{content:attr(data-back);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;white-space:normal;line-height:1.45;font-size:11px;font-weight:700;color:#80547f;border-radius:22px;background:linear-gradient(145deg,#fffffff7,#ece0fff5,#ffe5f3f5);border:1px solid #fff;box-shadow:inset 0 2px 8px #fff;transform:rotateY(180deg);backface-visibility:hidden}
-      #moneyOverview .money-overview-tile{perspective:900px;transform:perspective(900px) rotateY(0deg) translateZ(0);transition:transform .38s cubic-bezier(.2,.75,.25,1),opacity .28s ease,box-shadow .28s ease}
-      #moneyOverview .money-overview-tile.is-flipped{transform:perspective(900px) rotateY(180deg) translateZ(0)}
-      #moneyOverview .money-overview-tile.spotlight{grid-column:1/-1;min-height:150px;transform:perspective(900px) scale(1.015) translateZ(12px);z-index:2;box-shadow:inset 0 2px 9px #fff,0 12px 25px #9f679f40!important}
-      #moneyOverview.spotlight-mode .money-overview-tile:not(.spotlight){transform:perspective(900px) scale(.88) translateZ(-8px);opacity:.58}
       @media(prefers-reduced-motion:reduce){#moneyOverview .money-overview-tile{transition:none!important}}
       #moneyOverview .money-overview-detail,#moneyOverview .money-overview-progress,#moneyOverview .money-overview-actions{margin-top:10px}
       #homeRecent{order:2;margin:0!important;padding:12px!important;border:1px solid #ffffff!important;border-radius:22px!important;background:linear-gradient(135deg,#ffffffdc,#efe7ffc7,#ffebf5c7)!important;box-shadow:0 7px 19px #a970a61f,inset 0 2px 7px #fff!important;backdrop-filter:blur(12px)}
@@ -366,21 +359,6 @@
     if (typeof window.walletDebtNotificationStatus === 'function') window.walletDebtNotificationStatus();
   }
 
-  function refreshOverviewBacks() {
-    const overview=$('moneyOverview');
-    if(!overview)return;
-    const copy=[
-      'Personal available balance from tracked Salary and Extra Money funds.',
-      'Current total across tracked savings accounts.',
-      'Outstanding bills and debts, with repayment progress and reminders below.',
-      'Apartment rent still due for the current month. Open Apartment for the full rent tracker.'
-    ];
-    [...overview.querySelectorAll('.money-overview-tile')].forEach((tile,index)=>{
-      const amount=tile.querySelector('strong')?.textContent?.trim()||'';
-      tile.dataset.back=(amount?amount+' · ':'')+(copy[index]||'Open this section for more details.');
-    });
-  }
-
   function addOverviewInteractions() {
     const overview = $('moneyOverview');
     if (!overview) return;
@@ -565,7 +543,6 @@
       const description = overview.querySelector('.money-overview-heading p');
       if (heading) heading.textContent = 'Financial Overview';
       if (description) description.textContent = 'A quick view of your four main areas.';
-      overview.querySelectorAll('.money-overview-tile span').forEach(node=>node.textContent='Tap to reveal amount · double tap to focus');
       const tiles = [...overview.querySelectorAll('.money-overview-tile')];
       const funds = tiles.find(tile => tile.querySelector('#moFunds'));
       const savings = tiles.find(tile => tile.querySelector('#moSavings'));
@@ -594,7 +571,6 @@
       const grid = overview.querySelector('.money-overview-grid');
       if (grid) [funds, savings, debt, lent].filter(Boolean).forEach(tile => grid.appendChild(tile));
       addOverviewInteractions();
-      refreshOverviewBacks();
     }
     // Mark complete only after every Dashboard move and control has been installed.
     home.dataset.dashboardSection1 = 'yes';
@@ -852,7 +828,6 @@
     const wrappedMoneyOverview = function () {
       const result = originalMoneyOverview.apply(this, arguments);
       renderOtherReminderDates();
-      refreshOverviewBacks();
       const tileValue = $('moRentDue');
       const detailValue = $('moRentDueDetail');
       if (tileValue && detailValue) detailValue.textContent = tileValue.textContent;
