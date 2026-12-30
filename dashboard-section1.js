@@ -383,70 +383,17 @@
 
   function addOverviewInteractions() {
     const overview = $('moneyOverview');
-    if (!overview || overview.dataset.dashboardInteractions === 'yes') return;
-    overview.dataset.dashboardInteractions = 'yes';
-    const tiles = [...overview.querySelectorAll('.money-overview-tile')];
-    const copy = [
-      'Personal available balance from tracked Salary and Extra Money funds.',
-      'Current total across tracked savings accounts.',
-      'Outstanding bills and debts, with repayment progress and reminders below.',
-      'Apartment rent still due for the current month. Open Apartment for the full rent tracker.'
-    ];
-    tiles.forEach((tile, index) => {
-      const amount=tile.querySelector('strong')?.textContent?.trim()||'';
-      tile.dataset.back = (amount ? amount+' · ' : '')+(copy[index] || 'Open this section for more details.');
-      const amountNode=tile.querySelector('strong');
-      if(amountNode)amountNode.setAttribute('aria-label','Amount revealed when card is flipped');
-      tile.setAttribute('role', 'button');
-      tile.setAttribute('tabindex', '0');
-      tile.setAttribute('aria-label', 'Show details for ' + (tile.querySelector('small')?.textContent || 'financial category'));
-      let lastTap = 0;
-      let pending = null;
-      const enterSpotlight = () => {
-        const alreadySelected = overview.classList.contains('spotlight-mode') && tile.classList.contains('spotlight');
-        overview.classList.add('spotlight-mode');
-        tiles.forEach(item => {
-          item.classList.remove('spotlight');
-          item.classList.remove('is-flipped');
-        });
-        if (alreadySelected) {
-          overview.classList.remove('spotlight-mode');
-        } else {
-          tile.classList.add('spotlight');
-        }
-      };
-      tile.addEventListener('click', event => {
-        // Keyboard-generated clicks should act immediately, not be interpreted as double taps.
-        if (event.detail === 0) {
-          if (overview.classList.contains('spotlight-mode')) {
-            overview.classList.remove('spotlight-mode');
-            tiles.forEach(item => item.classList.remove('spotlight'));
-          } else {
-            tile.classList.toggle('is-flipped');
-          }
-          return;
-        }
-        const now = Date.now();
-        if (lastTap && now - lastTap <= 340) {
-          clearTimeout(pending);
-          pending = null;
-          lastTap = 0;
-          enterSpotlight();
-          return;
-        }
-        lastTap = now;
-        pending = setTimeout(() => {
-          pending = null;
-          lastTap = 0;
-          if (overview.classList.contains('spotlight-mode')) {
-            overview.classList.remove('spotlight-mode');
-            tiles.forEach(item => item.classList.remove('spotlight'));
-          } else {
-            tile.classList.toggle('is-flipped');
-          }
-        }, 350);
-      });
+    if (!overview) return;
+    overview.classList.remove('spotlight-mode');
+    overview.querySelectorAll('.money-overview-tile').forEach(tile => {
+      tile.classList.remove('spotlight','is-flipped');
+      tile.removeAttribute('role');
+      tile.removeAttribute('tabindex');
+      tile.removeAttribute('aria-label');
+      tile.removeAttribute('data-back');
+      tile.style.removeProperty('transform');
     });
+    overview.dataset.dashboardInteractions = 'static';
   }
 
   function isolateMoneyHub() {
@@ -813,6 +760,13 @@
         #homeReminders .home-section-heading,#homeReminders .penny-orbit-stage,#homeReminders .money-overview-watchlist,#homeReminders #homeOtherReminders,#homeOtherReminders>* ,#moneyOverview>* ,#centralAddTransaction>* ,#homeLauncher>*{position:relative;z-index:1}
         @media(prefers-reduced-motion:reduce){#homeReminders::before,#homeReminders::after,#homeOtherReminders::before,#homeOtherReminders::after,#moneyOverview::before,#moneyOverview::after,#centralAddTransaction::before,#centralAddTransaction::after,#homeLauncher::before,#homeLauncher::after{animation:none;opacity:.75}}
 
+        /* Financial Overview stays static: no flip, spotlight, or double-tap behavior. */
+        #moneyOverview .money-overview-tile{perspective:none!important;transform:none!important;transform-style:flat!important;transition:box-shadow .2s ease!important;cursor:default!important}
+        #moneyOverview .money-overview-tile:after{content:none!important;display:none!important;transform:none!important}
+        #moneyOverview .money-overview-tile>*{backface-visibility:visible!important}
+        #moneyOverview .money-overview-tile>strong{opacity:1!important}
+        #moneyOverview .money-overview-tile.spotlight{grid-column:auto!important;min-height:116px!important;transform:none!important;z-index:auto!important}
+        #moneyOverview.spotlight-mode .money-overview-tile:not(.spotlight){transform:none!important;opacity:1!important}
         /* Dreamland pastel rainbow: richer pink, lavender, peach, aqua and lilac glass. */
         #homeReminders{background:linear-gradient(128deg,rgba(255,218,239,.94),rgba(231,220,255,.94) 52%,rgba(213,246,244,.88))!important;border-color:#fff!important;box-shadow:inset 0 2px 10px #fff,0 9px 25px rgba(190,117,174,.22)!important}
         #homeReminders .penny-hero{background:linear-gradient(120deg,rgba(255,255,255,.72),rgba(255,231,246,.58),rgba(232,224,255,.62))!important;border:1px solid rgba(255,255,255,.86)!important}
