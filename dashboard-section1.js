@@ -236,7 +236,7 @@
       #homeRecent .recent-activity-row{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;border:0!important;background:transparent!important}
       #homeRecent .recent-activity-row[hidden],#homeRecent .recent-day-group[hidden]{display:none!important}
       @media(max-width:420px){.home-important-date-form{grid-template-columns:1fr 1fr}.home-important-date-form button{grid-column:1/-1}}
-      #homeRecent{order:5!important}
+      #homeRecent{order:6!important}
       #homeLauncher{order:3!important}
       #homeReminders{order:2!important}
 
