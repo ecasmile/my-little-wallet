@@ -804,6 +804,14 @@
         .home-important-date-form button{min-height:38px!important;padding:6px 10px!important;border-radius:12px!important;white-space:nowrap!important}
         @media(max-width:420px){.home-important-date-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.home-important-date-form button{grid-column:1/-1!important}#homeOtherDatesList .home-other-date-row{grid-template-columns:minmax(0,1fr) auto auto!important}}
         @media(min-width:420px){#homeReminders .money-watch-row{grid-template-columns:minmax(0,1fr) auto auto!important}#homeReminders .money-watch-open{grid-column:auto!important;justify-self:end!important;margin-top:0!important}}
+
+        /* Panda Dreamland: visible, softly twinkling glitter across the dashboard cards. */
+        @keyframes walletDreamlandTwinkle{0%,100%{opacity:.28;transform:scale(.72) rotate(-12deg)}45%{opacity:1;transform:scale(1.12) rotate(12deg)}}
+        #homeReminders,#homeOtherReminders,#moneyOverview,#centralAddTransaction,#homeLauncher{position:relative!important;isolation:isolate}
+        #homeReminders::after,#homeOtherReminders::after,#moneyOverview::after,#centralAddTransaction::after,#homeLauncher::after{content:"✦";position:absolute;z-index:4;top:11px;right:15px;pointer-events:none;color:#fff;text-shadow:0 0 4px #fff,0 0 9px #f5a8df,0 0 15px #cba8ff;font-size:18px;line-height:1;animation:walletDreamlandTwinkle 2.8s ease-in-out infinite}
+        #homeReminders::before,#homeOtherReminders::before,#moneyOverview::before,#centralAddTransaction::before,#homeLauncher::before{content:"✧";position:absolute;z-index:4;left:13px;bottom:12px;pointer-events:none;color:#fff;text-shadow:0 0 4px #fff,0 0 9px #eeb5e8,0 0 14px #bca8ff;font-size:14px;line-height:1;animation:walletDreamlandTwinkle 3.6s ease-in-out .7s infinite}
+        #homeReminders .home-section-heading,#homeReminders .penny-orbit-stage,#homeReminders .money-overview-watchlist,#homeReminders #homeOtherReminders,#homeOtherReminders>* ,#moneyOverview>* ,#centralAddTransaction>* ,#homeLauncher>*{position:relative;z-index:1}
+        @media(prefers-reduced-motion:reduce){#homeReminders::before,#homeReminders::after,#homeOtherReminders::before,#homeOtherReminders::after,#moneyOverview::before,#moneyOverview::after,#centralAddTransaction::before,#centralAddTransaction::after,#homeLauncher::before,#homeLauncher::after{animation:none;opacity:.75}}
       `;
       document.head.appendChild(style);
     }
