@@ -7179,6 +7179,7 @@ function editRecord(key,index){
   }
 
   if(key==='hubLoanRepayments'){
+    if(!String(changes.date??x.date??'').trim()){alert('Enter the repayment date.');return;}
     const loan=db.hubLoans.find(l=>l.id===x.loanId);
     const otherPaid=db.hubLoanRepayments.filter(r=>r.loanId===x.loanId&&r!==x).reduce((n,r)=>n+(Number(r.amount)||0),0);
     const nextAmount=Number(changes.amount??x.amount);
@@ -7308,6 +7309,7 @@ function editRecord(key,index){
     if(nextDestination==='Savings'&&!nextAccount){alert('Enter the exact savings account name.');return;}
   }
   if(key==='hubBorrowingRepayments'){
+    if(!String(changes.date??x.date??'').trim()){alert('Enter the repayment date.');return;}
     const debt=db.hubBorrowings.find(r=>r.id===x.borrowingId);
     if(!debt){alert('The linked borrowed-money record was not found.');return;}
     const nextAmount=Number(changes.amount??x.amount),nextSource=String(changes.source??x.source??'').trim();
