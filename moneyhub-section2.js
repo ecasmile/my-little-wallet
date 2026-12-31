@@ -98,6 +98,19 @@
     inner.append(salary, extra);
   }
 
+  function separateSpendingHistory(panel) {
+    if (!panel || panel.dataset.spendingHistorySeparated === 'yes') return;
+    const history = panel.querySelector('#hubSpendTable');
+    const heading = [...panel.querySelectorAll('h3')].find(el => el.textContent.trim() === 'Spending history');
+    const sourceCard = heading?.closest('.card');
+    if (!history || !heading || !sourceCard) return;
+    const historyCard = document.createElement('div');
+    historyCard.className = 'card';
+    historyCard.append(heading, history);
+    sourceCard.insertAdjacentElement('afterend', historyCard);
+    panel.dataset.spendingHistorySeparated = 'yes';
+  }
+
   function foldPanelCards(panel) {
     if (!panel) return;
     [...panel.children].forEach(card => {
@@ -219,7 +232,7 @@
 
     // Salary and Extra Money share one expandable Income section.
     groupIncomePanels(hub);
-    // Keep Expenses, Transfers, Lending, and Savings as separate expandable areas.
+    // Keep Expenses and its History in separate expandable cards; other areas stay separate too.\n    separateSpendingHistory($('hubSpendingPanel'));
     ['hubSpendingPanel','hubTransfersPanel','hubLoansPanel','hubSavingsPanel'].forEach(id => foldPanelCards($(id)));
     // Preserve the original My Money tab behavior after grouping its two income panels.
     if (typeof window.hubTab === 'function') window.hubTab('mymoney', true);
