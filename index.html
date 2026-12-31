@@ -6961,6 +6961,8 @@ function restoreRecord(index){
 async function permanentDelete(index){
   const x=db.trash[index];
   if(!x)return;
+  if(x.key==='hubLoans'&&db.trash.some(t=>t.key==='hubLoanRepayments'&&t.record?.loanId===x.record?.id)){alert('This loan still has repayment records in Trash. Restore or permanently delete those repayments first so the loan history stays connected.');return;}
+  if(x.key==='hubBorrowings'&&db.trash.some(t=>t.key==='hubBorrowingRepayments'&&t.record?.borrowingId===x.record?.id)){alert('This borrowed-money record still has repayment records in Trash. Restore or permanently delete those repayments first so the history stays connected.');return;}
   if(!await pennyConfirm(
     'This record will be permanently deleted and cannot be restored. Are you sure?',
     'Delete Forever'
