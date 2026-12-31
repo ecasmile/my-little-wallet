@@ -6877,7 +6877,6 @@ function renderMoneyOverview(){
     const statusPriority=item=>item.status==='Overdue'?0:(item.status==='Due soon'?1:(item.kind==='Apartment rent'?2:3));
     const typePriority=item=>item.kind==='Apartment rent'?2:(/electric|meralco|power bill/i.test(item.name||'')?0:(item.kind==='You owe'||/^(debt|installment)$/i.test(item.type||'')||/debt|loan repayment/i.test(item.name||'')?1:2));
     watchItems.sort((a,b)=>statusPriority(a)-statusPriority(b)||typePriority(a)-typePriority(b)||String(a.due).localeCompare(String(b.due)));
-    watchItems.splice(8);
     watch.innerHTML=watchItems.length?watchItems.map(b=>{const route=b.kind==='Apartment rent'?'apartment':(b.kind==='You owe'||b.kind==='To collect'?'moneyhub-loans':'bills');const label=route==='apartment'?'View apartment':(route==='moneyhub-loans'?'View debt':'View bill');return '<div class="money-watch-row '+(b.status==='Overdue'?'overdue':'')+'"><div class="money-watch-copy"><b>'+esc(b.name)+'</b><small>'+(b.kind?esc(b.kind)+' · ':'')+(b.status==='Overdue'?'Overdue · ':b.status==='Outstanding'?'Outstanding · ':'Due ')+esc(b.due)+'</small></div><strong>'+money(b.remaining)+'</strong><button type="button" class="money-watch-open" data-reminder-route="'+route+'">'+label+'</button></div>';}).join(''):'<p class="money-overview-note">'+(unpaid>0?'No dated payments due in the next 30 days. '+money(unpaid)+' remains on records without an upcoming due date.':'No unpaid bills or debts with a due date in the next 30 days.')+'</p>';
     if(!watch.dataset.reminderActions){watch.addEventListener('click',event=>{const button=event.target.closest('[data-reminder-route]');if(!button)return;const route=button.dataset.reminderRoute;if(route==='apartment')walletGo('apartment');else if(route==='moneyhub-loans'){walletGo('moneyhub','loans');}else walletGo('bills');});watch.dataset.reminderActions='yes';}
   }
@@ -11753,7 +11752,7 @@ main>#home:not(.hidden){display:flex!important}
   window.addEventListener('pageshow',function(){setTimeout(recoverStartup,0);});
 })();
 </script>
-<script src="./dashboard-section1.js?v=44" defer></script>
+<script src="./dashboard-section1.js?v=45" defer></script>
 <script src="./moneyhub-section2.js?v=7" defer></script>
 <script src="./apartment-section3.js?v=3" defer></script>
 <script src="./family-section4.js?v=3" defer></script>
