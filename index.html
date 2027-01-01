@@ -8103,7 +8103,10 @@ function renderRecurringReminderSummary(){
 function quickAddPersonal(){
  const type=$('quickType')?.value||'Expense',date=$('quickDate')?.value||today,desc=$('quickDescription')?.value.trim()||'',cat=$('quickCategory')?.value||'Other',moneySource=$('quickMoneySource')?.value||'Salary',amount=Number($('quickAmount')?.value),cut=$('quickCutoff')?.value||'15th';
  if(!desc||!Number.isFinite(amount)||amount<=0)return alert('Enter a description and a valid amount greater than zero.');
- if(!recordPersonalEntry({type,date,desc,cat,cut,moneySource,amount,method:'',notes:'Added with Quick Add'}))return;save();['quickDescription','quickAmount'].forEach(id=>$(id).value='');
+ const beforePersonal=db.personal.slice(),beforeSpend=db.hubSpend.slice();
+ if(!recordPersonalEntry({type,date,desc,cat,cut,moneySource,amount,method:'',notes:'Added with Quick Add'}))return;
+ if(!save()){db.personal.splice(0,db.personal.length,...beforePersonal);db.hubSpend.splice(0,db.hubSpend.length,...beforeSpend);return;}
+ ['quickDescription','quickAmount'].forEach(id=>$(id).value='');
 }
 function quickSaveFavorite(){
  const desc=$('quickDescription')?.value.trim()||'',type=$('quickType')?.value||'Expense',cat=$('quickCategory')?.value||'Other',cut=$('quickCutoff')?.value||'15th';
@@ -8115,7 +8118,9 @@ function quickSaveFavorite(){
 function quickUseFavorite(index){
  const f=db.quickFavorites[index];if(!f)return;const raw=prompt('Amount for '+f.desc+' (₱):');if(raw===null)return;
  const amount=Number(raw);if(!Number.isFinite(amount)||amount<=0)return alert('Enter a valid amount greater than zero.');
- if(!recordPersonalEntry({type:f.type,date:today,desc:f.desc,cat:f.cat,cut:f.cut||'15th',moneySource:f.moneySource||'Salary',amount,method:'',notes:'Added from Quick Add favorite'}))return;save();
+ const beforePersonal=db.personal.slice(),beforeSpend=db.hubSpend.slice();
+ if(!recordPersonalEntry({type:f.type,date:today,desc:f.desc,cat:f.cat,cut:f.cut||'15th',moneySource:f.moneySource||'Salary',amount,method:'',notes:'Added from Quick Add favorite'}))return;
+ if(!save()){db.personal.splice(0,db.personal.length,...beforePersonal);db.hubSpend.splice(0,db.hubSpend.length,...beforeSpend);}
 }
 function quickRemoveFavorite(index){
  if(!db.quickFavorites[index])return;if(!confirm('Remove this quick-entry favorite? Existing transactions will not be affected.'))return;
