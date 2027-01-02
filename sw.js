@@ -1,4 +1,4 @@
-const CACHE = 'my-little-wallet-v528';
+const CACHE = 'my-little-wallet-v529';
 
 const CORE_FILES = [
   './',
@@ -9,8 +9,8 @@ const CORE_FILES = [
   './apartment-section3.js',
   './family-section4.js',
   './savings-section5.js',
-  './dashboard-section1.js?v=47',
-  './moneyhub-section2.js?v=11',
+  './dashboard-section1.js?v=48',
+  './moneyhub-section2.js?v=12',
   './apartment-section3.js?v=3',
   './family-section4.js?v=4',
   './savings-section5.js?v=6'
@@ -36,6 +36,7 @@ const OPTIONAL_ASSETS = [
   './Penny%20welcome.gif',
   './Penny%20Waving.gif',
   './Penny%20home.webp',
+  './file_00000000da2c8211a5d57192327c567a.webp',
   './penny_01_happy.png',
   './penny_02_winking.png',
   './penny_03_confused.png',
