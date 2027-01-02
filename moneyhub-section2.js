@@ -16,6 +16,68 @@
         display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
         gap:11px!important;margin:12px 0 14px!important;
       }
+
+      /* Final Dreamland navigation: artwork sits in round glass bubbles, never square tiles. */
+      #moneyhub .hub-tabs{
+        display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+        align-items:start!important;justify-items:center!important;gap:16px 8px!important;
+        width:100%!important;overflow:visible!important;white-space:normal!important;
+        padding:14px 4px 18px!important;margin:12px 0 14px!important;
+      }
+      #moneyhub .hub-tabs>.hub-tab,
+      #moneyhub .hub-tabs>.hub-tab:hover,
+      #moneyhub .hub-tabs>.hub-tab:focus,
+      #moneyhub .hub-tabs>.hub-tab:active,
+      #moneyhub .hub-tabs>.hub-tab.active,
+      #moneyhub .hub-tabs>.hub-tab.hub-tab-wide{
+        position:relative!important;display:flex!important;flex-direction:column!important;
+        align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+        grid-column:auto!important;flex:none!important;width:100%!important;min-width:0!important;
+        max-width:none!important;height:auto!important;min-height:0!important;padding:0 2px 5px!important;
+        overflow:visible!important;border:0!important;border-radius:0!important;
+        color:#80547f!important;background:transparent!important;box-shadow:none!important;
+        outline:0!important;transform:none!important;filter:none!important;
+      }
+      #moneyhub .hub-tabs>.hub-tab:before,
+      #moneyhub .hub-tabs>.hub-tab:after{display:none!important;content:none!important}
+      #moneyhub .hub-tabs>.hub-tab>img{
+        display:block!important;box-sizing:border-box!important;width:88px!important;height:88px!important;
+        min-width:88px!important;min-height:88px!important;max-width:88px!important;max-height:88px!important;
+        padding:8px!important;object-fit:contain!important;border:1px solid rgba(255,255,255,.99)!important;
+        border-radius:50%!important;
+        background:radial-gradient(circle at 27% 15%,rgba(255,255,255,.98),rgba(255,255,255,.4) 32%,transparent 58%),linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,215,238,.52),rgba(218,207,255,.62))!important;
+        box-shadow:inset 0 3px 7px #fff,inset 0 -5px 9px rgba(153,112,190,.14),0 7px 16px rgba(145,91,157,.18),0 0 15px rgba(255,158,211,.16)!important;
+        filter:drop-shadow(0 3px 4px rgba(113,74,122,.16))!important;
+      }
+      #moneyhub .hub-tabs>.hub-tab .hub-tab-label{
+        display:block!important;width:100%!important;max-width:112px!important;
+        font-size:12px!important;font-weight:800!important;line-height:1.25!important;
+        text-align:center!important;white-space:normal!important;color:#80547f!important;
+      }
+      #moneyhub .hub-tabs>.hub-tab .hub-tab-chevron{position:static!important;margin-top:-2px!important;font-size:14px!important;color:#b17ca8!important}
+      #moneyhub .hub-tabs>.hub-tab.active{outline:0!important;box-shadow:none!important}
+      #moneyhub .hub-tabs>.hub-tab.active>img{box-shadow:inset 0 3px 8px #fff,0 9px 19px rgba(165,91,154,.22),0 0 22px rgba(244,143,203,.3)!important}
+      #moneyhub .hub-tabs>.hub-add-transaction .hub-add-plus{
+        width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;
+        border:1px solid rgba(255,255,255,.99)!important;border-radius:50%!important;
+        font-size:42px!important;color:#fff!important;
+        background:radial-gradient(circle at 27% 15%,rgba(255,255,255,.98),rgba(255,255,255,.4) 32%,transparent 58%),linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,215,238,.52),rgba(218,207,255,.62))!important;
+        box-shadow:inset 0 3px 7px #fff,inset 0 -5px 9px rgba(153,112,190,.14),0 7px 16px rgba(145,91,157,.18)!important;
+      }
+      #moneyhub .hub-tabs>.hub-add-transaction .hub-tab-chevron{display:none!important}
+      #moneyhub .hub-family-link .hub-family-icon{
+        flex:0 0 70px!important;width:70px!important;height:70px!important;
+        border:1px solid rgba(255,255,255,.98)!important;border-radius:50%!important;
+        background:radial-gradient(circle at 27% 15%,#fff,rgba(255,255,255,.4) 36%,transparent 62%),linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,215,238,.45),rgba(218,207,255,.5))!important;
+        box-shadow:inset 0 3px 7px #fff,0 6px 14px rgba(145,91,157,.16)!important;
+      }
+      #moneyhub .hub-family-link .hub-family-icon img{width:68px!important;height:68px!important;object-fit:contain!important}
+      @media(max-width:380px){
+        #moneyhub .hub-tabs{gap:14px 4px!important}
+        #moneyhub .hub-tabs>.hub-tab>img,#moneyhub .hub-tabs>.hub-add-transaction .hub-add-plus{width:76px!important;height:76px!important;min-width:76px!important;min-height:76px!important}
+        #moneyhub .hub-tabs>.hub-tab .hub-tab-label{font-size:11px!important}
+      }
+
       #moneyhub .hub-tabs>.hub-tab{
         position:relative!important;display:flex!important;flex-direction:column!important;
         align-items:center!important;justify-content:center!important;gap:5px!important;
@@ -242,7 +304,7 @@
       familyLink.type = 'button';
       familyLink.id = 'hubFamilyManagedLink';
       familyLink.className = 'hub-family-link';
-      familyLink.innerHTML = '<span class="hub-family-icon" aria-hidden="true"><img src="./icon-192.png" alt=""></span><span class="hub-family-copy"><strong>Family &amp; Managed Money</strong><small>Separate entrusted funds and balances · not included in Personal totals</small></span><span class="hub-family-arrow" aria-hidden="true">›</span>';
+      familyLink.innerHTML = '<span class="hub-family-icon" aria-hidden="true"><img src="./Penny%20home.webp" alt=""></span><span class="hub-family-copy"><strong>Family &amp; Managed Money</strong><small>Separate entrusted funds and balances · not included in Personal totals</small></span><span class="hub-family-arrow" aria-hidden="true">›</span>';
       familyLink.addEventListener('click', () => {
         if (typeof window.walletGo === 'function') window.walletGo('family');
       });
