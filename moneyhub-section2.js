@@ -159,6 +159,20 @@
       #moneyhub .hub-add-transaction .hub-add-plus{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font-size:38px;line-height:1;color:#fff;background:linear-gradient(145deg,#ef9ac4,#a98be3);box-shadow:inset 0 3px 6px #ffffffb8,0 6px 12px #9f679f38}
       @media(max-width:360px){#moneyhub .hub-tabs{gap:8px!important}#moneyhub .hub-tabs>.hub-tab{min-height:102px!important}#moneyhub .hub-tabs>.hub-tab>img{width:51px!important;height:51px!important}}
       @media(prefers-reduced-motion:reduce){#moneyhub .hub-tabs>.hub-tab{transition:none!important}}
+
+      /* Final Panda Dreamland navigation: dimensional round glass, not square tiles. */
+      #moneyhub .hub-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:17px 8px!important;align-items:start!important;justify-items:center!important;background:transparent!important;padding:15px 4px 18px!important}
+      #moneyhub .hub-tabs>.hub-tab,#moneyhub .hub-tabs>.hub-tab:hover,#moneyhub .hub-tabs>.hub-tab:focus,#moneyhub .hub-tabs>.hub-tab:active,#moneyhub .hub-tabs>.hub-tab.active{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:auto!important;min-height:0!important;padding:0 2px 6px!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;overflow:visible!important;transform:none!important}
+      #moneyhub .hub-tabs>.hub-tab:before,#moneyhub .hub-tabs>.hub-tab:after{content:none!important;display:none!important}
+      #moneyhub .hub-tabs>.hub-tab>img{display:block!important;width:84px!important;height:84px!important;min-width:84px!important;min-height:84px!important;max-width:84px!important;max-height:84px!important;padding:7px!important;object-fit:contain!important;border:1px solid #fff!important;border-radius:50%!important;background:radial-gradient(circle at 26% 14%,#fff,rgba(255,255,255,.45) 30%,transparent 58%),linear-gradient(145deg,rgba(255,218,239,.88),rgba(222,211,255,.9) 58%,rgba(205,242,238,.8))!important;box-shadow:inset 0 3px 8px #fff,inset 0 -5px 10px rgba(153,112,190,.18),0 8px 18px rgba(145,91,157,.2),0 0 18px rgba(255,158,211,.2)!important}
+      #moneyhub .hub-tabs>.hub-tab .hub-tab-label{max-width:112px!important;color:#78476f!important;font-size:12px!important;font-weight:850!important;text-align:center!important;line-height:1.25!important}
+      #moneyhub .hub-tabs>.hub-tab .hub-tab-chevron{position:static!important;color:#b17ca8!important}
+      #moneyhub .hub-family-link{background:linear-gradient(125deg,rgba(255,211,234,.9),rgba(224,213,255,.92) 55%,rgba(211,242,239,.88))!important;border:1px solid #fff!important;box-shadow:inset 0 3px 8px #fff,0 8px 20px rgba(157,104,159,.18)!important}
+      #moneyhub .hub-family-link .hub-family-icon{width:70px!important;height:70px!important;flex-basis:70px!important;background:radial-gradient(circle at 25% 14%,#fff,rgba(255,255,255,.42) 38%,transparent 64%),linear-gradient(145deg,#ffe0ef,#e6dcff,#d9f3ef)!important;border:1px solid #fff!important;box-shadow:inset 0 3px 7px #fff,0 6px 14px rgba(145,91,157,.18)!important}
+      #moneyhub .hub-family-link .hub-family-icon img{width:66px!important;height:66px!important;object-fit:contain!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important}
+      #moneyhub .hub-payday-fold,#moneyhub .hub-history-fold,#moneyhub .hub-content-fold{background:linear-gradient(130deg,rgba(255,220,239,.94),rgba(229,219,255,.95) 56%,rgba(216,244,240,.92))!important;border:1px solid #fff!important;box-shadow:inset 0 2px 8px #fff,0 8px 19px rgba(165,105,164,.16)!important}
+      #moneyhub .hub-payday-fold>summary,#moneyhub .hub-history-fold>summary,#moneyhub .hub-content-fold>summary{color:#78476f!important}
+      @media(max-width:390px){#moneyhub .hub-tabs>.hub-tab>img{width:74px!important;height:74px!important;min-width:74px!important;min-height:74px!important}}
       /* FINAL override must come after all legacy tile rules in this injected stylesheet. */
       #moneyhub .hub-tabs{
         display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
@@ -365,7 +379,7 @@
     // Salary and Extra Money share one expandable Income section.
     groupIncomePanels(hub);
     // Keep Expenses and its History in separate expandable cards; other areas stay separate too.\n    separateSpendingHistory($('hubSpendingPanel'));
-    ['hubSpendingPanel','hubTransfersPanel','hubLoansPanel','hubSavingsPanel'].forEach(id => foldPanelCards($(id)));
+    ['hubTransfersPanel','hubLoansPanel','hubSavingsPanel'].forEach(id => foldPanelCards($(id)));
     // Preserve the original My Money tab behavior after grouping its two income panels.
     if (typeof window.hubTab === 'function') window.hubTab('mymoney', true);
 
@@ -407,7 +421,7 @@
           incomeFold.hidden = salaryPanel.classList.contains('hidden') && extraPanel.classList.contains('hidden');
         }
         if (arguments[0] === 'savings') foldPanelCards(savings);
-        if (arguments[0] === 'mymoney') ['hubSpendingPanel','hubTransfersPanel'].forEach(id => foldPanelCards($(id)));
+        if (arguments[0] === 'mymoney') foldPanelCards($('hubTransfersPanel'));
         return result;
       };
       wrapped.__section2Wrapped = true;
