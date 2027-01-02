@@ -357,7 +357,7 @@
       familyLink.type = 'button';
       familyLink.id = 'hubFamilyManagedLink';
       familyLink.className = 'hub-family-link';
-      familyLink.innerHTML = '<span class="hub-family-icon" aria-hidden="true"><img src="./Penny%20home.webp" alt=""></span><span class="hub-family-copy"><strong>Family &amp; Managed Money</strong><small>Separate entrusted funds and balances · not included in Personal totals</small></span><span class="hub-family-arrow" aria-hidden="true">›</span>';
+      familyLink.innerHTML = '<span class="hub-family-icon" aria-hidden="true"><img src="./file_00000000da2c8211a5d57192327c567a.webp" alt=""></span><span class="hub-family-copy"><strong>Family &amp; Managed Money</strong><small>Separate entrusted funds and balances · not included in Personal totals</small></span><span class="hub-family-arrow" aria-hidden="true">›</span>';
       familyLink.addEventListener('click', () => {
         if (typeof window.walletGo === 'function') window.walletGo('family');
       });
