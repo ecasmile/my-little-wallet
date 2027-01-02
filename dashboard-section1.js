@@ -337,6 +337,29 @@
           max-width:60px!important;max-height:60px!important
         }
       }
+      /* Final icon correction: remove square pseudo-layers and keep circular glass bubbles only. */
+      #homeLauncher .home-launcher-grid>button,
+      #homeLauncher .home-launcher-grid>button:hover,
+      #homeLauncher .home-launcher-grid>button:focus{
+        width:100%!important;height:auto!important;min-height:0!important;padding:5px 2px!important;
+        border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+        overflow:visible!important;
+      }
+      #homeLauncher .home-launcher-grid>button:before,
+      #homeLauncher .home-launcher-grid>button:after{content:none!important;display:none!important}
+      #homeLauncher .home-launcher-grid>button .menu-icon{
+        width:88px!important;height:88px!important;min-width:88px!important;min-height:88px!important;
+        flex:0 0 88px!important;border:1px solid rgba(255,255,255,.98)!important;border-radius:50%!important;
+        background:radial-gradient(circle at 28% 15%,#fff 0,rgba(255,255,255,.68) 20%,transparent 48%),linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,210,235,.38),rgba(213,201,255,.48))!important;
+        box-shadow:inset 0 3px 7px #fff,inset 0 -5px 10px rgba(153,112,190,.15),0 7px 17px rgba(145,91,157,.2)!important;
+        overflow:hidden!important;
+      }
+      #homeLauncher .home-launcher-grid>button .menu-icon:before{content:none!important;display:none!important}
+      #homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{
+        width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important;
+        border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;object-fit:contain!important;
+      }
+      @media(max-width:390px){#homeLauncher .home-launcher-grid>button .menu-icon{width:78px!important;height:78px!important;min-width:78px!important;min-height:78px!important;flex-basis:78px!important}#homeLauncher .home-launcher-grid>button .menu-icon img.launcher-art{width:60px!important;height:60px!important;max-width:60px!important;max-height:60px!important}}
     `;
     document.head.appendChild(style);
   }
@@ -397,7 +420,7 @@
 
     // Reconcile any stale/duplicated Dashboard header before creating the single approved header.
     home.querySelectorAll('.dashboard-topbar').forEach(node => node.remove());
-    home.querySelectorAll('.dashboard-settings-button').forEach(node => node.remove());
+    home.querySelectorAll('button.dashboard-settings-button,button[aria-label="Settings"],button[title="Settings"],button[onclick*="walletOpenDashboardSettings"]').forEach(node => node.remove());
     const header = document.createElement('div');
     header.className = 'dashboard-topbar';
     header.innerHTML = '<h1>My Little Wallet 🐼</h1><div class="dashboard-topbar-actions"><button type="button" class="dashboard-backup-button" aria-label="Backup and Trash" title="Backup &amp; Trash" onclick="walletGo(\'backup\')"><img src="./backup-trash.png" alt="" aria-hidden="true"></button><button type="button" class="dashboard-settings-button" aria-label="Settings" title="Settings" onclick="walletOpenDashboardSettings()">⚙</button></div>';
