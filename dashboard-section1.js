@@ -419,11 +419,12 @@
     installStyles();
 
     // Reconcile any stale/duplicated Dashboard header before creating the single approved header.
-    home.querySelectorAll('.dashboard-topbar').forEach(node => node.remove());
-    home.querySelectorAll('.dashboard-settings-button,[aria-label="Settings"],[title="Settings"],[onclick*="walletOpenDashboardSettings"]').forEach(node => node.remove());
+    // Remove stale dashboard headers and Settings controls anywhere in the document before rebuilding the single approved header.
+    document.querySelectorAll('.dashboard-topbar').forEach(node => node.remove());
+    document.querySelectorAll('.dashboard-settings-button,[aria-label="Settings"],[title="Settings"],[onclick*="walletOpenDashboardSettings"]').forEach(node => node.remove());
     const header = document.createElement('div');
     header.className = 'dashboard-topbar';
-    header.innerHTML = '<h1>My Little Wallet 🐼</h1><div class="dashboard-topbar-actions"><button type="button" class="dashboard-backup-button" aria-label="Backup and Trash" title="Backup &amp; Trash" onclick="walletGo(\'backup\')"><img src="./backup-trash.png" alt="" aria-hidden="true"></button><button type="button" class="dashboard-settings-button" aria-label="Settings" title="Settings" onclick="walletOpenDashboardSettings()">⚙</button></div>';
+    header.innerHTML = '<h1>My Little Wallet 🐼</h1><div class="dashboard-topbar-actions"><button type="button" class="dashboard-settings-button" aria-label="Settings" title="Settings" onclick="walletOpenDashboardSettings()">⚙</button></div>';
 
     const add = $('centralAddTransaction');
     const reminders = $('homeReminders');
