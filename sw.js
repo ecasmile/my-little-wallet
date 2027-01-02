@@ -1,4 +1,4 @@
-const CACHE = 'my-little-wallet-v527';
+const CACHE = 'my-little-wallet-v528';
 
 const CORE_FILES = [
   './',
@@ -10,7 +10,7 @@ const CORE_FILES = [
   './family-section4.js',
   './savings-section5.js',
   './dashboard-section1.js?v=47',
-  './moneyhub-section2.js?v=10',
+  './moneyhub-section2.js?v=11',
   './apartment-section3.js?v=3',
   './family-section4.js?v=4',
   './savings-section5.js?v=6'
