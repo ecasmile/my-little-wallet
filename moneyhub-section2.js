@@ -49,6 +49,23 @@
       }
       #moneyhub .hub-family-link:active{transform:scale(.985)!important}
       #moneyhub .hub-family-link .hub-family-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:50%;font-size:25px;background:linear-gradient(145deg,#fff,#f9dff0);box-shadow:inset 0 2px 5px #fff,0 4px 9px #9f679f2b}
+      #moneyhub .hub-family-link .hub-family-icon img{display:block;width:44px;height:44px;object-fit:contain;border:0;border-radius:50%;background:transparent;box-shadow:none;filter:drop-shadow(0 3px 4px rgba(117,80,128,.2))}
+      #moneyhub .hub-payday-fold{display:block;margin:10px 0 14px;padding:0;overflow:hidden;border:1px solid rgba(255,255,255,.98);border-radius:21px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,239,248,.9) 55%,rgba(239,232,255,.92));box-shadow:inset 0 2px 5px #fff,0 6px 15px rgba(157,104,159,.12)}
+      #moneyhub .hub-payday-fold>summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:13px 15px;list-style:none;cursor:pointer;color:#87547d;font-weight:800}
+      #moneyhub .hub-payday-fold>summary::-webkit-details-marker{display:none}
+      #moneyhub .hub-payday-fold>summary:after{content:"＋";font-size:18px;color:#bd83aa}
+      #moneyhub .hub-payday-fold[open]>summary:after{content:"－"}
+      #moneyhub .hub-payday-fold>.hub-fold-inner{padding:0 10px 10px}
+      #moneyhub .hub-payday-fold>.hub-fold-inner>.payday-planner-card{margin:0!important;padding:12px!important;border:0!important;border-radius:14px!important;box-shadow:none!important;background:transparent!important}
+      #moneyhub .hub-history-fold{display:block;margin:10px 0!important;padding:0!important;overflow:hidden;border:1px solid rgba(255,255,255,.98)!important;border-radius:21px!important;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,239,248,.9) 55%,rgba(239,232,255,.92))!important;box-shadow:inset 0 2px 5px #fff,0 6px 15px rgba(157,104,159,.12)!important}
+      #moneyhub .hub-history-fold>summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:13px 15px;list-style:none;cursor:pointer;color:#87547d;font-weight:800}
+      #moneyhub .hub-history-fold>summary::-webkit-details-marker{display:none}
+      #moneyhub .hub-history-fold>summary:after{content:"＋";font-size:18px;color:#bd83aa}
+      #moneyhub .hub-history-fold[open]>summary:after{content:"－"}
+      #moneyhub .hub-history-fold>.hub-fold-inner{padding:0 10px 10px}
+      #moneyhub .hub-history-fold>.hub-fold-inner>h3{display:none!important}
+      #moneyhub .hub-history-fold>.hub-fold-inner>#hubSpendTable{margin-top:0!important}
+
       #moneyhub .hub-family-link .hub-family-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
       #moneyhub .hub-family-link strong{font-size:13px;color:#80547f}
       #moneyhub .hub-family-link small{font-size:11px;font-weight:600;color:#9b7597}
@@ -104,10 +121,12 @@
     const heading = [...panel.querySelectorAll('h3')].find(el => el.textContent.trim() === 'Spending history');
     const sourceCard = heading?.closest('.card');
     if (!history || !heading || !sourceCard) return;
-    const historyCard = document.createElement('div');
-    historyCard.className = 'card';
-    historyCard.append(heading, history);
-    sourceCard.insertAdjacentElement('afterend', historyCard);
+    const historyFold = document.createElement('details');
+    historyFold.className = 'hub-history-fold';
+    historyFold.innerHTML = '<summary>Spending History</summary><div class="hub-fold-inner"></div>';
+    const inner = historyFold.querySelector('.hub-fold-inner');
+    inner.append(heading, history);
+    sourceCard.insertAdjacentElement('afterend', historyFold);
     panel.dataset.spendingHistorySeparated = 'yes';
   }
 
@@ -223,13 +242,25 @@
       familyLink.type = 'button';
       familyLink.id = 'hubFamilyManagedLink';
       familyLink.className = 'hub-family-link';
-      familyLink.innerHTML = '<span class="hub-family-icon" aria-hidden="true">🌻</span><span class="hub-family-copy"><strong>Family &amp; Managed Money</strong><small>Separate entrusted funds and balances · not included in Personal totals</small></span><span class="hub-family-arrow" aria-hidden="true">›</span>';
+      familyLink.innerHTML = '<span class="hub-family-icon" aria-hidden="true"><img src="./icon-192.png" alt=""></span><span class="hub-family-copy"><strong>Family &amp; Managed Money</strong><small>Separate entrusted funds and balances · not included in Personal totals</small></span><span class="hub-family-arrow" aria-hidden="true">›</span>';
       familyLink.addEventListener('click', () => {
         if (typeof window.walletGo === 'function') window.walletGo('family');
       });
       tabs.insertAdjacentElement('afterend', familyLink);
     }
 
+    // Move Payday Planner into Money Hub and keep it collapsed until opened.
+    const payday = $('paydayPlannerCard');
+    if (payday && !payday.closest('.hub-payday-fold')) {
+      const paydayFold = document.createElement('details');
+      paydayFold.className = 'hub-payday-fold';
+      paydayFold.innerHTML = '<summary>Payday Planner</summary><div class="hub-fold-inner"></div>';
+      hub.insertBefore(paydayFold, tabs || hub.firstChild);
+      paydayFold.querySelector('.hub-fold-inner').appendChild(payday);
+      payday.querySelector('.money-overview-kicker')?.remove();
+      const title = payday.querySelector('h3');
+      if (title) title.remove();
+    }
     // Salary and Extra Money share one expandable Income section.
     groupIncomePanels(hub);
     // Keep Expenses and its History in separate expandable cards; other areas stay separate too.\n    separateSpendingHistory($('hubSpendingPanel'));
