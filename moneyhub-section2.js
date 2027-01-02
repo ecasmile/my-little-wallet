@@ -159,6 +159,45 @@
       #moneyhub .hub-add-transaction .hub-add-plus{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font-size:38px;line-height:1;color:#fff;background:linear-gradient(145deg,#ef9ac4,#a98be3);box-shadow:inset 0 3px 6px #ffffffb8,0 6px 12px #9f679f38}
       @media(max-width:360px){#moneyhub .hub-tabs{gap:8px!important}#moneyhub .hub-tabs>.hub-tab{min-height:102px!important}#moneyhub .hub-tabs>.hub-tab>img{width:51px!important;height:51px!important}}
       @media(prefers-reduced-motion:reduce){#moneyhub .hub-tabs>.hub-tab{transition:none!important}}
+      /* FINAL override must come after all legacy tile rules in this injected stylesheet. */
+      #moneyhub .hub-tabs{
+        display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+        align-items:start!important;justify-items:center!important;gap:15px 7px!important;
+        width:100%!important;padding:12px 3px 16px!important;margin:12px 0 14px!important;
+        overflow:visible!important;white-space:normal!important;
+      }
+      #moneyhub .hub-tabs>.hub-tab,
+      #moneyhub .hub-tabs>.hub-tab:hover,
+      #moneyhub .hub-tabs>.hub-tab:focus,
+      #moneyhub .hub-tabs>.hub-tab:active,
+      #moneyhub .hub-tabs>.hub-tab.active,
+      #moneyhub .hub-tabs>.hub-tab.hub-tab-wide{
+        display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+        gap:7px!important;grid-column:auto!important;width:100%!important;min-width:0!important;max-width:none!important;
+        height:auto!important;min-height:0!important;padding:0 2px 5px!important;margin:0!important;
+        overflow:visible!important;border:0!important;border-radius:0!important;outline:0!important;
+        background:transparent!important;box-shadow:none!important;transform:none!important;
+      }
+      #moneyhub .hub-tabs>.hub-tab:before,#moneyhub .hub-tabs>.hub-tab:after{content:none!important;display:none!important}
+      #moneyhub .hub-tabs>.hub-tab>img{
+        display:block!important;flex:0 0 82px!important;width:82px!important;height:82px!important;
+        min-width:82px!important;min-height:82px!important;max-width:82px!important;max-height:82px!important;
+        margin:0 auto!important;padding:7px!important;object-fit:contain!important;border:1px solid #ffffff!important;
+        border-radius:50%!important;background:radial-gradient(circle at 27% 15%,#fff,rgba(255,255,255,.4) 35%,transparent 60%),linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,215,238,.5),rgba(218,207,255,.62))!important;
+        box-shadow:inset 0 3px 7px #fff,0 7px 16px rgba(145,91,157,.18)!important;
+      }
+      #moneyhub .hub-tabs>.hub-tab .hub-tab-label{
+        display:block!important;width:100%!important;max-width:112px!important;font-size:12px!important;
+        font-weight:800!important;line-height:1.25!important;text-align:center!important;white-space:normal!important;
+      }
+      #moneyhub .hub-tabs>.hub-tab .hub-tab-chevron{position:static!important;margin-top:-2px!important}
+      #moneyhub .hub-tabs>.hub-tab.active{outline:0!important;box-shadow:none!important}
+      #moneyhub .hub-tabs>.hub-tab.active>img{box-shadow:inset 0 3px 8px #fff,0 8px 18px rgba(165,91,154,.23),0 0 18px rgba(244,143,203,.25)!important}
+      @media(max-width:390px){
+        #moneyhub .hub-tabs{gap:13px 4px!important}
+        #moneyhub .hub-tabs>.hub-tab>img{width:72px!important;height:72px!important;min-width:72px!important;min-height:72px!important;flex-basis:72px!important}
+        #moneyhub .hub-tabs>.hub-tab .hub-tab-label{font-size:11px!important}
+      }
     `;
     document.head.appendChild(style);
   }
